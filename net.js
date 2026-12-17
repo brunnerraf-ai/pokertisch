@@ -1,0 +1,61 @@
+/* Verbindung zum Server: Anmeldung, Spielstand im Konto, Online-Tisch. Kennt keine Anzeige.
+   Im Test (window.FAKE) spricht es mit dem nachgebauten Server. */
+(function () {
+  'use strict';
+  const URL0 = 'https://etxvmgtwhfkrvuuvrbsz.supabase.co', KEY0 = 'sb_publishable_8wQnBxwHCeV_-44UQThTVw_IF5FG9-M', FAKE = window.FAKE;
+  const KEYS = ['pokertisch.v1', 'pokertisch.geld.v1', 'pokertisch.lern.v1', 'pokertisch.karriere.v1', 'pokertisch.story.v1'], META = 'pokertisch.konto.v1';
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  let meta = null; try { meta = JSON.parse(get(META)); } catch (e) {} // {name, id, rev, sent}
+  const keep = () => put(META, meta ? JSON.stringify(meta) : null);
+  const bad = t => { const e = new Error(t); e.user = true; return e; };
+  const pack = () => Object.fromEntries(KEYS.map(k => [k, get(k)]).filter(x => x[1]));
+  const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36) + t.length; };
+  const mail = async name => { const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(name.toLowerCase()))); return Array.from(b, x => x.toString(16).padStart(2, '0')).join('').slice(0, 40) + '@spieler.pokertisch.invalid'; };
+  const sb = FAKE ? null : supabase.createClient(URL0, KEY0, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'pokertisch.login' } });
+  const fake = async (w, d) => { const r = await fetch('/fake/' + w, { method: 'POST', headers: { authorization: get('pokertisch.login') || '' }, body: JSON.stringify(d || {}) }); if (r.status === 401) throw bad('Bitte neu anmelden'); return r.json(); };
+  const slow = (p, ms = 12000) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(bad('Keine Verbindung zum Server')), ms))]);
+  async function call(op, d) {
+    let r; try { if (FAKE) r = await slow(fake('fn', Object.assign({ op }, d))); else { const { data } = await sb.auth.getSession(); const q = await slow(fetch(URL0 + '/functions/v1/poker', { method: 'POST', headers: { 'content-type': 'application/json', apikey: KEY0, authorization: 'Bearer ' + (data.session ? data.session.access_token : '') }, body: JSON.stringify(Object.assign({ op }, d)) })); r = await q.json(); } } catch (e) { throw e.user ? e : bad('Keine Verbindung zum Server'); }
+    if (!r || r.error) throw bad(r && typeof r.error === 'string' ? r.error : 'Das hat nicht geklappt'); if (r.t) skew = Math.min(skew, Date.now() - r.t); if (r.view) seen(r.view); return r;
+  }
+  /* ---------- Konto ---------- */
+  const profile = async () => { if (FAKE) return fake('profile'); const { data, error } = await slow(sb.from('profiles').select('id,name,save,rev').maybeSingle()); if (error) throw bad('Keine Verbindung zum Server'); return data; };
+  async function login(name, pass) {
+    name = Money.nick(name); let ok;
+    if (FAKE) { const r = await fake('login', { name, pass }); ok = !r.error; if (ok) put('pokertisch.login', r.token); }
+    else { const { error } = await slow(sb.auth.signInWithPassword({ email: await mail(name), password: pass })); if (error && !/invalid|credential/i.test(error.message)) throw bad('Keine Verbindung zum Server'); ok = !error; }
+    if (!ok) throw bad('Name oder Passwort stimmt nicht'); const p = await profile(); if (!p) throw bad('Zu diesem Namen gibt es kein Konto');
+    const other = meta && meta.id !== p.id; meta = { name: p.name, id: p.id, rev: p.rev, sent: '' }; keep();
+    if (p.save) { apply(p.save); return 'geladen'; } // Konto hat schon einen Spielstand
+    if (other) KEYS.forEach(k => put(k, null)); else await upload(); return 'neu';
+  }
+  const signup = (name, pass, code) => call('signup', { name, pass, code });
+  async function logout() { try { await upload(); } catch (e) {} if (FAKE) put('pokertisch.login', null); else await sb.auth.signOut({ scope: 'local' }).catch(() => {}); meta = null; keep(); KEYS.forEach(k => put(k, null)); }
+  function apply(save) { KEYS.forEach(k => put(k, typeof save[k] === 'string' ? save[k] : null)); meta.sent = hash(JSON.stringify(pack())); keep(); }
+  let busy = null, stop = false;
+  function upload() { // Spielstand ins Konto, wenn sich etwas geändert hat
+    if (!meta || stop) return Promise.resolve(false); if (busy) return busy;
+    return busy = (async () => {
+      const save = pack(), h = hash(JSON.stringify(save)); if (h === meta.sent) return false; const rev = meta.rev; let ok;
+      if (FAKE) ok = (await fake('save', { rev, save })).ok; else { const { data, error } = await slow(sb.from('profiles').update({ save, rev: rev + 1, saved_at: new Date().toISOString() }).eq('id', meta.id).eq('rev', rev).select('rev')); if (error) throw bad('Nicht gespeichert'); ok = data.length > 0; }
+      if (ok) { meta.rev = rev + 1; meta.sent = h; keep(); return true; } await sync(); return false;
+    })().finally(() => { busy = null; });
+  }
+  async function sync() { // auf einem anderen Handy weitergespielt? Dann dessen Stand holen
+    if (!meta) return false; const p = await profile(); if (!p) return false; if (p.rev > meta.rev && p.save) { stop = true; meta.rev = p.rev; apply(p.save); location.reload(); return true; } return false;
+  }
+  /* ---------- Tisch ---------- */
+  let last = null, hear = null, chan = null, poll = 0, fresh = 0, skew = Infinity; // skew: wie weit die eigene Uhr vor der Serveruhr geht
+  function seen(v) { if (last && last.code === v.code && (v.n < last.n || (v.n === last.n && v.now < last.now))) return; fresh = Date.now(); if (last && last.code === v.code && last.now === v.now) return; skew = Math.min(skew, fresh - v.now); last = v; if (hear) hear(v); }
+  const rows = async () => { if (FAKE) return fake('views'); const { data, error } = await slow(sb.from('views').select('data')); if (error) throw bad('Keine Verbindung zum Server'); return data.map(x => x.data); };
+  async function look() { try { const l = await rows(); if (l[0]) seen(l[0]); else if (last && Date.now() - fresh > 1500) { last = null; if (hear) hear(null); } return l[0] || null; } catch (e) { return undefined; } }
+  function watch(f) { // Live-Verbindung, dazu alle paar Sekunden zur Sicherheit nachsehen
+    unwatch(); hear = f; const gap = FAKE ? 350 : 5000; poll = setInterval(() => { if (!document.hidden && Date.now() - fresh > gap * .9) look(); }, gap);
+    if (!FAKE) sb.auth.getSession().then(({ data }) => { if (!data.session || hear !== f) return; sb.realtime.setAuth(data.session.access_token); chan = sb.channel('tisch-' + meta.id).on('postgres_changes', { event: '*', schema: 'public', table: 'views', filter: 'uid=eq.' + meta.id }, m => { if (m.new && m.new.data) seen(m.new.data); else look(); }).subscribe(); });
+  }
+  function unwatch() { hear = null; clearInterval(poll); if (chan) { sb.removeChannel(chan); chan = null; } }
+  const credits = async () => { if (FAKE) return fake('credits'); const { data, error } = await slow(sb.from('credits').select('id,seat,amount')); if (error) throw bad('Keine Verbindung'); return data; };
+  const ack = id => FAKE ? fake('ack', { id }) : sb.from('credits').delete().eq('id', id);
+  if (meta) { setInterval(() => upload().catch(() => {}), 15000); document.addEventListener('visibilitychange', () => { if (document.hidden) upload().catch(() => {}); else sync().catch(() => {}); }); }
+  window.Net = { call, login, signup, logout, upload, sync, watch, unwatch, look, credits, ack, get me() { return meta; }, get view() { return last; }, now: () => Date.now() - (skew === Infinity ? 0 : skew), forget() { last = null; } };
+})();
