@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#05070b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Pokertisch">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,interactive-widget=overlays-content">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#f4f1ea;--dim:#a9b0b0;--gold:#f2c14e;--ice:#8fd6ea;--red:#c8202f;--panel:#181c1f}
@@ -210,7 +210,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .fig.aura_spark{filter:drop-shadow(0 0 5px #dff4ff) drop-shadow(0 0 10px #9fdcf5)}.fig.aura_fire{filter:drop-shadow(0 0 4px #ffb02e) drop-shadow(0 0 12px #ff3b1f)}.fig.aura_gold{filter:drop-shadow(0 0 4px #fff3c4) drop-shadow(0 0 12px #f2c14e)}.fig.aura_money{filter:drop-shadow(0 0 4px #f2c14e) drop-shadow(0 0 12px #2ee07a)}
 #maker{inset:0;z-index:24;background:radial-gradient(ellipse at 18% 45%,#2a8a5c 0,#0d4a30 34%,#08120d 100%);display:grid;grid-template-columns:calc(var(--u)*30) minmax(0,1fr);gap:calc(var(--u)*2);padding:calc(var(--u)*1.4) calc(var(--u)*2.4);align-items:stretch;overflow:hidden}#maker[hidden]{display:none}
 #maker .fig{height:calc(var(--u)*37);margin:auto 0 0}#maker .stand{display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:calc(var(--u)*2);color:#cfe3d6}
-#maker .side{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);min-height:0}#maker h1{margin:0;font-size:calc(var(--u)*3.4);line-height:1}
+#maker .side{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);min-height:0}.pill .me{display:inline-block;max-width:calc(var(--u)*9.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.namer{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1.5)}#name{flex:0 1 calc(var(--u)*27);height:calc(var(--u)*5);padding:0 calc(var(--u)*1.4);border-radius:calc(var(--u)*1);border:2px solid #f2c14e88;background:#0008;color:#fff;font:700 max(16px,calc(var(--u)*2.3)) "Barlow Condensed","Roboto Condensed",sans-serif;user-select:text;-webkit-user-select:text}#name::placeholder{color:#ffffff80}#maker h1{white-space:nowrap}#maker h1{margin:0;font-size:calc(var(--u)*3.4);line-height:1}
 #maker .pool{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:calc(var(--u)*.6)}#maker .pool p{margin:0 0 calc(var(--u)*.2);font-size:calc(var(--u)*1.7);color:#cfe3d6}
 .sw{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);padding:3px}.sw button{width:calc(var(--u)*4.9);height:calc(var(--u)*4.9);border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px #fff6}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}.sw svg{width:100%;height:100%}
 #cash{margin-left:auto;display:flex;align-items:center;gap:calc(var(--u)*.7);font-weight:700;font-size:calc(var(--u)*2.4);color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -399,6 +399,7 @@ const seatXY = i => i === 0 ? HERO : SLOT[slot(i)], betXY = i => BET[slot(i)];
 const who = id => id === 'du' ? ME : byId[id], train = () => opts.mode === 'train';
 
 function fit() {
+  if (document.activeElement && document.activeElement.id === 'name') return; // Tastatur offen: nichts verschieben
   const w = innerWidth, h = innerHeight, turn = h > w * 1.05 && matchMedia('(pointer:coarse)').matches && w < 700;
   W = turn ? h : w; H = turn ? w : h;
   H = Math.min(H, W * 0.62); W = Math.min(W, H * 2.35);
@@ -437,7 +438,7 @@ const auraClass = w => w.aura ? 'aura ' + w.aura : '';
 let seatEls = [], betEls = [];
 function build() {
   tableScene();
-  $('seats').innerHTML = S.players.map((p, i) => { const [x, y] = seatXY(i), [a, b] = betXY(i); return `<div class="seat ${i ? '' : 'hero'}" style="position:absolute;left:${x}%;top:${y}%;--d:${DEPTH[slot(i)]}"><span class="tag" hidden></span><div class="hand"></div><div class="ava ${i ? '' : auraClass(purse.wear)}">${i ? face(p.id) : Faces.me(purse.wear, purse.look)}</div><div class="pill">${i ? p.name : `Du <em>Lv ${Career.level(life.xp).level}</em>`}<i></i></div></div><div class="bet" style="position:absolute;left:${a}%;top:${b}%" hidden></div>`; }).join('');
+  $('seats').innerHTML = S.players.map((p, i) => { const [x, y] = seatXY(i), [a, b] = betXY(i); return `<div class="seat ${i ? '' : 'hero'}" style="position:absolute;left:${x}%;top:${y}%;--d:${DEPTH[slot(i)]}"><span class="tag" hidden></span><div class="hand"></div><div class="ava ${i ? '' : auraClass(purse.wear)}">${i ? face(p.id) : Faces.me(purse.wear, purse.look)}</div><div class="pill">${i ? p.name : `<span class="me">${purse.name || 'Du'}</span> <em>Lv ${Career.level(life.xp).level}</em>`}<i></i></div></div><div class="bet" style="position:absolute;left:${a}%;top:${b}%" hidden></div>`; }).join('');
   seatEls = [...document.querySelectorAll('.seat')]; betEls = [...document.querySelectorAll('.bet')];
   [...$('board').children].forEach(e => { e._h = null; e.innerHTML = ''; });
   seatEls.forEach((e, i) => e.onclick = () => { if (i) sheet(profile(byId[S.players[i].id]) + (S.players[i].tilt && byId[S.players[i].id].quirk.includes('tilt') ? '<p><b>Gerade gereizt: spielt wilder als sonst.</b></p>' : '')); else if (train() && S.players[0].hole.length) versus(S.players[0].hole, S.board); });
@@ -866,19 +867,21 @@ function finale(l, c) {
 /* ---------- Avatar-Editor ---------- */
 let makerTab = 0;
 const MAKER = [['Gesicht', [['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]]];
+let nameDraft = '';
 function maker(draft) {
   scene('boutique');
   const first = !purse.look, l = Faces.clean(draft || purse.look), el = $('maker'), keep = el.querySelector('.pool'), y = keep && !el.hidden ? keep.scrollTop : 0;
   const color = k => ['k', 'hc', 'tc', 'b'].includes(k), zoom = (k, v) => Faces.me({}, Object.assign({}, l, { [k]: v }));
-  el.innerHTML = `<div class="stand"><span class="fig ${purse.wear.aura || ''}">${Faces.figure(purse.wear, l)}</span></div><div class="side"><h1>${first ? 'Erstelle deine Figur' : 'Deine Figur'}</h1>
+  el.innerHTML = `<div class="stand"><span class="fig ${purse.wear.aura || ''}">${Faces.figure(purse.wear, l)}</span></div><div class="side"><div class="namer"><h1>${first ? 'Erstelle deine Figur' : 'Deine Figur'}</h1><input id="name" type="text" maxlength="12" placeholder="Dein Name" aria-label="Dein Name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></div>
     <div class="seg">${MAKER.map(([n], i) => `<button data-t="${i}" aria-pressed="${i === makerTab}">${n}</button>`).join('')}</div>
     <div class="pool">${MAKER[makerTab][1].map(([k, t]) => `<div><p>${t}</p><div class="sw" data-k="${k}">${Faces.CHOICE[k].map((v, i) => `<button data-i="${i}" aria-label="${t} ${i + 1}" aria-pressed="${l[k] === v}" ${color(k) ? `style="background:${v}"` : ''}>${color(k) ? '' : zoom(k, v)}</button>`).join('')}</div></div>`).join('')}${makerTab === 2 && purse.wear.suit ? '<p>Du trägst gerade einen Anzug darüber. Im Shop kannst du ihn ausziehen.</p>' : ''}</div>
     <div class="duo"><button class="act fold" id="mix">Zufällig</button><button class="act go" id="done">${first ? 'Los geht’s' : 'Speichern'}</button></div></div>`;
+  const name = $('name'); if (!draft) nameDraft = purse.name; name.value = nameDraft; name.oninput = () => { nameDraft = name.value; }; name.onkeydown = e => { if (e.key === 'Enter') name.blur(); }; name.onfocus = () => { stage.style.top = innerHeight / 2 + 'px'; }; name.onblur = () => { stage.style.top = ''; nameDraft = name.value = Money.nick(name.value); setTimeout(() => { scrollTo(0, 0); fit(); paint(); }, 250); };
   el.hidden = false; el.querySelector('.pool').scrollTop = y;
   el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { makerTab = +b.dataset.t; maker(l); el.querySelector('.pool').scrollTop = 0; });
   el.querySelectorAll('.sw button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.k; l[k] = Faces.CHOICE[k][+b.dataset.i]; maker(l); });
   $('mix').onclick = () => maker(Faces.randomLook());
-  $('done').onclick = () => { purse.look = l; bank(); el.hidden = true; wake(); sfx('buy'); setup(true); if (first) toast('Einfache Kleidung hast du schon. Bessere gibt es im Shop.'); };
+  $('done').onclick = () => { purse.look = l; purse.name = Money.nick(nameDraft); bank(); el.hidden = true; wake(); sfx('buy'); setup(true); if (first) toast('Einfache Kleidung hast du schon. Bessere gibt es im Shop.'); };
 }
 
 /* ---------- Comeback ---------- */

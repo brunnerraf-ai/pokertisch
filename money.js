@@ -21,13 +21,15 @@
     I('e_wave', 'emote', 0, 0, 'Winken', '👋'), I('e_laugh', 'emote', 0, 3000, 'Lachen', '😂'), I('e_cool', 'emote', 0, 8000, 'Cool bleiben', '😎'), I('e_cheer', 'emote', 1, 30000, 'Jubeln', '🙌'), I('e_dance', 'emote', 1, 120000, 'Tanzen', '🕺'), I('e_party', 'emote', 2, 3000000, 'Party', '🪩 confetti'), I('e_rain', 'emote', 3, 25000000, 'Geldregen', '💸 rain'), I('e_fire', 'emote', 3, 150000000, 'Feuerwerk', '🎆 fireworks'), I('e_king', 'emote', 3, 600000000, 'Königsauftritt', '👑 king')
   ];
   const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
-  const fresh = () => ({ v: 1, chips: START, own: ['e_wave'], wear: {}, paid: {}, day: '', got: 0, look: null });
+  const fresh = () => ({ v: 1, chips: START, own: ['e_wave'], wear: {}, paid: {}, day: '', got: 0, look: null, name: '' });
+  // Spielername: Buchstaben, Ziffern, Leerzeichen und . _ - , höchstens 12 Zeichen
+  const nick = t => [...String(t || '').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim()].slice(0, 12).join('').trim();
   function load(d) { // unbekannte oder kaputte Daten abfangen
     const w = fresh(); if (!d || d.v !== 1) return w;
     if (Number.isFinite(d.chips) && d.chips >= 0) w.chips = Math.floor(d.chips);
     w.own = [...new Set(['e_wave', ...(d.own || []).filter(id => byId[id])])];
     for (const k in d.wear || {}) if (byId[d.wear[k]] && w.own.includes(d.wear[k])) w.wear[k] = d.wear[k];
-    w.paid = d.paid || {}; w.day = d.day || ''; w.got = d.got || 0; w.look = d.look || null; return w;
+    w.paid = d.paid || {}; w.day = d.day || ''; w.got = d.got || 0; w.look = d.look || null; w.name = nick(d.name); return w;
   }
   const owns = (w, id) => w.own.includes(id);
   function buy(w, id) { const i = byId[id]; if (!i || ['prize', 'boss', 'junk', 'rare'].includes(i.x) || owns(w, id) || w.chips < i.price) return false; w.chips -= i.price; w.own.push(id); if (i.slot !== 'emote') w.wear[i.slot] = id; return true; }
@@ -48,6 +50,6 @@
     w.chips += sum; return sum;
   }
   function practice(w, today) { if (w.day !== today) { w.day = today; w.got = 0; } const n = Math.min(200, 10000 - w.got); if (n <= 0) return 0; w.got += n; w.chips += n; return n; }
-  const api = { START, STAKES, TIERS, SLOTS, ITEMS, byId, fresh, load, owns, buy, wear, style, worth, pawn, sit, cash, broke, study, practice, QUIZ: 10000, DUEL: { loan: 3000, win: 15000, lose: 5000 } };
+  const api = { nick, START, STAKES, TIERS, SLOTS, ITEMS, byId, fresh, load, owns, buy, wear, style, worth, pawn, sit, cash, broke, study, practice, QUIZ: 10000, DUEL: { loan: 3000, win: 15000, lose: 5000 } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Money = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
