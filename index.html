@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rafaels Pokertisch</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#05070b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Pokertisch">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4f1ea;--dim:#a9b0b0;--gold:#f2c14e;--ice:#8fd6ea;--red:#c8202f;--panel:#181c1f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#08090a;color:var(--ink);font:500 16px/1.25 "Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+svg{display:block}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s0" viewBox="0 0 32 32"><path d="M16 2C12 8 3 13 3 20c0 4 3 6.5 6.5 6.5 2.4 0 4.2-1.1 5.3-3-.2 3-1.3 5-3.3 6.5h9c-2-1.5-3.1-3.5-3.3-6.5 1.1 1.9 2.9 3 5.3 3C26 26.5 29 24 29 20c0-7-9-12-13-18z"/></symbol>
+<symbol id="s1" viewBox="0 0 32 32"><path d="M16 29C10 23 2.5 17.5 2.5 10.5 2.5 6 6 3 9.7 3c2.7 0 5 1.5 6.3 4 1.3-2.5 3.6-4 6.3-4C26 3 29.5 6 29.5 10.5 29.5 17.5 22 23 16 29z"/></symbol>
+<symbol id="s2" viewBox="0 0 32 32"><path d="M16 2c2.8 5 6.2 9.5 10 14-3.8 4.5-7.2 9-10 14-2.8-5-6.2-9.5-10-14 3.8-4.5 7.2-9 10-14z"/></symbol>
+<symbol id="s3" viewBox="0 0 32 32"><path d="M16 2a6.6 6.6 0 0 0-5.3 10.5A6.6 6.6 0 1 0 14.7 22c-.2 3.4-1.2 6-3.2 8h9c-2-2-3-4.6-3.2-8a6.6 6.6 0 1 0 4-9.5A6.6 6.6 0 0 0 16 2z"/></symbol>
+</defs></svg>
+
+<style>
+#stage{position:absolute;left:50%;top:50%;width:calc(var(--W)*1px);height:calc(var(--H)*1px);transform:translate(-50%,-50%) rotate(var(--rot,0deg));overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#2b3033 0,#15181a 48%,#08090a 100%)}
+#stage>*{position:absolute}
+.table{left:8.5%;right:8.5%;top:13%;bottom:17%;border-radius:999px;background:linear-gradient(#34383b,#0b0c0d 30%,#050505);box-shadow:0 calc(var(--u)*1.8) calc(var(--u)*4) #000c,inset 0 1px 1px #fff3;padding:calc(var(--u)*1.7)}
+.felt{height:100%;border-radius:999px;background:radial-gradient(ellipse at 50% 40%,#1d8a53 0,#116240 45%,#073623 100%);box-shadow:inset 0 0 calc(var(--u)*3) #000a,0 0 0 1px #b48a3a66;position:relative}
+.felt::after{content:"";position:absolute;inset:calc(var(--u)*2.4);border-radius:999px;border:1px solid #ffffff24}
+.card{--w:calc(var(--u)*5.6);width:var(--w);height:calc(var(--w)*1.4);border-radius:calc(var(--w)*.11);background:linear-gradient(160deg,#fff,#e9e7e1);color:#15181a;position:relative;flex:none;box-shadow:0 2px 6px #0009;transition:opacity .25s,transform .25s}
+.card b{position:absolute;left:8%;top:1%;font-size:calc(var(--w)*.54);font-weight:700;line-height:1;letter-spacing:-.04em}
+.card svg{position:absolute;fill:currentColor}
+.card svg:nth-of-type(1){width:27%;left:9%;top:42%}.card svg:nth-of-type(2){width:56%;right:5%;bottom:5%}
+.card.r{color:var(--red)}
+.card.back{background:repeating-linear-gradient(45deg,#0000 0 3px,#ffffff1c 3px 4px),repeating-linear-gradient(-45deg,#0000 0 3px,#ffffff1c 3px 4px),linear-gradient(#8f1d2b,#5d0f1b);border:calc(var(--w)*.07) solid #f4f1ea}
+.card.hit{box-shadow:0 0 0 2px var(--gold),0 0 calc(var(--u)*2) var(--gold);transform:translateY(-6%)}
+.card.off{filter:brightness(.42)}
+#board{left:50%;top:47%;transform:translate(-50%,-50%);display:flex;gap:calc(var(--u)*.600)}
+#board>div{width:calc(var(--u)*5.8);height:calc(var(--u)*8.1);border-radius:calc(var(--u)*.600);box-shadow:inset 0 0 0 1px #ffffff14}
+#board .card{--w:calc(var(--u)*5.8)}
+#pot{left:50%;top:32%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:calc(var(--u)*.600);background:#0007;border-radius:99px;padding:calc(var(--u)*.250) calc(var(--u)*1.5);font-weight:600;font-size:calc(var(--u)*2.1);color:var(--gold);white-space:nowrap}
+#banner{left:50%;top:63.5%;transform:translate(-50%,-50%);background:#0b0d0ee8;box-shadow:0 0 0 1px var(--gold),0 4px 18px #000a;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.500) calc(var(--u)*1.6);font-size:calc(var(--u)*2.15);font-weight:600;text-align:center;width:max-content;max-width:74%;z-index:6}
+#banner small{display:block;font-size:calc(var(--u)*1.75);font-weight:500;color:var(--dim)}
+.seat{transform:translate(-50%,-50%);width:calc(var(--u)*11.5);display:flex;flex-direction:column;align-items:center;transition:opacity .3s;z-index:2}
+.seat.gone{opacity:.42}
+.ava{width:calc(var(--u)*5.8);height:calc(var(--u)*5.8);border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #c9cccb,0 3px 8px #000b;background:#333;flex:none}
+.ava svg{width:100%;height:100%}
+.pill{margin-top:calc(var(--u)*-.700);background:linear-gradient(#25292cf5,#101214f5);border-radius:calc(var(--u)*.700);padding:calc(var(--u)*.200) calc(var(--u)*1);text-align:center;min-width:calc(var(--u)*8.6);position:relative;box-shadow:0 2px 6px #000a;font-weight:600;font-size:calc(var(--u)*1.8);line-height:1.08;white-space:nowrap;overflow:hidden}
+.pill i{display:block;font-style:normal;color:var(--ice);font-variant-numeric:tabular-nums}
+.seat.turn .ava{box-shadow:0 0 0 3px var(--gold),0 0 calc(var(--u)*2.5) var(--gold)}
+.seat.turn .pill{box-shadow:0 0 0 2px var(--gold)}
+.seat.win .ava,.seat.win .pill{box-shadow:0 0 0 2px var(--gold),0 0 calc(var(--u)*2.5) var(--gold)}
+.hand{position:absolute;top:calc(var(--u)*1.2);left:calc(50% + var(--u)*1.6);display:flex;z-index:1}
+.hand .card{--w:calc(var(--u)*2.9)}.hand .card+.card{margin-left:calc(var(--u)*-1.5);transform:rotate(9deg)}
+.hand.open{left:50%;top:calc(var(--u)*-.6);transform:translateX(-50%);gap:calc(var(--u)*.300)}
+.hand.open .card{--w:calc(var(--u)*4)}.hand.open .card+.card{margin:0;transform:none}
+.tag{position:absolute;top:calc(var(--u)*-1.1);background:#e9e5da;color:#15181a;font-weight:700;font-size:calc(var(--u)*1.6);line-height:1;padding:calc(var(--u)*.300) calc(var(--u)*.700);border-radius:99px;z-index:3;white-space:nowrap}
+.seat.up .tag,.seat.win .tag{top:auto;bottom:calc(var(--u)*-1.7)}
+.tag.Raise,.tag.Bet{background:var(--gold)}.tag.All-in{background:var(--red);color:#fff}.tag.Fold{background:#555c5f;color:#fff}
+.seat.hero{width:calc(var(--u)*20)}
+.hero .ava{position:absolute;left:calc(var(--u)*-4.2);bottom:0;width:calc(var(--u)*8);height:calc(var(--u)*8)}
+.hero .hand{position:static;transform:none;gap:calc(var(--u)*.500)}
+.hero .hand .card{--w:calc(var(--u)*6.4)}.hero .hand .card+.card{margin:0;transform:none}
+.hero .hand .card.hit{transform:translateY(-6%)}
+.hero .pill{margin-top:calc(var(--u)*-.9);min-width:calc(var(--u)*11.5);z-index:2}
+.seat.hero .tag{top:auto;bottom:calc(var(--u)*1.1);left:calc(var(--u)*16.3)}
+#time{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:left}
+.bet{transform:translate(-50%,-50%);display:flex;align-items:center;gap:calc(var(--u)*.450);font-weight:600;font-size:calc(var(--u)*1.9);text-shadow:0 1px 3px #000;font-variant-numeric:tabular-nums;z-index:3;white-space:nowrap}
+.chip{width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);border-radius:50%;background:radial-gradient(circle,var(--c) 0 42%,#fff 43% 48%,#0000 49%),repeating-conic-gradient(#fff 0 22deg,var(--c) 22deg 60deg);box-shadow:0 1px 0 #0008,0 3px 0 -1px var(--c),0 4px 3px #0009;flex:none}
+.emo{position:absolute;left:calc(var(--u)*-.5);top:calc(var(--u)*-1.5);font-size:calc(var(--u)*4);line-height:1;z-index:8;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 2px 3px #000a);pointer-events:none}
+@keyframes pop{from{transform:scale(0)}}
+#banner.many{font-size:calc(var(--u)*1.75);line-height:1.15;top:62%}
+.seat:not(.hero){cursor:pointer}
+#tip{left:calc(var(--u)*9.8);top:calc(var(--u)*.8);height:calc(var(--u)*5);min-height:40px;padding:0 calc(var(--u)*1.6);border-radius:calc(var(--u)*.8);background:#2d8fb0;font-weight:600;font-size:calc(var(--u)*2);z-index:5}
+.box{background:#14181af7;border-radius:calc(var(--u)*1.2);box-shadow:0 0 0 1px #ffffff24,0 8px 30px #000;padding:calc(var(--u)*1.4);font-size:calc(var(--u)*1.9);line-height:1.25}
+.box p{margin:calc(var(--u)*.6) 0 0}.box .q{color:var(--dim)}
+#coach{right:calc(var(--u)*1);bottom:calc(var(--u)*.8);width:calc(var(--u)*43);max-height:96%;overflow:auto;z-index:12}
+#coach h3{margin:0;font-size:calc(var(--u)*2.7);line-height:1.05;display:flex;gap:calc(var(--u)*1);align-items:center}
+#coach h3 span{border-radius:99px;padding:calc(var(--u)*.35) calc(var(--u)*1.2);color:#0d120f}
+.good{background:#5fd38a}.close{background:#f2c14e}.bad{background:#ff7a6b}
+.bar{display:grid;grid-template-columns:calc(var(--u)*15) 1fr calc(var(--u)*6);gap:calc(var(--u)*.8);align-items:center;margin-top:calc(var(--u)*.6);font-weight:600}
+.bar div{height:calc(var(--u)*1.3);border-radius:9px;background:#ffffff1f;overflow:hidden}.bar div i{display:block;height:100%;border-radius:9px;background:var(--ice)}.bar.n div i{background:var(--gold)}.bar b{text-align:right;font-variant-numeric:tabular-nums}
+#coach .bar{grid-template-columns:calc(var(--u)*19) 1fr calc(var(--u)*5.5)}#lesson .vs{height:calc(var(--u)*15)}
+#coach .act,#sheet .act{width:100%;margin-top:calc(var(--u)*1);height:calc(var(--u)*5.2)}
+#sheet{left:50%;top:50%;transform:translate(-50%,-50%);width:calc(var(--u)*50);max-width:96%;max-height:96%;overflow:auto;z-index:30}
+.prof{display:grid;grid-template-columns:auto 1fr;gap:0 calc(var(--u)*1.4);align-items:center}
+.prof .ava{width:calc(var(--u)*7.5);height:calc(var(--u)*7.5)}
+.prof h3{margin:0;font-size:calc(var(--u)*2.9);line-height:1}.prof h3+span{color:var(--dim)}.prof em{font-style:normal;color:var(--gold);font-weight:600}
+.vs{display:grid;grid-template-columns:repeat(9,1fr);gap:calc(var(--u)*.6);height:calc(var(--u)*20);margin-top:calc(var(--u)*1)}
+.vs div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:600}.vs i{display:block;background:var(--ice);border-radius:4px 4px 0 0;min-height:2px}.vs div.me i{background:var(--gold)}
+#review{right:calc(var(--u)*1);bottom:calc(var(--u)*.8);width:calc(var(--u)*37);z-index:13;display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:calc(var(--u)*.8);padding:calc(var(--u)*1)}#review[hidden]{display:none}
+#review>div{grid-column:1/-1;order:-1;min-height:calc(var(--u)*4.6)}#review b{font-size:calc(var(--u)*2.1);display:block}
+#review .act{min-width:0;height:calc(var(--u)*5.2)}
+.four .c2{color:#1769c9}.four .c3{color:#16803f}
+.ava.aura{overflow:visible;position:relative}.ava.aura svg{border-radius:50%;position:relative}
+.hero .ava.aura{position:absolute}
+.aura::before{content:"";position:absolute;inset:-16%;border-radius:50%;animation:spin 5s linear infinite}
+.aura_spark::before{background:repeating-conic-gradient(#fff 0 5deg,#0000 5deg 30deg);filter:drop-shadow(0 0 4px #bfe9ff)}
+.aura_fire::before{background:conic-gradient(#ff3b1f,#ffb02e,#ff3b1f,#ffd257,#ff3b1f);filter:blur(2px) drop-shadow(0 0 7px #ff5a1f);animation-duration:1.6s}
+.aura_gold::before{background:conic-gradient(#fff3c4,#d79a1e,#fff3c4,#a9740f,#fff3c4);box-shadow:0 0 16px #f2c14e}
+.aura_money::before{background:repeating-conic-gradient(#2ee07a 0 12deg,#f2c14e 12deg 24deg,#fff 24deg 27deg);box-shadow:0 0 20px #2ee07a;animation-duration:3s}
+@keyframes spin{to{transform:rotate(1turn)}}
+#party{inset:0;z-index:40;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle,#0000 0,#000c 75%);text-align:center}
+#party[hidden]{display:none}
+#party .rays{position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(var(--p) 0 9deg,#0000 9deg 18deg);opacity:.75;animation:spin 22s linear infinite;-webkit-mask:radial-gradient(circle,#000 10%,#0000 62%);mask:radial-gradient(circle,#000 10%,#0000 62%)}
+#party canvas{position:absolute;inset:0;width:100%;height:100%}
+#party .in{position:relative;animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+#party h2{margin:0 0 calc(var(--u)*1.2);font-size:calc(var(--u)*9);line-height:.95;font-weight:700;background:linear-gradient(#fff6cf,#ffd24d 45%,#c07f10 55%,#ffe58f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a3305) drop-shadow(0 6px 14px #000)}
+#party .card{--w:calc(var(--u)*7);box-shadow:0 0 0 2px var(--gold),0 0 calc(var(--u)*2.5) var(--p)}
+#party p{margin:calc(var(--u)*1.2) 0 0;font-weight:700;font-size:calc(var(--u)*3);text-shadow:0 2px 6px #000}
+#toast{left:50%;top:calc(var(--u)*1);transform:translateX(-50%);z-index:50;background:#f2c14e;color:#1d1503;font-weight:700;font-size:calc(var(--u)*2.1);padding:calc(var(--u)*.8) calc(var(--u)*1.8);border-radius:99px;box-shadow:0 4px 16px #000a;white-space:nowrap;animation:pop .35s both}
+#emotes{left:calc(var(--u)*.8);bottom:calc(var(--u)*7);z-index:11;display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5);width:calc(var(--u)*27);padding:calc(var(--u)*.8)}#emotes[hidden]{display:none}
+#emotes button{width:calc(var(--u)*5.4);height:calc(var(--u)*5.4);font-size:calc(var(--u)*3.4);line-height:1;background:#ffffff17;border-radius:calc(var(--u)*.8)}
+#mood{left:calc(var(--u)*.8);bottom:calc(var(--u)*6.2);width:calc(var(--u)*5);height:calc(var(--u)*5);font-size:calc(var(--u)*3);line-height:1;border-radius:50%;background:#ffffff14;z-index:5}
+.emo.me{left:calc(var(--u)*-3.4);top:calc(var(--u)*-.6);font-size:calc(var(--u)*5.5)}
+.aura_boss::before,.boss_aura::before{background:conic-gradient(#7fe9ff,#b46bff,#fff,#4a7dff,#7fe9ff);filter:blur(1.5px) drop-shadow(0 0 8px #8f6bff);animation-duration:2s}
+.fig.boss_aura{filter:drop-shadow(0 0 4px #bff3ff) drop-shadow(0 0 13px #8f6bff)}
+#stage[data-felt=blue] .felt{background:radial-gradient(ellipse at 50% 40%,#2a7fb8 0,#155580 45%,#0a304b 100%)}#stage[data-felt=wine] .felt{background:radial-gradient(ellipse at 50% 40%,#a8324a 0,#75192e 45%,#400b18 100%)}#stage[data-felt=violet] .felt{background:radial-gradient(ellipse at 50% 40%,#7a4bb5 0,#4e2a80 45%,#2a144a 100%)}#stage[data-felt=black] .felt{background:radial-gradient(ellipse at 50% 40%,#3d444c 0,#22272d 45%,#0e1114 100%)}#stage[data-felt=gold] .felt{background:radial-gradient(ellipse at 50% 40%,#c79a3a 0,#8f6a1c 45%,#4d370a 100%)}
+#stage[data-back=blue] .back:not([class*=b_]),.back.b_blue{background-color:#16407a;background-image:repeating-linear-gradient(45deg,#0000 0 3px,#ffffff22 3px 4px),linear-gradient(#2560ad,#10315f)}#stage[data-back=green] .back:not([class*=b_]),.back.b_green{background-image:repeating-linear-gradient(-45deg,#0000 0 3px,#ffffff22 3px 4px),linear-gradient(#1f8f5c,#0c4a2e)}#stage[data-back=noir] .back:not([class*=b_]),.back.b_noir{background-image:repeating-linear-gradient(45deg,#0000 0 3px,#f2c14e66 3px 4px),linear-gradient(#22252b,#0b0c0e)}#stage[data-back=galaxy] .back:not([class*=b_]),.back.b_galaxy{background-image:radial-gradient(circle at 30% 25%,#fff 0 1px,#0000 2px),radial-gradient(circle at 70% 60%,#fff 0 1px,#0000 2px),radial-gradient(circle at 45% 80%,#ffd 0 1px,#0000 2px),linear-gradient(135deg,#3a1a78,#c23a8e 55%,#1b1147)}#stage[data-back=diamond] .back:not([class*=b_]),.back.b_diamond{background-image:repeating-linear-gradient(60deg,#ffffff66 0 2px,#0000 2px 7px),repeating-linear-gradient(-60deg,#ffffff55 0 2px,#0000 2px 7px),linear-gradient(#8fdcf5,#4aa3cf)}
+.back.b_red{background:repeating-linear-gradient(45deg,#0000 0 3px,#ffffff1c 3px 4px),linear-gradient(#8f1d2b,#5d0f1b)}
+.pill em{font-style:normal;color:var(--gold);font-size:.85em}
+.star{color:#ffffff3a}.star.on{color:var(--gold)}
+#tale,#career{display:grid;gap:calc(var(--u)*1.4) calc(var(--u)*2);flex:1;align-content:start}#tale[hidden],#career[hidden]{display:none}
+#tale{grid-template-columns:minmax(0,1fr) calc(var(--u)*31)}#tale>div{display:flex;flex-direction:column;gap:calc(var(--u)*1.1)}
+#chap button{font-size:calc(var(--u)*1.9);line-height:1.05}#tale .set{flex:none;width:100%}#skill>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:0 calc(var(--u)*2)}
+#lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--u)*.7)}
+#lv button{background:#0000004d;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*.8) calc(var(--u)*.3);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.4);font-weight:600;font-size:calc(var(--u)*1.7);line-height:1.08;text-align:center;min-height:calc(var(--u)*12.8)}
+#lv button:disabled{opacity:.38}#lv button[aria-pressed=true]{background:#f4f1ea;color:#12251b}#lv button[aria-pressed=true] .star:not(.on){color:#0003}#lv .star.on{color:#e0a21c}#lv .ava{width:calc(var(--u)*5.2);height:calc(var(--u)*5.2)}#lv span:last-child{margin-top:auto;font-size:calc(var(--u)*2.1)}
+#skill{background:#0000003d;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*.9) calc(var(--u)*1.2);font-size:calc(var(--u)*1.75)}#skill .bar{margin-top:calc(var(--u)*.35);grid-template-columns:calc(var(--u)*13.5) 1fr calc(var(--u)*4.4);font-weight:500;white-space:nowrap}
+#brief h3{margin:0 0 calc(var(--u)*.4);font-size:calc(var(--u)*2.8);line-height:1.05}#brief .act{width:100%;margin-top:calc(var(--u)*.9)}
+#talk{inset:0;z-index:26;background:radial-gradient(ellipse at 22% 60%,#7a4a1e 0,#3a2210 38%,#120b06 100%);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.6);padding:calc(var(--u)*2) calc(var(--u)*4);cursor:pointer}#talk[hidden]{display:none}
+#talk .line{display:grid;grid-template-columns:calc(var(--u)*22) minmax(0,1fr);gap:calc(var(--u)*2.5);align-items:center}
+#talk .ava{width:calc(var(--u)*20);height:calc(var(--u)*20);animation:pop .35s both}#talk .who{text-align:center;font-weight:700;font-size:calc(var(--u)*2.6);margin-top:calc(var(--u)*.8)}
+#talk .say{background:#f6f1e6;color:#1d1712;border-radius:calc(var(--u)*2);padding:calc(var(--u)*2.2) calc(var(--u)*2.6);font-size:calc(var(--u)*3);line-height:1.22;font-weight:600;position:relative}#talk .say::before{content:"";position:absolute;left:calc(var(--u)*-1.6);top:45%;border:calc(var(--u)*1) solid #0000;border-right-color:#f6f1e6;border-left:0}
+#talk footer{display:flex;justify-content:space-between;align-items:center;color:#d9c7ac;font-size:calc(var(--u)*1.9)}#talk .act{min-width:calc(var(--u)*18)}
+#talk .res{text-align:center}#talk .res h2{margin:0;font-size:calc(var(--u)*4.6);line-height:1}#talk .res .star{font-size:calc(var(--u)*8);line-height:1;display:inline-block;margin:0 calc(var(--u)*.6)}#talk .res .star.on{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 0 8px #f2c14e)}
+#talk .err{background:#0005;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.9) calc(var(--u)*1.4);font-size:calc(var(--u)*1.8);line-height:1.25;text-align:left;max-height:calc(var(--u)*16);overflow:auto}#talk .err p{margin:0 0 calc(var(--u)*.5)}#talk .btns{display:flex;gap:calc(var(--u)*1);justify-content:center}
+#badge{display:flex;align-items:center;gap:calc(var(--u)*1.4);font-size:calc(var(--u)*2)}#career{gap:calc(var(--u)*1)}#career p{margin:0}#career .seg button{height:calc(var(--u)*4.4);min-height:34px}#badge .lvl{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d79a1e);color:#2a1c03;display:grid;place-items:center;font-weight:700;font-size:calc(var(--u)*2.4);flex:none}#badge .bar{flex:1;margin:0;grid-template-columns:auto 1fr auto}#badge .bar div{height:calc(var(--u)*1.6)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1)}.cards3>div{background:#0000004d;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*1.1);font-size:calc(var(--u)*1.9);line-height:1.2;display:flex;flex-direction:column;gap:calc(var(--u)*.7)}.cards3 b{font-size:calc(var(--u)*2.2)}.cards3 .done{background:#1f7a4c}.cards3 .act{margin-top:auto;width:100%}.cards3 .bar{grid-template-columns:1fr auto;margin:auto 0 0}
+.album{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:calc(var(--u)*.5)}.album button{display:flex;flex-direction:column;align-items:center;font-size:calc(var(--u)*1.6);font-weight:600;line-height:1.15}.album .ava{width:calc(var(--u)*5.4);height:calc(var(--u)*5.4)}.album .no{opacity:.35}.album .no .ava{filter:grayscale(1) brightness(.45)}
+.five5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--u)*.8)}.five5>*{background:#0000004d;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*1) calc(var(--u)*.6);display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--u)*.4);font-size:calc(var(--u)*1.7);line-height:1.15}.five5 b{font-size:calc(var(--u)*2.1)}.five5 .ava{width:calc(var(--u)*6.4);height:calc(var(--u)*6.4)}.five5 .act{margin-top:auto;width:100%;padding:0;font-size:calc(var(--u)*1.9);height:calc(var(--u)*4.4);min-height:36px}.five5 .act:disabled{opacity:.4}
+.look6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--u)*.8)}.look6 button{background:#0000004d;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.6);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.3);font-size:calc(var(--u)*1.65);font-weight:600;line-height:1.1}.look6 button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}.look6 button:disabled{opacity:.4}.look6 .card{--w:calc(var(--u)*4)}.look6 i{display:block;width:calc(var(--u)*9);height:calc(var(--u)*5);border-radius:99px;border:calc(var(--u)*.6) solid #111}
+#self{position:relative;overflow:visible!important}#self svg{border-radius:50%}#self b{position:absolute;right:-18%;bottom:-12%;background:var(--gold);color:#1d1503;border-radius:99px;padding:0 .4em;font-size:calc(var(--u)*1.6);line-height:1.35;z-index:2}
+#gear svg{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6)}
+#dealer{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9cfae);color:#2a2210;font-weight:700;font-size:calc(var(--u)*1.9);display:grid;place-items:center;box-shadow:0 2px 4px #000a,inset 0 0 0 1px #8a6f2c;transition:left .5s,top .5s;z-index:3}
+.fly{z-index:9;transform:translate(-50%,-50%)}
+#menu{left:calc(var(--u)*.800);top:calc(var(--u)*.800);height:calc(var(--u)*5);min-height:40px;padding:0 calc(var(--u)*1.6);border-radius:calc(var(--u)*.800);background:#ffffff12;font-weight:600;font-size:calc(var(--u)*2);z-index:5}
+#info{left:calc(var(--u)*1.2);bottom:calc(var(--u)*1);font-size:calc(var(--u)*1.85);color:var(--dim);line-height:1.2;white-space:nowrap}
+#info b{display:block;color:var(--ink);font-weight:600;font-size:calc(var(--u)*2.1)}
+#acts{right:calc(var(--u)*1);bottom:calc(var(--u)*.800);display:flex;gap:calc(var(--u)*.800);z-index:7}
+.act{height:calc(var(--u)*6.2);min-height:44px;min-width:calc(var(--u)*10.5);padding:0 calc(var(--u)*1.1);border-radius:calc(var(--u)*.900);font-weight:700;font-size:calc(var(--u)*2.4);line-height:1;box-shadow:inset 0 1px 0 #ffffff40,0 3px 8px #000a}
+.act small{display:block;font-size:.820em;font-weight:600;margin-top:.15em;font-variant-numeric:tabular-nums}
+.act:active{transform:translateY(1px);filter:brightness(1.2)}
+.fold{background:linear-gradient(#5b6164,#383d40)}.call{background:linear-gradient(#2d8fb0,#176180)}.raise{background:linear-gradient(#d83545,#971522)}
+.go{background:linear-gradient(#ffd771,#dfa42b);color:#1d1503}
+#raise{right:calc(var(--u)*1);bottom:calc(var(--u)*8);width:calc(var(--u)*36);background:#14181af7;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.2);box-shadow:0 0 0 1px #ffffff24,0 8px 30px #000;z-index:8;display:grid;gap:calc(var(--u)*1)}
+#raise .row{display:flex;gap:calc(var(--u)*.700);align-items:center}
+#raise .row button{flex:1;height:calc(var(--u)*5);min-height:40px;background:#ffffff17;border-radius:calc(var(--u)*.700);font-weight:600;font-size:calc(var(--u)*1.9);white-space:nowrap}
+#raise .row .pm{flex:0 0 calc(var(--u)*5.6);font-size:calc(var(--u)*3)}
+input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;background:none;margin:0;touch-action:none}
+.volume{display:flex;align-items:center;gap:calc(var(--u)*.8)}.volume button{flex:0 0 calc(var(--u)*5.4);height:calc(var(--u)*5);border-radius:calc(var(--u)*1);background:#ffffff1f;font-weight:700;font-size:calc(var(--u)*2.8);line-height:1}#vol::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--gold) var(--v),#ffffff30 var(--v))}#volp{color:var(--gold)}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:#ffffff30}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 2px 5px #000}
+</style>
+<main id="stage">
+  <canvas id="roomc"></canvas><canvas id="tablec"></canvas>
+  <div id="pot" hidden></div><div id="board"><div></div><div></div><div></div><div></div><div></div></div>
+  <div id="seats" style="inset:0"></div><div id="dealer" hidden>D</div>
+  <div id="banner" role="status" hidden></div>
+  <div id="info"></div>
+  <button id="menu">Tisch</button>
+  <div id="raise" hidden>
+    <div class="row"><button id="pmin">Min</button><button id="phalf">½ Pot</button><button id="pfull">Pot</button><button id="pall">All-in</button></div>
+    <div class="row"><button class="pm" id="less" aria-label="Weniger">−</button><input type="range" id="amount" aria-label="Einsatz"><button class="pm" id="more" aria-label="Mehr">+</button></div>
+  </div>
+  <div id="acts"></div>
+  <button id="tip" hidden>Tipp</button><button id="mood" aria-label="Emote zeigen">🙂</button><div id="emotes" class="box" hidden></div>
+  <div id="coach" class="box" role="status" hidden></div><div id="review" class="box" hidden></div>
+
+<style>
+#setup{inset:0;z-index:20;background:radial-gradient(ellipse at 20% 0,#14693f 0,#0a3a25 38%,#08120d 100%);display:flex;flex-direction:column;gap:calc(var(--u)*1.3);padding:calc(var(--u)*1.4) calc(var(--u)*2.4);overflow:auto}
+.seg{display:flex;gap:calc(var(--u)*.5)}
+.seg button{flex:1;height:calc(var(--u)*4.9);min-height:38px;border-radius:calc(var(--u)*.7);background:#ffffff1c;font-weight:600;font-size:calc(var(--u)*2.1);white-space:nowrap}
+.seg button[aria-pressed=true]{background:#f4f1ea;color:#12251b}
+#top{display:flex;align-items:center;gap:calc(var(--u)*1.4)}#mode{flex:0 0 calc(var(--u)*52);background:#0005;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.4)}
+#picker{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*33);gap:calc(var(--u)*2.2);flex:1;align-items:start}
+#picker>div{display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+#nums button:last-child{flex:2.2;background:#f2c14e;color:#1d1503}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#0000003d;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.9) calc(var(--u)*.5)}
+.pick{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.4);font-weight:600;font-size:calc(var(--u)*1.9);opacity:.6}
+.pick .ava{width:calc(var(--u)*6.4);height:calc(var(--u)*6.4)}
+.pick[aria-pressed=true]{opacity:1}.pick[aria-pressed=true] .ava{box-shadow:0 0 0 3px var(--gold)}
+#row{display:flex;align-items:center;gap:calc(var(--u)*.8);min-height:calc(var(--u)*5.6);font-size:calc(var(--u)*1.9);color:#cfe3d6}
+#row .spot{margin-left:auto;text-shadow:0 1px 4px #000}#row .spot b{color:var(--gold)}#row .ava{width:calc(var(--u)*5);height:calc(var(--u)*5)}
+#card{padding:calc(var(--u)*1.1);font-size:calc(var(--u)*1.75);line-height:1.2}
+#card .prof .ava{width:calc(var(--u)*6);height:calc(var(--u)*6)}#card .prof h3{font-size:calc(var(--u)*2.5)}
+#card .bar,#sheet .bar.s{grid-template-columns:calc(var(--u)*12) 1fr;margin-top:calc(var(--u)*.35);font-weight:500}
+#stakes button{display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.05;font-size:calc(var(--u)*1.9)}#stakes small{font-size:.8em;font-weight:500;opacity:.85}#stakes button:disabled{opacity:.55;filter:grayscale(.75)}#stakes button i{display:none}
+#tabs button:disabled,.pick:disabled{opacity:.25}
+#self{width:calc(var(--u)*5.2);height:calc(var(--u)*5.2)}
+#rankline b{color:var(--gold)}
+.fig{display:block;height:calc(var(--u)*17);margin-bottom:calc(var(--u)*.5)}.fig svg{height:100%;width:auto;margin:auto;overflow:visible}
+.fig.aura_spark{filter:drop-shadow(0 0 5px #dff4ff) drop-shadow(0 0 10px #9fdcf5)}.fig.aura_fire{filter:drop-shadow(0 0 4px #ffb02e) drop-shadow(0 0 12px #ff3b1f)}.fig.aura_gold{filter:drop-shadow(0 0 4px #fff3c4) drop-shadow(0 0 12px #f2c14e)}.fig.aura_money{filter:drop-shadow(0 0 4px #f2c14e) drop-shadow(0 0 12px #2ee07a)}
+#maker{inset:0;z-index:24;background:radial-gradient(ellipse at 18% 45%,#2a8a5c 0,#0d4a30 34%,#08120d 100%);display:grid;grid-template-columns:calc(var(--u)*30) minmax(0,1fr);gap:calc(var(--u)*2);padding:calc(var(--u)*1.4) calc(var(--u)*2.4);align-items:stretch;overflow:hidden}#maker[hidden]{display:none}
+#maker .fig{height:calc(var(--u)*37);margin:auto 0 0}#maker .stand{display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:calc(var(--u)*2);color:#cfe3d6}
+#maker .side{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);min-height:0}#maker h1{margin:0;font-size:calc(var(--u)*3.4);line-height:1}
+#maker .pool{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:calc(var(--u)*.6)}#maker .pool p{margin:0 0 calc(var(--u)*.2);font-size:calc(var(--u)*1.7);color:#cfe3d6}
+.sw{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);padding:3px}.sw button{width:calc(var(--u)*4.9);height:calc(var(--u)*4.9);border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px #fff6}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}.sw svg{width:100%;height:100%}
+#cash{margin-left:auto;display:flex;align-items:center;gap:calc(var(--u)*.7);font-weight:700;font-size:calc(var(--u)*2.4);color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+#top .set{flex:none;padding:0 calc(var(--u)*1.4)}
+#shop{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*28);gap:calc(var(--u)*2);flex:1;align-items:start}#shop[hidden],#learn[hidden],#picker[hidden]{display:none}
+#shop>div{display:flex;flex-direction:column;gap:calc(var(--u)*1.1)}
+#goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*.8)}
+#goods button{background:#0000004d;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.7) calc(var(--u)*.4);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.25);font-weight:600;font-size:calc(var(--u)*1.65);line-height:1.1;text-align:center;border-top:3px solid var(--t)}
+#goods button[aria-pressed=true]{background:#f4f1ea;color:#12251b}#goods .ava{width:calc(var(--u)*6.2);height:calc(var(--u)*6.2)}#goods .em{font-size:calc(var(--u)*4.4);line-height:1.35}#goods small{font-weight:600;opacity:.8}
+#look{text-align:center;display:flex;flex-direction:column;align-items:center}#goods.sixc{grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--u)*.6)}#goods.sixc button{font-size:calc(var(--u)*1.5)}#shop.wide{grid-template-columns:minmax(0,1fr)}#look[hidden]{display:none}#goods[hidden],#boxes:empty,#rankline:empty{display:none}#boxes p{margin:calc(var(--u)*.8) 0 0}#goods.finds{grid-template-columns:repeat(9,minmax(0,1fr));gap:calc(var(--u)*.5)}#goods.finds button{padding:calc(var(--u)*.55) 0}#goods.finds .ava{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6)}#goods .ava.no{display:grid;place-items:center;background:#0006;font-size:calc(var(--u)*2.8);color:#ffffff66;border-color:#ffffff2e}#goods.five{grid-template-columns:repeat(5,minmax(0,1fr))}#look .ava{width:calc(var(--u)*11.5);height:calc(var(--u)*11.5);margin:calc(var(--u)*1.2)}#look .em{font-size:calc(var(--u)*9);line-height:1.5}#look h3{margin:0;font-size:calc(var(--u)*2.6);line-height:1.1}#look .act{margin-top:calc(var(--u)*1)}
+.ways{display:grid;gap:calc(var(--u)*.8);margin-top:calc(var(--u)*1)}.ways button{text-align:left;background:#ffffff17;border-radius:calc(var(--u)*.9);padding:calc(var(--u)*1) calc(var(--u)*1.2);line-height:1.2}.ways b{display:block;font-size:calc(var(--u)*2.2);color:var(--gold)}
+#setup .act{width:100%}.duo{display:flex;gap:calc(var(--u)*.6)}.duo .act{flex:1;padding:0 calc(var(--u)*.4)}
+.set{height:calc(var(--u)*4.2);min-height:36px;flex:1;border-radius:calc(var(--u)*.7);background:#ffffff1c;font-weight:600;font-size:calc(var(--u)*1.8)}
+#learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1.2);flex:1}
+#learn button{background:#0000004d;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.3);text-align:left;font-size:calc(var(--u)*1.9);line-height:1.2;color:#cfe3d6;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*.8)}
+#learn b{display:block;color:#fff;font-size:calc(var(--u)*2.7);line-height:1.1}
+#learn .ok{background:#1f7a4c}#learn .ex{background:linear-gradient(#ffd771,#dfa42b);color:#3a2a05}#learn .ex b{color:#1d1503}
+#setup p{margin:0;color:#b9cdc0;font-size:calc(var(--u)*1.75)}
+#lesson{inset:0;z-index:22;background:radial-gradient(ellipse at 80% 0,#1a5f78 0,#0d3140 40%,#071318 100%);display:flex;flex-direction:column;gap:calc(var(--u)*1.2);padding:calc(var(--u)*1.2) calc(var(--u)*2.2);overflow:auto}
+#lesson header{display:flex;align-items:center;gap:calc(var(--u)*1.4);font-size:calc(var(--u)*2)}#lesson header b{font-size:calc(var(--u)*2.5)}
+#lesson header .set{flex:none;padding:0 calc(var(--u)*1.6)}#dots{flex:1;display:flex;gap:4px}#dots i{flex:1;height:6px;border-radius:9px;background:#ffffff2b}#dots i.good{background:#5fd38a}#dots i.bad{background:#ff7a6b}#dots i.on{background:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:calc(var(--u)*2.6);flex:1;align-items:center}
+.two.one{grid-template-columns:minmax(0,1fr)}
+.txt{font-size:calc(var(--u)*2.15);line-height:1.3}.txt h2,.full h2{margin:0 0 calc(var(--u)*.8);font-size:calc(var(--u)*3.3);line-height:1.05}.txt p{margin:0 0 calc(var(--u)*.9)}
+.show{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.4);font-size:calc(var(--u)*1.9);color:#bfd7df}
+.cards{display:flex;gap:calc(var(--u)*.6);justify-content:center}.show .card{--w:calc(var(--u)*5.6)}
+.show .rows{display:flex;gap:calc(var(--u)*4)}.show .rows>div{text-align:center;font-weight:600}
+.rank{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:calc(var(--u)*.6) calc(var(--u)*3)}
+.rank>div{display:grid;grid-template-columns:calc(var(--u)*17.5) 1fr;gap:calc(var(--u)*1);align-items:center;font-size:calc(var(--u)*1.65);line-height:1.1;color:#bfd7df}.rank span b{display:block;color:#fff;font-size:calc(var(--u)*2.05)}
+.rank .card{--w:calc(var(--u)*3.3)}.rank .cards{gap:calc(var(--u)*.25)}
+.opts{display:grid;gap:calc(var(--u)*.7)}.opts.w2{grid-template-columns:1fr 1fr}
+.opts button{min-height:calc(var(--u)*5);border-radius:calc(var(--u)*.8);background:#ffffff1f;font-weight:600;font-size:calc(var(--u)*2.1);line-height:1.1;padding:calc(var(--u)*.5) calc(var(--u)*1)}
+.opts button.good{background:#2f9e63}.opts button.bad{background:#b8392d}
+.ppl{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1)}.ppl>div{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:calc(var(--u)*1.7);line-height:1.15;color:#bfd7df}.ppl b{color:#fff;font-size:calc(var(--u)*2)}
+#lesson .act{align-self:flex-end;min-width:calc(var(--u)*18)}#lesson a{color:var(--ice);font-weight:600}
+</style>
+  <section id="setup">
+    <header id="top"><div class="seg" id="mode"><button data-v="play">Spielen</button><button data-v="train">Üben</button><button data-v="learn">Lernen</button><button data-v="shop">Shop</button><button data-v="career">Karriere</button></div><button id="gift" aria-label="Gratis-Boxen öffnen" hidden></button><span id="cash"></span><button class="ava" id="self" aria-label="Avatar bearbeiten"></button><button class="set" id="gear" aria-label="Optionen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button></header>
+    <div id="picker">
+      <div>
+        <div class="seg" id="nums" aria-label="Anzahl Gegner"></div>
+        <div class="seg" id="tabs" aria-label="Stärke"></div>
+        <div class="six" id="six"></div>
+        <div id="row"></div>
+        <div class="seg" id="stakes" aria-label="Einsatzstufe"></div>
+      </div>
+      <div>
+        <div id="card" class="box"></div>
+        <div class="duo"><button class="act fold" id="resume" hidden>Weiter</button><button class="act go" id="start">Karten geben</button></div>
+        <p id="note"></p>
+      </div>
+    </div>
+    <div id="learn" hidden></div>
+    <div id="tale" hidden></div><div id="career" hidden></div>
+    <div id="shop" hidden><div><div class="seg" id="slots"></div><div id="goods"></div><div id="boxes"></div><p id="rankline"></p></div><div id="look" class="box"></div></div>
+  </section>
+  <section id="lesson" hidden></section>
+  <section id="talk" hidden></section>
+  <section id="maker" hidden></section>
+  <div id="sheet" class="box" role="dialog" hidden></div>
+  <div id="party" hidden></div><div id="toast" role="status" hidden></div>
+<style>
+/* ===== Optik: Räume, 3D-Tisch, Glas und Metall ===== */
+#stage{background:#08090a}
+#roomc,#tablec{inset:0;width:100%;height:100%;display:block}
+/* Menüs und Gespräche liegen direkt im Raum, der Tisch ist dann verdeckt */
+#stage:has(#setup:not([hidden]))>:not(#setup,#roomc,#talk,#lesson,#maker,#sheet,#party,#toast,.fx),
+#stage:has(:is(#talk,#lesson,#maker):not([hidden]))>:not(#roomc,#talk,#lesson,#maker,#sheet,#party,#toast,.fx){visibility:hidden}
+#setup{background:linear-gradient(#05070b66,#05070ba6 30%,#05070bc4)}
+#lesson{background:linear-gradient(#04141bd6,#04141be8)}#talk{background:radial-gradient(ellipse at 22% 55%,#0000 0,#0006 45%,#000c 100%)}#maker{background:linear-gradient(90deg,#0003 0,#0a0508c9 42%,#0a0508ea 100%)}
+/* Knöpfe */
+.act{border-radius:calc(var(--u)*1.5);box-shadow:inset 0 2px 0 #ffffff70,inset 0 calc(var(--u)*-1.2) calc(var(--u)*1.2) #0000003d,0 calc(var(--u)*.5) 0 var(--e,#20262a),0 calc(var(--u)*.9) calc(var(--u)*1.2) #000b;text-shadow:0 1px 2px #0007;transform:translateY(calc(var(--u)*-.35));position:relative;overflow:hidden}
+.act::after{content:"";position:absolute;left:4%;right:4%;top:4%;height:42%;border-radius:calc(var(--u)*1.2);background:linear-gradient(#ffffff4d,#ffffff0a);pointer-events:none}
+.act:active{transform:translateY(0);box-shadow:inset 0 2px 0 #ffffff50,0 1px 0 var(--e,#20262a)}
+.fold{background:linear-gradient(#78828a,#424a50);--e:#22272b}.call{background:linear-gradient(#3fb4dc,#14608a);--e:#0a3a55}.raise{background:linear-gradient(#ef4a58,#9b1424);--e:#560811}.go{background:linear-gradient(#ffe28a,#e09a1c);--e:#8a5a08;text-shadow:0 1px 0 #fff6}
+#acts .act{border-radius:99px;min-width:calc(var(--u)*11.5)}
+/* Glasflächen */
+.box{background:linear-gradient(160deg,#2a3038f5,#101317f8);border-radius:calc(var(--u)*1.6);box-shadow:inset 0 1px 0 #ffffff3d,inset 0 0 0 1px #ffffff1c,0 calc(var(--u)*1) calc(var(--u)*3) #000c}
+#raise{background:linear-gradient(160deg,#2a3038fa,#101317fc);box-shadow:inset 0 1px 0 #ffffff3d,inset 0 0 0 1px #f2c14e55,0 8px 30px #000}
+.six,#skill,.cards3>div,.five5>*,.look6 button,#goods button,#learn button,#lv button{background:linear-gradient(160deg,#ffffff24,#ffffff0a 45%,#00000059);box-shadow:inset 0 1px 0 #ffffff38,inset 0 0 0 1px #ffffff1a,0 calc(var(--u)*.5) calc(var(--u)*1.4) #0008}
+#learn .ok,.cards3 .done{background:linear-gradient(160deg,#39b878,#125f39)}#learn .ex{background:linear-gradient(160deg,#ffe9a6,#e0a22a 60%,#b27612)}
+.seg button,.set{background:linear-gradient(#ffffff2e,#ffffff12);box-shadow:inset 0 1px 0 #ffffff40,inset 0 0 0 1px #ffffff14,0 2px 5px #0007}
+.seg button[aria-pressed=true],#goods button[aria-pressed=true],#lv button[aria-pressed=true]{background:linear-gradient(#fffdf6,#e2d8c2);box-shadow:inset 0 1px 0 #fff,0 0 0 2px var(--gold),0 0 calc(var(--u)*1.6) #f2c14e88}
+#mode{background:linear-gradient(#000a,#0006);box-shadow:inset 0 1px 4px #000c,0 1px 0 #ffffff22}
+#mode button[aria-pressed=true]{background:linear-gradient(#ffe28a,#e09a1c);color:#241803;box-shadow:inset 0 1px 0 #fff9,0 2px 8px #0009}
+#nums button:last-child{background:linear-gradient(#ffe28a,#e09a1c)}
+/* Stufen: Metall je Schwierigkeit */
+#tabs button:nth-child(1){--m:#7fc98a}#tabs button:nth-child(2){--m:#5fb3e0}#tabs button:nth-child(3){--m:#e0b23f}#tabs button:nth-child(4){--m:#e0763a}#tabs button:nth-child(5){--m:#c05fe0}
+#tabs button{border-bottom:3px solid var(--m)}#tabs button[aria-pressed=true]{background:linear-gradient(#fff,var(--m));box-shadow:0 0 calc(var(--u)*1.6) var(--m)}
+/* Raumkarten für Einsatzstufen und Kapitel */
+.scene{position:relative;background-size:cover!important;background-position:50% 0!important;background-size:135%!important;overflow:hidden;text-shadow:0 1px 3px #000,0 0 6px #000;border:2px solid #ffffff3d}
+#stakes button,#chap button{height:calc(var(--u)*5.6);padding-top:calc(var(--u)*.4)}
+.scene[aria-pressed=true],.seg .scene[aria-pressed=true]{color:#fff!important;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 calc(var(--u)*2) #f2c14eaa}
+.scene::before{content:"";position:absolute;inset:0;background:linear-gradient(#0000,#0009);z-index:0}.scene>*{position:relative}.scene:not([aria-pressed=true])::before{background:linear-gradient(#0003,#000a)}
+#picker>div,#tale>div{gap:calc(var(--u)*1)}
+/* Figuren am Tisch */
+.ava{box-shadow:0 0 0 2px #14171a,0 0 0 calc(var(--u)*.45) #d9dfe3,0 0 0 calc(var(--u)*.6) #6d757b,0 calc(var(--u)*.8) calc(var(--u)*1.4) #000c}
+.ava:not(.aura)::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(155deg,#ffffff59,#fff0 38%,#0000 62%,#0005);pointer-events:none}.ava{position:relative}.hero .ava{position:absolute}
+.pill{background:linear-gradient(#3b4249,#14171a 55%,#0b0d0f);border-radius:calc(var(--u)*1);box-shadow:inset 0 1px 0 #ffffff47,0 0 0 1px #000,0 calc(var(--u)*.5) calc(var(--u)*1) #000b}
+.seat.turn .ava{box-shadow:0 0 0 2px #2a1c03,0 0 0 calc(var(--u)*.5) var(--gold),0 0 calc(var(--u)*3) calc(var(--u)*.5) #f2c14ecc}
+.seat.win .ava{box-shadow:0 0 0 2px #2a1c03,0 0 0 calc(var(--u)*.5) #ffe28a,0 0 calc(var(--u)*4) calc(var(--u)*1) #ffcf4a}
+.seat{scale:var(--d,1)}.seat.gone{opacity:1}.seat.gone .ava,.seat.gone .hand{filter:grayscale(.85) brightness(.42)}.seat.gone .pill{filter:brightness(.6)}.seat.gone .tag{background:linear-gradient(#7c868d,#444c52);color:#fff}
+.seat.hero .tag,.seat.hero.win .tag{left:auto;right:calc(var(--u)*17);top:auto;bottom:calc(var(--u)*7.6)}
+.tag{box-shadow:inset 0 1px 0 #fff9,0 2px 5px #000a}
+.tag.Raise,.tag.Bet{background:linear-gradient(#ffe28a,#e09a1c)}.tag.All-in{background:linear-gradient(#ff6a76,#a31526)}.tag.Call,.tag.Check{background:linear-gradient(#e9f8ff,#8fcbe6)}
+/* Karten */
+.card{background:linear-gradient(155deg,#fff 0,#fbfaf6 45%,#d9d5ca 100%);box-shadow:0 1px 0 #fff,0 2px 0 #b9b3a4,0 calc(var(--u)*.7) calc(var(--u)*1.1) #000a}
+.card.hit{box-shadow:0 0 0 calc(var(--u)*.3) var(--gold),0 0 calc(var(--u)*2.6) var(--gold),0 calc(var(--u)*.7) calc(var(--u)*1.1) #000a}
+#board{perspective:calc(var(--u)*70)}#board>div{transform:rotateX(16deg);transform-origin:50% 100%;box-shadow:inset 0 0 0 1px #ffffff26,inset 0 2px 6px #0005;background:#0000001f}
+/* Pot, Banner, Dealer */
+#pot{background:linear-gradient(#000000b5,#0000007a);box-shadow:inset 0 1px 0 #ffffff2e,0 0 0 1px #f2c14e66,0 3px 10px #0009;text-shadow:0 1px 3px #000}
+#banner{background:linear-gradient(#2b2411f5,#0d0b06f7);box-shadow:inset 0 1px 0 #ffe9a866,0 0 0 2px #c9962f,0 0 calc(var(--u)*3) #f2c14e77,0 6px 22px #000c;border-radius:calc(var(--u)*1.4)}
+#dealer{background:radial-gradient(circle at 35% 28%,#fff,#f1e6c4 45%,#b99b52);box-shadow:0 2px 0 #8a6f2c,0 4px 7px #000b,inset 0 0 0 2px #c9a64e}
+#menu,#tip,#mood{background:linear-gradient(#4a535c,#1b2025);box-shadow:inset 0 1px 0 #ffffff59,0 3px 0 #0c0f12,0 5px 10px #000a}#tip{background:linear-gradient(#3fb4dc,#14608a)}
+#info{text-shadow:0 1px 3px #000,0 0 8px #000;background:linear-gradient(90deg,#000a,#0000);padding:calc(var(--u)*.4) calc(var(--u)*3) calc(var(--u)*.4) calc(var(--u)*1);left:0;border-radius:0 99px 99px 0}
+#info{color:#d4dadd}
+/* Chips als kleine Türme */
+.pile{display:inline-flex;align-items:flex-end;gap:calc(var(--u)*.15);filter:drop-shadow(0 calc(var(--u)*.4) calc(var(--u)*.4) #000a)}
+.pile svg{height:calc(var(--u)*var(--n));width:auto;overflow:visible}
+.bet{background:#0007;border-radius:99px;padding:calc(var(--u)*.1) calc(var(--u)*1) calc(var(--u)*.1) calc(var(--u)*.4)}.bet.fly{background:none}
+#cash svg{height:calc(var(--u)*2.6);width:auto}#cash{background:linear-gradient(#000a,#0005);border-radius:99px;padding:calc(var(--u)*.3) calc(var(--u)*1.4) calc(var(--u)*.3) calc(var(--u)*.6);box-shadow:inset 0 1px 3px #000,0 1px 0 #ffffff22}
+#cash{margin-left:0}#gift{margin-left:auto;position:relative;width:calc(var(--u)*6);height:calc(var(--u)*5.4);flex:none;animation:hop 2.6s infinite}#gift svg{width:100%;height:100%;overflow:visible}#gift b{position:absolute;right:calc(var(--u)*-.5);top:calc(var(--u)*-.5);background:#e0283a;border-radius:99px;min-width:1.5em;line-height:1.5;font-size:calc(var(--u)*1.6);box-shadow:0 0 0 2px #fff}#gift.rest{animation:none}#gift[hidden]+#cash{margin-left:auto}
+@keyframes hop{0%,82%,100%{transform:none}86%{transform:translateY(-12%) rotate(-5deg)}90%{transform:translateY(0) rotate(4deg)}94%{transform:translateY(-5%) rotate(-2deg)}}
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*.8)}.cards4 .cards3x{border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*.9);display:flex;flex-direction:column;gap:calc(var(--u)*.3);font-size:calc(var(--u)*1.65);line-height:1.18;background:linear-gradient(160deg,#ffffff24,#ffffff0a 45%,#00000059);box-shadow:inset 0 1px 0 #ffffff38,inset 0 0 0 1px #ffffff1a}.cards4 .head{display:flex;align-items:center;gap:calc(var(--u)*.7);font-weight:700;font-size:calc(var(--u)*2.1)}.cards4 .head svg{width:calc(var(--u)*5);height:calc(var(--u)*4.4);overflow:visible;flex:none}.cards4 .odd{display:flex;justify-content:space-between;font-weight:600}.cards4 .act{margin-top:auto;width:100%;min-width:0;padding:0;height:calc(var(--u)*5);font-size:calc(var(--u)*2)}
+#party .crate{width:calc(var(--u)*25);height:calc(var(--u)*22);margin:auto;cursor:pointer;filter:drop-shadow(0 calc(var(--u)*1.4) calc(var(--u)*1.6) #000) drop-shadow(0 0 calc(var(--u)*var(--glow,0)) var(--p))}#party .crate svg{width:100%;height:100%;overflow:visible}
+.lid{transition:transform .5s cubic-bezier(.2,1.4,.4,1);transform-origin:50px 42px}.open .lid{transform:translateY(-20px) rotate(-9deg)}.beamy{opacity:0;transition:opacity .3s}.open .beamy{opacity:1}
+#party .wheel{position:relative;width:calc(var(--u)*86);height:calc(var(--u)*19);margin:auto;overflow:hidden;border-radius:calc(var(--u)*1.6);background:linear-gradient(#05070c,#1a1f2c 50%,#05070c);box-shadow:0 0 0 calc(var(--u)*.35) #f2c14e,0 0 0 calc(var(--u)*.7) #6e4506,0 calc(var(--u)*1.2) calc(var(--u)*3) #000}
+#party .wheel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05070c,#05070c00 22%,#05070c00 78%,#05070c),linear-gradient(#ffffff2e,#fff0 30%);pointer-events:none}
+#party .wheel>i{position:absolute;z-index:2;left:50%;top:0;bottom:0;width:calc(var(--u)*.4);margin-left:calc(var(--u)*-.2);background:#ffe28a;box-shadow:0 0 calc(var(--u)*1.4) #f2c14e}#party .wheel>i::before,#party .wheel>i::after{content:"";position:absolute;left:50%;transform:translateX(-50%);border:calc(var(--u)*1.5) solid #0000}#party .wheel>i::before{top:0;border-top:calc(var(--u)*2) solid #ffe28a;border-bottom:0}#party .wheel>i::after{bottom:0;border-bottom:calc(var(--u)*2) solid #ffe28a;border-top:0}
+.band{position:absolute;left:50%;top:0;bottom:0;display:flex;align-items:center;gap:calc(var(--u)*1);will-change:transform}
+.tile{flex:none;width:calc(var(--u)*13.5);height:calc(var(--u)*14.5);border-radius:calc(var(--u)*1.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.7);font-size:calc(var(--u)*2.3);line-height:1.05;text-align:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 55%,#10131c),#10131c 75%);border-bottom:calc(var(--u)*.6) solid var(--c);box-shadow:inset 0 1px 0 #ffffff45,inset 0 0 0 1px #ffffff1f;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .35s}
+.band.still+i{background:none!important;box-shadow:none!important}.tile .ava{width:calc(var(--u)*7.6);height:calc(var(--u)*7.6)}.tile .em{font-size:calc(var(--u)*6)}.tile .nm{font-size:calc(var(--u)*1.7)}.tile .pile svg{height:calc(var(--u)*6.4);width:auto;display:block}.band.still .tile{opacity:.4}.band.still .tile.hit{opacity:1;transform:scale(1.16);box-shadow:0 0 0 2px #fff,0 0 calc(var(--u)*3) var(--c)}
+#party.dark{background:radial-gradient(circle,#1c1230f5 0,#08050ffa 70%)}#party.calmly .rays{opacity:0}#party .rays{transition:opacity .4s}#party .loot{font-weight:700;font-size:calc(var(--u)*6);line-height:1;color:#ffe28a;text-shadow:0 3px 0 #5a3305,0 5px 14px #000;font-variant-numeric:tabular-nums}
+.duo{display:flex;gap:calc(var(--u)*.5);margin-top:auto}.cards4 .duo .act{font-size:calc(var(--u)*1.75)}.cards4 .act:disabled{opacity:.4}.cards4 .odd{font-size:calc(var(--u)*1.58);line-height:1.1}
+/* Überschriften mit Goldglanz */
+#maker h1,#brief h3,.full h2,.txt h2,#talk .res h2{background:linear-gradient(#fffbe8,#f6d27a 60%,#d79a2e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px #000a)}
+#learn b{text-shadow:0 1px 3px #0009}#learn .ex b{text-shadow:none}
+#talk .say{background:linear-gradient(#fffdf6,#e9dfc8);box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) #000a}
+.bar div{box-shadow:inset 0 1px 3px #000c}.bar div i{background:linear-gradient(#c9f2ff,#4fb0d6)}.bar.n div i{background:linear-gradient(#ffe9a8,#e0a22a)}
+#badge .lvl{box-shadow:inset 0 2px 0 #fff9,0 0 0 2px #7a5510,0 3px 8px #000a}
+</style>
+</main>
+
+<script src="engine.js"></script>
+<script src="rooms.js"></script>
+<script src="sound.js"></script>
+<script src="bots.js"></script>
+<script src="faces.js"></script>
+<script src="coach.js"></script>
+<script src="lessons.js"></script>
+<script src="money.js"></script>
+<script src="career.js"></script>
+<script src="story.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), stage = $('stage'), P = window.Poker;
+const START = 10000, KEY = 'pokertisch.v1', MKEY = 'pokertisch.geld.v1', STAKES = Money.STAKES;
+const full = n => Math.round(n).toLocaleString('de-DE');
+const fmt = n => { // große Beträge kurz, damit sie an den Tisch passen
+  n = Math.round(n); const k = (x, t) => (Math.floor(x * 100) / 100).toLocaleString('de-DE') + ' ' + t;
+  return n >= 1e9 ? k(n / 1e9, 'Mrd') : n >= 1e6 ? k(n / 1e6, 'Mio') : full(n); };
+let purse = Money.fresh(); try { purse = Money.load(JSON.parse(localStorage.getItem(MKEY))); } catch (e) {}
+const bank = () => { try { localStorage.setItem(MKEY, JSON.stringify(purse)); } catch (e) {} };
+const store2 = (key, load) => { let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) {} const o = load(d); return [o, () => { try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {} }]; };
+const [life, keepLife] = store2('pokertisch.karriere.v1', Career.load), [tale, keepTale] = store2('pokertisch.story.v1', Story.load);
+const today = () => new Date().toLocaleDateString('sv');
+const told = news => { news.forEach(toast); if (news.length) { const t = news.join(); setTimeout(() => sfx(t.includes('Level ') ? 'level' : 'bonus'), 1500); } keepLife(); bank(); };
+const buyIn = () => S.duel ? Money.DUEL.loan : S.buy || START;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const { BOTS, LEVELS, byId } = Bots, face = Faces.face, ME = { id: 'du', name: 'Du' };
+const MIX = ['lisa', 'karl', 'willi', 'emma', 'nina', 'vera', 'otto', 'jonas', 'sophia'];
+
+/* ---------- Plätze auf dem Tisch (in % der Fläche), im Uhrzeigersinn ab links unten ---------- */
+const SLOT = { 1: [11, 69], 2: [8.5, 45], 3: [19, 25], 4: [34, 18], 5: [50, 16.5], 6: [66, 18], 7: [81, 25], 8: [91.5, 45], 9: [88, 67] };
+const USE = { 1: [5], 2: [3, 7], 3: [2, 5, 8], 4: [2, 4, 6, 8], 5: [2, 3, 5, 7, 8], 6: [1, 3, 4, 6, 7, 9], 7: [1, 2, 4, 5, 6, 8, 9], 8: [1, 2, 3, 4, 6, 7, 8, 9], 9: [1, 2, 3, 4, 5, 6, 7, 8, 9] };
+const HERO = [50, 83.5], BET = { 1: [25, 66], 2: [22.5, 50], 3: [29, 36], 4: [36.5, 33.5], 5: [62.5, 31.5], 6: [70.5, 36], 7: [75, 38], 8: [78, 51], 9: [74, 65], 0: [50, 64.5] };
+const DEAL = { 1: [20.5, 72], 2: [17.5, 41], 3: [26.5, 28.5], 4: [42, 25], 5: [43, 23.5], 6: [58.5, 24.5], 7: [73.5, 28.5], 8: [82.5, 41], 9: [79, 72], 0: [35.5, 72] };
+const DEPTH = { 1: 1, 2: .97, 3: .93, 4: .9, 5: .9, 6: .9, 7: .93, 8: .97, 9: 1, 0: 1 }; // hinten etwas kleiner
+let W = 800, H = 360, S = null, opts = { picks: ['lisa', 'karl', 'willi', 'emma', 'vera'], clock: 0, pace: 1, mode: 'play', vol: 70, four: false, stake: 0, sub: 'story' }, run = 0, skip = null;
+const games = { play: null, train: null, story: null }; let tour = null, lvNow = 0; // tour: laufendes Story-Level
+const saga = () => S && S.story ? Story.LEVELS[S.story - 1] : null; // laufende Tische: echtes Spiel und Übung
+let log = [], bare = false;                 // Rückblick: gespeicherte Schritte, bare = alle Karten offen
+const slot = i => i === 0 ? 0 : USE[S.players.length - 1][i - 1];
+const seatXY = i => i === 0 ? HERO : SLOT[slot(i)], betXY = i => BET[slot(i)];
+const who = id => id === 'du' ? ME : byId[id], train = () => opts.mode === 'train';
+
+function fit() {
+  const w = innerWidth, h = innerHeight, turn = h > w * 1.05 && matchMedia('(pointer:coarse)').matches && w < 700;
+  W = turn ? h : w; H = turn ? w : h;
+  H = Math.min(H, W * 0.62); W = Math.min(W, H * 2.35);
+  const st = document.documentElement.style;
+  st.setProperty('--W', W); st.setProperty('--H', H); st.setProperty('--rot', turn ? '90deg' : '0deg');
+  st.setProperty('--u', Math.min(W / 100, H / 46) + 'px');
+}
+// Raum und Tisch zeichnen, nur wenn sich etwas ändert
+const DPR = Math.min(2, window.devicePixelRatio || 1); let view = { room: '', felt: '', label: '' }, drawn = '', drawnT = '';
+const LEVELROOM = ['pub', 'hall', 'casino', 'penthouse', 'final']; // Tisch je Einsatz (und Raum der Boss-Duelle)
+// Ort je Schwierigkeit: in der Story nach Kapitel und Level, sonst nach der mittleren Stärke der Gegner, mit jedem neuen Tisch im Wechsel
+const taleRoom = l => Rooms.place(l.chapter, (l.id - 1) % 5), gradeOf = ids => Math.round(ids.reduce((a, id) => a + byId[id].level, 0) / ids.length) - 1, nextRoom = () => Rooms.place(gradeOf(opts.picks), opts.trip || 0);
+function paint() {
+  if (!view.room) return; stage.dataset.room = [view.room, view.look || view.room, view.label].join(' / '); const a = [view.room, W, H].join(), b = [a, view.table, view.felt, view.label, view.look].join();
+  if (a !== drawn) { drawn = a; Rooms.room($('roomc'), view.room, W, H, DPR); }
+  if (view.table && b !== drawnT) { drawnT = b; Rooms.table($('tablec'), view.look || view.room, W, H, DPR, view.felt, view.label); }
+}
+const scene = (room, table, label = '', look = '') => { view = { room, table, label, look, felt: life.felt }; paint(); };
+function tableScene() {
+  const l = saga(), st = LEVELROOM[S.stake || 0];
+  if (l) return scene(taleRoom(l), true, Rooms.NAMES[taleRoom(l)]);
+  if (S.duel) return scene('kitchen', true, 'Duell'); if (S.boss !== undefined) return scene(st, true, byId[Career.BOSS[S.boss].id].name);
+  const room = Rooms.NAMES[S.room] ? S.room : Rooms.place(gradeOf(S.players.slice(1).map(p => p.id))); scene(room, true, S === games.train ? Rooms.NAMES[room] : STAKES[S.stake || 0].name, S === games.train ? '' : st);
+}
+let fitT = 0; addEventListener('resize', () => { fit(); clearTimeout(fitT); fitT = setTimeout(paint, 120); }); fit();
+
+/* ---------- Zeichnen ---------- */
+const html = (el, s) => { if (el._h !== s) { el.innerHTML = s; el._h = s; return true; } return false; };
+const card = (c, cls = '') => c < 0 ? `<div class="card back"></div>` : `<div class="card ${P.suit(c) === 1 || P.suit(c) === 2 ? 'r' : ''} c${P.suit(c)} ${cls}" role="img" aria-label="${['Pik', 'Herz', 'Karo', 'Kreuz'][P.suit(c)]} ${P.rankText(P.rank(c))}"><b>${P.rankText(P.rank(c))}</b><svg viewBox="0 0 32 32"><use href="#s${P.suit(c)}"/></svg><svg viewBox="0 0 32 32"><use href="#s${P.suit(c)}"/></svg></div>`;
+const chipColor = v => { const n = v / ((S && S.bb || 100) / 100); return n >= 5000 ? '#1b1b1f' : n >= 1000 ? '#7a2fa0' : n >= 500 ? '#1f6fb5' : n >= 100 ? '#1d8a4a' : '#c8202f'; };
+const disc = (c, y) => `<g transform="translate(0 ${y})"><path d="M1 8v4.500c0 4 7 7 15 7s15-3 15-7V8z" fill="${c}"/><path d="M1 8v4.500c0 4 7 7 15 7s15-3 15-7V8z" fill="#0004"/><path d="M4 13.500v4l3.500 1.300v-4zM13.500 15.800v4.100h5v-4.100zM24.500 14.800v4l3.500-1.300v-4z" fill="#fff"/><ellipse cx="16" cy="8" rx="15" ry="7" fill="${c}"/><ellipse cx="16" cy="8" rx="12.500" ry="5.700" fill="none" stroke="#fff" stroke-width="2.600" stroke-dasharray="5.500 4.200"/><ellipse cx="16" cy="8" rx="9" ry="4" fill="${c}" stroke="#fff9" stroke-width=".8"/><ellipse cx="13" cy="6.500" rx="7" ry="2.500" fill="#fff3"/></g>`;
+const tower = (c, k) => `<svg viewBox="0 ${-(k - 1) * 5.500} 32 ${20 + (k - 1) * 5.500}" style="--n:${(1.700 + (k - 1) * .5).toFixed(2)}">${Array.from({ length: k }, (_, i) => disc(c, -i * 5.500)).join('')}</svg>`;
+// Je größer der Einsatz, desto höher der Turm
+const chip = n => { const q = n / (S && S.bb || 100), c = chipColor(n); return `<span class="pile">${q >= 20 ? tower('#d9a02b', Math.min(5, 2 + Math.floor(q / 30))) : ''}${tower(c, Math.max(1, Math.min(5, Math.round(Math.log2(q * 2 + 1)))))}</span>`; };
+const auraClass = w => w.aura ? 'aura ' + w.aura : '';
+let seatEls = [], betEls = [];
+function build() {
+  tableScene();
+  $('seats').innerHTML = S.players.map((p, i) => { const [x, y] = seatXY(i), [a, b] = betXY(i); return `<div class="seat ${i ? '' : 'hero'}" style="position:absolute;left:${x}%;top:${y}%;--d:${DEPTH[slot(i)]}"><span class="tag" hidden></span><div class="hand"></div><div class="ava ${i ? '' : auraClass(purse.wear)}">${i ? face(p.id) : Faces.me(purse.wear, purse.look)}</div><div class="pill">${i ? p.name : `Du <em>Lv ${Career.level(life.xp).level}</em>`}<i></i></div></div><div class="bet" style="position:absolute;left:${a}%;top:${b}%" hidden></div>`; }).join('');
+  seatEls = [...document.querySelectorAll('.seat')]; betEls = [...document.querySelectorAll('.bet')];
+  [...$('board').children].forEach(e => { e._h = null; e.innerHTML = ''; });
+  seatEls.forEach((e, i) => e.onclick = () => { if (i) sheet(profile(byId[S.players[i].id]) + (S.players[i].tilt && byId[S.players[i].id].quirk.includes('tilt') ? '<p><b>Gerade gereizt: spielt wilder als sonst.</b></p>' : '')); else if (train() && S.players[0].hole.length) versus(S.players[0].hole, S.board); });
+  $('tip').hidden = !train() || (saga() && saga().help !== 'tipp');
+  stage.dataset.felt = life.felt; stage.dataset.back = life.back;
+}
+function draw() {
+  const r = S.phase === 'done' ? S.result : null, hit = new Set(r && r.shown ? r.winners.flatMap(w => w.five) : []);
+  const mark = c => !hit.size ? '' : hit.has(c) ? 'hit' : 'off';
+  const v = bare ? JSON.parse(JSON.stringify(S)) : P.viewFor(S, 0);
+  v.players.forEach((p, i) => {
+    const el = seatEls[i], won = r && r.winners.find(w => w.seat === i);
+    el.className = 'seat' + (i ? '' : ' hero') + (p.folded ? ' gone' : '') + (S.phase === 'bet' && S.toAct === i ? ' turn' : '') + (won ? ' win' : '');
+    const open = i === 0 || (p.hole.length && p.hole[0] >= 0); if (open && i) el.classList.add('up');
+    const hand = el.querySelector('.hand'); hand.className = 'hand' + (open && i ? ' open' : '');
+    html(hand, i && p.folded && !bare ? '' : p.hole.map(c => card(c, mark(c))).join(''));
+    html(el.querySelector('i'), p.allIn && !p.stack && S.phase !== 'done' ? 'All-in' : fmt(p.stack));
+    const tag = el.querySelector('.tag'), t = won ? '+' + fmt(won.amount) : p.last;
+    tag.hidden = !t || (S.phase === 'done' && !won); tag.className = 'tag ' + (won ? 'Raise' : p.last); html(tag, t);
+    betEls[i].hidden = !p.bet; html(betEls[i], chip(p.bet) + fmt(p.bet));
+  });
+  [...$('board').children].forEach((e, i) => html(e, v.board[i] === undefined ? '' : card(v.board[i], mark(v.board[i]))));
+  const pot = P.potTotal(S); $('pot').hidden = !pot; html($('pot'), 'Pot ' + fmt(pot));
+  const d = $('dealer'); d.hidden = S.button < 0; if (S.button >= 0) { const [x, y] = DEAL[slot(S.button)]; d.style.left = x + '%'; d.style.top = y + '%'; }
+  const me = S.players[0];
+  html($('info'), me.hole.length ? `<b>${me.folded ? 'Du bist ausgestiegen' : P.describe(me.hole, S.board)}</b>${hud()}` : '');
+  $('banner').hidden = !r;
+  if (r) {
+    $('banner').className = r.winners.length > 1 ? 'many' : '';
+    const side = r.pots.length > 1 && !r.why ? `<small>${r.pots.length === 2 ? 'Hauptpot und 1 Side Pot' : 'Hauptpot und ' + (r.pots.length - 1) + ' Side Pots'}</small>` : '';
+    html($('banner'), r.winners.slice().sort((a, b) => b.amount - a.amount).slice(0, 3).map(w => `${w.seat ? S.players[w.seat].name + ' gewinnt' : 'Du gewinnst'} ${fmt(w.amount)}${w.name ? ': ' + w.name : ''}`).join('<br>') + (r.shown ? (r.why ? `<small>${r.why}</small>` : '') + (r.winners.length < 3 ? side : '') : '<small>Alle anderen sind ausgestiegen</small>'));
+  }
+}
+
+/* ---------- Töne: siehe sound.js ---------- */
+const wake = () => Sound.wake(), sfx = k => Sound.play(k), winSound = bb => bb >= 50 ? 'win3' : bb >= 15 ? 'win2' : 'win';
+
+/* ---------- Große Feier und Effekte ---------- */
+function confetti(cv, kind, ms) {
+  if (calm) return; const c = cv.getContext('2d'), w = cv.width = W, h = cv.height = H, t0 = performance.now(), col = ['#f2c14e', '#ff5d5d', '#5fd38a', '#8fd6ea', '#fff', '#c79bff'];
+  const bits = kind === 'fireworks' ? [] : Array.from({ length: 110 }, () => ({ x: Math.random() * w, y: -Math.random() * h, vx: (Math.random() - .5) * 60, vy: 90 + Math.random() * 130, s: 4 + Math.random() * 6, r: Math.random() * 6, c: col[Math.floor(Math.random() * 6)] }));
+  let last = t0, next = 0;
+  (function step(now) {
+    if (!cv.isConnected || now - t0 > ms) return; const dt = Math.min(.05, (now - last) / 1000); last = now; c.clearRect(0, 0, w, h);
+    if (kind === 'fireworks' && now - t0 > next && now - t0 < ms - 900) { next += 330; const x = w * (.15 + Math.random() * .7), y = h * (.15 + Math.random() * .45), k = col[Math.floor(Math.random() * 6)]; for (let i = 0; i < 42; i++) { const a = i / 42 * 6.283, v = 70 + Math.random() * 80; bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: 3, life: 1, c: k }); } }
+    for (const b of bits) {
+      b.x += b.vx * dt; b.y += b.vy * dt; if (b.life !== undefined) { b.vy += 60 * dt; b.life -= dt * .9; if (b.life <= 0) continue; c.globalAlpha = b.life; c.fillStyle = b.c; c.fillRect(b.x, b.y, b.s, b.s); c.globalAlpha = 1; continue; }
+      if (b.y > h + 20 && now - t0 < ms - 1500) b.y = -20;
+      if (kind === 'rain') { c.font = '22px sans-serif'; c.fillText('💸', b.x, b.y); } else { b.r += dt * 5; c.save(); c.translate(b.x, b.y); c.rotate(b.r); c.fillStyle = b.c; c.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2 * Math.abs(Math.cos(b.r * 1.7)) + 1); c.restore(); }
+    }
+    requestAnimationFrame(step);
+  })(t0);
+}
+function party(r) { // Vierling, Straight Flush, Royal Flush
+  const w = r.shown && r.winners.slice().sort((a, b) => b.category - a.category)[0]; if (!w || w.category < 7) return Promise.resolve();
+  const royal = w.name === 'Royal Flush', el = $('party'); el.classList.remove('calmly', 'dark'); const n = S.players[w.seat].name, ms = royal ? 6500 : 4500;
+  return new Promise(done => {
+    el.style.setProperty('--p', royal ? '#e0202f' : w.category === 8 ? '#a437e0' : '#1f7fe0');
+    el.innerHTML = `<div class="rays"></div><canvas></canvas><div class="in"><h2>${royal ? 'ROYAL FLUSH' : w.category === 8 ? 'STRAIGHT FLUSH' : 'VIERLING'}</h2><div class="cards">${w.five.slice().sort((a, b) => P.rank(b) - P.rank(a)).map(c => card(c)).join('')}</div><p>${w.seat ? n + ' gewinnt' : 'Du gewinnst'} ${fmt(w.amount)}</p></div>`;
+    el.hidden = false; sfx('big'); confetti(el.querySelector('canvas'), royal ? 'fireworks' : 'confetti', ms);
+    const end = () => { clearTimeout(t); if (el.hidden) return; el.hidden = true; el.innerHTML = ''; skip = null; done(); }, t = setTimeout(end, ms); el.onclick = end; skip = end;
+  });
+}
+function effect(kind) { if (calm) return; const c = document.createElement('canvas'); c.className = 'fx'; c.style.cssText = 'inset:0;width:100%;height:100%;z-index:35;pointer-events:none'; stage.append(c); confetti(c, kind, 3600); setTimeout(() => c.remove(), 3700); }
+const lineup = []; let toastT = 0; function toast(t) { lineup.push(t); if (!toastT) nextToast(); }
+function nextToast() { const e = $('toast'), t = lineup.shift(); e.hidden = true; toastT = 0; if (!t) return; void e.offsetWidth; e.textContent = t; e.hidden = false; toastT = setTimeout(nextToast, 2400); }
+$('mood').onclick = () => {
+  const el = $('emotes'); if (!el.hidden) return el.hidden = true;
+  el.innerHTML = Money.ITEMS.filter(i => i.slot === 'emote' && Money.owns(purse, i.id)).map(i => `<button data-id="${i.id}" aria-label="${i.name}">${i.x.split(' ')[0]}</button>`).join(''); el.hidden = false;
+  [...el.children].forEach(b => b.onclick = () => { el.hidden = true; emote(b.dataset.id); });
+};
+function emote(id) {
+  const [m, fx] = Money.byId[id].x.split(' '), e = document.createElement('span'); e.className = 'emo me'; e.textContent = m; seatEls[0].append(e); setTimeout(() => e.remove(), 3000);
+  if (fx) { effect(fx === 'king' ? 'confetti' : fx); sfx(fx === 'king' ? 'big' : 'win'); } else sfx('turn');
+  // Wer noch am Tisch ist, reagiert manchmal
+  const i = 1 + Math.floor(Math.random() * (S.players.length - 1)), b = byId[S.players[i].id]; setTimeout(() => { if (!seatEls[i] || !b) return; const a = document.createElement('span'); a.className = 'emo'; a.textContent = b.mood[Math.floor(Math.random() * 3)]; seatEls[i].append(a); setTimeout(() => a.remove(), 2500); }, 900);
+}
+
+const hud = () => { const l = saga(); if (!l || !tour) return `Hand ${S.handNo}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`; const g = l.goal; return `Level ${l.id}: ${g.duel ? `Hand ${Math.min(g.duel, tour.hands + 1)} von ${g.duel}` : g.pots ? `${tour.pots} von ${g.pots} Pots` : `${Math.min(tour.n, g.count)} von ${g.count}`}${tour.n ? `, ${pc(Story.accuracy(tour))} richtig` : ''}`; };
+
+/* ---------- Bewegung ---------- */
+const speed = () => opts.pace * (S && S.players[0].folded && S.phase !== 'done' ? 0.5 : 1);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const px = ([x, y]) => [x / 100 * W, y / 100 * H];
+function slide(el, from, to, ms, o = {}) {
+  if (calm || !el) return Promise.resolve();
+  const [a, b] = px(from), [c, d] = px(to);
+  return el.animate([{ translate: `${a - c}px ${b - d}px`, opacity: o.fade ? 0 : 1, rotate: o.spin ? '-120deg' : '0deg' }, { translate: '0 0', opacity: 1, rotate: '0deg' }], { duration: ms, delay: o.delay || 0, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }).finished.catch(() => {});
+}
+// Gemeinschaftskarte aufdecken
+function flip(el, delay) {
+  if (calm || !el) return Promise.resolve();
+  return el.animate([{ transform: 'perspective(500px) translateY(-60%) rotateY(90deg)', opacity: 0 }, { transform: 'perspective(500px) translateY(-12%) rotateY(50deg)', opacity: 1, offset: .5 }, { transform: 'none', opacity: 1 }], { duration: 420, delay, easing: 'ease-out', fill: 'backwards' }).finished.catch(() => {});
+}
+async function fly(amount, from, to, ms) {
+  if (calm) return;
+  const e = document.createElement('div'); e.className = 'fly bet'; e.style.cssText = `position:absolute;left:${to[0]}%;top:${to[1]}%`; e.innerHTML = chip(amount) + fmt(amount); stage.append(e);
+  await slide(e, from, to, ms); e.remove();
+}
+async function dealHands() {
+  sfx('deal');
+  const order = []; for (let k = 1; k <= S.players.length; k++) { const i = (S.button + k) % S.players.length; if (!S.players[i].folded) order.push(i); }
+  const all = []; const gap = Math.min(90, 900 / order.length) * opts.pace;
+  order.forEach((i, k) => [...seatEls[i].querySelectorAll('.card')].forEach((c, j) => all.push(slide(c, [50, 40], seatXY(i), 380, { delay: (k + j * order.length) * gap, spin: true, fade: true }))));
+  await Promise.all(all);
+}
+
+/* ---------- Spielschleife ---------- */
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, S: games.play, opts })); } catch (e) {} }
+async function play() {
+  const my = ++run, on = () => my === run;
+  while (on()) {
+    if (saga() && S.players[0].folded && S.phase !== 'done') { // in der Story nach dem Aussteigen gleich weiter
+      await wait(350); if (!on()) return; let g = 0; while (S.phase !== 'done' && g++ < 400) if (S.phase === 'bet') P.act(S, Bots.decide(S)); else P.advance(S); note('Ergebnis'); }
+    save(); draw();
+    if (S.phase === 'bet') {
+      const i = S.toAct; let a;
+      if (i === 0) { sfx('turn'); a = await ask(on); } else { await wait((420 + Math.random() * 520) * speed()); if (!on()) return; a = Bots.decide(S); }
+      if (!on()) return;
+      const before = S.players[i].bet, seen = i === 0 ? Coach.analyse(S, a) : null, verdict = train() ? seen : null;
+      if (seen && !train()) (S.mine = S.mine || []).push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
+      if (verdict) { Story.learn(tale, verdict); if (saga() && tour) verdict.counts = Story.note(tour, saga(), verdict); keepTale(); }
+      P.act(S, a); save(); draw();
+      sfx(S.players[i].bet > before ? (S.players[i].allIn ? 'allin' : 'chip') : S.players[i].last);
+      if (verdict && verdict.v === 'good') { verdict.coins = Money.practice(purse, today()); told(Career.track(life, purse, today(), { train: 1 })); }
+      const pl = S.players[i]; note(`${pl.name}: ${pl.last}${pl.bet > before ? ' ' + fmt(pl.bet) : ''}`, verdict);
+      if (S.players[i].bet > before) await slide(betEls[i], seatXY(i), betXY(i), 260); else await wait(160 * speed());
+      if (verdict && on() && !(saga() && saga().help === 'end')) await explain(verdict);
+    } else if (S.phase === 'advance') {
+      await wait(350 * speed()); if (!on()) return;
+      const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]), had = S.board.length;
+      P.advance(S); save(); if (S.phase !== 'done') note({ flop: 'Der Flop', turn: 'Der Turn', river: 'Der River' }[S.street]);
+      if (bets.length) { betEls.forEach(e => e.hidden = true); sfx('chip'); await Promise.all(bets.map(([n, i]) => fly(n, betXY(i), [50, 32], 320))); if (!on()) return; }
+      draw();
+      await Promise.all([...$('board').children].slice(had, S.board.length).map((e, k) => { setTimeout(() => sfx('card'), k * 150); return flip(e.firstChild, k * 150); }));
+      if (S.reveal && S.phase === 'advance') await wait(900 * opts.pace);
+      if (S.phase === 'done') { note('Ergebnis'); told(Career.combo(life, S)); if (!train()) { const h = Career.hand(life, purse, today(), S, S.mine || []); S.mine = []; told(h.news); save(); } await party(S.result); if (!on()) return; moods(); const mine = S.result.winners.some(w => !w.seat); sfx(mine ? winSound(S.result.winners.find(w => !w.seat).amount / S.bb) : S.players[0].folded ? 'chip' : 'lose'); await Promise.all(S.result.winners.map(w => fly(w.amount, [50, 32], seatXY(w.seat), 650))); }
+    } else {
+      await next(on); if (!on()) return;
+      const tl = saga(); S.players.forEach((p, i) => { if (tl ? !tl.goal.duel : train() || (i && p.stack <= 0)) p.stack = buyIn(); });
+      if (S.players[0].stack <= 0) return setup(true);
+      if (tl) Story.nextHand(S, tl); else P.startHand(S); S.mine = []; log = []; note('Karten gegeben'); save(); draw(); await dealHands();
+    }
+  }
+}
+function buttons(list) {
+  const box = $('acts'); box.innerHTML = '';
+  for (const [cls, text, sub, fn] of list) { const b = document.createElement('button'); b.className = 'act ' + cls; b.innerHTML = text + (sub ? `<small>${sub}</small>` : ''); b.onclick = fn; box.append(b); }
+}
+function next(on) {
+  if (!S.handNo) return Promise.resolve();
+  return new Promise(done => {
+    const me = S.players[0], out = !train() && me.stack <= 0, won = (S.duel || S.boss !== undefined) && S.players[1].stack <= 0, tl = saga(); let t = 0;
+    if (tl && tour) { tour.hands++; if (S.result.winners.some(w => !w.seat)) tour.pots++; const c = Story.check(tour, tl, S); if (c.done) { setTimeout(() => { if (on()) finale(tl, c); }, me.folded ? 300 : 1800); return; } if (me.folded) { const z = setTimeout(() => { skip = null; done(); }, 500); skip = () => { clearTimeout(z); done(); }; return; } }
+    const end = () => { clearTimeout(t); skip = null; $('acts').innerHTML = ''; $('review').hidden = true; done(); };
+    const refill = n => { purse.chips -= n; me.stack += n; bank(); save(); sfx('buy'); end(); };
+    const last = () => {
+      if (S.duel && (won || out)) return ['go', won ? 'Duell gewonnen' : 'Duell verloren', '+' + full(won ? Money.DUEL.win : Money.DUEL.lose), () => { Money.cash(purse, won ? Money.DUEL.win : Money.DUEL.lose); games.play = null; bank(); save(); toast(won ? 'Stark! 15.000 Chips für dein Comeback' : 'Trostpreis: 5.000 Chips'); sfx('buy'); setup(true); }];
+      if (S.boss !== undefined && won) return ['go', 'Boss besiegt!', 'Preis abholen', () => { const b = Career.beat(life, purse, S.boss); Money.cash(purse, me.stack); games.play = null; bank(); save(); told(b.news); setup(true); if (b.first) prize(b.item, 'BOSS BESIEGT'); else toast('Boss noch einmal besiegt'); }];
+      if (out) return purse.chips >= buyIn() ? ['go', 'Neu einkaufen', full(buyIn()), () => refill(buyIn())] : ['go', 'Chips sind weg', 'weiter', () => { games.play = null; save(); setup(true); if (Money.broke(purse)) comeback(); }];
+      return ['go', 'Nächste Hand', '', end];
+    };
+    const gap = buyIn() - me.stack, low = !train() && !S.duel && !out && me.stack < buyIn() / 2 && purse.chips >= gap;
+    const show = () => buttons([log.length > 1 && ['fold', 'Rückblick', '', async () => { clearTimeout(t); $('acts').innerHTML = ''; await review(); if (on()) { skip = end; show(); } }], low && ['call', 'Auffüllen', fmt(gap), () => refill(gap)], last()].filter(Boolean));
+    if (!out && !won && !train()) t = setTimeout(end, (S.result.shown ? 6500 : 2800) * Math.max(.6, opts.pace));
+    skip = end; show();
+  });
+}
+/* ---------- Trainer, Rückblick, Steckbrief ---------- */
+const note = (text, coach) => log.push({ s: JSON.stringify(S), text, coach });
+const pc = x => Math.round(x * 100) + ' %';
+const bar = (label, x, value, cls = '') => `<div class="bar ${cls}"><span>${label}</span><div><i style="width:${Math.min(100, x * 100)}%"></i></div>${value ? `<b>${value}</b>` : ''}</div>`;
+const VERDICT = { good: 'Richtig', close: 'Knapp', bad: 'Falsch' };
+const coachHTML = c => `<h3><span class="${c.v}">${VERDICT[c.v]}</span>${c.did}${c.same ? '' : `<small style="font-weight:500;font-size:.8em;color:var(--dim)">besser: ${c.best}</small>`}${c.counts ? '<small style="margin-left:auto;font-weight:600;font-size:.62em;color:var(--gold)">zählt</small>' : ''}</h3>${bar('Chance ' + c.against, c.eq, pc(c.eq))}${c.need === null ? '' : bar('Nötig ' + c.sum, c.need, pc(c.need), 'n')}<p>${c.why}</p>${c.extra ? `<p>${c.extra}</p>` : ''}${c.tip && c.v !== 'good' ? `<p class="q">${c.tip}</p>` : ''}`;
+function explain(c) {
+  return new Promise(done => {
+    const el = $('coach'), end = () => { el.hidden = true; skip = null; done(); };
+    el.innerHTML = coachHTML(c) + `<button class="act go">Weiter${c.coins ? `<small>+${c.coins} Chips verdient</small>` : ''}</button>`; el.hidden = false; el.scrollTop = 0; el.lastChild.onclick = end; skip = end;
+  });
+}
+function review() {
+  return new Promise(done => {
+    const keep = S; let i = 0; const el = $('review'); document.querySelectorAll('.emo').forEach(e => e.remove());
+    const end = () => { S = keep; bare = false; el.hidden = true; $('coach').hidden = true; skip = null; draw(); done(); };
+    const go = d => {
+      i = Math.max(0, Math.min(log.length - 1, i + d)); const e = log[i]; S = JSON.parse(e.s); bare = train(); draw(); $('banner').hidden = true;
+      const c = e.coach;
+      el.innerHTML = `<button class="act fold" aria-label="Zurück">‹</button><div><b>${e.text}</b>${c ? `<span>${VERDICT[c.v]}${c.same ? '' : ', besser: ' + c.best}. Chance ${pc(c.eq)}${c.need === null ? '' : ', nötig ' + pc(c.need)}. ${c.v === 'good' ? '' : c.why}</span>` : `<span class="q">Schritt ${i + 1} von ${log.length}${i === log.length - 1 && keep.result ? ': ' + keep.result.winners.map(w => keep.players[w.seat].name + ' +' + fmt(w.amount)).join(', ') : ''}</span>`}</div><button class="act raise" aria-label="Vor">›</button><button class="act go">Fertig</button>`;
+      el.hidden = false; const b = el.querySelectorAll('button'); b[0].onclick = () => go(-1); b[1].onclick = () => go(1); b[2].onclick = end; b[0].style.opacity = i ? 1 : .35; b[1].style.opacity = i < log.length - 1 ? 1 : .35;
+    };
+    skip = end; go(0);
+  });
+}
+function moods() {
+  S.players.forEach((p, i) => {
+    const b = byId[p.id], w = S.result.winners.find(x => x.seat === i); if (!b) return;
+    const m = w ? (S.result.shown ? b.mood[0] : b.mood[2]) : !p.folded && p.total >= S.bb * 5 ? b.mood[1] : ''; if (!m) return;
+    const e = document.createElement('span'); e.className = 'emo'; e.textContent = m; seatEls[i].append(e); setTimeout(() => e.remove(), 4200);
+  });
+}
+function sheet(inner) { const el = $('sheet'); el.innerHTML = inner + '<button class="act go">Schließen</button>'; el.hidden = false; el.lastChild.onclick = () => el.hidden = true; }
+const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+const profile = b => `<div class="prof"><span class="ava">${face(b.id)}</span><div><h3>${b.name}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Spielt Hände', b.vpip, '', 's')}${bar('Macht Druck', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Geht mit', b.sticky, '', 's')}<p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p>`;
+const versusHTML = (hole, board, mark) => `<div class="vs">${Coach.versus(hole, board).map((x, i) => `<div class="${i + 1 === mark ? 'me' : ''}">${pc(x).replace(' %', '')}<i style="height:${x * 80}%"></i>${i + 1}</div>`).join('')}</div>`;
+function versus(hole, board) { const n = S.players.filter((p, i) => i && !p.folded).length; sheet(`<b>Gewinnchance deiner Hand in %, je nach Zahl der Gegner</b>${versusHTML(hole, board, n)}<p class="q">Gegen zufällige Karten gerechnet. Gelb: so viele Gegner sind gerade noch dabei.</p>`); }
+$('tip').onclick = () => { if (!S || S.phase !== 'bet' || S.toAct !== 0) return; const h = Coach.hint(S); sheet(`<b>${P.describe(S.players[0].hole, S.board)}</b>${bar('Deine Chance', h.eq, pc(h.eq))}${h.need === null ? '' : bar('Nötig', h.need, pc(h.need), 'n')}<p>Empfehlung: <b>${h.best}</b></p>`); };
+function ask(on) {
+  return new Promise(done => {
+    const L = P.legal(S); let amount = L.minRaiseTo, timer = 0, bar = null;
+    const end = a => { clearTimeout(timer); if (bar) bar.remove(); $('raise').hidden = true; $('acts').innerHTML = ''; skip = null; done(a); };
+    skip = () => end(null);
+    const word = L.isBet ? 'Setzen' : 'Erhöhen', step = S.bb / 2, range = $('amount');
+    const set = n => { n = Math.round(n / step) * step; amount = Math.max(L.minRaiseTo, n > L.maxRaiseTo - step ? L.maxRaiseTo : n); range.value = amount; show(true); };
+    const show = open => {
+      $('raise').hidden = !open;
+      const list = [open ? ['fold', 'Zurück', '', () => show(false)] : L.canFold && ['fold', 'Fold', '', () => end({ type: 'fold' })],
+        !open && (L.canCheck ? ['call', 'Check', '', () => end({ type: 'check' })] : ['call', L.toCall === S.players[0].stack ? 'All-in' : 'Call', fmt(L.toCall), () => end({ type: 'call' })]),
+        L.canRaise && (open ? ['raise', amount === L.maxRaiseTo ? 'All-in' : word, (L.isBet ? '' : 'auf ') + fmt(amount), () => end({ type: 'raise', amount })] : L.minRaiseTo === L.maxRaiseTo ? ['raise', 'All-in', fmt(L.maxRaiseTo), () => end({ type: 'raise', amount: L.maxRaiseTo })] : ['raise', word, '', () => set(L.minRaiseTo)])];
+      buttons(list.filter(Boolean));
+    };
+    range.min = L.minRaiseTo; range.max = L.maxRaiseTo; range.step = 1;
+    range.oninput = () => set(+range.value);
+    $('less').onclick = () => set(amount - S.bb); $('more').onclick = () => set(amount + S.bb);
+    const pot = f => set(S.currentBet + (L.pot + L.toCall) * f);
+    $('pmin').onclick = () => set(L.minRaiseTo); $('phalf').onclick = () => pot(.5); $('pfull').onclick = () => pot(1); $('pall').onclick = () => set(L.maxRaiseTo);
+    show(false);
+    if (opts.clock) {
+      bar = document.createElement('span'); bar.id = 'time'; seatEls[0].querySelector('.pill').append(bar);
+      bar.animate([{ transform: 'scaleX(1)', background: '#f2c14e' }, { transform: 'scaleX(0)', background: '#e0283a' }], { duration: opts.clock * 1000, fill: 'forwards' });
+      timer = setTimeout(() => end(L.canCheck ? { type: 'check' } : { type: 'fold' }), opts.clock * 1000);
+    }
+  });
+}
+
+/* ---------- Tisch zusammenstellen ---------- */
+let level = 1, shown = 'lisa';
+const press = (el, f) => [...el.children].forEach(b => b.setAttribute('aria-pressed', f(b)));
+function setup(open) {
+  $('setup').hidden = !open; if (!open) return;
+  document.querySelectorAll('.fx,.fly').forEach(e => e.remove());
+  run++; $('coach').hidden = $('sheet').hidden = true; if (skip) skip();
+  const learn = opts.mode === 'learn', shop = opts.mode === 'shop', tell = train() && opts.sub === 'story', kar = opts.mode === 'career', st = STAKES[opts.stake];
+  $('party').hidden = $('emotes').hidden = true; $('cash').innerHTML = tower('#d9a02b', 2).replace('<svg', '<svg class="coin"') + (purse.chips >= 1e7 ? fmt(purse.chips) : full(purse.chips)); stage.classList.toggle('four', opts.four); $('gear').onclick = options; Career.refill(life, today()); keepLife(); $('gift').hidden = false; $('gift').classList.toggle('rest', !life.boxes); $('gift').innerHTML = chest('daily') + (life.boxes ? `<b>${life.boxes}</b>` : ''); $('gift').onclick = () => { if (life.boxes) return unbox('daily'); slotNow = 'boxes'; opts.mode = 'shop'; save(); setup(true); }; $('self').className = 'ava ' + auraClass(purse.wear); $('self').innerHTML = Faces.me(purse.wear, purse.look) + `<b>${Career.level(life.xp).level}</b>`; stage.dataset.felt = life.felt; stage.dataset.back = life.back; $('talk').hidden = true; $('self').onclick = () => maker();
+  press($('mode'), b => b.dataset.v === opts.mode); [...$('mode').children].forEach(b => b.onclick = () => { opts.mode = b.dataset.v; save(); setup(true); });
+  $('picker').hidden = learn || shop || tell || kar; $('tale').hidden = !tell; $('career').hidden = !kar; if (!tell) scene(learn ? 'library' : shop ? 'boutique' : kar ? 'trophy' : nextRoom()); if (tell) return storyMap(); if (kar) return careerPage(); $('learn').hidden = !learn; $('shop').hidden = !shop; if (learn) return lessons(); if (shop) return store();
+  const min = train() ? 1 : st.min; if (level < min) { level = min; shown = BOTS.find(x => x.level === level).id; }
+  { const need = opts.picks.length, ok = opts.picks.filter(id => byId[id].level >= min); for (const b of P.shuffle(BOTS.slice())) if (ok.length < need && b.level >= min && !ok.includes(b.id)) ok.push(b.id); opts.picks = ok; }
+  scene(nextRoom()); $('resume').hidden = !games[opts.mode]; $('start').textContent = !train() && Money.broke(purse) && !games.play ? 'Comeback starten' : games[opts.mode] ? 'Neuer Tisch' : 'Karten geben';
+  if (!train() && !(Money.broke(purse) && !games.play)) $('start').innerHTML += `<small>Blinds ${fmt(st.sb)}/${fmt(st.bb)}${st.min > 1 ? ', ab ' + st.min + ' ★' : ''}</small>`;
+  const table = games.play && !games.play.duel ? games.play.players[0].stack : 0, funds = purse.chips + table;
+  $('stakes').hidden = train(); $('stakes').innerHTML = STAKES.map(x => `<button class="scene" style="background-image:radial-gradient(ellipse at 50% 20%,${Rooms.STYLE[LEVELROOM[x.id]].felt.join()})" aria-pressed="${x.id === opts.stake}" ${funds < x.buy ? 'disabled' : ''}><span style="color:${x.color}">${x.name}</span><small>${fmt(x.buy)}</small></button>`).join('');
+  [...$('stakes').children].forEach((b, i) => b.onclick = () => { opts.stake = i; save(); setup(true); });
+  $('note').innerHTML = train() ? 'Erklärung nach jeder Entscheidung. Du verlierst keine Chips und verdienst 200 pro richtiger Entscheidung, höchstens 10.000 am Tag. <button id="tostory" style="text-decoration:underline;color:var(--gold);font-weight:600">Zur Lern-Story</button>' : funds < STAKES[0].buy ? 'Für Bronze brauchst du 10.000 Chips.' : '';
+  if ($('tostory')) $('tostory').onclick = () => { opts.sub = 'story'; save(); setup(true); };
+  $('nums').innerHTML = MIX.map((_, i) => `<button>${i + 1}</button>`).join('') + '<button>Zufällig</button>';
+  press($('nums'), b => +b.textContent === opts.picks.length);
+  [...$('nums').children].forEach((b, i) => b.onclick = () => {
+    let p = opts.picks.slice(0, i + 1); if (i === 9) p = P.shuffle(BOTS.filter(x => x.level >= min).map(x => x.id)).slice(0, opts.picks.length);
+    for (const id of MIX.concat(BOTS.map(x => x.id))) if (p.length <= i && i < 9 && !p.includes(id) && byId[id].level >= min) p.push(id); opts.picks = p; setup(true); });
+  $('tabs').innerHTML = LEVELS.slice(1).map((l, i) => `<button class="scene" style="background-image:${Rooms.thumb(Rooms.place(i, opts.trip || 0))}"><span>${l}</span></button>`).join(''); press($('tabs'), b => b.textContent === LEVELS[level]);
+  [...$('tabs').children].forEach((b, i) => { b.disabled = i + 1 < min; });
+  [...$('tabs').children].forEach((b, i) => b.onclick = () => { level = i + 1; shown = BOTS.find(x => x.level === level).id; setup(true); });
+  $('six').innerHTML = BOTS.filter(b => b.level === level).map(b => `<button class="pick" data-id="${b.id}" aria-pressed="${opts.picks.includes(b.id)}"><span class="ava">${face(b.id)}</span>${b.name}</button>`).join('');
+  [...$('six').children].forEach(b => b.onclick = () => { const id = b.dataset.id, has = opts.picks.includes(id); shown = id; if (has ? opts.picks.length > 1 : opts.picks.length < 9) opts.picks = has ? opts.picks.filter(x => x !== id) : opts.picks.concat(id); setup(true); });
+  $('row').innerHTML = '<span>Am Tisch:</span>' + opts.picks.map(id => `<button class="ava" data-id="${id}" aria-label="${byId[id].name}">${face(id)}</button>`).join('') + `<span class="spot">Ort: <b>${Rooms.NAMES[nextRoom()]}</b></span>`;
+  $('row').querySelectorAll('button').forEach(b => b.onclick = () => { shown = b.dataset.id; level = byId[shown].level; setup(true); });
+  $('card').innerHTML = profile(byId[shown]);
+}
+let loudBefore = 70;
+function options() {
+  const row = (t, id, list) => `<p>${t}</p><div class="seg" data-k="${id}">${list.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(opts[id]) === String(v)}">${l}</button>`).join('')}</div>`;
+  sheet(row('Bedenkzeit für dich', 'clock', [[0, 'Ohne'], [20, '20 s'], [40, '40 s']]) + row('Tempo der Gegner', 'pace', [[1, 'Normal'], [.45, 'Schnell']]) + `<p>Lautstärke <b id="volp"></b></p><div class="volume"><button id="mute" aria-label="Ton aus oder an"></button><button data-step="-10" aria-label="Leiser">−</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Lautstärke"><button data-step="10" aria-label="Lauter">+</button></div>` + row('Kartenfarben', 'four', [[false, 'Rot und Schwarz'], [true, 'Vier Farben']]));
+  const vol = $('vol'), set = (v, sample) => { opts.vol = Math.max(0, Math.min(100, v)); if (opts.vol) loudBefore = opts.vol; vol.value = opts.vol; vol.style.setProperty('--v', opts.vol + '%'); $('volp').textContent = opts.vol ? opts.vol + ' %' : 'aus'; $('mute').textContent = opts.vol ? (opts.vol < 40 ? '🔉' : '🔊') : '🔇'; Sound.volume(opts.vol); save(); if (sample) { wake(); sfx('win'); } };
+  set(opts.vol); vol.oninput = () => set(+vol.value); vol.onchange = () => set(+vol.value, true); $('mute').onclick = () => set(opts.vol ? 0 : loudBefore, true); $('sheet').querySelectorAll('[data-step]').forEach(b => b.onclick = () => set(opts.vol + +b.dataset.step, true));
+  $('sheet').querySelectorAll('[data-k] button').forEach(b => b.onclick = () => { opts[b.parentNode.dataset.k] = JSON.parse(b.dataset.v); wake(); save(); stage.classList.toggle('four', opts.four); sfx('turn'); options(); });
+}
+
+/* ---------- Shop ---------- */
+const SOURCE = { prize: ['Prüfung', 'Preis der Abschlussprüfung'], boss: ['Boss', 'Preis für einen besiegten Boss'], junk: ['Box', 'Trash aus einer Box'], rare: ['Box', 'Seltenes Teil aus einer Box'] };
+const FOUND = Money.ITEMS.filter(i => ['junk', 'rare'].includes(i.x)); // gibt es nur in Boxen, eigener Reiter im Shop
+let slotNow = 'boxes', item = 'cap_black'; const TC = ['#78c878', '#50a0ff', '#be6eff', '#ffc43c'];
+const dress = i => i.slot === 'emote' ? `<span class="em">${i.x.split(' ')[0]}</span>` : `<span class="ava ${auraClass({ aura: i.slot === 'aura' ? i.id : '' })}">${Faces.me({ [i.slot]: i.id }, purse.look)}</span>`;
+function store() {
+  const boxes = slotNow === 'boxes'; $('shop').classList.toggle('wide', boxes); $('look').hidden = boxes;
+  const finds = slotNow === 'finds', list = finds ? FOUND : Money.ITEMS.filter(i => i.slot === slotNow && !FOUND.includes(i)); if (list.length && !list.some(i => i.id === item)) item = list[0].id;
+  $('slots').innerHTML = [['boxes', life.boxes + life.chests ? `Boxen (${life.boxes + life.chests})` : 'Boxen']].concat(Object.entries(Money.SLOTS), [['finds', 'Funde']]).map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === slotNow}">${n}</button>`).join('');
+  [...$('slots').children].forEach(b => b.onclick = () => { slotNow = b.dataset.k; store(); });
+  $('boxes').innerHTML = boxes ? boxPage() : ''; $('goods').hidden = boxes; if (boxes) { $('rankline').innerHTML = ''; return boxWire($('boxes')); }
+  $('goods').className = finds ? 'finds' : list.length > 10 ? 'sixc' : list.length > 8 ? 'five' : ''; $('goods').innerHTML = finds ? list.map(i => { const has = Money.owns(purse, i.id); return `<button data-id="${i.id}" style="--t:${TC[i.tier]}" aria-pressed="${i.id === item}" aria-label="${has ? i.name : 'Noch nicht gefunden'}">${has ? dress(i) : '<span class="ava no">?</span>'}</button>`; }).join('') : list.map(i => `<button data-id="${i.id}" style="--t:${TC[i.tier]}" aria-pressed="${i.id === item}">${dress(i)}${i.name}<small>${Money.owns(purse, i.id) ? (purse.wear[i.slot] === i.id ? 'angezogen' : 'gehört dir') : SOURCE[i.x] ? SOURCE[i.x][0] : fmt(i.price)}</small></button>`).join('');
+  [...$('goods').children].forEach(b => b.onclick = () => { item = b.dataset.id; store(); });
+  const i = Money.byId[item], own = Money.owns(purse, item), on = purse.wear[i.slot] === item, look = Object.assign({}, purse.wear, i.slot === 'emote' ? {} : { [i.slot]: item }), poor = purse.chips < i.price;
+  const label = i.slot === 'emote' ? (own ? '' : 'Kaufen') : own ? (on ? 'Ausziehen' : 'Anziehen') : 'Kaufen';
+  $('look').innerHTML = (i.slot === 'emote' ? `<span class="em">${i.x.split(' ')[0]}</span>` : `<span class="fig ${auraClass(look).split(' ')[1] || ''}">${Faces.figure(look, purse.look)}</span>`) + `<h3>${i.name}</h3><span style="color:${TC[i.tier]};font-weight:600">${Money.TIERS[i.tier]}<span style="color:#f4f1ea;font-weight:500"> · ${own ? (i.slot === 'emote' ? 'Gehört dir. Am Tisch unter 🙂' : 'Gehört dir') : SOURCE[i.x] ? SOURCE[i.x][1] : full(i.price) + ' Chips'}</span></span>${label && (own || !SOURCE[i.x]) ? `<button class="act ${own ? 'call' : poor ? 'fold' : 'go'}">${label}${!own && poor ? `<small>Dir fehlen ${fmt(i.price - purse.chips)}</small>` : ''}</button>` : ''}`;
+  if (finds && !own) $('look').innerHTML = `<span class="em">?</span><h3>Noch nicht gefunden</h3><span>${i.x === 'rare' ? 'Seltenes Teil' : 'Trash-Teil'}, nur in Tagesboxen und Level-Truhen</span>`;
+  if (finds) $('rankline').innerHTML = `<b>${FOUND.filter(x => Money.owns(purse, x.id)).length} von ${FOUND.length}</b> gefunden. Die fünf mit lila Rand sind besonders selten.`;
+  else { const s = Money.style(purse); $('rankline').innerHTML = `Dein Stil: <b>${s.name}</b>${s.next ? `, noch ${s.next} ${s.next === 1 ? 'Punkt' : 'Punkte'} bis zur nächsten Stufe` : ''}`; }
+  const b = $('look').querySelector('.act'); if (b) b.onclick = () => { wake(); if (own) Money.wear(purse, item); else if (Money.buy(purse, item)) { sfx('buy'); toast(i.name + ' gehört jetzt dir'); } else return; bank(); setup(true); };
+}
+
+/* ---------- Boxen öffnen ---------- */
+const BC = ['#b9c6cc', '#6fd08c', '#5fb3ff', '#ffcf4a', '#d68bff', '#ff8a5c']; // Farbe je Gewinnklasse
+const CRATE = { daily: ['#8f5bd6', '#4b2388', '#2a0f55', '#f2c14e'], level: ['#ffdf83', '#c98a1a', '#6e4506', '#fff3c4'], wood: ['#b57a43', '#744420', '#3a1d0a', '#c9d1d6'], gold: ['#fff0b0', '#e0a22a', '#80530a', '#8fe3ff'] };
+function chest(kind) {
+  const [a, b, c, m] = CRATE[kind], id = 'g' + kind;
+  return `<svg viewBox="0 0 100 88" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>
+    <path class="beamy" d="M18 44L-8-30h116L82 44z" fill="#fff6cf" fill-opacity=".4"/><path d="M8 42h72l12-7v36l-12 12H8z" fill="${c}"/><path d="M8 42h72v41H8z" fill="url(#${id})"/><path d="M80 42l12-7v36l-12 12z" fill="${c}"/><path d="M80 42l12-7v36l-12 12z" fill="#0003"/><path class="beamy" d="M10 42h70l10-6H20z" fill="#fffbe0"/>
+    <path d="M18 42h7v41h-7zM63 42h7v41h-7z" fill="${m}"/><path d="M18 42h2v41h-2zM63 42h2v41h-2z" fill="#fff8"/><path d="M8 78h72v5H8z" fill="#0004"/>
+    <g class="lid"><path d="M8 42V30Q8 12 26 12h48q18 0 18 15v8l-12 7z" fill="${c}"/><path d="M8 42V32Q8 15 24 15h40q16 0 16 17v10z" fill="url(#${id})"/><path d="M12 27q3-9 13-9h38q8 0 11 5" stroke="#fff" stroke-opacity=".6" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M18 42V17l7-2v27zM63 42V15l7 2.500V42z" fill="${m}"/><path d="M8 38h72v4H8z" fill="#0003"/>
+    <path d="M35 33h18v18q-9 7-18 0z" fill="${m}" stroke="#0005"/><g transform="translate(37.500 35.500) scale(.4)" fill="#15181a"><use href="#s0" width="32" height="32"/></g></g></svg>`;
+}
+/* Glücksband: zeigt, was drin sein kann, und bleibt genau auf dem Gewinn stehen. Der Gewinn steht vorher fest.
+   Die Kacheln sind nach den echten Chancen gezogen, jede Klasse kommt einmal vorbei, aber nie absichtlich direkt neben dem Ziel. */
+const COUNT = 44, STOP = 38;
+function reel(kind, g) {
+  const K = Career.CHESTS[kind], f = Career.bonusFactor(life.xp), any = l => l[Math.floor(Math.random() * l.length)], odds = K ? K.odds : Career.BOXES[kind].rows.map(r => r[1]), color = K ? TC : BC;
+  const tile = rank => K ? { rank, item: any(Money.ITEMS.filter(i => i.tier === rank && i.price && !SOURCE[i.x])).id } : rank > 3 ? { rank, item: any(FOUND.filter(i => i.x === (rank === 5 ? 'rare' : 'junk'))).id } : (([, , a, b]) => ({ rank, chips: Math.round((a + Math.random() * (b - a)) * f / 100) * 100 }))(Career.BOXES[kind].rows[rank]);
+  const draw = () => { let r = Math.random() * 100, i = 0; while (i < odds.length - 1 && r >= odds[i]) r -= odds[i++]; return tile(i); }, list = Array.from({ length: COUNT }, draw);
+  const spots = P.shuffle(Array.from({ length: STOP - 8 }, (_, i) => i + 4)); odds.forEach((o, i) => { if (o) list[spots.pop()] = tile(i); }); if (!K) { list[spots.pop()] = tile(4); list[spots.pop()] = tile(3); }
+  list[STOP] = { rank: g.rank, item: g.item, chips: g.chips };
+  return list.map(t => { const i = t.item && Money.byId[t.item]; return `<div class="tile" style="--c:${color[t.rank]}">${i ? dress(i) + `<b class="nm">${i.name}</b>` : `<span class="pile">${tower(color[t.rank], Math.min(5, t.rank + 2))}</span><b>${fmt(t.chips)}</b>`}</div>`; }).join('');
+}
+function unbox(kind) {
+  wake(); const K = Career.CHESTS[kind], g = K ? Career.open(life, purse, kind) : Career.openBox(life, purse, kind); if (!g) return; // Gewinn ist sofort gutgeschrieben
+  if (K) g.rank = g.item ? Money.byId[g.item].tier : g.tier; keepLife(); bank();
+  const el = $('party'), col = (K ? TC : BC)[g.rank], big = K ? g.rank + 1 : g.rank, n = K ? 0 : kind === 'daily' ? life.boxes : life.chests;
+  el.classList.add('calmly', 'dark'); el.style.setProperty('--p', '#8fd6ea'); el.style.setProperty('--glow', .8);
+  el.innerHTML = `<div class="rays"></div><canvas></canvas><div class="in"><div class="crate">${chest(kind)}</div><p>Antippen zum Öffnen</p></div>`; el.hidden = false; sfx('card');
+  const show = () => {
+    if (el.hidden) return; const i = g.item && Money.byId[g.item]; el.onclick = null; el.classList.remove('calmly'); el.style.setProperty('--p', col);
+    sfx(['bonus', 'win', 'win3', 'big', 'big', 'big'][big]); if (big >= 2) confetti(el.querySelector('canvas'), big >= 3 ? 'fireworks' : 'confetti', big >= 3 ? 7000 : 3500);
+    const text = K ? (i ? `${Money.TIERS[g.rank]}, liegt im Shop bei deinen Sachen` : 'Von dieser Klasse besitzt du schon alles, dafür gibt es Chips') : i ? (g.rank === 5 ? 'Wow, ein ganz seltenes Teil! Liegt' : 'Seltenes Fundstück! Liegt') + (FOUND.includes(i) ? ' im Shop unter „Funde“' : ' im Shop bei deinen Sachen') : Career.BOXES[kind].rows[g.rank][0];
+    el.querySelector('.in').innerHTML = `${i ? (i.slot === 'emote' ? `<span style="font-size:calc(var(--u)*14);line-height:1.3">${i.x.split(' ')[0]}</span>` : `<span class="fig ${i.slot === 'aura' ? i.id : ''}" style="height:calc(var(--u)*21)">${Faces.figure({ [i.slot]: i.id }, purse.look)}</span>`) + `<div class="loot" style="font-size:calc(var(--u)*4.4)">${i.name}</div>` : `<div class="crate open" style="width:calc(var(--u)*17);height:calc(var(--u)*15)">${chest(kind)}</div><div class="loot" id="sum">0</div>`}<p style="color:${col};font-size:calc(var(--u)*2.4);margin:calc(var(--u)*.6) 0 calc(var(--u)*1.2)">${text}</p><div style="display:flex;gap:calc(var(--u)*1);justify-content:center"><button class="act fold">Fertig</button>${n ? `<button class="act go">Nächste Box<small>noch ${n}</small></button>` : ''}</div>`;
+    const b = el.querySelectorAll('.act'), shut = () => { el.hidden = true; el.innerHTML = ''; setup(true); }; b[0].onclick = e => { e.stopPropagation(); shut(); }; if (b[1]) b[1].onclick = e => { e.stopPropagation(); unbox(kind); };
+    if (!i) { const sum = $('sum'), t0 = performance.now(), ms = calm ? 1 : 400 + big * 300; (function up(t) { if (!sum.isConnected) return; const q = Math.min(1, Math.max(0, (t - t0) / ms)); sum.textContent = '+' + full(g.chips * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(up); })(t0); }
+  };
+  const spin = () => {
+    el.querySelector('.in').innerHTML = `<div class="wheel"><div class="band">${reel(kind, g)}</div><i></i></div><p>Antippen zum Überspringen</p>`;
+    const band = el.querySelector('.band'), tiles = [...band.children], gap = tiles[1].offsetLeft - tiles[0].offsetLeft, from = tiles[2].offsetLeft, way = tiles[STOP].offsetLeft - from, mid = tiles[0].offsetWidth / 2, t0 = performance.now(), ms = 5200; let last = -1, quick = false, beat = 0;
+    el.onclick = () => { quick = true; };
+    (function turn(t) {
+      if (!band.isConnected) return; const q = quick ? 1 : Math.min(1, Math.max(0, (t - t0) / ms)), x = from + way * (1 - Math.pow(1 - q, 3.6)); band.style.transform = `translateX(${-x - mid}px)`;
+      const at = Math.floor(x / gap + .5); if (at !== last) { last = at; if (t - beat > 42) { beat = t; sfx('tick'); } }
+      if (q < 1) return requestAnimationFrame(turn);
+      el.onclick = null; tiles[STOP].classList.add('hit'); band.classList.add('still'); sfx('land'); el.querySelector('p').innerHTML = '&nbsp;'; if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} setTimeout(show, quick ? 500 : 950);
+    })(t0);
+  };
+  el.onclick = () => { el.onclick = null; const box = el.querySelector('.crate'); if (calm) return show(); sfx('Check'); box.animate([0, -1, 1, -1, 1, 0].map(x => ({ transform: `translateX(${x * 10}px) rotate(${x * 4}deg)` })), { duration: 320 }).onfinish = () => { box.classList.add('open'); el.style.setProperty('--glow', 4); sfx('open'); setTimeout(spin, 420); }; };
+}
+
+/* ---------- Preise und Truhen ---------- */
+function prize(id, head, chips) {
+  const el = $('party'); el.classList.remove('calmly'); el.classList.add('dark'); const i = Money.byId[id], tier = i ? i.tier : 0; el.style.setProperty('--p', TC[tier]);
+  el.innerHTML = `<div class="rays"></div><canvas></canvas><div class="in"><h2 style="font-size:calc(var(--u)*6)">${head}</h2>${i ? (i.slot === 'emote' ? `<span style="font-size:calc(var(--u)*14);line-height:1.2">${i.x.split(' ')[0]}</span>` : `<span class="fig ${i.slot === 'aura' ? i.id : ''}" style="height:calc(var(--u)*20)">${Faces.figure({ [i.slot]: i.id }, purse.look)}</span>`) : `<span style="font-size:calc(var(--u)*12);line-height:1.2">🪙</span>`}<p>${i ? i.name : full(chips) + ' Chips'}</p><p style="font-size:calc(var(--u)*2);font-weight:500;margin:0">${i ? Money.TIERS[tier] + ', liegt im Shop bei deinen Sachen' : 'Von dieser Klasse besitzt du schon alles'}</p></div>`;
+  el.hidden = false; sfx('big'); confetti(el.querySelector('canvas'), tier === 3 ? 'fireworks' : 'confetti', 8000); el.onclick = () => { el.hidden = true; el.innerHTML = ''; };
+}
+
+/* ---------- Boxen-Seite: im Shop und in der Karriere ---------- */
+function boxPage() {
+  const f = Career.bonusFactor(life.xp), amount = (a, b) => a === b ? fmt(a * f) : `${fmt(a * f)} bis ${fmt(b * f)}`;
+      const free = ['daily', 'level'].map(k => { const n = k === 'daily' ? life.boxes : life.chests; return `<div class="cards3x"><span class="head">${chest(k)}${Career.BOXES[k].name}</span>${Career.BOXES[k].rows.map(([t, o, a, b], i) => `<span class="odd" style="color:${BC[i]}"><span>${i > 3 ? t : amount(a, b)}</span>${String(o).replace('.', ',')} %</span>`).join('')}<div class="duo"><button class="act call" data-u="${k}" ${n ? '' : 'disabled'}>Öffnen<small>du hast ${n}</small></button><button class="act go" data-buy="${k}" ${Career.left(life, k) && purse.chips >= Career.price(life, k) ? '' : 'disabled'}>Kaufen<small>${Career.left(life, k) ? fmt(Career.price(life, k)) : 'morgen'}</small></button></div></div>`; });
+      const paid = Object.entries(Career.CHESTS).map(([k, c]) => `<div class="cards3x"><span class="head">${chest(k)}${c.name}</span>${c.odds.map((o, i) => o ? `<span class="odd" style="color:${TC[i]}"><span>${Money.TIERS[i]}</span>${o} %</span>` : '').join('')}<span>Immer Kleidung oder ein Emote aus dem Shop</span><button class="act go" data-c="${k}" ${purse.chips < c.price ? 'disabled style="opacity:.45"' : ''}>Kaufen<small>${fmt(c.price)}</small></button></div>`);
+      return `<div class="cards4">${free.concat(paid).join('')}</div><p><b>Tagesboxen gratis:</b> 3 am Tag, 1 je Tagesaufgabe, Lektion und Story-Level, 1 für Flush oder Full House. <b>Level-Truhen gratis:</b> beim Levelaufstieg, für alle drei Tagesaufgaben, Story-Duelle, Vierling (1) und Straight Flush (3). Kaufen kannst du heute noch ${Career.left(life, 'daily')} Tagesboxen und ${Career.left(life, 'level')} Level-Truhen. Kleidung kommt spätestens in ${Career.SURE - life.dry} ${Career.SURE - life.dry === 1 ? 'Box' : 'Boxen'}. Nur Spielchips, nie echtes Geld.</p>`;
+}
+function boxWire(el) {
+  el.querySelectorAll('[data-u]').forEach(b => b.onclick = () => unbox(b.dataset.u));
+  el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => unbox(b.dataset.c));
+  el.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { wake(); if (Career.buyBox(life, purse, b.dataset.buy)) { sfx('buy'); keepLife(); bank(); setup(true); } });
+}
+
+/* ---------- Karriere ---------- */
+let page = 0;
+function careerPage() {
+  Career.today(life, today()); keepLife(); const lv = Career.level(life.xp), st = Money.style(purse), stickers = Career.album(life);
+  const PAGES = ['Aufgaben', 'Bot-Album', 'Bosse', life.chests + life.boxes ? `Boxen (${life.chests + life.boxes})` : 'Boxen', 'Tisch-Look'];
+  const body = [
+    () => `<div class="cards3">${life.tasks.map(t => { const T = Career.taskById[t.id]; return `<div class="${t.done ? 'done' : ''}"><b>${T.text}</b><span>${t.done ? 'Geschafft' : `${full(Career.REWARD.chips)} Chips, 1 Box und ${Career.REWARD.xp} Erfahrung`}</span><div class="bar"><div><i style="width:${t.n / T.goal * 100}%"></i></div><b>${t.n}/${T.goal}</b></div></div>`; }).join('')}</div><p>${life.bonus ? 'Alle drei geschafft, die Level-Truhe hast du schon bekommen.' : 'Schaffst du alle drei, bekommst du dazu eine Level-Truhe.'} Morgen gibt es neue. Verpasste Tage kosten dich nichts.</p>`,
+    () => `<div class="album">${BOTS.map(b => `<button class="${life.stickers[b.id] ? '' : 'no'}" data-b="${b.id}"><span class="ava">${face(b.id)}</span>${b.name}${life.stickers[b.id] > 1 ? ' ×' + life.stickers[b.id] : ''}</button>`).join('')}</div><p>${stickers} von 30. Einen Sticker gibt es, wenn du einem Bot in einer Hand mindestens 15 Big Blinds abnimmst.</p>`,
+    () => `<div class="five5">${Career.BOSS.map(b => { const x = byId[b.id], k = STAKES[b.stake], i = Money.byId[b.item], open = stickers >= b.need, rich = purse.chips + (games.play && !games.play.duel ? games.play.players[0].stack : 0) >= k.buy; return `<div><span class="ava" ${open ? '' : 'style="filter:grayscale(1) brightness(.5)"'}>${face(b.id)}</span><b>${x.name}</b><span>${x.type}</span><span style="color:${k.color};font-weight:600">${k.name}, ${fmt(k.buy)}</span><span>${life.boss[b.stake] ? 'Besiegt. ' : ''}Preis: ${i.name}</span><button class="act go" data-s="${b.stake}" ${open && rich ? '' : 'disabled'}>${open ? (rich ? 'Duell' : 'Zu wenig Chips') : `Ab ${b.need} Stickern`}</button></div>`; }).join('')}</div>`,
+    boxPage,
+    () => `<p>Kartenrücken</p><div class="look6">${Career.BACKS.map(b => `<button data-back="${b.id}" aria-pressed="${life.back === b.id}" ${lv.level < b.level ? 'disabled' : ''}><span class="card back b_${b.id}"></span>${lv.level < b.level ? 'Ab Level ' + b.level : b.name}</button>`).join('')}</div><p>Tischfarbe</p><div class="look6">${Career.FELTS.map(b => `<button data-felt="${b.id}" aria-pressed="${life.felt === b.id}" ${lv.level < b.level ? 'disabled' : ''}><i style="background:${{ green: '#147a4a', blue: '#1d6a9c', wine: '#8c2238', violet: '#633a9b', black: '#2d333a', gold: '#ab802a' }[b.id]}"></i>${lv.level < b.level ? 'Ab Level ' + b.level : b.name}</button>`).join('')}</div>`
+  ][page]();
+  const el = $('career'); el.innerHTML = `<div id="badge"><span class="lvl">${lv.level}</span><div class="bar n"><b>${Career.title(lv.level)}</b><div><i style="width:${lv.need ? lv.have / lv.need * 100 : 100}%"></i></div><span>${lv.need ? `${lv.have} von ${lv.need}` : 'Höchstes Level'}</span></div><span>Stil ${st.name}${st.step ? ': +' + st.step * 5 + ' %' : ''}</span></div><div class="seg" id="pages">${PAGES.map((n, i) => `<button aria-pressed="${i === page}">${n}</button>`).join('')}</div>${body}`;
+  [...$('pages').children].forEach((b, i) => b.onclick = () => { page = i; careerPage(); });
+  el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => sheet(profile(byId[b.dataset.b])));
+  boxWire(el);
+  el.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { life.back = b.dataset.back; keepLife(); setup(true); });
+  el.querySelectorAll('[data-felt]').forEach(b => b.onclick = () => { life.felt = b.dataset.felt; keepLife(); setup(true); });
+  el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const s = +b.dataset.s, g = games.play; const go = () => { $('sheet').hidden = true; wide(); wake(); if (g && !g.duel) Money.cash(purse, g.players[0].stack); games.play = null; if (!Money.sit(purse, s)) { bank(); save(); return setup(true); } opts.mode = 'play'; const k = STAKES[s], x = byId[Career.BOSS[s].id]; S = games.play = P.createGame([ME, x].map(y => ({ id: y.id, name: y.name, stack: k.buy })), { sb: k.bb, bb: k.bb * 2 }); S.buy = k.buy; S.stake = s; S.boss = s; bank(); log = []; save(); build(); setup(false); play(); };
+    const x = byId[Career.BOSS[s].id]; sheet(profile(x) + `<p>Duell um ${full(STAKES[s].buy)} Chips, Blinds ${fmt(STAKES[s].bb)}/${fmt(STAKES[s].bb * 2)}.${g && g.phase !== 'done' ? ' Dein laufender Tisch wird beendet, der Einsatz dieser Hand bleibt im Pot.' : ''}</p><button class="act raise" id="fight">Duell starten</button>`); $('fight').onclick = go; });
+}
+
+/* ---------- Lern-Story ---------- */
+const starRow = (n, d) => [1, 2, 3].map(i => `<span class="star ${i <= n ? 'on' : ''}" ${d ? `style="animation-delay:${i * .25}s"` : ''}>★</span>`).join('');
+function storyMap() {
+  scene(taleRoom(Story.LEVELS[(lvNow || Story.LEVELS.filter(x => Story.unlocked(tale, x.id)).pop().id) - 1]));
+  const LV = Story.LEVELS, open = LV.filter(l => Story.unlocked(tale, l.id)); if (!lvNow) lvNow = open[open.length - 1].id;
+  const l = LV[lvNow - 1], ch = l.chapter, sum = Object.values(tale.stars).reduce((a, b) => a + b, 0), busy = games.story && games.story.story === l.id && tour, rw = Story.reward(l);
+  const T = Object.entries(Story.TOPICS).map(([k, [n, go]]) => { const s = tale.stats[k]; return { n, go, q: s && s[1] >= 4 ? s[0] / s[1] : null }; }), weak = T.filter(t => t.q !== null).sort((a, b) => a.q - b.q)[0];
+  $('tale').innerHTML = `<div><div class="seg" id="chap">${Story.CHAPTERS.map((c, i) => `<button class="scene" style="background-image:${Rooms.thumb(Rooms.place(i))}" aria-pressed="${i === ch}"><span>${c.name.replace(/^(Am|Die|Das|Im) /, '')}<br><small>${c.rank}</small></span></button>`).join('')}</div><div id="lv">${LV.filter(x => x.chapter === ch).map(x => `<button data-l="${x.id}" aria-pressed="${x.id === lvNow}" ${Story.unlocked(tale, x.id) ? '' : 'disabled'}><span class="ava">${face(x.who)}</span>${x.id}. ${x.title}<span>${starRow(tale.stars[x.id] || 0)}</span></button>`).join('')}</div>
+    <div id="skill"><b>Deine Stärken</b> <span style="color:#b9cdc0">${sum} von 75 Sternen</span><div>${T.map(t => bar(t.n, t.q || 0, t.q === null ? '–' : pc(t.q), weak && t === weak && t.q < .85 ? 'n' : '')).join('')}</div></div><div class="duo">${weak && weak.q < .85 && Story.unlocked(tale, weak.go) ? `<button class="set" id="weak">Schwäche üben: ${weak.n}</button>` : ''}<button class="set" id="free">Freies Üben</button></div></div>
+    <div><div id="brief" class="box"><h3>${l.id}. ${l.title}</h3><p>${l.rule}</p><p><b>Ziel:</b> ${Story.goalText(l)}</p><p class="q">${{ tipp: 'Mit Tipps und Erklärungen.', after: 'Ohne Tipps, mit Erklärung nach jeder Entscheidung.', end: 'Ohne Hilfe. Auswertung erst am Ende.' }[l.help]} ${tale.stars[l.id] ? '' : `Belohnung: ${full(rw.chips)} Chips, ${rw.xp} Erfahrung.`}</p><button class="act go" id="go">${busy ? 'Weiterspielen' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button></div></div>`;
+  [...$('chap').children].forEach((b, i) => b.onclick = () => { const f = LV.filter(x => x.chapter === i), u = f.filter(x => Story.unlocked(tale, x.id)); if (!u.length) return toast(`Schließe zuerst „${Story.CHAPTERS[i - 1].name}“ ab`); lvNow = u[u.length - 1].id; storyMap(); });
+  $('lv').querySelectorAll('button').forEach(b => b.onclick = () => { lvNow = +b.dataset.l; storyMap(); });
+  $('free').onclick = () => { opts.sub = 'free'; save(); setup(true); }; if ($('weak')) $('weak').onclick = () => { lvNow = weak.go; storyMap(); };
+  $('go').onclick = () => { wide(); wake(); if (busy) { S = games.story; build(); setup(false); return play(); } startLevel(l); };
+}
+// Gespräch: Zeile für Zeile antippen
+function talk(lines, last, done) {
+  const el = $('talk'); let i = 0; const show = () => { const [w, t] = lines[i], b = byId[w]; el.innerHTML = `<div class="line"><div><span class="ava" style="display:block;margin:auto">${face(w)}</span><div class="who">${b.name}</div></div><div class="say">${t}</div></div><footer><button class="set" id="skipit" style="flex:none;padding:0 1em">Überspringen</button><button class="act go">${i === lines.length - 1 ? last : 'Weiter'}</button></footer>`; el.hidden = false; $('skipit').onclick = e => { e.stopPropagation(); end(); }; sfx('card'); };
+  const end = () => { el.hidden = true; el.onclick = null; done(); }; el.onclick = () => { if (++i >= lines.length) end(); else show(); }; show();
+}
+function startLevel(l) {
+  scene(taleRoom(l)); talk(l.talk, 'An den Tisch', () => { opts.mode = 'train'; opts.sub = 'story'; S = games.story = Story.create(l); tour = Story.begin(l); log = []; build(); setup(false); toast('Merke: ' + l.rule.split('.')[0]); play(); });
+}
+function finale(l, c) {
+  run++; skip = null; games.story = null; const first = !tale.stars[l.id], before = tale.stars[l.id] || 0, rw = Story.reward(l), a = Story.accuracy(tour), el = $('talk'), next = Story.LEVELS[l.id];
+  if (c.win) { tale.stars[l.id] = Math.max(before, c.stars); keepTale(); if (first) { Money.cash(purse, rw.chips); life[l.goal.duel ? 'chests' : 'boxes']++; told(Career.gain(life, purse, rw.xp).news); } else if (c.stars > before) told(Career.gain(life, purse, 10 * (c.stars - before)).news); }
+  const bad = tour.bad.sort((x, y) => x.x - y.x).slice(0, 3), result = () => {
+    el.onclick = null; el.innerHTML = `<div class="res"><h2>${c.win ? (c.unlucky ? 'Pech gehabt, stark gespielt' : 'Geschafft!') : 'Noch nicht ganz'}</h2><div>${starRow(c.stars, true)}</div><div style="font-size:calc(var(--u)*2.2)">${tour.n ? pc(a) + ' richtige Entscheidungen' : ''}${c.win && first ? ` · +${full(rw.chips)} Chips · +${rw.xp} Erfahrung · 1 ${l.goal.duel ? 'Level-Truhe' : 'Box'}` : ''}${!c.win && !l.goal.duel && !l.goal.pots ? `, nötig sind ${pc(l.pass)}` : ''}</div></div>${bad.length ? `<div class="err"><b>${c.win && c.stars === 3 ? 'Kleinigkeiten' : 'Das kannst du besser machen'}</b>${bad.map(b => `<p><b>${b.hand}:</b> ${b.did}${b.same ? '' : ', besser ' + b.best}. ${b.why}</p>`).join('')}</div>` : ''}<div class="btns"><button class="act fold">Übersicht</button><button class="act call">Noch einmal</button>${c.win && next ? '<button class="act go">Nächstes Level</button>' : ''}</div>`;
+    el.hidden = false; sfx(c.win ? (c.stars === 3 ? 'win3' : 'win2') : 'lose'); if (c.win && c.stars === 3) effect('confetti'); const b = el.querySelectorAll('.btns button'); tour = null;
+    b[0].onclick = () => { lvNow = l.id; setup(true); }; b[1].onclick = () => { el.hidden = true; startLevel(l); }; if (b[2]) b[2].onclick = () => { lvNow = next.id; el.hidden = true; startLevel(next); };
+  };
+  if (c.win && !c.unlucky && l.win) talk(l.win, 'Ergebnis', result); else result();
+}
+
+/* ---------- Avatar-Editor ---------- */
+let makerTab = 0;
+const MAKER = [['Gesicht', [['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]]];
+function maker(draft) {
+  scene('boutique');
+  const first = !purse.look, l = Faces.clean(draft || purse.look), el = $('maker'), keep = el.querySelector('.pool'), y = keep && !el.hidden ? keep.scrollTop : 0;
+  const color = k => ['k', 'hc', 'tc', 'b'].includes(k), zoom = (k, v) => Faces.me({}, Object.assign({}, l, { [k]: v }));
+  el.innerHTML = `<div class="stand"><span class="fig ${purse.wear.aura || ''}">${Faces.figure(purse.wear, l)}</span></div><div class="side"><h1>${first ? 'Erstelle deine Figur' : 'Deine Figur'}</h1>
+    <div class="seg">${MAKER.map(([n], i) => `<button data-t="${i}" aria-pressed="${i === makerTab}">${n}</button>`).join('')}</div>
+    <div class="pool">${MAKER[makerTab][1].map(([k, t]) => `<div><p>${t}</p><div class="sw" data-k="${k}">${Faces.CHOICE[k].map((v, i) => `<button data-i="${i}" aria-label="${t} ${i + 1}" aria-pressed="${l[k] === v}" ${color(k) ? `style="background:${v}"` : ''}>${color(k) ? '' : zoom(k, v)}</button>`).join('')}</div></div>`).join('')}${makerTab === 2 && purse.wear.suit ? '<p>Du trägst gerade einen Anzug darüber. Im Shop kannst du ihn ausziehen.</p>' : ''}</div>
+    <div class="duo"><button class="act fold" id="mix">Zufällig</button><button class="act go" id="done">${first ? 'Los geht’s' : 'Speichern'}</button></div></div>`;
+  el.hidden = false; el.querySelector('.pool').scrollTop = y;
+  el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { makerTab = +b.dataset.t; maker(l); el.querySelector('.pool').scrollTop = 0; });
+  el.querySelectorAll('.sw button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.k; l[k] = Faces.CHOICE[k][+b.dataset.i]; maker(l); });
+  $('mix').onclick = () => maker(Faces.randomLook());
+  $('done').onclick = () => { purse.look = l; bank(); el.hidden = true; wake(); sfx('buy'); setup(true); if (first) toast('Einfache Kleidung hast du schon. Bessere gibt es im Shop.'); };
+}
+
+/* ---------- Comeback ---------- */
+function comeback() {
+  const stuff = purse.own.filter(id => Money.byId[id].price), close = () => $('sheet').hidden = true;
+  sheet(`<b style="font-size:1.35em">Pleite? Such dir dein Comeback aus</b><div class="ways"><button><b>Pokerquiz</b>3 Fragen richtig beantworten: 10.000 Chips. So oft du willst.</button><button><b>Letzte Chance</b>Duell gegen Ben mit geliehenen 3.000 Chips. Sieg 15.000, sonst 5.000.</button><button ${stuff.length ? '' : 'disabled style="opacity:.4"'}><b>Pfandhaus</b>${stuff.length ? 'Verkaufe Kleidung und Emotes zum halben Preis.' : 'Du besitzt noch nichts zum Verkaufen.'}</button></div>`);
+  const b = $('sheet').querySelectorAll('.ways button');
+  b[0].onclick = () => { close(); lesson(null, { title: 'Comeback-Quiz', tasks: Lessons.exam().slice(0, 3), need: 3, win: () => { Money.cash(purse, Money.QUIZ); bank(); sfx('buy'); toast('10.000 Chips für dein Comeback'); } }); };
+  b[1].onclick = () => { close(); wake(); opts.mode = 'play'; S = games.play = P.createGame([ME, byId.ben].map(x => ({ id: x.id, name: x.name, stack: Money.DUEL.loan })), { sb: 50, bb: 100 }); S.duel = true; S.buy = Money.DUEL.loan; log = []; save(); build(); setup(false); play(); };
+  if (stuff.length) b[2].onclick = pawnShop;
+}
+function pawnShop() {
+  const stuff = purse.own.filter(id => Money.byId[id].price);
+  sheet(`<b>Pfandhaus</b> · du hast ${full(purse.chips)} Chips<div class="ways">${stuff.map(id => `<button data-id="${id}"><b>${Money.byId[id].name}</b>verkaufen für ${full(Money.worth(id))}</button>`).join('') || 'Alles verkauft.'}</div>`);
+  $('sheet').querySelectorAll('.ways button').forEach(b => b.onclick = () => { Money.pawn(purse, b.dataset.id); bank(); sfx('buy'); setup(true); pawnShop(); });
+}
+
+/* ---------- Tutorial ---------- */
+const LKEY = 'pokertisch.lern.v1'; let know = { done: {}, exam: 0 };
+try { know = Object.assign(know, JSON.parse(localStorage.getItem(LKEY))); } catch (e) {}
+const keepKnow = () => { try { localStorage.setItem(LKEY, JSON.stringify(know)); } catch (e) {} };
+function lessons() {
+  told(Career.learned(life, purse, know).news);
+  const got = Money.study(purse, know); if (got) { bank(); sfx('buy'); toast(`Belohnung fürs Lernen: ${full(got)} Chips` + (purse.paid.exam && got >= 25000 ? ' und die Profi-Brille' : '')); setTimeout(() => setup(true), 0); }
+  const all = Lessons.LESSONS.every(l => know.done[l.id]);
+  $('learn').innerHTML = Lessons.LESSONS.map(l => `<button class="${know.done[l.id] ? 'ok' : ''}"><b>${l.id}. ${l.title}</b><span>${know.done[l.id] ? 'Geschafft, noch einmal üben' : 'Kurz erklärt, dann 6 Aufgaben. Belohnung: 5.000 Chips'}</span></button>`).join('') + `<button class="ex"><b>Abschlussprüfung</b><span>${know.exam ? 'Bestanden, bestes Ergebnis ' + know.exam + ' von 15' : all ? '15 Aufgaben, 12 richtige zum Bestehen. Belohnung: 25.000 Chips und die Profi-Brille' : '15 Aufgaben aus allen Lektionen. Am besten erst die Lektionen machen.'}</span></button>`;
+  [...$('learn').children].forEach((b, i) => b.onclick = () => lesson(Lessons.LESSONS[i] || null));
+}
+const row = (cs, cls = '') => `<div class="cards">${cs.map(c => card(c, cls)).join('')}</div>`;
+function visual(p) {
+  let h = '';
+  if (p.foes) h += `<div class="cards">${p.foes.map(n => { const b = BOTS.find(x => x.name === n); return b ? `<span class="ava">${face(b.id)}</span>` : ''; }).join('')}</div>`;
+  if (p.board) h += `<div>Auf dem Tisch</div><div class="cards">${p.board.map(c => card(c, p.lit && p.glow ? (p.glow.includes(c) ? 'hit' : 'off') : '')).join('')}</div>`;
+  if (p.rows) h += `<div class="rows">${p.rows.map(([n, c]) => `<div>${n}${row(c)}</div>`).join('')}</div>`;
+  if (p.hole) h += `<div>Deine Karten</div><div class="cards">${p.hole.map(c => card(c, p.lit && p.glow ? (p.glow.includes(c) ? 'hit' : 'off') : '')).join('')}</div>`;
+  if (p.bars) h += `<div style="width:100%">${p.bars.map(([l, x], i) => bar(l, x, pc(x), i ? 'n' : '')).join('')}</div>`;
+  if (p.grid) h += `<div class="ppl">${p.grid.map(([t, id, d]) => `<div><span class="ava">${face(id)}</span><b>${t}</b>${d}</div>`).join('')}</div>`;
+  if (p.versus) h += row(p.versus) + `<div style="width:100%">${versusHTML(p.versus, [], 0)}</div><div>Gewinnchance in % gegen 1 bis 9 Gegner</div>`;
+  if (p.width) h += `<div style="width:100%">${[[2, 1], [4, .95], [4, .1], [10, .95], [10, .1]].map(([n, q]) => bar(`${n} Spieler${n > 2 ? q > .5 ? ', spät' : ', früh' : ''}`, Coach.openWidth(n, q), pc(Coach.openWidth(n, q)), q > .5 ? '' : 'n')).join('')}</div><div>So viele Hände sind etwa spielbar</div>`;
+  return h;
+}
+function lesson(l, quiz) {
+  scene('library'); const el = $('lesson'); el.hidden = false; let page = l ? 0 : 1e3, n = 0, marks = [], players = 0;
+  const total = quiz ? quiz.tasks.length : l ? Lessons.count : Lessons.examCount, need = quiz ? quiz.need : l ? Lessons.need : Lessons.examNeed, tasks = quiz ? quiz.tasks : l ? null : Lessons.exam(), title = quiz ? quiz.title : l ? l.title : 'Abschlussprüfung';
+  const frame = (body, button, fn) => {
+    el.innerHTML = `<header><button class="set">Beenden</button><b>${title}</b><span id="dots">${page < (l ? l.pages.length : 0) ? l.pages.map((_, i) => `<i class="${i <= page ? 'on' : ''}"></i>`).join('') : Array.from({ length: total }, (_, i) => `<i class="${marks[i] === undefined ? '' : marks[i] ? 'good' : 'bad'}"></i>`).join('')}</span></header>${body}${button ? `<button class="act go">${button}</button>` : ''}`;
+    el.querySelector('.set').onclick = () => { el.hidden = true; setup(true); }; if (button) el.lastElementChild.onclick = fn; el.scrollTop = 0;
+  };
+  const show = () => {
+    if (l && page < l.pages.length) {
+      const p = l.pages[page], last = page === l.pages.length - 1;
+      const body = p.ranking ? `<div class="full"><h2>${p.h}</h2><div class="rank">${Lessons.RANKING.map(([name, c, t]) => `<div>${row(c)}<span><b>${name}</b>${t}</span></div>`).join('')}</div></div>`
+        : `<div class="two"><div class="show">${visual(p)}</div><div class="txt"><h2>${p.h}</h2>${p.t.map(x => `<p>${x}</p>`).join('')}${last && l.video ? `<p><a href="${l.video}" target="_blank" rel="noopener">Video dazu von PokerPudding</a></p>` : ''}</div></div>`;
+      if (!visual(p) && !p.ranking) return frame(body.replace('class="two"', 'class="two one"').replace('<div class="show"></div>', ''), last ? 'Aufgaben starten' : 'Weiter', () => { page++; show(); });
+      return frame(body, last ? 'Aufgaben starten' : 'Weiter', () => { page++; show(); });
+    }
+    if (n >= total) return finish();
+    const t = l ? l.task(players || undefined) : tasks[n]; let answered = false;
+    const paint = chosen => {
+      const pick = l && l.players ? `<div class="seg" id="ppl">${[0, 2, 3, 6, 9, 10].map(x => `<button aria-pressed="${x === players}" data-n="${x}">${x ? x + ' Spieler' : 'Gemischt'}</button>`).join('')}</div>` : '';
+      const pic = visual(Object.assign({ lit: answered }, t));
+      frame(`${pick}<div class="two ${pic ? '' : 'one'}">${pic ? `<div class="show">${pic}</div>` : ''}<div class="txt"><h2 style="font-size:calc(var(--u)*2.6)">${t.q}</h2><div class="opts ${t.opts.every(o => o.length < 18) ? 'w2' : ''}">${t.opts.map((o, i) => `<button class="${answered ? (i === t.a ? 'good' : i === chosen ? 'bad' : '') : ''}">${o}</button>`).join('')}</div>${answered ? `<p style="margin-top:calc(var(--u)*1)"><b>${chosen === t.a ? 'Richtig.' : 'Leider falsch.'}</b> ${t.why}</p>` : ''}</div></div>`, answered ? (n === total - 1 ? 'Ergebnis' : 'Nächste Aufgabe') : '', () => { n++; show(); });
+      if (!answered) el.querySelectorAll('.opts button').forEach((b, i) => b.onclick = () => { answered = true; marks[n] = i === t.a; if (marks[n]) told(Career.track(life, purse, today(), { quiz: 1 })); wake(); sfx(marks[n] ? 'win' : 'lose'); paint(i); });
+      const ppl = document.getElementById('ppl'); if (ppl) [...ppl.children].forEach(b => b.onclick = () => { players = +b.dataset.n; if (!answered) show(); else paint(chosen); });
+    };
+    paint();
+  };
+  const finish = () => {
+    const ok = marks.filter(Boolean).length, pass = ok >= need;
+    if (pass && quiz) quiz.win(); else if (pass) { if (l) know.done[l.id] = Math.max(know.done[l.id] || 0, ok); else know.exam = Math.max(know.exam, ok); keepKnow(); }
+    const nextL = l && Lessons.LESSONS[l.id];
+    frame(`<div class="two one"><div class="txt" style="text-align:center"><h2 style="font-size:calc(var(--u)*5)">${ok} von ${total} richtig</h2><p>${pass ? (quiz ? '10.000 Chips gehören dir. Viel Glück am Tisch!' : l ? 'Lektion geschafft. Belohnung: 5.000 Chips beim ersten Mal.' : 'Prüfung bestanden. Starke Leistung!') : `Zum Bestehen brauchst du ${need}. Versuch es gleich noch einmal, die Aufgaben sind jedes Mal neu.`}</p><div class="duo" style="justify-content:center">${pass && l ? `<button class="act call" id="prac">Am Tisch üben</button>` : pass && quiz ? '' : `<button class="act call" id="again">Noch einmal</button>`}</div></div></div>`, pass && nextL ? 'Nächste Lektion' : 'Zur Übersicht', () => { if (pass && nextL) lesson(nextL); else { el.hidden = true; setup(true); } });
+    const a = $('again'), q = $('prac'); if (a) a.onclick = () => { if (quiz) { el.hidden = true; setup(true); comeback(); } else lesson(l); }; if (q) q.onclick = () => { el.hidden = true; opts.mode = 'train'; opts.sub = 'free'; setup(true); };
+  };
+  show();
+}
+async function wide() { // Vollbild und Querformat, wo der Browser es erlaubt
+  if (!matchMedia('(pointer:coarse)').matches) return;
+  try { await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); } catch (e) {}
+}
+function newTable() {
+  wide(); wake(); const room = nextRoom();
+  if (train()) S = games.train = P.createGame([ME, ...opts.picks.map(who)].map(b => ({ id: b.id, name: b.name, stack: START })), { sb: 50, bb: 100 });
+  else {
+    const g = games.play, st = STAKES[opts.stake]; if (g && !g.duel) Money.cash(purse, g.players[0].stack); games.play = null; // alter Tisch wird ausgezahlt
+    if (!Money.sit(purse, opts.stake)) { bank(); save(); if (Money.broke(purse)) { setup(true); return comeback(); } opts.stake = 0; return setup(true); }
+    S = games.play = P.createGame([ME, ...opts.picks.map(who)].map(b => ({ id: b.id, name: b.name, stack: st.buy })), { sb: st.sb, bb: st.bb }); S.buy = st.buy; S.stake = st.id; bank();
+  }
+  S.room = room; opts.trip = ((opts.trip || 0) + 1) % 2; log = []; save(); build(); setup(false); play();
+}
+$('start').onclick = () => {
+  const g = games.play, pot = g && !train() && g.phase !== 'done' ? g.players[0].total : 0;
+  if (!pot && !(g && g.duel && !train())) return newTable();
+  sheet(`<b>${g.duel ? 'Das Duell läuft noch.' : 'Du bist noch in einer Hand.'}</b><p>${g.duel ? 'Wenn du abbrichst, gibt es keine Belohnung.' : `Dein Einsatz von ${full(pot)} bleibt im Pot, der Rest geht zurück auf dein Konto.`}</p><button class="act raise" id="quit">Trotzdem neuer Tisch</button>`);
+  $('quit').onclick = () => { $('sheet').hidden = true; newTable(); };
+};
+$('resume').onclick = () => { wide(); wake(); S = games[opts.mode]; if (!train()) log = []; build(); setup(false); play(); };
+$('menu').onclick = () => setup(true);
+
+try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) { opts = Object.assign(opts, d.opts); if (opts.sound === false && d.opts.vol === undefined) opts.vol = 0; delete opts.sound; opts.vol = Number.isFinite(opts.vol) ? opts.vol : 70; opts.picks = opts.picks.filter(id => byId[id]); if (!opts.picks.length) opts.picks = ['lisa', 'karl', 'willi']; if (!STAKES[opts.stake]) opts.stake = 0; if (d.S && d.S.v === 1 && d.S.players.every(p => who(p.id))) games.play = d.S; } } catch (e) {}
+Sound.volume(opts.vol); setup(true); if (!purse.look) maker(); // beim ersten Start zuerst die eigene Figur
+}
+</script>
+<script src="install.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

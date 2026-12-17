@@ -1,0 +1,139 @@
+/* Die 30 Bots: Werte, Steckbriefe und Entscheidungen. Kennt keine Anzeige.
+   vpip  Anteil der Hände, die der Bot am 6er-Tisch spielt      pfr    davon der Anteil, den er vor dem Flop erhöht
+   aggr  wie oft er nach dem Flop setzt oder erhöht             bluff  wie oft er blufft
+   sticky wie ungern er aussteigt                               quirk  persönliche Marotten (siehe decide)
+   level 1 Anfänger, 2 Leicht, 3 Mittel, 4 Stark, 5 Profi: bestimmt, wie genau er rechnet */
+(function (root) {
+  'use strict';
+  const P = typeof module !== 'undefined' && module.exports ? require('./engine.js') : root.Poker;
+  const LEVELS = ['', 'Anfänger', 'Leicht', 'Mittel', 'Stark', 'Profi'];
+  const B = (id, name, level, vpip, pfr, aggr, bluff, sticky, quirk, type, flaw, tip, mood) => ({ id, name, level, vpip, pfr, aggr, bluff, sticky, quirk: quirk.split(' '), type, flaw, tip, mood: mood.split(' ') });
+  // mood: gewonnen, verloren, ohne Showdown gewonnen
+  const BOTS = [
+    B('lisa', 'Lisa', 1, .62, .1, .15, .02, .95, '', 'Geht fast immer mit', 'Callt viel zu viel', 'Nie bluffen. Mit guten Händen groß setzen, sie bezahlt.', '🥳 😱 😊'),
+    B('emma', 'Emma', 1, .5, .15, .2, .04, .78, 'suited', 'Liebt gleiche Farben', 'Spielt jede Hand in einer Farbe', 'Liegen drei gleiche Farben, wird es ernst. Sonst abkassieren.', '💖 😭 🤭'),
+    B('otto', 'Otto', 1, .4, .1, .12, .01, .1, 'scared', 'Ängstlich', 'Steigt bei großen Einsätzen aus', 'Groß setzen, auch ohne Hand. Geht er mit, hat er etwas.', '😌 😰 😮'),
+    B('toni', 'Toni', 1, .82, .55, .8, .45, .75, '', 'Chaot', 'Setzt ohne Plan', 'Geduldig auf ein gutes Paar warten und dann mitgehen.', '🤪 🙈 😜'),
+    B('gerda', 'Gerda', 1, .42, .12, .12, .02, .82, 'paint', 'Mag Bildkarten', 'Spielt jede Dame und jeden König', 'Liegen nur kleine Karten, hat sie meist nichts. Trotzdem nicht bluffen.', '☺️ 😢 🍰'),
+    B('ben', 'Ben', 1, .56, .35, .42, .1, .62, 'small', 'Vorsichtiger Tester', 'Setzt immer nur das Minimum', 'Seine kleinen Einsätze geben dir günstige Karten. Oft mitgehen.', '😃 😕 😏'),
+    B('paul', 'Paul', 2, .42, .35, .4, .08, .68, 'pair', 'Verliebt in Paare', 'Gibt kein Paar mehr her', 'Mit zwei Paaren oder besser bis zum Ende setzen.', '😎 😫 🎧'),
+    B('heidi', 'Heidi', 2, .32, .25, .28, .04, .62, 'ace', 'Wartet auf das Ass', 'Spielt jedes Ass, auch schwache', 'Liegt ein Ass, aufpassen. Dein Ass mit hoher Beikarte schlägt ihres oft.', '😇 😩 🌸'),
+    B('rolf', 'Rolf', 2, .12, .45, .3, .01, .5, '', 'Der Fels', 'Spielt fast nie', 'Seine Blinds angreifen. Erhöht er selbst, sofort aussteigen.', '👍 😑 😴'),
+    B('bruno', 'Bruno', 2, .4, .5, .6, .24, .5, 'tilt', 'Hitzkopf', 'Verliert nach großen Verlusten die Nerven', 'Nach einem verlorenen Pot spielt er wild. Dann mit guten Händen warten.', '🔥 🤬 😤'),
+    B('susi', 'Susi', 2, .52, .15, .25, .08, .22, '', 'Neugierig', 'Schaut sich jeden Flop an und gibt dann auf', 'Nach dem Flop setzen, sie steigt oft aus.', '🤩 😅 👀'),
+    B('chris', 'Chris', 2, .46, .6, .72, .32, .48, 'big', 'Angeber', 'Setzt viel zu groß', 'Hinter großen Einsätzen steckt oft Luft. Ein gutes Paar reicht zum Mitgehen.', '💪 😡 😎'),
+    B('karl', 'Karl', 3, .24, .5, .45, .06, .48, '', 'Solide', 'Leicht zu durchschauen', 'Setzt er, hat er etwas. Checkt er, ist der Pot zu haben.', '🙂 😒 🧐'),
+    B('nina', 'Nina', 3, .24, .6, .5, .1, .36, '', 'Rechnet alles aus', 'Steigt aus, sobald die Zahlen nicht stimmen', 'Setz den ganzen Pot. Dann stimmen ihre Pot Odds nicht mehr.', '🤓 🤔 📈'),
+    B('jonas', 'Jonas', 3, .33, .65, .66, .24, .4, '', 'Draufgänger', 'Blufft zu oft', 'Mit mittleren Paaren öfter mitgehen.', '😁 😬 🏄'),
+    B('fatima', 'Fatima', 3, .22, .45, .42, .06, .42, 'trap', 'Stellt Fallen', 'Verpasst durch Checken viele Chips', 'Checkt sie und erhöht dann, ist sie stark. Aussteigen.', '😌 😯 🤫'),
+    B('igor', 'Igor', 3, .17, .75, .66, .1, .45, '', 'Wartet, dann Druck', 'Zu wenige Hände', 'Viel stehlen, aber seinen Erhöhungen glauben.', '🐻 😠 🥶'),
+    B('clara', 'Clara', 3, .34, .5, .5, .16, .52, '', 'Spielfreudig', 'Geht am Ende zu oft mit', 'Am River mit guten Händen noch einmal setzen.', '😄 😖 💃'),
+    B('willi', 'Willi', 4, .38, .75, .84, .38, .5, '', 'Aggressiver Cowboy', 'Übertreibt es mit den Bluffs', 'Nicht einschüchtern lassen. Mit guten Paaren mitgehen statt erhöhen.', '🤠 😾 😏'),
+    B('max', 'Max', 4, .25, .75, .62, .16, .38, '', 'Kühler Kopf', 'Gibt gegen Gegenwehr oft nach', 'Ab und zu seine Einsätze erhöhen.', '😎 😶 🧊'),
+    B('yuki', 'Yuki', 4, .21, .8, .6, .14, .35, '', 'Präzise', 'Spielt wenige Hände', 'Ihre Blinds stehlen. Bei Widerstand vorsichtig sein.', '😊 😐 🌙'),
+    B('hans', 'Hans', 4, .27, .6, .52, .2, .4, 'trap', 'Der alte Fuchs', 'Spielt starke Hände manchmal zu langsam', 'Checkt er auf gefährlichen Karten, lieber auch checken.', '🦊 🤨 😉'),
+    B('ines', 'Ines', 4, .3, .8, .72, .24, .38, '', 'Dauerdruck', 'Setzt auch mit schwachen Händen weiter', 'Starke Hände nur mitgehen und sie weiter setzen lassen.', '⚡ 😣 😼'),
+    B('falk', 'Falk', 4, .34, .7, .8, .32, .5, 'big tilt', 'Der Drache', 'Große Einsätze und heißes Temperament', 'Geduld. Gegen ihn gewinnst du wenige, aber große Pots.', '🐲 💢 😈'),
+    B('vera', 'Vera', 5, .29, .8, .66, .19, .38, '', 'Eiskalt', 'Kaum Schwächen', 'Nur gute Hände in guter Position gegen sie spielen.', '💋 🕶️ 😏'),
+    B('viktor', 'Viktor', 5, .26, .82, .64, .17, .37, '', 'Schachspieler', 'Blufft etwas zu selten', 'Setzt er am River groß, meistens glauben.', '♟️ 😐 🧠'),
+    B('aylin', 'Aylin', 5, .32, .8, .7, .22, .38, '', 'Liest den Tisch', 'Spielt ein paar Hände zu viel', 'Wechsel oft dein Spiel, sie merkt sich, wie aggressiv du bist.', '✨ 🙃 👁️'),
+    B('kern', 'Dr. Kern', 5, .26, .75, .6, .16, .36, '', 'Mathe-Professor', 'Sehr berechenbar, nur eben richtig', 'Kleine Pots spielen und auf starke Hände warten.', '🎓 📉 ☝️'),
+    B('leo', 'Leo', 5, .34, .82, .76, .25, .4, '', 'Furchtloser Löwe', 'Riskiert manchmal zu viel', 'Mit starken Händen in die Falle locken.', '🦁 😼 👑'),
+    B('sophia', 'Sophia', 5, .3, .8, .68, .2, .38, 'trap', 'Die Königin', 'Fast keine', 'Die härteste Gegnerin. Vermeide große Pots ohne Spitzenhand.', '👸 💎 😌')
+  ];
+  // Fünf Bosse, je Einsatzstufe einer, nur im Duell
+  const BOSSES = [
+    B('kalle', 'Kalle', 3, .42, .55, .6, .2, .55, 'big', 'König der Kneipe', 'Setzt gern zu groß', 'Geduld. Mit einem guten Paar seine großen Einsätze bezahlen.', '🍺 😤 😁'),
+    B('sina', 'Sina', 4, .34, .75, .66, .2, .4, 'trap', 'Die Silberfüchsin', 'Checkt starke Hände', 'Erhöht sie nach einem Check, lieber aussteigen.', '🥈 😒 🤫'),
+    B('aurelio', 'Aurelio', 5, .36, .8, .74, .26, .42, '', 'Herr des Goldes', 'Blufft etwas zu oft', 'Mittlere Paare nicht zu schnell aufgeben.', '🏆 😠 😌'),
+    B('blanche', 'Blanche', 5, .3, .82, .68, .18, .36, '', 'Madame Platin', 'Gibt gegen Druck manchmal nach', 'Ab und zu erhöhen, wenn sie klein setzt.', '❄️ 😑 💅'),
+    B('magnus', 'Magnus', 5, .34, .84, .76, .22, .38, 'trap', 'Der Diamantkönig', 'Man sagt, er habe keine', 'Kleine Pots spielen und auf die Spitzenhand warten.', '💎 😶 👑')
+  ];
+  const byId = Object.fromEntries(BOTS.concat(BOSSES).map(b => [b.id, b]));
+
+  /* Starthände von stark nach schwach (Simulation gegen 1 und gegen 4 Gegner) */
+  const ORDER = 'AA KK QQ JJ TT AKs 99 AQs AJs KQs 88 AKo ATs AQo KJs KTs KQo QJs AJo A9s ATo 77 QTs A8s KJo JTs A7s K9s KTo QJo 66 Q9s A6s A4s A9o QTo A5s K8s J9s A3s K9o JTo K7s Q8s T9s A8o A2s 55 K6s A7o J8s K5s Q9o A6o A5o T8s Q7s A4o J9o K4s 98s T9o J7s 44 K3s Q6s A3o K8o K7o Q8o K2s Q5s A2o T7s 97s Q4s 87s J8o J6s Q3s K6o 33 J5s K5o T8o T6s Q2s 86s K4o 96s J4s 98o 76s K3o Q6o Q7o J7o 22 65s 75s T7o J2s 87o J3s T5s 85s 95s Q5o K2o 97o T4s T3s Q4o 54s Q3o T6o J6o 84s 94s 64s T2s J5o Q2o 74s 93s J4o 86o 96o 76o 53s 92s J3o T5o 73s 63s T4o J2o 65o 95o 75o 43s 83s 52s 82s 85o T3o 42s 62s 64o 72s 54o T2o 84o 94o 32s 74o 93o 92o 53o 73o 63o 83o 43o 82o 52o 42o 62o 32o 72o'.split(' ');
+  const PCT = {}; let sum = 0;
+  for (const h of ORDER) { const n = h.length === 2 ? 6 : h[2] === 's' ? 4 : 12; PCT[h] = (sum + n / 2) / 1326; sum += n; }
+  const T = '23456789TJQKA';
+  function percentile(hole) { // 0 = beste, 1 = schlechteste Starthand
+    let a = hole[0] >> 2, b = hole[1] >> 2; if (a < b) [a, b] = [b, a];
+    return PCT[T[a] + T[b] + (a === b ? '' : (hole[0] & 3) === (hole[1] & 3) ? 's' : 'o')];
+  }
+  // Je weniger Spieler, desto mehr Hände sind spielbar
+  const WIDTH = [0, 0, 2.1, 1.6, 1.32, 1.14, 1, .92, .86, .8, .75];
+  const NOISE = [0, .13, .09, .06, .04, 0], ITER = [0, 50, 90, 150, 250, 700], POS = [0, 0, 0, .4, .7, 1], RESPECT = [0, 0, .02, .045, .07, .085];
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+  function decide(s, id) {
+    const b = byId[id || s.players[s.toAct].id] || byId.karl, v = P.botView(s), r = P.rnd, q = k => b.quirk.includes(k);
+    const hot = q('tilt') && v.tilt > 0, n = Math.max(1, v.nOpp), bb = v.bigBlind;
+    let aggr = b.aggr, bluff = b.bluff, sticky = b.sticky, vpip = b.vpip;
+    if (hot) { aggr = Math.min(.92, aggr + .25); bluff = Math.min(.55, bluff + .25); sticky += .25; vpip = Math.min(.8, vpip * 1.7); }
+    const CHECK = { type: 'check' }, CALL = { type: 'call' }, give = v.toCall > 0 ? { type: 'fold' } : CHECK, stay = v.toCall > 0 ? CALL : CHECK;
+    const raiseTo = t => {
+      if (!v.canRaise) return stay;
+      const step = Math.max(1, bb / 2); t = Math.round(t / step) * step;
+      if (q('small')) t = v.minRaiseTo;
+      if (t >= v.maxRaiseTo * .75) t = v.maxRaiseTo;
+      return { type: 'raise', amount: Math.floor(clamp(t, v.minRaiseTo, v.maxRaiseTo)) };
+    };
+    const potRaise = f => raiseTo(v.currentBet + (v.pot + v.toCall) * f * (q('big') ? 1.7 : 1));
+    // Starke Bots merken sich, wer zu viel mitgeht: weniger Bluffs, mehr und größere Einsätze mit guten Händen
+    const read = b.level >= 4 ? clamp((v.oppCalls - .22) * 4, 0, 1) * (b.level === 5 ? 1 : .4) : 0;
+    bluff *= 1 - .8 * read;
+    const noise = (r() + r() - 1) * NOISE[b.level];
+
+    if (v.street === 'preflop') {
+      let p = percentile(v.hole) + noise; const plain = p;
+      const [x, y] = v.hole, hi = Math.max(x, y) >> 2, same = (x & 3) === (y & 3);
+      if (q('suited') && same) p -= .35; if (q('paint') && hi >= 10) p -= .3; if (q('ace') && hi === 12) p -= .3; if (q('pair') && x >> 2 === y >> 2) p -= .2;
+      const pos = 1 + POS[b.level] * (v.position - .5) * .7;
+      const open = Math.min(.96, vpip * WIDTH[Math.min(10, v.dealt)] * pos), lift = open * b.pfr, level = v.currentBet / bb;
+      const short = b.level >= 3 && v.chips / bb <= 11;
+      if (level <= 1) {
+        if (short) return p < open * .85 ? raiseTo(v.maxRaiseTo) : give;
+        if (plain < lift) return raiseTo(bb * ((q('big') ? 4.5 : b.level >= 4 ? 2.5 : 3) + Math.max(0, (v.pot - 1.5 * bb) / bb)));
+        if (p < open) return stay;
+        return v.toCall > 0 && v.toCall <= bb / 2 && p < open * 1.35 ? CALL : give;
+      }
+      // Jemand hat erhöht: je höher, desto besser muss die Hand sein
+      const shrink = Math.pow(3 / Math.max(3, level), .75 * (1.15 - .75 * sticky)), keep = open * clamp(.42 + .62 * sticky, .3, .98) * shrink;
+      const again = Math.max(.012, lift * (.1 + .2 * aggr)) * Math.pow(3 / Math.max(3, level), .6);
+      const price = v.toCall / (v.pot + v.toCall);
+      if (q('scared') && v.toCall > bb * 4 && p > .05) return give;
+      if (short && p < open * .5) return raiseTo(v.maxRaiseTo);
+      if (p < again && level < 45) return raiseTo(v.currentBet * (level < 4 ? 3 : 2.4));
+      if (b.level >= 4 && level <= 4 && n <= 2 && v.position > .6 && r() < bluff * .15) return raiseTo(v.currentBet * 3);
+      if (v.toCall > v.chips * .35) return p < Math.max(.03, keep * .8) ? CALL : give;
+      if (p < keep || (price < .16 && p < open)) return CALL;
+      return give;
+    }
+
+    /* Nach dem Flop: Gewinnchance gegen zufällige Hände, gute Bots trauen großen Einsätzen mehr zu */
+    const cards = v.hole.concat(v.board), cat = P.category(P.evaluate(cards));
+    let eq = P.equity(v.hole, v.board, n, ITER[b.level]) + noise * .9;
+    if (q('pair') && cat >= 1) eq += .1;
+    const fair = 1 / (n + 1), value = fair + (1 - fair) * (.3 - .07 * read), odds = v.toCall / (v.pot + v.toCall), river = v.street === 'river', size = v.toCall / Math.max(1, v.pot - v.toCall);
+    if (v.toCall > 0) eq -= RESPECT[b.level] * Math.min(1.6, size + .4) * (v.oppAggression > .4 ? .5 : v.oppAggression < .16 ? 1.5 : 1);
+    if (v.toCall === 0) {
+      if (eq > value) {
+        if (q('trap') && eq > .78 && !river && r() < .6) return CHECK;
+        return r() < .3 + .75 * aggr ? potRaise(clamp(.42 + .25 * read + (eq - value) * .9, .4, 1.1)) : CHECK;
+      }
+      const many = n === 1 ? 1 : n === 2 ? .55 : .12;
+      if (!river && eq > fair * .8 && r() < bluff * 1.1 * Math.max(.4, many)) return potRaise(.5); // Semi-Bluff
+      return r() < bluff * many * (b.level >= 4 && v.position < .5 ? .6 : 1) ? potRaise(b.level >= 4 ? .6 : .5 + r() * .5) : CHECK;
+    }
+    if (q('scared') && size > .55 && eq < .82) return give;
+    if (q('trap') && eq > .78 && v.canRaise && r() < .75) return potRaise(.9);
+    const spr = v.currentBet > bb * 30 ? .1 : 0;
+    if (eq > value + .2 - aggr * .06 + spr && r() < .1 + .75 * aggr) return potRaise(eq > .85 ? 1 : .75);
+    const margin = .1 - sticky * .34 + (b.level >= 4 ? .03 : 0) - (river ? 0 : .025);
+    if (eq >= odds + margin) return CALL;
+    if (n === 1 && !river && v.chips > v.toCall * 3 && r() < bluff * .22) return potRaise(.8);
+    return give;
+  }
+  const api = { BOTS, BOSSES, LEVELS, byId, decide, percentile, WIDTH, ORDER };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Bots = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
