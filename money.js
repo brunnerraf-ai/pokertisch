@@ -28,20 +28,22 @@
     I('viking', 'hat', 2, 0, 'Wikingerhelm', 'rare'), I('pixel', 'glasses', 2, 0, 'Pixel-Brille', 'rare'), I('dice', 'chain', 2, 0, 'Plüschwürfel', 'rare'), I('hawaii', 'suit', 2, 0, 'Hawaiihemd', 'rare'), I('space', 'suit', 2, 0, 'Raumanzug', 'rare'),
     I('boss_chain', 'chain', 1, 0, 'Kalles Kronkorken', 'boss'), I('boss_mask', 'glasses', 2, 0, 'Silbermaske', 'boss'), I('boss_hat', 'hat', 2, 0, 'Goldener Cowboyhut', 'boss'), I('boss_suit', 'suit', 3, 0, 'Platin-Frack', 'boss'), I('boss_aura', 'aura', 3, 0, 'Königsflammen', 'boss'),
     I('e_wave', 'emote', 0, 0, 'Winken', '👋'), I('e_laugh', 'emote', 0, 3000, 'Lachen', '😂'), I('e_cool', 'emote', 0, 8000, 'Cool bleiben', '😎'), I('e_cheer', 'emote', 1, 30000, 'Jubeln', '🙌'), I('e_dance', 'emote', 1, 120000, 'Tanzen', '🕺'), I('e_party', 'emote', 2, 3000000, 'Party', '🪩 confetti'), I('e_rain', 'emote', 3, 25000000, 'Geldregen', '💸 rain'), I('e_fire', 'emote', 3, 150000000, 'Feuerwerk', '🎆 fireworks'), I('e_king', 'emote', 3, 600000000, 'Königsauftritt', '👑 king'),
-    I('e_thumb', 'emote', 0, 1500, 'Daumen hoch', '👍'), I('e_think', 'emote', 0, 2500, 'Grübeln', '🤔'), I('e_wink', 'emote', 0, 4000, 'Zwinkern', '😉'), I('e_cry', 'emote', 0, 5000, 'Heulen', '😭'), I('e_angry', 'emote', 0, 6000, 'Schnauben', '😤'), I('e_love', 'emote', 0, 10000, 'Verliebt', '😍'),
+    I('e_thumb', 'emote', 0, 0, 'Daumen hoch', '👍'), I('e_down', 'emote', 0, 0, 'Daumen runter', '👎'), I('e_think', 'emote', 0, 2500, 'Grübeln', '🤔'), I('e_wink', 'emote', 0, 4000, 'Zwinkern', '😉'), I('e_cry', 'emote', 0, 5000, 'Heulen', '😭'), I('e_angry', 'emote', 0, 6000, 'Schnauben', '😤'), I('e_love', 'emote', 0, 10000, 'Verliebt', '😍'),
     I('e_shush', 'emote', 1, 20000, 'Psst', '🤫'), I('e_sleep', 'emote', 1, 25000, 'Gähn', '😴'), I('e_clown', 'emote', 1, 35000, 'Clown', '🤡'), I('e_eyes', 'emote', 1, 50000, 'Ich seh dich', '👀'), I('e_muscle', 'emote', 1, 60000, 'Stark', '💪'), I('e_mind', 'emote', 1, 80000, 'Kopf explodiert', '🤯'), I('e_skull', 'emote', 1, 150000, 'Erledigt', '💀'),
     I('e_rocket', 'emote', 2, 900000, 'Abheben', '🚀'), I('e_shark', 'emote', 2, 1500000, 'Hai am Tisch', '🦈'), I('e_ghost', 'emote', 2, 2500000, 'Bluff-Geist', '👻'), I('e_unicorn', 'emote', 2, 5000000, 'Einhorn', '🦄 confetti'), I('e_trophy', 'emote', 2, 8000000, 'Pokal', '🏆 confetti'),
     I('e_money', 'emote', 3, 40000000, 'Geldmaul', '🤑 rain'), I('e_diamond', 'emote', 3, 90000000, 'Diamanthände', '💎 fireworks')
   ];
   const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
-  const fresh = () => ({ v: 1, chips: START, own: ['e_wave'], emo: [], wear: {}, paid: {}, day: '', got: 0, look: null, name: '', sat: {}, cred: [] }); // sat: Einkauf je Online-Platz, cred: schon gutgeschriebene Auszahlungen
+  const BASE = ['e_wave', 'e_thumb', 'e_down']; // Start-Emotes: Hallo, gut, schlecht
+  const fresh = () => ({ v: 1, chips: START, own: [...BASE], emo: [], wear: {}, paid: {}, day: '', got: 0, look: null, name: '', sat: {}, cred: [] }); // sat: Einkauf je Online-Platz, cred: schon gutgeschriebene Auszahlungen
   // Spielername: Buchstaben, Ziffern, Leerzeichen und . _ - , höchstens 12 Zeichen
   const nick = t => [...String(t || '').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim()].slice(0, 12).join('').trim();
   function load(d) { // unbekannte oder kaputte Daten abfangen
     const w = fresh(); if (!d || d.v !== 1) return w;
     if (Number.isFinite(d.chips) && d.chips >= 0) w.chips = Math.floor(d.chips);
-    w.own = [...new Set(['e_wave', ...(d.own || []).filter(id => byId[id])])];
+    w.own = [...new Set([...BASE, ...(d.own || []).filter(id => byId[id])])];
     w.emo = [...new Set((d.emo || []).filter(id => byId[id] && byId[id].slot === 'emote' && w.own.includes(id)))].slice(0, MAXEMO);
+    const neu = BASE.filter(id => !(d.own || []).includes(id)); if (neu.length) { w.emo = bar(w).filter(id => !neu.includes(id)); for (const id of neu) if (w.emo.length < MAXEMO) w.emo.push(id); } // neue Start-Emotes gleich in die Leiste
     for (const k in d.wear || {}) if (byId[d.wear[k]] && w.own.includes(d.wear[k])) w.wear[k] = d.wear[k];
     w.paid = d.paid || {}; w.day = d.day || ''; w.got = d.got || 0; w.look = d.look || null; w.name = nick(d.name);
     if (d.sat) for (const k of Object.keys(d.sat).slice(-20)) w.sat[k] = +d.sat[k] || 0; w.cred = (d.cred || []).slice(-60).map(String); return w;
