@@ -99,8 +99,11 @@
     if (!left.length) { const chips = Math.max(floor, INSTEAD[tier]); w.chips += chips; return { tier, chips }; }
     const item = left[Math.floor(P.rnd() * left.length)], chips = Math.max(0, floor - item.price); w.own.push(item.id); w.chips += chips; return { tier, item: item.id, chips };
   }
+  // Was am Tisch dazugekommen ist: Stand beim Hinsetzen merken, beim Zurückkommen vergleichen
+  const mark = c => ({ xp: c.xp, boxes: c.boxes, chests: c.chests, stickers: Object.keys(c.stickers).length });
+  function since(c, m) { const a = level(m.xp).level, b = level(c.xp).level, more = k => Math.max(0, c[k] - m[k]); let chips = 0; for (let l = a + 1; l <= b; l++) chips += REWARD.level * l; return { from: a, to: b, up: b - a, chips, boxes: more('boxes'), chests: more('chests'), stickers: Math.max(0, Object.keys(c.stickers).length - m.stickers) }; }
   // Mittlerer Inhalt einer Box im Verhältnis zum Preis
   const value = kind => BOXES[kind].rows.reduce((a, [, o, x, y]) => a + o / 100 * (x ? (x + y) / 2 : BOXES[kind].rows[0][2]), 0) / SHOP[kind].price;
-  const api = { pay, value, MAX, TITLES, BACKS, FELTS, BOSS, TASKS, taskById, REWARD, CHESTS, INSTEAD, fresh, load, step, level, title, gain, today, track, hand, album, beat, learned, open, openBox, buyBox, price, left, combo, refill, bonusFactor, SHOP, BOXES, PER_DAY, STASH, SURE };
+  const api = { mark, since, pay, value, MAX, TITLES, BACKS, FELTS, BOSS, TASKS, taskById, REWARD, CHESTS, INSTEAD, fresh, load, step, level, title, gain, today, track, hand, album, beat, learned, open, openBox, buyBox, price, left, combo, refill, bonusFactor, SHOP, BOXES, PER_DAY, STASH, SURE };
   if (node) module.exports = api; else root.Career = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

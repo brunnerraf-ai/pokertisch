@@ -3,7 +3,9 @@
    Reihenfolge: gemischter Stapel je Auswahl, den sich das Gerät merkt. Erst wenn alle dran waren, wird neu gemischt. */
 (function (root) {
   'use strict';
-  const LIST = { ruhig: ['ruhig1.m4a', 'ruhig2.m4a'], stimme: ['stimme1.m4a', 'stimme2.m4a'], beides: [] }, KEY = 'pokertisch.musik', RISE = 15;
+  // Jazz von Kevin MacLeod, CC BY 4.0: Nennung unter Einstellungen > Musik > Quellen und in musik/QUELLEN.md
+  const JAZZ = {'airport-lounge.m4a': 'Airport Lounge', 'apero-hour.m4a': 'Apero Hour', 'as-i-figure.m4a': 'As I Figure', 'backbay-lounge.m4a': 'Backbay Lounge', 'bossa-antigua.m4a': 'Bossa Antigua', 'backed-vibes-clean.m4a': 'Backed Vibes (clean)', 'bass-walker.m4a': 'Bass Walker', 'george-street-shuffle.m4a': 'George Street Shuffle', 'lobby-time.m4a': 'Lobby Time', 'long-stroll.m4a': 'Long Stroll', 'shades-of-spring.m4a': 'Shades of Spring', 'deuces.m4a': 'Deuces', 'hard-boiled.m4a': 'Hard Boiled', 'sidewalk-shade.m4a': 'Sidewalk Shade'};
+  const LIST = { ruhig: Object.keys(JAZZ), stimme: ['stimme1.m4a', 'stimme2.m4a'], beides: [] }, KEY = 'pokertisch.musik', RISE = 15;
   let kind = 'aus', vol = 40, ac = null, gain = null, el = null, own = [], cur = null, url = '', pause = 0, misses = 0, busy = null, fresh = true, want = false, bags = {};
   try { bags = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   const loud = v => Math.pow(v / 100, 1.6) * 1.4;
@@ -67,5 +69,5 @@
   async function clear(k) { const ids = own.filter(x => x.kind === k).map(x => x.id); await tx('readwrite', s => { ids.forEach(i => s.delete(i)); }); own = own.filter(x => x.kind !== k); bags = {}; if (kind !== 'aus' && !tracks().includes(cur)) skip(); }
 
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (el) { clearTimeout(pause); pause = 0; el.pause(); } } else start(ac); }); // App im Hintergrund: Ruhe
-  root.Music = { LIST, set, start, skip, add, clear, ready, count: k => own.filter(x => x.kind === k).length, get state() { const o = own.find(x => x.id === cur); return { kind, vol, playing: !!el && !el.paused, file: o ? o.name : cur, at: el ? el.currentTime : 0, gain: gain ? gain.gain.value : 0, full: loud(vol) }; } };
+  root.Music = { LIST, JAZZ, get title() { const o = own.find(x => x.id === cur); return !el || el.paused ? '' : o ? o.name : JAZZ[cur] ? JAZZ[cur] + ', Kevin MacLeod' : ''; }, set, start, skip, add, clear, ready, count: k => own.filter(x => x.kind === k).length, get state() { const o = own.find(x => x.id === cur); return { kind, vol, playing: !!el && !el.paused, file: o ? o.name : cur, at: el ? el.currentTime : 0, gain: gain ? gain.gain.value : 0, full: loud(vol) }; } };
 })(globalThis);
