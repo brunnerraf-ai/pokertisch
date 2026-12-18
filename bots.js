@@ -33,7 +33,7 @@
     B('yuki', 'Yuki', 4, .21, .8, .6, .14, .35, '', 'Präzise', 'Spielt wenige Hände', 'Ihre Blinds stehlen. Bei Widerstand vorsichtig sein.', '😊 😐 🌙'),
     B('hans', 'Hans', 4, .27, .6, .52, .2, .4, 'trap', 'Der alte Fuchs', 'Spielt starke Hände manchmal zu langsam', 'Checkt er auf gefährlichen Karten, lieber auch checken.', '🦊 🤨 😉'),
     B('ines', 'Ines', 4, .3, .8, .72, .24, .38, '', 'Dauerdruck', 'Setzt auch mit schwachen Händen weiter', 'Starke Hände nur mitgehen und sie weiter setzen lassen.', '⚡ 😣 😼'),
-    B('falk', 'Falk', 4, .34, .7, .8, .32, .5, 'big tilt', 'Der Drache', 'Große Einsätze und heißes Temperament', 'Geduld. Gegen ihn gewinnst du wenige, aber große Pots.', '🐲 💢 😈'),
+    B('falk', 'Dr. Aßenmacher', 4, .34, .7, .8, .32, .5, 'big tilt', 'Statistik-Dozent an der LMU', 'Liebt große Einsätze', 'Geduld. Gegen ihn gewinnst du wenige, aber große Pots.', '📊 🎲 😎'),
     B('vera', 'Vera', 5, .29, .8, .66, .19, .38, '', 'Eiskalt', 'Kaum Schwächen', 'Nur gute Hände in guter Position gegen sie spielen.', '💋 🕶️ 😏'),
     B('viktor', 'Viktor', 5, .26, .82, .64, .17, .37, '', 'Schachspieler', 'Blufft etwas zu selten', 'Setzt er am River groß, meistens glauben.', '♟️ 😐 🧠'),
     B('aylin', 'Aylin', 5, .32, .8, .7, .22, .38, '', 'Liest den Tisch', 'Spielt ein paar Hände zu viel', 'Wechsel oft dein Spiel, sie merkt sich, wie aggressiv du bist.', '✨ 🙃 👁️'),
