@@ -16,7 +16,7 @@
     yuki: F('bob', '#15151b', '#f3cfae', '#2f4b8f', '#c9b8e8', ''), hans: F('slick', '#c9ccce', '#e4b08a', '#6d4c2f', '#c97b3a', 'mustache monocle'),
     ines: F('pony', '#17120f', '#a8693f', '#d7263d', '#ffd166', 'smirk earring'), falk: F('mohawk', '#d1352b', '#e5ad84', '#1a1a1d', '#5b2333', 'beard brow'),
     vera: F('long', '#23161b', '#f0c4a2', '#111', '#a3273b', 'shades lips'), viktor: F('slick', '#15171c', '#eabf9f', '#20242e', '#6e7f94', 'glasses'),
-    aylin: F('long', '#4a2a1a', '#dba47c', '#5b2a86', '#9d8df1', 'earring smirk'), kern: F('curls', '#f0eee8', '#e9bb98', '#8a6d3b', '#7aa095', 'glasses mustache bow'),
+    aylin: F('long', '#4a2a1a', '#dba47c', '#5b2a86', '#9d8df1', 'earring smirk'), kern: F('bald', '#8a7a68', '#efc3a0', '#1f2a44', '#c9b48a', 'glasses beard smile'),
     leo: F('curls', '#1b1512', '#d9a07a', '#2c6e6a', '#3b2a1a', 'mustache smirk'), sophia: F('long', '#101014', '#7c4a2d', '#e9c46a', '#1f3b73', 'lips crown earring')
   };
   Object.assign(FACES, { // Bosse
