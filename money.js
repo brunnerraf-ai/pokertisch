@@ -27,22 +27,35 @@
     I('bucket', 'hat', 0, 0, 'Putzeimer', 'junk'), I('cone', 'hat', 0, 0, 'Pylone', 'junk'), I('shower', 'hat', 0, 0, 'Duschhaube', 'junk'), I('party', 'hat', 0, 0, 'Partyhütchen', 'junk'), I('sieve', 'hat', 0, 0, 'Nudelsieb', 'junk'), I('dive', 'glasses', 0, 0, 'Taucherbrille', 'junk'), I('sleep', 'glasses', 0, 0, 'Schlafmaske', 'junk'), I('cucumber', 'glasses', 0, 0, 'Gurkenscheiben', 'junk'), I('noodle', 'chain', 0, 0, 'Nudelkette', 'junk'), I('roll', 'chain', 0, 0, 'Klopapier-Schal', 'junk'), I('bag', 'suit', 0, 0, 'Müllsack', 'junk'), I('box', 'suit', 0, 0, 'Umzugskarton', 'junk'), I('pyjama', 'suit', 0, 0, 'Schlafanzug', 'junk'), I('knit', 'suit', 0, 0, 'Omas Strickpulli', 'junk'), I('vest', 'suit', 0, 0, 'Warnweste', 'junk'),
     I('viking', 'hat', 2, 0, 'Wikingerhelm', 'rare'), I('pixel', 'glasses', 2, 0, 'Pixel-Brille', 'rare'), I('dice', 'chain', 2, 0, 'Plüschwürfel', 'rare'), I('hawaii', 'suit', 2, 0, 'Hawaiihemd', 'rare'), I('space', 'suit', 2, 0, 'Raumanzug', 'rare'),
     I('boss_chain', 'chain', 1, 0, 'Kalles Kronkorken', 'boss'), I('boss_mask', 'glasses', 2, 0, 'Silbermaske', 'boss'), I('boss_hat', 'hat', 2, 0, 'Goldener Cowboyhut', 'boss'), I('boss_suit', 'suit', 3, 0, 'Platin-Frack', 'boss'), I('boss_aura', 'aura', 3, 0, 'Königsflammen', 'boss'),
-    I('e_wave', 'emote', 0, 0, 'Winken', '👋'), I('e_laugh', 'emote', 0, 3000, 'Lachen', '😂'), I('e_cool', 'emote', 0, 8000, 'Cool bleiben', '😎'), I('e_cheer', 'emote', 1, 30000, 'Jubeln', '🙌'), I('e_dance', 'emote', 1, 120000, 'Tanzen', '🕺'), I('e_party', 'emote', 2, 3000000, 'Party', '🪩 confetti'), I('e_rain', 'emote', 3, 25000000, 'Geldregen', '💸 rain'), I('e_fire', 'emote', 3, 150000000, 'Feuerwerk', '🎆 fireworks'), I('e_king', 'emote', 3, 600000000, 'Königsauftritt', '👑 king')
+    I('e_wave', 'emote', 0, 0, 'Winken', '👋'), I('e_laugh', 'emote', 0, 3000, 'Lachen', '😂'), I('e_cool', 'emote', 0, 8000, 'Cool bleiben', '😎'), I('e_cheer', 'emote', 1, 30000, 'Jubeln', '🙌'), I('e_dance', 'emote', 1, 120000, 'Tanzen', '🕺'), I('e_party', 'emote', 2, 3000000, 'Party', '🪩 confetti'), I('e_rain', 'emote', 3, 25000000, 'Geldregen', '💸 rain'), I('e_fire', 'emote', 3, 150000000, 'Feuerwerk', '🎆 fireworks'), I('e_king', 'emote', 3, 600000000, 'Königsauftritt', '👑 king'),
+    I('e_thumb', 'emote', 0, 1500, 'Daumen hoch', '👍'), I('e_think', 'emote', 0, 2500, 'Grübeln', '🤔'), I('e_wink', 'emote', 0, 4000, 'Zwinkern', '😉'), I('e_cry', 'emote', 0, 5000, 'Heulen', '😭'), I('e_angry', 'emote', 0, 6000, 'Schnauben', '😤'), I('e_love', 'emote', 0, 10000, 'Verliebt', '😍'),
+    I('e_shush', 'emote', 1, 20000, 'Psst', '🤫'), I('e_sleep', 'emote', 1, 25000, 'Gähn', '😴'), I('e_clown', 'emote', 1, 35000, 'Clown', '🤡'), I('e_eyes', 'emote', 1, 50000, 'Ich seh dich', '👀'), I('e_muscle', 'emote', 1, 60000, 'Stark', '💪'), I('e_mind', 'emote', 1, 80000, 'Kopf explodiert', '🤯'), I('e_skull', 'emote', 1, 150000, 'Erledigt', '💀'),
+    I('e_rocket', 'emote', 2, 900000, 'Abheben', '🚀'), I('e_shark', 'emote', 2, 1500000, 'Hai am Tisch', '🦈'), I('e_ghost', 'emote', 2, 2500000, 'Bluff-Geist', '👻'), I('e_unicorn', 'emote', 2, 5000000, 'Einhorn', '🦄 confetti'), I('e_trophy', 'emote', 2, 8000000, 'Pokal', '🏆 confetti'),
+    I('e_money', 'emote', 3, 40000000, 'Geldmaul', '🤑 rain'), I('e_diamond', 'emote', 3, 90000000, 'Diamanthände', '💎 fireworks')
   ];
   const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
-  const fresh = () => ({ v: 1, chips: START, own: ['e_wave'], wear: {}, paid: {}, day: '', got: 0, look: null, name: '', sat: {}, cred: [] }); // sat: Einkauf je Online-Platz, cred: schon gutgeschriebene Auszahlungen
+  const fresh = () => ({ v: 1, chips: START, own: ['e_wave'], emo: [], wear: {}, paid: {}, day: '', got: 0, look: null, name: '', sat: {}, cred: [] }); // sat: Einkauf je Online-Platz, cred: schon gutgeschriebene Auszahlungen
   // Spielername: Buchstaben, Ziffern, Leerzeichen und . _ - , höchstens 12 Zeichen
   const nick = t => [...String(t || '').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim()].slice(0, 12).join('').trim();
   function load(d) { // unbekannte oder kaputte Daten abfangen
     const w = fresh(); if (!d || d.v !== 1) return w;
     if (Number.isFinite(d.chips) && d.chips >= 0) w.chips = Math.floor(d.chips);
     w.own = [...new Set(['e_wave', ...(d.own || []).filter(id => byId[id])])];
+    w.emo = [...new Set((d.emo || []).filter(id => byId[id] && byId[id].slot === 'emote' && w.own.includes(id)))].slice(0, MAXEMO);
     for (const k in d.wear || {}) if (byId[d.wear[k]] && w.own.includes(d.wear[k])) w.wear[k] = d.wear[k];
     w.paid = d.paid || {}; w.day = d.day || ''; w.got = d.got || 0; w.look = d.look || null; w.name = nick(d.name);
     if (d.sat) for (const k of Object.keys(d.sat).slice(-20)) w.sat[k] = +d.sat[k] || 0; w.cred = (d.cred || []).slice(-60).map(String); return w;
   }
   const owns = (w, id) => w.own.includes(id);
-  function buy(w, id) { const i = byId[id]; if (!i || ['prize', 'boss', 'junk', 'rare'].includes(i.x) || owns(w, id) || w.chips < i.price) return false; w.chips -= i.price; w.own.push(id); if (i.slot !== 'emote') w.wear[i.slot] = id; return true; }
+  /* Emote-Leiste: höchstens 6, selbst gewählt; ohne Wahl die ersten eigenen */
+  const MAXEMO = 6, mine = w => ITEMS.filter(i => i.slot === 'emote' && w.own.includes(i.id)).map(i => i.id);
+  const bar = w => (w.emo && w.emo.length ? w.emo.filter(id => w.own.includes(id)) : mine(w)).slice(0, MAXEMO);
+  function pick(w, id) { // im Kleiderschrank an- oder abwählen
+    const i = byId[id]; if (!i || i.slot !== 'emote' || !owns(w, id)) return false; const b = bar(w);
+    if (b.includes(id)) { if (b.length < 2) return false; w.emo = b.filter(x => x !== id); return true; }
+    if (b.length >= MAXEMO) return false; w.emo = b.concat(id); return true;
+  }
+  function buy(w, id) { const i = byId[id]; if (!i || ['prize', 'boss', 'junk', 'rare'].includes(i.x) || owns(w, id) || w.chips < i.price) return false; w.chips -= i.price; w.own.push(id); if (i.slot !== 'emote') w.wear[i.slot] = id; else { const b = bar(w); w.emo = b.includes(id) || b.length >= MAXEMO ? b : b.concat(id); } return true; }
   function wear(w, id) { const i = byId[id]; if (!i || !owns(w, id) || i.slot === 'emote') return; if (w.wear[i.slot] === id) delete w.wear[i.slot]; else w.wear[i.slot] = id; }
   // Wie beeindruckend ist das Outfit? Jedes Teil zählt nach Preisklasse
   const STYLES = [[0, 'Basic'], [1, 'Aufsteiger'], [5, 'Stilvoll'], [10, 'High Roller'], [16, 'Legende']];
@@ -66,6 +79,6 @@
     w.chips += sum; return sum;
   }
   function practice(w, today, f = 1) { if (w.day !== today) { w.day = today; w.got = 0; } const n = Math.min(Math.round(PRACTICE * f / 10) * 10, Math.round(PRACTICE_DAY * f / 100) * 100 - w.got); if (n <= 0) return 0; w.got += n; w.chips += n; return n; }
-  const api = { nick, START, LESSON, EXAM, PRACTICE, PRACTICE_DAY, STAKES, TIERS, SLOTS, ITEMS, byId, fresh, load, owns, buy, wear, style, worth, pawn, LOTS, lots, least, lot, fit, sit, cash, broke, study, practice, QUIZ: 10000, DUEL: { loan: 3000, win: 15000, lose: 5000 } };
+  const api = { MAXEMO, bar, pick, nick, START, LESSON, EXAM, PRACTICE, PRACTICE_DAY, STAKES, TIERS, SLOTS, ITEMS, byId, fresh, load, owns, buy, wear, style, worth, pawn, LOTS, lots, least, lot, fit, sit, cash, broke, study, practice, QUIZ: 10000, DUEL: { loan: 3000, win: 15000, lose: 5000 } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Money = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

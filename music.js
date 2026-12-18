@@ -25,9 +25,13 @@
 
   const group = k => { const o = own.filter(x => x.kind === k).map(x => x.id); return o.length ? o : k === 'ruhig' ? SCENES[scene] : LIST[k]; }; // eigene Lieder ersetzen die mitgelieferten
   const tracks = () => kind === 'beides' ? group('ruhig').concat(group('stimme')) : kind === 'aus' ? [] : group(kind);
+  let likes = new Set();
   function next() {
     const all = tracks(); if (!all.length) return null; const bk = kind === 'stimme' || own.some(x => x.kind === 'ruhig') ? kind : kind + '/' + scene, old = bags[bk] || {}; let bag = (old.bag || []).filter(x => all.includes(x));
-    if (!bag.length) { bag = all.slice(); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } if (bag.length > 1 && bag[0] === old.last) bag.push(bag.shift()); }
+    if (!bag.length) { // gemochte Lieder liegen dreimal im Stapel, kommen also öfter
+      bag = all.concat(...all.filter(x => likes.has(x)).map(x => [x, x])); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+      for (let i = 1; i < bag.length; i++) if (bag[i] === bag[i - 1]) { const j = bag.findIndex((x, k) => k > i && x !== bag[i] && bag[k - 1] !== bag[i] && bag[k + 1] !== bag[i]); if (j > 0) [bag[i], bag[j]] = [bag[j], bag[i]]; }
+      if (bag.length > 1 && bag[0] === old.last) bag.push(bag.shift()); }
     const id = bag.shift(); bags[bk] = { bag, last: id }; try { localStorage.setItem(KEY, JSON.stringify(bags)); } catch (e) {} return id;
   }
   async function pick() { // nächstes Lied bereitlegen
@@ -86,5 +90,5 @@
   async function clear(k) { const ids = own.filter(x => x.kind === k).map(x => x.id); await tx('readwrite', s => { ids.forEach(i => s.delete(i)); }); own = own.filter(x => x.kind !== k); bags = {}; if (kind !== 'aus' && !tracks().includes(cur)) skip(); }
 
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (el) { clearTimeout(pause); pause = 0; el.pause(); } } else start(ac); }); // App im Hintergrund: Ruhe
-  root.Music = { LIST, JAZZ, VOX, SCENES, place, duck, get title() { const o = own.find(x => x.id === cur); return !el || el.paused ? '' : o ? o.name : JAZZ[cur] ? JAZZ[cur] + ', Kevin MacLeod' : VOX[cur] ? VOX[cur].join(', ') : ''; }, set, start, skip, add, clear, ready, count: k => own.filter(x => x.kind === k).length, get state() { const o = own.find(x => x.id === cur); return { kind, scene, vol, playing: !!el && !el.paused, file: o ? o.name : cur, at: el ? el.currentTime : 0, gain: gain ? gain.gain.value : 0, full: loud(vol) }; } };
+  root.Music = { like: a => { likes = new Set((a || []).map(String)); for (const k in bags) bags[k].bag = []; }, get cur() { return typeof cur === 'number' ? null : cur; }, LIST, JAZZ, VOX, SCENES, place, duck, get title() { const o = own.find(x => x.id === cur); return !el || el.paused ? '' : o ? o.name : JAZZ[cur] ? JAZZ[cur] + ', Kevin MacLeod' : VOX[cur] ? VOX[cur].join(', ') : ''; }, set, start, skip, add, clear, ready, count: k => own.filter(x => x.kind === k).length, get state() { const o = own.find(x => x.id === cur); return { kind, scene, vol, playing: !!el && !el.paused, file: o ? o.name : cur, at: el ? el.currentTime : 0, gain: gain ? gain.gain.value : 0, full: loud(vol) }; } };
 })(globalThis);
