@@ -18,27 +18,28 @@
      Wer kauft, bekommt immer mindestens 80 % des Preises zurück (auch zur Kleidung gibt es diese Chips), im Schnitt deutlich mehr als bezahlt.
      Kein Beinahe-Gewinn. Nach 100 Boxen ohne Kleidung ist sicher ein Teil dabei. */
   const BOXES = {
-    daily: { name: 'Tagesbox', rows: [['Kleine Chips', 55.8, 4000, 5000], ['Gute Chips', 31, 5500, 8000], ['Viele Chips', 11, 10000, 20000], ['Jackpot', 1, 100000, 100000], ['Trash-Kleidung', 1], ['Seltene Kleidung', .2]] },
-    level: { name: 'Level-Truhe', rows: [['Kleine Chips', 51.5, 32000, 40000], ['Gute Chips', 33, 42000, 65000], ['Viele Chips', 11, 80000, 160000], ['Jackpot', 2, 500000, 500000], ['Trash-Kleidung', 2], ['Seltene Kleidung', .5]] }
+    daily: { name: 'Tagesbox', rows: [['Kleine Chips', 55.8, 4000, 5000], ['Gute Chips', 31, 5500, 8000], ['Viele Chips', 11, 10000, 18700], ['Jackpot', 1, 100000, 100000], ['Trash-Kleidung', 1], ['Seltene Kleidung', .2]] },
+    level: { name: 'Level-Truhe', rows: [['Kleine Chips', 51.5, 6400, 7600], ['Gute Chips', 33, 7800, 11000], ['Viele Chips', 11, 13000, 26000], ['Jackpot', 2, 80000, 80000], ['Trash-Kleidung', 2], ['Seltene Kleidung', .5]] }
   };
   const PER_DAY = 3, STASH = 30, SURE = 100;
   // Nachkaufen mit Spielchips: lohnt sich im Schnitt, darum je Tag begrenzt. Der Preis wächst mit dem Level wie der Inhalt.
-  const SHOP = { daily: { price: 5000, max: 5 }, level: { price: 40000, max: 2 } };
+  const SHOP = { daily: { price: 5000, max: 5 }, level: { price: 8000, max: 2 } }; // Level-Truhe: Inhalt und Preis mal Level (Level 2: 16.000, Level 10: 80.000)
   const CHESTS = { wood: { name: 'Holztruhe', price: 15000, odds: [62, 33, 5, 0] }, gold: { name: 'Goldtruhe', price: 2000000, odds: [0, 58, 38, 4] } };
   const INSTEAD = [3000, 25000, 200000, 2000000];
 
   const fresh = () => ({ v: 1, xp: 0, stickers: {}, boss: {}, day: '', tasks: [], bonus: false, chests: 0, boxes: 0, boxDay: '', bought: {}, dry: 0, back: 'red', felt: 'green', learned: {} });
-  function load(d) { const c = fresh(); if (!d || d.v !== 1) return c; Object.assign(c, d); c.xp = Math.max(0, Math.floor(+d.xp || 0)); for (const k of ['chests', 'boxes', 'dry']) c[k] = Math.max(0, Math.floor(+d[k] || 0)); c.bought = Object.assign({}, d.bought); c.tasks = (d.tasks || []).filter(t => taskById[t.id]); return c; }
-  const step = l => 80 + 25 * (l - 1); // Erfahrung von Level l zu l + 1
+  function load(d) { const c = fresh(); if (!d || d.v !== 1) return c; Object.assign(c, d); c.xp = Math.max(0, Math.floor(+d.xp || 0)); c.top = Number.isFinite(+d.top) && d.top > 0 ? Math.floor(+d.top) : oldLevel(c.xp); /* schon erreichte Level geben keine Truhe ein zweites Mal */ for (const k of ['chests', 'boxes', 'dry']) c[k] = Math.max(0, Math.floor(+d[k] || 0)); c.bought = Object.assign({}, d.bought); c.tasks = (d.tasks || []).filter(t => taskById[t.id]); return c; }
+  const step = l => 80 + 25 * (l - 1) + 4 * Math.max(0, l - 5) ** 2; // Erfahrung von Level l zu l + 1, ab Level 6 wächst der Abstand immer schneller
+  const oldStep = l => 80 + 25 * (l - 1), oldLevel = xp => { let l = 1; while (l < MAX && xp >= oldStep(l)) { xp -= oldStep(l); l++; } return l; };
   function level(xp) { let l = 1; while (l < MAX && xp >= step(l)) { xp -= step(l); l++; } return { level: l, have: l === MAX ? 0 : xp, need: l === MAX ? 0 : step(l) }; }
   const title = l => TITLES.filter(t => l >= t[0]).pop()[1];
   // Staffelung: Jedes Level macht alle Belohnungen, Boxen und Boxpreise 15 % vom Grundwert größer (Level 10: 2,35-fach, Level 50: 8,35-fach)
-  const bonusFactor = xp => 1 + (level(xp).level - 1) * .15, pay = (c, n) => Math.round(n * bonusFactor(c.xp) / 100) * 100, de = n => n.toLocaleString('de-DE');
+  const bonusFactor = xp => 1 + (level(xp).level - 1) * .15, pay = (c, n) => Math.round(n * bonusFactor(c.xp) / 100) * 100, times = (c, kind) => kind === 'level' ? level(c.xp).level : bonusFactor(c.xp), payBox = (c, kind, n) => Math.round(n * times(c, kind) / 100) * 100, de = n => n.toLocaleString('de-DE');
   // Erfahrung gutschreiben. Besseres Outfit bringt bis zu 20 % mehr.
   function gain(c, w, n) {
-    const a = level(c.xp).level, add = Math.round(n * (1 + M.style(w).step * .05)); c.xp += add; const b = level(c.xp).level, news = [];
-    for (let l = a + 1; l <= b; l++) { c.chests++; const n = REWARD.level * l; w.chips += n; news.push(`Level ${l}${title(l) !== title(l - 1) ? ': ' + title(l) : ''}! +${de(n)} Chips und eine Level-Truhe`); for (const x of BACKS) if (x.level === l) news.push('Neuer Kartenrücken: ' + x.name); for (const x of FELTS) if (x.level === l) news.push('Neue Tischfarbe: ' + x.name); }
-    return { add, news };
+    const a = level(c.xp).level, add = Math.round(n * (1 + M.style(w).step * .05)); c.xp += add; const b = level(c.xp).level, news = []; c.top = Math.max(c.top || 0, a);
+    for (let l = c.top + 1; l <= b; l++) { c.chests++; const n = REWARD.level * l; w.chips += n; news.push(`Level ${l}${title(l) !== title(l - 1) ? ': ' + title(l) : ''}! +${de(n)} Chips und eine Level-Truhe`); for (const x of BACKS) if (x.level === l) news.push('Neuer Kartenrücken: ' + x.name); for (const x of FELTS) if (x.level === l) news.push('Neue Tischfarbe: ' + x.name); }
+    c.top = Math.max(c.top, b); return { add, news };
   }
   // Drei Aufgaben je Tag, aus dem Datum bestimmt. Was gestern offen blieb, verfällt ohne Nachteil.
   function today(c, day) {
@@ -74,7 +75,7 @@
     const cat = P.category(P.evaluate([...me.hole, ...s.board])), X = COMBO[cat]; if (!X || (s.board.length === 5 && P.category(P.evaluate(s.board)) >= cat)) return [];
     c[X[1]] += X[2]; return [`${X[0]}! Dafür gibt es ${X[1] === 'boxes' ? 'eine Box' : X[2] > 1 ? X[2] + ' Level-Truhen' : 'eine Level-Truhe'}`];
   }
-  const price = (c, kind) => pay(c, SHOP[kind].price), left = (c, kind) => Math.max(0, SHOP[kind].max - (c.bought[kind] || 0));
+  const price = (c, kind) => payBox(c, kind, SHOP[kind].price), left = (c, kind) => Math.max(0, SHOP[kind].max - (c.bought[kind] || 0));
   function buyBox(c, w, kind) { const p = price(c, kind); if (!left(c, kind) || w.chips < p) return false; w.chips -= p; c.bought[kind] = (c.bought[kind] || 0) + 1; c[kind === 'daily' ? 'boxes' : 'chests']++; return true; }
   // Jeden Tag drei neue Boxen, solange nicht schon 30 herumstehen.
   function refill(c, day) { if (c.boxDay === day) return 0; c.boxDay = day; c.bought = {}; const n = Math.max(0, Math.min(PER_DAY, STASH - c.boxes)); c.boxes += n; return n; }
@@ -86,10 +87,10 @@
     if (sure && rank < 4) rank = 4;
     if (rank >= 4) {
       c.dry = 0; const pool = rank === 5 ? rare : [rest(i => i.x === 'junk'), rest(i => i.tier === 0 && i.price), rare].find(x => x.length);
-      if (pool) { const item = pool[Math.floor(P.rnd() * pool.length)]; w.own.push(item.id); const chips = pay(c, rows[0][2]); w.chips += chips; return { rank, item: item.id, chips }; }
+      if (pool) { const item = pool[Math.floor(P.rnd() * pool.length)]; w.own.push(item.id); const chips = payBox(c, kind, rows[0][2]); w.chips += chips; return { rank, item: item.id, chips }; }
       rank = 2; // wirklich alles da: viele Chips
     }
-    const [, , a, b] = rows[rank], chips = Math.round((a + P.rnd() * (b - a)) * bonusFactor(c.xp) / 100) * 100; w.chips += chips; return { rank, chips };
+    const [, , a, b] = rows[rank], chips = payBox(c, kind, a + P.rnd() * (b - a)); w.chips += chips; return { rank, chips };
   }
   function open(c, w, kind) {
     const K = CHESTS[kind]; if (w.chips < K.price) return null; w.chips -= K.price;
