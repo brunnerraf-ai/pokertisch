@@ -24,7 +24,7 @@
   const PER_DAY = 3, STASH = 30, SURE = 100;
   // Nachkaufen mit Spielchips: lohnt sich im Schnitt, darum je Tag begrenzt. Der Preis wächst mit dem Level wie der Inhalt.
   const SHOP = { daily: { price: 5000, max: 5 }, level: { price: 8000, max: 2 } }; // Level-Truhe: Inhalt und Preis mal Level (Level 2: 16.000, Level 10: 80.000)
-  const CHESTS = { wood: { name: 'Holztruhe', price: 15000, odds: [62, 33, 5, 0] }, gold: { name: 'Goldtruhe', price: 2000000, odds: [0, 58, 38, 4] } };
+  const CHESTS = { wood: { name: 'Holztruhe', price: 50000, odds: [62, 33, 5, 0] }, gold: { name: 'Goldtruhe', price: 2000000, odds: [0, 58, 38, 4] } };
   const INSTEAD = [3000, 25000, 200000, 2000000];
 
   const fresh = () => ({ v: 1, xp: 0, stickers: {}, boss: {}, day: '', tasks: [], bonus: false, chests: 0, boxes: 0, boxDay: '', bought: {}, dry: 0, back: 'red', felt: 'green', learned: {} });
@@ -70,8 +70,16 @@
   function learned(c, w, know) { let xp = 0; for (const id in know.done) if (know.done[id] && !c.learned[id]) { c.learned[id] = 1; xp += 50; c.boxes++; } if (know.exam && !c.learned.exam) { c.learned.exam = 1; xp += 150; c.chests++; } return xp ? gain(c, w, xp) : { add: 0, news: [] }; }
   // Box für eine starke Kombi am Ende der Hand. Nur wenn die eigenen Karten mehr daraus machen als der Tisch allein.
   const COMBO = { 5: ['Flush', 'boxes', 1], 6: ['Full House', 'boxes', 1], 7: ['Vierling', 'chests', 1], 8: ['Straight Flush', 'chests', 3] };
-  function combo(c, s) {
-    const me = s.players[0]; if (me.folded || s.board.length < 3) return [];
+  const royal = cards => [0, 1, 2, 3].some(u => [10, 11, 12, 13, 14].every(r => cards.some(x => (x >> 2) + 2 === r && (x & 3) === u)));
+  function combo(c, s, w) {
+    const me = s.players[0]; if (me.folded || s.board.length < 3) return []; const out = more(s, me, w); return out.concat(combo0(c, s));
+  }
+  function more(s, me, w) { // Seltene Hände schalten Auras frei, die man nicht kaufen kann
+    if (!w || P.category(P.evaluate([...me.hole, ...s.board])) !== 8 || (s.board.length === 5 && P.category(P.evaluate(s.board)) === 8)) return []; const out = [], give = (id, t) => { if (!w.own.includes(id)) { w.own.push(id); out.push(t); } };
+    give('aura_storm', 'Blitz-Aura freigeschaltet!'); if (royal([...me.hole, ...s.board])) give('aura_royal', 'Royal Flush! Royal-Aura freigeschaltet!'); return out;
+  }
+  function combo0(c, s) {
+    const me = s.players[0];
     const cat = P.category(P.evaluate([...me.hole, ...s.board])), X = COMBO[cat]; if (!X || (s.board.length === 5 && P.category(P.evaluate(s.board)) >= cat)) return [];
     c[X[1]] += X[2]; return [`${X[0]}! Dafür gibt es ${X[1] === 'boxes' ? 'eine Box' : X[2] > 1 ? X[2] + ' Level-Truhen' : 'eine Level-Truhe'}`];
   }
