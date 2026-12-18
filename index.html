@@ -805,6 +805,7 @@ function musicMenu() {
   $('mlike').onclick = () => { const c = Music.cur; if (!c) return; const l = new Set(opts.likes || []); l.has(c) ? l.delete(c) : l.add(c); opts.likes = [...l]; Music.like(opts.likes); save(); bank(); sfx('tap'); now(); }; clearInterval(nowT); nowT = setInterval(now, 800); now(); $('mnext').onclick = () => { wake(); Music.skip(); sfx('turn'); };
   const bar = $('mvol'), set = v => { opts.mvol = Math.max(0, Math.min(100, v)); bar.value = opts.mvol; bar.style.setProperty('--v', opts.mvol + '%'); $('mvp').textContent = opts.mvol ? opts.mvol + ' %' : 'aus'; tuneIn(); save(); }; set(opts.mvol);
   bar.oninput = () => set(+bar.value); $('sheet').querySelectorAll('[data-m]').forEach(b => b.onclick = () => set(opts.mvol + +b.dataset.m)); $('mback').onclick = () => options();
+  tips('musik', [['#mkind', 'Hier stellst du die <b>Musik</b> ein: <b>Entspannt</b> ist ruhiger Jazz, <b>Vocals</b> sind Lieder mit Gesang, <b>Beides</b> mischt alles, und mit <b>Aus</b> ist Ruhe.'], ['#mnow', 'Hier siehst du, welches Lied gerade läuft. Gefällt es dir, tipp aufs <b>Herz</b>. Dann läuft es öfter.'], ['#mvol', 'Mit dem Regler machst du die Musik lauter oder leiser. Die Spielgeräusche haben eine eigene Lautstärke in den Einstellungen.'], ['#mnext', '<b>Nächstes Lied</b> springt weiter. Mit <b>Eigene Musik</b> kannst du sogar Lieder von deinem Handy abspielen.']]);
   [...$('mkind').children].forEach(b => b.onclick = () => { opts.music = b.dataset.v; if (opts.music !== 'aus' && !opts.mvol) opts.mvol = 40; wake(); tuneIn(); save(); musicMenu(); });
 }
 const songs = k => k === 'beides' ? Music.count('ruhig') + Music.count('stimme') : k === 'aus' ? 0 : Music.count(k);
@@ -863,7 +864,7 @@ function boxOf(sel) {
 /* Kurze Erklärung beim ersten Besuch eines Bereichs: Lisa zeigt der Reihe nach auf Teile der Seite, nur einmal je Bereich */
 let tipBusy = false;
 function tips(key, steps) {
-  opts.seen = opts.seen || {}; if (localStorage.getItem('pokertisch.test') || opts.seen[key] || tipBusy || !$('guide').hidden || $('setup').hidden || opts.guided === false) return;
+  opts.seen = opts.seen || {}; if (localStorage.getItem('pokertisch.test') || opts.seen[key] || tipBusy || document.getElementById('install') || !$('guide').hidden || $('setup').hidden || opts.guided === false) return;
   tipBusy = true; const el = $('guide'); let i = 0;
   const end = () => { hush2(); opts.seen[key] = 1; save(); tipBusy = false; guidePlace = null; el.hidden = true; el.innerHTML = ''; };
   const show = () => {
@@ -1213,7 +1214,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1797623537';
+const BUILD = '1797627106';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -1393,7 +1394,7 @@ $('resume').onclick = () => { wide(); wake(); S = games[opts.mode]; if (!train()
 $('menu').onclick = () => setup(true);
 
 try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) { opts = Object.assign(opts, d.opts); if (opts.sound === false && d.opts.vol === undefined) opts.vol = 0; delete opts.sound; opts.vol = Number.isFinite(opts.vol) ? opts.vol : 70; opts.picks = opts.picks.filter(id => byId[id]); if (!opts.picks.length) opts.picks = ['lisa', 'karl', 'willi']; if (!STAKES[opts.stake]) opts.stake = 0; if (!Money.LOTS.includes(opts.lot)) opts.lot = 100; if (d.S && d.S.v === 1 && d.S.players.every(p => who(p.id))) games.play = d.S; } } catch (e) {}
-if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; Sound.volume(opts.vol); Music.like(opts.likes); Music.set(opts.music, opts.mvol); wake(); Music.start(Sound.ctx); /* Musik gleich beim Öffnen, wenn der Browser es erlaubt, sonst bei der ersten Berührung */ if (window.Net) netStart(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (!purse.look && isApp() && window.Net && !Net.me && !opts.pasteSeen) pasteSave(() => maker()); else if (!purse.look) maker(); else if (opts.guided === false) guide(); // beim ersten Start zuerst die eigene Figur
+if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; Sound.volume(opts.vol); Music.like(opts.likes); Music.set(opts.music, opts.mvol); wake(); Music.start(Sound.ctx); /* Musik gleich beim Öffnen, wenn der Browser es erlaubt, sonst bei der ersten Berührung */ if (window.Net) netStart(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (opts.guided && purse.look) { let n = 0; const t = setInterval(() => { if (++n > 30 || (opts.seen && opts.seen.musik0)) return clearInterval(t); if (opts.mode === 'play' && $('sheet').hidden) tips('musik0', [['#gear', 'Kleiner Tipp: Hier in den <b>Einstellungen</b> unter <b>Musik</b> kannst du die Musik ändern, leiser machen oder Lieder mögen, die dann öfter laufen.']]); }, 2500); } if (!purse.look && isApp() && window.Net && !Net.me && !opts.pasteSeen) pasteSave(() => maker()); else if (!purse.look) maker(); else if (opts.guided === false) guide(); // beim ersten Start zuerst die eigene Figur
 }
 </script>
 <script src="install.js"></script>
