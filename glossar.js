@@ -40,6 +40,19 @@
     [['jedes dritte Mal'], 'Woher jedes dritte Mal?', 'Mit zwei verschiedenen Karten (zum Beispiel Ass und König) helfen dir für ein Paar 6 Karten: je 3 übrige Asse und Könige. Auf dem Flop kommen 3 Karten.<br><br>Genau gerechnet triffst du so in etwa <b>32 von 100</b> Fällen ein Paar oder besser. Also ungefähr jedes dritte Mal.'],
     [['0,6 × 0,6'], 'Warum malnehmen?', 'Steigt jeder Gegner 6 von 10 Mal aus, steigt der erste in 6 von 10 Fällen aus. Von diesen 6 Fällen steigt der zweite wieder nur in 6 von 10 aus.<br><br>6 von 10 von 6 von 10 ist 0,6 × 0,6 = 0,36. Also etwa 4 von 10 Mal steigen beide aus.'],
     [['Position'], 'Position', 'Wann du in einer Setzrunde dran bist. <b>Spät</b> ist gut: Du siehst vorher, was die anderen tun.'],
+    [['Preflop', 'vor dem Flop'], 'Vor dem Flop (Preflop)', 'Die erste Setzrunde: Jeder hat seine 2 Karten, in der Mitte liegt noch nichts.'],
+    [['Board'], 'Board', 'Die offenen Karten in der Mitte des Tisches. Alle dürfen sie benutzen.'],
+    [['Flush'], 'Flush', 'Fünf Karten in <b>derselben Farbe</b>, zum Beispiel fünf Herz. Die Werte sind egal.'],
+    [['Straße', 'Straßen'], 'Straße', 'Fünf Werte <b>in Folge</b>, zum Beispiel 5-6-7-8-9. Die Farben sind egal. Das Ass darf ganz oben (10-B-D-K-A) oder ganz unten (A-2-3-4-5) stehen.'],
+    [['Paar'], 'Paar', 'Zwei Karten mit demselben Wert, zum Beispiel zwei Achten.'],
+    [['Drilling'], 'Drilling', 'Drei Karten mit demselben Wert, zum Beispiel drei Siebenen.'],
+    [['Full House'], 'Full House', 'Ein Drilling und ein Paar zusammen, zum Beispiel drei Könige und zwei Neunen.'],
+    [['Zwei Paare'], 'Zwei Paare', 'Zwei verschiedene Paare, zum Beispiel zwei Buben und zwei Vieren.'],
+    [['Vierling'], 'Vierling', 'Alle vier Karten eines Werts, zum Beispiel vier Damen.'],
+    [['erhöht', 'erhöhen', 'Erhöhung', 'Erhöhungen'], 'Erhöhen', 'Mehr setzen als der Spieler vor dir. Die anderen müssen dann mindestens so viel zahlen oder aussteigen.'],
+    [['Einsatz', 'Einsätze'], 'Einsatz', 'Chips in den Pot legen, wenn vorher noch niemand gesetzt hat. Die anderen müssen dann mitgehen, erhöhen oder aussteigen.'],
+    [['Starthand', 'Starthände'], 'Starthand', 'Die 2 Karten, die du am Anfang bekommst.'],
+    [['Steckbrief'], 'Steckbrief', 'Tipp am Tisch auf einen Gegner. Dann siehst du, wie er spielt, was seine Schwäche ist und was gegen ihn hilft.'],
     [['Showdown'], 'Showdown', 'Am Ende werden die Karten aufgedeckt. Die beste Hand gewinnt den Pot.']
   ];
   const BY = {}, FORMS = [];
