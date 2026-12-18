@@ -890,6 +890,7 @@ const tipOnline = () => {
   tips('online', [['#lounge .box:first-child', '<b>Tisch aufmachen:</b> Wähle die Stufe und wie viele Chips du mit an den Tisch nimmst.'], ['#omake', 'Dann hier tippen. Du bekommst einen <b>Code</b>, den du deinen Freunden schickst.'], ['#ocode', '<b>Bei Freunden mitspielen:</b> Den Code deines Freundes hier eingeben und auf Beitreten tippen.'], [null, 'Du spielst immer nur mit <b>Spielchips</b>, nie mit echtem Geld. Wenn du aufstehst, kommen deine Chips zurück aufs Konto.']]);
 };
 async function guide() {
+  while (document.getElementById('install')) await new Promise(r => setTimeout(r, 400)); // erst, wenn das Fenster „Als App spielen“ zu ist
   const el = $('guide'), STOP = {}, host = byId.lisa, me = purse.name || ''; let my = ++run, step = 0, total = 0, dead = false;
   opts.guided = false; save(); $('sheet').hidden = true;
   const close = () => { hush2(); dead = true; guideStop = guidePlace = null; stage.classList.remove('lift'); el.hidden = true; el.innerHTML = ''; opts.guided = true; save(); if (S && S.guide) S = null; };
@@ -1214,7 +1215,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1797627492';
+const BUILD = '1797627599';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
