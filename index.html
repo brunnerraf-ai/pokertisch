@@ -1209,18 +1209,19 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1797600176';
+const BUILD = '1797600812';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
 let voiceMap = null, voiceNow = null; fetch('stimme/voice.json').then(r => r.json()).then(m => { voiceMap = m; }).catch(() => {});
-const hush2 = () => { if (voiceNow) { voiceNow.pause(); voiceNow = null; } };
+const hush2 = () => { if (voiceNow) { voiceNow.pause(); voiceNow = null; } Music.duck(.45); };
+setInterval(() => { if ($('guide').hidden && !voiceNow) Music.duck(1); }, 700); // Erklärung vorbei: Musik wieder normal
 function speak(html) {
   hush2(); if (!voiceMap || opts.voice === false) return; const t = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), list = [];
   if (/^Hi\b.*ich bin/.test(t)) list.push('greet'); else if (/^Welche Hand gewinnt\?/.test(t)) list.push('ranks');
   else { const m = t.match(/^(Richtig!|Fast\.) (.*)$/); if (m) list.push(m[1] === 'Richtig!' ? 'right' : 'almost', m[2]); else list.push(t); }
   const files = list.map(k => voiceMap[k]).filter(Boolean); if (!files.length) return;
-  const go = i => { if (i >= files.length) return; const a = new Audio('stimme/' + files[i]); a.volume = .95; voiceNow = a; a.onended = () => { if (voiceNow === a) go(i + 1); }; a.play().catch(() => {}); };
+  const go = i => { if (i >= files.length) { Music.duck(.45); return; } const a = new Audio('stimme/' + files[i]); a.volume = 1; voiceNow = a; Music.duck(.22); a.onended = () => { if (voiceNow === a) go(i + 1); }; a.play().catch(() => Music.duck(.45)); };
   go(0);
 }
 const voiceBtn = () => `<button class="vbtn" aria-label="Stimme an oder aus">${opts.voice === false ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4zM16.500 8.500a5 5 0 010 7M19.500 5.500a9 9 0 010 13"/></svg>'}</button>`;

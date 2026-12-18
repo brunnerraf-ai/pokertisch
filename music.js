@@ -14,7 +14,7 @@
     lernen: ['apero-hour.m4a', 'poppers-and-prosecco.m4a', 'samba-isobel.m4a', 'on-hold-for-you.m4a', 'rollin-at-5.m4a'],
     tisch: ['as-i-figure.m4a', 'bass-walker.m4a', 'deuces.m4a', 'george-street-shuffle.m4a', 'hard-boiled.m4a', 'acid-trumpet.m4a', 'deadly-roulette.m4a', 'faster-does-it.m4a', 'hep-cats.m4a', 'mining-by-moonlight.m4a', 'no-good-layabout.m4a', 'spy-glass.m4a', 'fast-talkin.m4a'] };
   const LIST = { ruhig: Object.keys(JAZZ), stimme: Object.keys(VOX), beides: [] }, KEY = 'pokertisch.musik', RISE = 15;
-  let scene = 'menu', tok = 0, soft = 0, kind = 'aus', vol = 40, ac = null, gain = null, el = null, own = [], cur = null, url = '', pause = 0, misses = 0, busy = null, fresh = true, want = false, bags = {};
+  let dk = null, dkTo = 1, scene = 'menu', tok = 0, soft = 0, kind = 'aus', vol = 40, ac = null, gain = null, el = null, own = [], cur = null, url = '', pause = 0, misses = 0, busy = null, fresh = true, want = false, bags = {};
   try { bags = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   const loud = v => Math.pow(v / 100, 1.6) * 1.4;
 
@@ -46,7 +46,7 @@
   // tap: kommt von einer Berührung. Ohne sie nur starten, wenn der Browser Ton schon erlaubt (installierte App)
   function start(ctx, tap) {
     if (!ctx || kind === 'aus' || !vol || document.hidden) return; if (!el) { ready.then(() => start(ctx, tap)); return; }
-    if (!gain) { ac = ctx; gain = ac.createGain(); gain.gain.value = 0; ac.createMediaElementSource(el).connect(gain).connect(ac.destination); ac.addEventListener('statechange', () => { if (ac.state === 'running') start(ac); }); } // über den Regler, weil iPhones el.volume ignorieren
+    if (!gain) { ac = ctx; gain = ac.createGain(); gain.gain.value = 0; dk = ac.createGain(); dk.gain.value = dkTo; ac.createMediaElementSource(el).connect(gain).connect(dk).connect(ac.destination); ac.addEventListener('statechange', () => { if (ac.state === 'running') start(ac); }); } // über den Regler, weil iPhones el.volume ignorieren
     if (!tap && ac.state !== 'running') return; clearTimeout(pause); pause = 0; if (!el.paused) return;
     if (!want) { want = true; gain.gain.cancelScheduledValues(ac.currentTime); gain.gain.setValueAtTime(0, ac.currentTime); } if (misses >= 5) misses = 0;
     if (cur === null || !tracks().includes(cur)) load().then(go); else go();
@@ -63,6 +63,8 @@
     const my = ++tok, g = gain.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 1.5);
     setTimeout(() => { if (my !== tok || kind === 'aus' || el.paused) return; load().then(() => { if (my !== tok) return; want = true; soft = 4; go(); }); }, 1600);
   }
+  // leiser, solange Lisa erklärt oder spricht (1 = normal)
+  function duck(x) { dkTo = x; if (!dk) return; const g = dk.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(x, t + .5); }
   const skip = () => { if (el && kind !== 'aus') load().then(() => { if (gain) { want = want || el.paused; go(); } }); };
 
   // ---- Eigene Lieder: einzelne Musikdateien oder ein ZIP mit Musik
@@ -84,5 +86,5 @@
   async function clear(k) { const ids = own.filter(x => x.kind === k).map(x => x.id); await tx('readwrite', s => { ids.forEach(i => s.delete(i)); }); own = own.filter(x => x.kind !== k); bags = {}; if (kind !== 'aus' && !tracks().includes(cur)) skip(); }
 
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (el) { clearTimeout(pause); pause = 0; el.pause(); } } else start(ac); }); // App im Hintergrund: Ruhe
-  root.Music = { LIST, JAZZ, VOX, SCENES, place, get title() { const o = own.find(x => x.id === cur); return !el || el.paused ? '' : o ? o.name : JAZZ[cur] ? JAZZ[cur] + ', Kevin MacLeod' : VOX[cur] ? VOX[cur].join(', ') : ''; }, set, start, skip, add, clear, ready, count: k => own.filter(x => x.kind === k).length, get state() { const o = own.find(x => x.id === cur); return { kind, scene, vol, playing: !!el && !el.paused, file: o ? o.name : cur, at: el ? el.currentTime : 0, gain: gain ? gain.gain.value : 0, full: loud(vol) }; } };
+  root.Music = { LIST, JAZZ, VOX, SCENES, place, duck, get title() { const o = own.find(x => x.id === cur); return !el || el.paused ? '' : o ? o.name : JAZZ[cur] ? JAZZ[cur] + ', Kevin MacLeod' : VOX[cur] ? VOX[cur].join(', ') : ''; }, set, start, skip, add, clear, ready, count: k => own.filter(x => x.kind === k).length, get state() { const o = own.find(x => x.id === cur); return { kind, scene, vol, playing: !!el && !el.paused, file: o ? o.name : cur, at: el ? el.currentTime : 0, gain: gain ? gain.gain.value : 0, full: loud(vol) }; } };
 })(globalThis);
