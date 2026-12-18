@@ -2,7 +2,7 @@
    Konto: {v, chips, own: [ids], wear: {hat, glasses, chain, suit, aura}, paid: {Lektion: 1}, day, got} */
 (function (root) {
   'use strict';
-  const START = 25000;
+  const START = 25000, LESSON = 10000, EXAM = 50000, PRACTICE = 300, PRACTICE_DAY = 20000;
   // min: ab dieser Stärke spielen die Bots dort mit
   const STAKES = [['Bronze', 100, 1, '#cd7f32'], ['Silber', 1000, 1, '#c8ccd4'], ['Gold', 10000, 2, '#f2c14e'], ['Platin', 100000, 3, '#9fdcf5'], ['Diamant', 1000000, 4, '#c79bff']].map(([name, bb, min, color], id) => ({ id, name, bb, sb: bb / 2, buy: bb * 100, min, color }));
   const TIERS = ['Günstig', 'Mittel', 'Luxus', 'Legendär'];
@@ -45,12 +45,13 @@
   const cash = (w, n) => { w.chips += Math.max(0, Math.floor(n)); };
   const broke = w => w.chips < STAKES[0].buy;
   // Lernen: jede Lektion einmal, Prüfung einmal, auch nachträglich
-  function study(w, know) {
-    let sum = 0; for (const id in know.done) if (know.done[id] && !w.paid[id]) { w.paid[id] = 1; sum += 5000; }
-    if (know.exam && !w.paid.exam) { w.paid.exam = 1; sum += 25000; if (!owns(w, 'pro')) w.own.push('pro'); }
+  function study(w, know, f = 1) { // f: Staffelung nach Level
+    const round = n => Math.round(n * f / 100) * 100;
+    let sum = 0; for (const id in know.done) if (know.done[id] && !w.paid[id]) { w.paid[id] = 1; sum += round(LESSON); }
+    if (know.exam && !w.paid.exam) { w.paid.exam = 1; sum += round(EXAM); if (!owns(w, 'pro')) w.own.push('pro'); }
     w.chips += sum; return sum;
   }
-  function practice(w, today) { if (w.day !== today) { w.day = today; w.got = 0; } const n = Math.min(200, 10000 - w.got); if (n <= 0) return 0; w.got += n; w.chips += n; return n; }
-  const api = { nick, START, STAKES, TIERS, SLOTS, ITEMS, byId, fresh, load, owns, buy, wear, style, worth, pawn, sit, cash, broke, study, practice, QUIZ: 10000, DUEL: { loan: 3000, win: 15000, lose: 5000 } };
+  function practice(w, today, f = 1) { if (w.day !== today) { w.day = today; w.got = 0; } const n = Math.min(Math.round(PRACTICE * f / 10) * 10, Math.round(PRACTICE_DAY * f / 100) * 100 - w.got); if (n <= 0) return 0; w.got += n; w.chips += n; return n; }
+  const api = { nick, START, LESSON, EXAM, PRACTICE, PRACTICE_DAY, STAKES, TIERS, SLOTS, ITEMS, byId, fresh, load, owns, buy, wear, style, worth, pawn, sit, cash, broke, study, practice, QUIZ: 10000, DUEL: { loan: 3000, win: 15000, lose: 5000 } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Money = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

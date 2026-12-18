@@ -8,7 +8,9 @@
   let meta = null; try { meta = JSON.parse(get(META)); } catch (e) {} // {name, id, rev, sent}
   const keep = () => put(META, meta ? JSON.stringify(meta) : null);
   const bad = t => { const e = new Error(t); e.user = true; return e; };
-  const pack = () => Object.fromEntries(KEYS.map(k => [k, get(k)]).filter(x => x[1]));
+  // Kennung dieses Geräts: daran erkennt sync(), ob der Stand im Konto von hier stammt
+  let me0 = get('pokertisch.geraet'); if (!me0) put('pokertisch.geraet', me0 = Math.random().toString(36).slice(2, 12));
+  const pack = () => Object.fromEntries(KEYS.map(k => [k, get(k)]).filter(x => x[1]).concat([['von', me0]]));
   const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36) + t.length; };
   const mail = async name => { const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(name.toLowerCase()))); return Array.from(b, x => x.toString(16).padStart(2, '0')).join('').slice(0, 40) + '@spieler.pokertisch.invalid'; };
   const sb = FAKE ? null : supabase.createClient(URL0, KEY0, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'pokertisch.login' } });
@@ -34,7 +36,7 @@
   function apply(save) { KEYS.forEach(k => put(k, typeof save[k] === 'string' ? save[k] : null)); meta.sent = hash(JSON.stringify(pack())); keep(); }
   let busy = null, stop = false;
   function upload() { // Spielstand ins Konto, wenn sich etwas geändert hat
-    if (!meta || stop) return Promise.resolve(false); if (busy) return busy;
+    if (!meta || stop) return Promise.resolve(false); if (busy) return busy.then(upload, upload); // danach den neuesten Stand hinterher
     return busy = (async () => {
       const save = pack(), h = hash(JSON.stringify(save)); if (h === meta.sent) return false; const rev = meta.rev; let ok;
       if (FAKE) ok = (await fake('save', { rev, save })).ok; else { const { data, error } = await slow(sb.from('profiles').update({ save, rev: rev + 1, saved_at: new Date().toISOString() }).eq('id', meta.id).eq('rev', rev).select('rev')); if (error) throw bad('Nicht gespeichert'); ok = data.length > 0; }
@@ -42,7 +44,9 @@
     })().finally(() => { busy = null; });
   }
   async function sync() { // auf einem anderen Handy weitergespielt? Dann dessen Stand holen
-    if (!meta) return false; const p = await profile(); if (!p) return false; if (p.rev > meta.rev && p.save) { stop = true; meta.rev = p.rev; apply(p.save); location.reload(); return true; } return false;
+    if (!meta) return false; const p = await profile(); if (!p) return false;
+    if (p.rev > meta.rev && p.save && p.save.von === me0) { meta.rev = p.rev; meta.sent = ''; keep(); return false; } // kam von hier, nur die Antwort ging verloren: hiesiger Stand ist neuer
+    if (p.rev > meta.rev && p.save) { stop = true; meta.rev = p.rev; apply(p.save); location.reload(); return true; } return false;
   }
   /* ---------- Tisch ---------- */
   let last = null, hear = null, chan = null, poll = 0, fresh = 0, skew = Infinity; // skew: wie weit die eigene Uhr vor der Serveruhr geht
@@ -57,5 +61,5 @@
   const credits = async () => { if (FAKE) return fake('credits'); const { data, error } = await slow(sb.from('credits').select('id,seat,amount')); if (error) throw bad('Keine Verbindung'); return data; };
   const ack = id => FAKE ? fake('ack', { id }) : sb.from('credits').delete().eq('id', id);
   if (meta) { setInterval(() => upload().catch(() => {}), 15000); document.addEventListener('visibilitychange', () => { if (document.hidden) upload().catch(() => {}); else sync().catch(() => {}); }); }
-  window.Net = { call, login, signup, logout, upload, sync, watch, unwatch, look, credits, ack, get me() { return meta; }, get view() { return last; }, now: () => Date.now() - (skew === Infinity ? 0 : skew), forget() { last = null; } };
+  window.Net = { call, login, signup, logout, upload, sync, watch, unwatch, look, credits, ack, get stopped() { return stop; }, get me() { return meta; }, get view() { return last; }, now: () => Date.now() - (skew === Infinity ? 0 : skew), forget() { last = null; } };
 })();

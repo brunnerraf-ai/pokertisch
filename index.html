@@ -212,6 +212,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .field{width:100%;height:calc(var(--u)*5.2);padding:0 calc(var(--u)*1.4);border-radius:calc(var(--u)*1);border:2px solid #f2c14e66;background:#0009;color:#fff;font:700 max(16px,calc(var(--u)*2.2)) "Barlow Condensed","Roboto Condensed",sans-serif;user-select:text;-webkit-user-select:text}.field::placeholder{color:#ffffff73;font-weight:500}.field.code{letter-spacing:.22em;text-transform:uppercase;text-align:center}
 .bigcode{font-weight:700;font-size:calc(var(--u)*7.4);line-height:1;letter-spacing:.14em;text-align:center;color:#ffe28a;text-shadow:0 2px 0 #5a3305,0 4px 12px #000;user-select:text;-webkit-user-select:text}.folks{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1)}.folks>span{display:flex;flex-direction:column;align-items:center;font-size:calc(var(--u)*1.7);font-weight:600;line-height:1.2}.folks .ava{margin-bottom:calc(var(--u)*.9);display:block;width:calc(var(--u)*6);height:calc(var(--u)*6)}#lounge .seg button{font-size:calc(var(--u)*1.9)}
 .seat.away .ava{filter:grayscale(1) brightness(.6)}.seat.away::after{content:"💤";position:absolute;left:50%;top:calc(var(--u)*-1);font-size:calc(var(--u)*2.6)}
+/* Einführung: Scheinwerfer und Sprechblase */
+#guide{inset:0;z-index:34}#guide[hidden]{display:none}#guide .spot2{position:absolute;border-radius:calc(var(--u)*1.4);box-shadow:0 0 0 calc(var(--u)*200) #04060ac4,0 0 0 calc(var(--u)*.35) #f2c14e,0 0 calc(var(--u)*2.4) calc(var(--u)*.6) #f2c14e99;transition:left .35s,top .35s,width .35s,height .35s}#guide .spot2.none{box-shadow:0 0 0 calc(var(--u)*200) #04060ac4}
+#guide .bub{position:absolute;width:calc(var(--u)*47);display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*1.3);align-items:center;background:#f8f3e8;color:#1d1712;border-radius:calc(var(--u)*1.8);padding:calc(var(--u)*1.3) calc(var(--u)*1.6);box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2.6) #000b;animation:pop .28s both}#guide .bub>.ava{width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);align-self:start}#guide .bub p{margin:0;font-size:calc(var(--u)*2.35);line-height:1.25;font-weight:600}#guide .bub p b{color:#a3480a}
+#guide .bub .tail{position:absolute;width:0;height:0;border:calc(var(--u)*1.2) solid #0000}#guide .up .tail{top:calc(var(--u)*-2.3);border-bottom-color:#f8f3e8}#guide .down .tail{bottom:calc(var(--u)*-2.3);border-top-color:#f8f3e8}#guide .mid .tail{display:none}
+#guide .row2{grid-column:1/-1;display:flex;gap:calc(var(--u)*.8);align-items:center}#guide .row2 .act{flex:1;min-width:0;height:calc(var(--u)*5);font-size:calc(var(--u)*2.1);padding:0 calc(var(--u)*.6)}#guide .step{flex:none;font-size:calc(var(--u)*1.7);color:#7a6f60;font-weight:600;min-width:calc(var(--u)*6)}#guide .skip{position:absolute;right:calc(var(--u)*1.2);top:calc(var(--u)*1);height:calc(var(--u)*4.6);min-height:36px;padding:0 calc(var(--u)*1.8);border-radius:99px;background:#000a;box-shadow:inset 0 0 0 1px #ffffff59;font-weight:700;font-size:calc(var(--u)*1.9)}
+#stage.lift #acts{z-index:36}#stage.lift #acts .act:disabled{opacity:.35;filter:grayscale(1)}#stage.lift #acts .act:not(:disabled){animation:nudge 1.1s infinite}@keyframes nudge{50%{filter:brightness(1.25);transform:translateY(calc(var(--u)*-.5))}}
 #maker{inset:0;z-index:24;background:radial-gradient(ellipse at 18% 45%,#2a8a5c 0,#0d4a30 34%,#08120d 100%);display:grid;grid-template-columns:calc(var(--u)*30) minmax(0,1fr);gap:calc(var(--u)*2);padding:calc(var(--u)*1.4) calc(var(--u)*2.4);align-items:stretch;overflow:hidden}#maker[hidden]{display:none}
 #maker .fig{height:calc(var(--u)*37);margin:auto 0 0}#maker .stand{display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:calc(var(--u)*2);color:#cfe3d6}
 #maker .side{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);min-height:0}.pill .me{display:inline-block;max-width:calc(var(--u)*9.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.namer{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1.5)}#name{flex:0 1 calc(var(--u)*27);height:calc(var(--u)*5);padding:0 calc(var(--u)*1.4);border-radius:calc(var(--u)*1);border:2px solid #f2c14e88;background:#0008;color:#fff;font:700 max(16px,calc(var(--u)*2.3)) "Barlow Condensed","Roboto Condensed",sans-serif;user-select:text;-webkit-user-select:text}#name::placeholder{color:#ffffff80}#maker h1{white-space:nowrap}#maker h1{margin:0;font-size:calc(var(--u)*3.4);line-height:1}
@@ -276,14 +282,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <section id="talk" hidden></section>
   <section id="maker" hidden></section>
   <div id="sheet" class="box" role="dialog" hidden></div>
+  <div id="guide" hidden></div>
   <div id="party" hidden></div><div id="toast" role="status" hidden></div>
 <style>
 /* ===== Optik: Räume, 3D-Tisch, Glas und Metall ===== */
 #stage{background:#08090a}
 #roomc,#tablec{inset:0;width:100%;height:100%;display:block}
 /* Menüs und Gespräche liegen direkt im Raum, der Tisch ist dann verdeckt */
-#stage:has(#setup:not([hidden]))>:not(#setup,#roomc,#talk,#lesson,#maker,#sheet,#party,#toast,.fx),
-#stage:has(:is(#talk,#lesson,#maker):not([hidden]))>:not(#roomc,#talk,#lesson,#maker,#sheet,#party,#toast,.fx){visibility:hidden}
+#stage:has(#setup:not([hidden]))>:not(#setup,#roomc,#talk,#lesson,#maker,#sheet,#party,#toast,#guide,.fx),
+#stage:has(:is(#talk,#lesson,#maker):not([hidden]))>:not(#roomc,#talk,#lesson,#maker,#sheet,#party,#toast,#guide,.fx){visibility:hidden}
 #setup{background:linear-gradient(#05070b66,#05070ba6 30%,#05070bc4)}
 #lesson{background:linear-gradient(#04141bd6,#04141be8)}#talk{background:radial-gradient(ellipse at 22% 55%,#0000 0,#0006 45%,#000c 100%)}#maker{background:linear-gradient(90deg,#0003 0,#0a0508c9 42%,#0a0508ea 100%)}
 /* Knöpfe */
@@ -380,7 +387,19 @@ const fmt = n => { // große Beträge kurz, damit sie an den Tisch passen
   n = Math.round(n); const k = (x, t) => (Math.floor(x * 100) / 100).toLocaleString('de-DE') + ' ' + t;
   return n >= 1e9 ? k(n / 1e9, 'Mrd') : n >= 1e6 ? k(n / 1e6, 'Mio') : full(n); };
 let purse = Money.fresh(); try { purse = Money.load(JSON.parse(localStorage.getItem(MKEY))); } catch (e) {}
-const bank = () => { try { localStorage.setItem(MKEY, JSON.stringify(purse)); } catch (e) {} };
+let pushT = 0, warned = false;
+const bank = () => { // sofort aufs Handy, kurz danach auch ins Konto
+  try { localStorage.setItem(MKEY, JSON.stringify(purse)); } catch (e) { if (!warned) { warned = true; setTimeout(() => toast('Achtung: Dein Browser speichert nichts. Nutze kein privates Fenster.'), 500); } }
+  if (window.Net && Net.me) { clearTimeout(pushT); pushT = setTimeout(() => Net.upload().catch(() => {}), 2500); } };
+const pay = n => Career.pay(life, n), factor = () => Career.bonusFactor(life.xp);
+// Chips am laufenden Tisch, die noch aufs Konto gehören
+const onTable = () => { const g = games.play; return g && !g.duel && !g.paid ? g.players[0].stack : 0; };
+// Duell oder Boss entschieden: Gewinn sofort gutschreiben, nicht erst beim Antippen
+function payout() {
+  if (S !== games.play || S.paid || S.phase !== 'done' || !(S.duel || S.boss !== undefined)) return; const me = S.players[0].stack, won = S.players[1].stack <= 0; if (!won && !(S.duel && me <= 0)) return;
+  if (S.duel) { S.paid = { won, chips: pay(won ? Money.DUEL.win : Money.DUEL.lose) }; Money.cash(purse, S.paid.chips); } else { const b = Career.beat(life, purse, S.boss); Money.cash(purse, me); S.paid = { won, first: b.first, item: b.item, news: b.news }; }
+  keepLife(); bank(); save();
+}
 const store2 = (key, load) => { let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) {} const o = load(d); return [o, () => { try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {} }]; };
 const [life, keepLife] = store2('pokertisch.karriere.v1', Career.load), [tale, keepTale] = store2('pokertisch.story.v1', Story.load);
 const today = () => new Date().toLocaleDateString('sv');
@@ -429,6 +448,7 @@ function paint() {
 const scene = (room, table, label = '', look = '') => { view = { room, table, label, look, felt: life.felt }; paint(); };
 function tableScene() {
   const l = saga(), st = LEVELROOM[S.stake || 0];
+  if (S.guide) return scene('kitchen', true, 'Küchentisch');
   if (S.online) return scene(S.room, true, STAKES[S.stake].name, st);
   if (l) return scene(taleRoom(l), true, Rooms.NAMES[taleRoom(l)]);
   if (S.duel) return scene('kitchen', true, 'Duell'); if (S.boss !== undefined) return scene(st, true, byId[Career.BOSS[S.boss].id].name);
@@ -528,7 +548,7 @@ function emote(id) {
   const i = 1 + Math.floor(Math.random() * (S.players.length - 1)), b = byId[S.players[i].id]; setTimeout(() => { if (!seatEls[i] || !b) return; const a = document.createElement('span'); a.className = 'emo'; a.textContent = b.mood[Math.floor(Math.random() * 3)]; seatEls[i].append(a); setTimeout(() => a.remove(), 2500); }, 900);
 }
 
-const hud = () => { if (S.online) return `Tisch ${S.online}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`; const l = saga(); if (!l || !tour) return `Hand ${S.handNo}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`; const g = l.goal; return `Level ${l.id}: ${g.duel ? `Hand ${Math.min(g.duel, tour.hands + 1)} von ${g.duel}` : g.pots ? `${tour.pots} von ${g.pots} Pots` : `${Math.min(tour.n, g.count)} von ${g.count}`}${tour.n ? `, ${pc(Story.accuracy(tour))} richtig` : ''}`; };
+const hud = () => { if (S.guide) return 'Einführung'; if (S.online) return `Tisch ${S.online}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`; const l = saga(); if (!l || !tour) return `Hand ${S.handNo}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`; const g = l.goal; return `Level ${l.id}: ${g.duel ? `Hand ${Math.min(g.duel, tour.hands + 1)} von ${g.duel}` : g.pots ? `${tour.pots} von ${g.pots} Pots` : `${Math.min(tour.n, g.count)} von ${g.count}`}${tour.n ? `, ${pc(Story.accuracy(tour))} richtig` : ''}`; };
 
 /* ---------- Bewegung ---------- */
 const speed = () => opts.pace * (S && S.players[0].folded && S.phase !== 'done' ? 0.5 : 1);
@@ -574,19 +594,19 @@ async function play() {
       if (verdict) { Story.learn(tale, verdict); if (saga() && tour) verdict.counts = Story.note(tour, saga(), verdict); keepTale(); }
       P.act(S, a); save(); draw();
       sfx(S.players[i].bet > before ? (S.players[i].allIn ? 'allin' : 'chip') : S.players[i].last);
-      if (verdict && verdict.v === 'good') { verdict.coins = Money.practice(purse, today()); told(Career.track(life, purse, today(), { train: 1 })); }
+      if (verdict && verdict.v === 'good') { verdict.coins = Money.practice(purse, today(), factor()); told(Career.track(life, purse, today(), { train: 1 })); }
       const pl = S.players[i]; note(`${pl.name}: ${pl.last}${pl.bet > before ? ' ' + fmt(pl.bet) : ''}`, verdict);
       if (S.players[i].bet > before) await slide(betEls[i], seatXY(i), betXY(i), 260); else await wait(160 * speed());
       if (verdict && on() && !(saga() && saga().help === 'end')) await explain(verdict);
     } else if (S.phase === 'advance') {
       await wait(350 * speed()); if (!on()) return;
       const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]), had = S.board.length;
-      P.advance(S); save(); if (S.phase !== 'done') note({ flop: 'Der Flop', turn: 'Der Turn', river: 'Der River' }[S.street]);
+      P.advance(S); let news = null; if (S.phase === 'done') { news = Career.combo(life, S); if (!train()) { news.push(...Career.hand(life, purse, today(), S, S.mine || []).news); S.mine = []; payout(); } keepLife(); bank(); } save(); /* Gewinne vor den Animationen sichern */ if (S.phase !== 'done') note({ flop: 'Der Flop', turn: 'Der Turn', river: 'Der River' }[S.street]);
       if (bets.length) { betEls.forEach(e => e.hidden = true); sfx('chip'); await Promise.all(bets.map(([n, i]) => fly(n, betXY(i), [50, 32], 320))); if (!on()) return; }
       draw();
       await Promise.all([...$('board').children].slice(had, S.board.length).map((e, k) => { setTimeout(() => sfx('card'), k * 150); return flip(e.firstChild, k * 150); }));
       if (S.reveal && S.phase === 'advance') await wait(900 * opts.pace);
-      if (S.phase === 'done') { note('Ergebnis'); told(Career.combo(life, S)); if (!train()) { const h = Career.hand(life, purse, today(), S, S.mine || []); S.mine = []; told(h.news); save(); } await party(S.result); if (!on()) return; moods(); const mine = S.result.winners.some(w => !w.seat); sfx(mine ? winSound(S.result.winners.find(w => !w.seat).amount / S.bb) : S.players[0].folded ? 'chip' : 'lose'); await Promise.all(S.result.winners.map(w => fly(w.amount, [50, 32], seatXY(w.seat), 650))); }
+      if (S.phase === 'done') { note('Ergebnis'); told(news); await party(S.result); if (!on()) return; moods(); const mine = S.result.winners.some(w => !w.seat); sfx(mine ? winSound(S.result.winners.find(w => !w.seat).amount / S.bb) : S.players[0].folded ? 'chip' : 'lose'); await Promise.all(S.result.winners.map(w => fly(w.amount, [50, 32], seatXY(w.seat), 650))); }
     } else {
       await next(on); if (!on()) return;
       const tl = saga(); S.players.forEach((p, i) => { if (tl ? !tl.goal.duel : train() || (i && p.stack <= 0)) p.stack = buyIn(); });
@@ -607,8 +627,9 @@ function next(on) {
     const end = () => { clearTimeout(t); skip = null; $('acts').innerHTML = ''; $('review').hidden = true; done(); };
     const refill = n => { purse.chips -= n; me.stack += n; bank(); save(); sfx('buy'); end(); };
     const last = () => {
-      if (S.duel && (won || out)) return ['go', won ? 'Duell gewonnen' : 'Duell verloren', '+' + full(won ? Money.DUEL.win : Money.DUEL.lose), () => { Money.cash(purse, won ? Money.DUEL.win : Money.DUEL.lose); games.play = null; bank(); save(); toast(won ? 'Stark! 15.000 Chips für dein Comeback' : 'Trostpreis: 5.000 Chips'); sfx('buy'); setup(true); }];
-      if (S.boss !== undefined && won) return ['go', 'Boss besiegt!', 'Preis abholen', () => { const b = Career.beat(life, purse, S.boss); Money.cash(purse, me.stack); games.play = null; bank(); save(); told(b.news); setup(true); if (b.first) prize(b.item, 'BOSS BESIEGT'); else toast('Boss noch einmal besiegt'); }];
+      payout(); // auch für Tische aus älteren Spielständen
+      if (S.duel && S.paid) return ['go', S.paid.won ? 'Duell gewonnen' : 'Duell verloren', '+' + full(S.paid.chips), () => { const g = S.paid; games.play = null; save(); toast(g.won ? `Stark! ${full(g.chips)} Chips für dein Comeback` : `Trostpreis: ${full(g.chips)} Chips`); sfx('buy'); setup(true); }];
+      if (S.boss !== undefined && S.paid) return ['go', 'Boss besiegt!', 'Preis ansehen', () => { const g = S.paid; games.play = null; save(); told(g.news); setup(true); if (g.first) prize(g.item, 'BOSS BESIEGT'); }];
       if (out) return purse.chips >= buyIn() ? ['go', 'Neu einkaufen', full(buyIn()), () => refill(buyIn())] : ['go', 'Chips sind weg', 'weiter', () => { games.play = null; save(); setup(true); if (Money.broke(purse)) comeback(); }];
       return ['go', 'Nächste Hand', '', end];
     };
@@ -698,12 +719,12 @@ function setup(open) {
   $('lounge').hidden = !net; $('learn').hidden = !learn; $('shop').hidden = !shop; $('picker').hidden = learn || shop || tell || kar || net; $('tale').hidden = !tell; $('career').hidden = !kar; if (!tell) scene(learn ? 'library' : shop ? 'boutique' : kar ? 'trophy' : net ? 'beach' : nextRoom()); if (tell) return storyMap(); if (net) return lounge(); if (kar) return careerPage(); if (learn) return lessons(); if (shop) return store();
   const min = train() ? 1 : st.min; if (level < min) { level = min; shown = BOTS.find(x => x.level === level).id; }
   { const need = opts.picks.length, ok = opts.picks.filter(id => byId[id].level >= min); for (const b of P.shuffle(BOTS.slice())) if (ok.length < need && b.level >= min && !ok.includes(b.id)) ok.push(b.id); opts.picks = ok; }
-  scene(nextRoom()); $('resume').hidden = !games[opts.mode]; $('start').textContent = !train() && Money.broke(purse) && !games.play ? 'Comeback starten' : games[opts.mode] ? 'Neuer Tisch' : 'Karten geben';
+  scene(nextRoom()); $('resume').hidden = !games[opts.mode] || games[opts.mode].paid; $('start').textContent = !train() && Money.broke(purse) && !games.play ? 'Comeback starten' : games[opts.mode] ? 'Neuer Tisch' : 'Karten geben';
   if (!train() && !(Money.broke(purse) && !games.play)) $('start').innerHTML += `<small>Blinds ${fmt(st.sb)}/${fmt(st.bb)}${st.min > 1 ? ', ab ' + st.min + ' ★' : ''}</small>`;
-  const table = games.play && !games.play.duel ? games.play.players[0].stack : 0, funds = purse.chips + table;
+  const table = onTable(), funds = purse.chips + table;
   $('stakes').hidden = train(); $('stakes').innerHTML = STAKES.map(x => `<button class="scene" style="background-image:radial-gradient(ellipse at 50% 20%,${Rooms.STYLE[LEVELROOM[x.id]].felt.join()})" aria-pressed="${x.id === opts.stake}" ${funds < x.buy ? 'disabled' : ''}><span style="color:${x.color}">${x.name}</span><small>${fmt(x.buy)}</small></button>`).join('');
   [...$('stakes').children].forEach((b, i) => b.onclick = () => { opts.stake = i; save(); setup(true); });
-  $('note').innerHTML = train() ? 'Erklärung nach jeder Entscheidung. Du verlierst keine Chips und verdienst 200 pro richtiger Entscheidung, höchstens 10.000 am Tag.' : funds < STAKES[0].buy ? 'Für Bronze brauchst du 10.000 Chips.' : '';
+  $('note').innerHTML = train() ? 'Erklärung nach jeder Entscheidung. Du verlierst keine Chips und verdienst ' + full(Math.round(Money.PRACTICE * factor() / 10) * 10) + ' pro richtiger Entscheidung, höchstens ' + full(pay(Money.PRACTICE_DAY)) + ' am Tag.' : funds < STAKES[0].buy ? 'Für Bronze brauchst du 10.000 Chips.' : '';
   $('nums').innerHTML = MIX.map((_, i) => `<button>${i + 1}</button>`).join('') + '<button>Zufällig</button>';
   press($('nums'), b => +b.textContent === opts.picks.length);
   [...$('nums').children].forEach((b, i) => b.onclick = () => {
@@ -722,7 +743,7 @@ addEventListener('pointerdown', e => { const b = e.target.closest && e.target.cl
 let loudBefore = 70;
 function options() {
   const row = (t, id, list) => `<p>${t}</p><div class="seg" data-k="${id}">${list.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(opts[id]) === String(v)}">${l}</button>`).join('')}</div>`;
-  sheet(row('Bedenkzeit für dich', 'clock', [[0, 'Ohne'], [20, '20 s'], [40, '40 s']]) + row('Tempo der Gegner', 'pace', [[1, 'Normal'], [.45, 'Schnell']]) + `<p>Lautstärke <b id="volp"></b></p><div class="volume"><button id="mute" aria-label="Ton aus oder an"></button><button data-step="-10" aria-label="Leiser">−</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Lautstärke"><button data-step="10" aria-label="Lauter">+</button></div>` + row('Kartenfarben', 'four', [[false, 'Rot und Schwarz'], [true, 'Vier Farben']]));
+  sheet(row('Bedenkzeit für dich', 'clock', [[0, 'Ohne'], [20, '20 s'], [40, '40 s']]) + row('Tempo der Gegner', 'pace', [[1, 'Normal'], [.45, 'Schnell']]) + `<p>Lautstärke <b id="volp"></b></p><div class="volume"><button id="mute" aria-label="Ton aus oder an"></button><button data-step="-10" aria-label="Leiser">−</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Lautstärke"><button data-step="10" aria-label="Lauter">+</button></div>` + row('Kartenfarben', 'four', [[false, 'Rot und Schwarz'], [true, 'Vier Farben']]) + '<button class="set" id="tour" style="width:100%;margin-top:calc(var(--u)*1)">Einführung ansehen</button>'); $('tour').onclick = () => guide();
   const vol = $('vol'), set = (v, sample) => { opts.vol = Math.max(0, Math.min(100, v)); if (opts.vol) loudBefore = opts.vol; vol.value = opts.vol; vol.style.setProperty('--v', opts.vol + '%'); $('volp').textContent = opts.vol ? opts.vol + ' %' : 'aus'; $('mute').textContent = opts.vol ? (opts.vol < 40 ? '🔉' : '🔊') : '🔇'; Sound.volume(opts.vol); save(); if (sample) { wake(); sfx('win'); } };
   set(opts.vol); vol.oninput = () => set(+vol.value); vol.onchange = () => set(+vol.value, true); $('mute').onclick = () => set(opts.vol ? 0 : loudBefore, true); $('sheet').querySelectorAll('[data-step]').forEach(b => b.onclick = () => set(opts.vol + +b.dataset.step, true));
   $('sheet').querySelectorAll('[data-k] button').forEach(b => b.onclick = () => { opts[b.parentNode.dataset.k] = JSON.parse(b.dataset.v); wake(); save(); stage.classList.toggle('four', opts.four); sfx('turn'); options(); });
@@ -750,6 +771,84 @@ function store() {
   const b = $('look').querySelector('.act'); if (b) b.onclick = () => { wake(); if (own) Money.wear(purse, item); else if (Money.buy(purse, item)) { sfx('buy'); toast(i.name + ' gehört jetzt dir'); } else return; bank(); setup(true); };
 }
 
+/* ---------- Einführung beim ersten Start: eine kurze Hand mit festen Karten, dann das Menü ---------- */
+let guideStop = null, guidePlace = null;
+// Rechteck eines Elements in Bühnen-Koordinaten, auch wenn die Bühne im Hochformat gedreht ist
+function boxOf(sel) {
+  const els = [...stage.querySelectorAll(sel)].filter(e => e.offsetParent !== null || e.getClientRects().length); if (!els.length) return null;
+  const o = stage.getBoundingClientRect(), turned = getComputedStyle(document.documentElement).getPropertyValue('--rot').trim() === '90deg'; let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+  for (const e of els) { const r = e.getBoundingClientRect(); if (!r.width) continue; const q = turned ? [r.top - o.top, o.right - r.right, r.bottom - o.top, o.right - r.left] : [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]; a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[2]); d = Math.max(d, q[3]); }
+  return c > a ? { x: Math.max(2, a), y: Math.max(2, b), r: Math.min(W - 2, c), b: Math.min(H - 2, d) } : null;
+}
+async function guide() {
+  const el = $('guide'), STOP = {}, host = byId.lisa, me = purse.name || ''; let my = ++run, step = 0, total = 0, dead = false;
+  opts.guided = false; save(); $('sheet').hidden = true;
+  const close = () => { dead = true; guideStop = guidePlace = null; stage.classList.remove('lift'); el.hidden = true; el.innerHTML = ''; opts.guided = true; save(); if (S && S.guide) S = null; };
+  const live = () => { if (dead || my !== run) throw STOP; };
+  // Sprechblase an einem Element; list = Knöpfe, ohne Knöpfe wartet sie auf act()
+  const say = (sel, text, list = [['go', 'Weiter']], pad = .8) => new Promise((ok, no) => {
+    live(); step++; el.hidden = false; sfx('turn');
+    el.innerHTML = `<div class="spot2"></div><div class="bub"><i class="tail"></i><span class="ava">${face(host.id)}</span><p>${text}</p>${list.length ? `<div class="row2">${total ? `<span class="step">${step} von ${total}</span>` : ''}${list.map(([c, t], i) => `<button class="act ${c}" data-i="${i}">${t}</button>`).join('')}</div>` : ''}</div><button class="skip">Überspringen</button>`;
+    const bub = el.querySelector('.bub'), spot = el.querySelector('.spot2'), tail = el.querySelector('.tail');
+    (guidePlace = () => {
+      const u = Math.min(W / 100, H / 46), q = sel && boxOf(sel), w = (bub.style.width = '', bub.offsetWidth), h = bub.offsetHeight; spot.classList.toggle('none', !q);
+      if (!q) { Object.assign(spot.style, { left: W / 2 + 'px', top: H / 2 + 'px', width: 0, height: 0 }); bub.className = 'bub mid'; bub.style.left = (W - w) / 2 + 'px'; bub.style.top = (H - h) / 2 + 'px'; return; }
+      const p = pad * u; Object.assign(spot.style, { left: q.x - p + 'px', top: q.y - p + 'px', width: q.r - q.x + 2 * p + 'px', height: q.b - q.y + 2 * p + 'px' });
+      const below = H - q.b > q.y, cx = (q.x + q.r) / 2, x = Math.max(u, Math.min(W - w - u, cx - w / 2)), y = below ? Math.min(H - h - u, q.b + p + 1.9 * u) : Math.max(u, q.y - p - h - 1.9 * u);
+      const cover = y < q.b && y + h > q.y && x < q.r && x + w > q.x, right = q.r + p + 1.6 * u;
+      if (cover && W - right > 36 * u) { bub.className = 'bub mid'; bub.style.width = Math.min(47 * u, W - right - u) + 'px'; bub.style.left = right + 'px'; bub.style.top = Math.max(7 * u, Math.min(H - bub.offsetHeight - u, (q.y + q.b - bub.offsetHeight) / 2)) + 'px'; return; } // oben und unten kein Platz: daneben
+      bub.className = 'bub ' + (below ? 'up' : 'down'); bub.style.left = x + 'px'; bub.style.top = y + 'px'; tail.style.left = Math.max(2 * u, Math.min(w - 4 * u, cx - x - 1.2 * u)) + 'px';
+      const k = el.querySelector('.skip'); k.style.cssText = !below && y < 7 * u && x + w > W - 18 * u || q.y < 7 * u && q.r > W - 18 * u ? 'top:auto;bottom:calc(var(--u)*1)' : ''; // nicht übereinander
+    })();
+    guideStop = () => { close(); no(STOP); }; el.querySelector('.skip').onclick = () => guideStop && guideStop();
+    el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { guideStop = null; ok(+b.dataset.i); }); say.done = () => { guideStop = null; ok(); };
+  });
+  const hush = () => { el.innerHTML = '<button class="skip">Überspringen</button>'; guidePlace = null; el.querySelector('.skip').onclick = close; };
+  const put = async (i, a) => { const p = S.players[i], old = p.bet; P.act(S, a); draw(); sfx(p.bet > old ? (p.allIn ? 'allin' : 'chip') : p.last); if (p.bet > old) await slide(betEls[i], seatXY(i), betXY(i), 260); await wait(380); live(); };
+  const mine = async (text, list, pick, a) => { // der Spieler tippt selbst, nur der richtige Knopf geht
+    stage.classList.add('lift'); buttons(list.map(([c, t, sub]) => [c, t, sub, () => say.done()])); [...$('acts').children].forEach((b, i) => { b.disabled = i !== pick; }); await say('#acts', text, []); $('acts').innerHTML = ''; stage.classList.remove('lift'); hush(); await put(0, a);
+  };
+  const street = async () => {
+    hush(); await wait(250); live(); const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]), had = S.board.length; P.advance(S);
+    if (bets.length) { betEls.forEach(e => { e.hidden = true; }); sfx('chip'); await Promise.all(bets.map(([n, i]) => fly(n, betXY(i), [50, 32], 320))); live(); }
+    draw(); await Promise.all([...$('board').children].slice(had, S.board.length).map((e, k) => { setTimeout(() => sfx('card'), k * 150); return flip(e.firstChild, k * 150); })); await wait(250); live();
+  };
+  try {
+    const go = await say(null, `${me ? `Hi ${me}, ` : 'Hi, '}ich bin ${host.name}! Wir spielen eine Runde zusammen und du siehst dabei, wie alles geht. Dauert etwa eine Minute.`, [['go', 'Los geht’s'], ['call', 'Poker kann ich schon']]); wide(); wake();
+    const menu = window.Net ? 5 : 4; step = 1; total = (go ? 1 : 10) + menu;
+    if (!go) {
+      const C = t => t.split(' ').map(x => ('23456789TJQKA'.indexOf(x[0]) << 2) | 'shdc'.indexOf(x[1]));
+      S = P.createGame([{ id: 'du', name: 'Du', stack: 2000 }, { id: 'lisa', name: byId.lisa.name, stack: 2000 }, { id: 'otto', name: byId.otto.name, stack: 2000 }], { sb: 50, bb: 100 }); S.guide = true; S.button = 1; P.startHand(S);
+      [C('As Qh'), C('Kc 7h'), C('9d 3c')].forEach((h, i) => { S.players[i].hole = h; }); S.deck = C('Ac 4h Qd 5h 2s 7c Ad 6h'); // von hinten: verdeckte Karte, Flop, verdeckte, Turn, verdeckte, River
+      log = []; hush(); build(); setup(false); my = run; draw(); $('acts').innerHTML = ''; await dealHands(); live();
+      await say('.hero .card', '<b>Deine zwei Karten.</b> Die siehst nur du. Ass und Dame, das ist richtig stark!');
+      await say('#pot', 'Im <b>Pot</b> liegt, was du gewinnen kannst. Zwei Spieler müssen vorher etwas setzen, die <b>Blinds</b>.');
+      hush(); await wait(300); live(); await put(2, { type: 'fold' });
+      await mine('Otto ist raus, jetzt du! <b>Fold</b> heißt aussteigen, <b>Call</b> mitgehen, <b>Erhöhen</b> mehr verlangen. Tippe auf <b>Call</b>.', [['fold', 'Fold'], ['call', 'Call', '50'], ['raise', 'Erhöhen']], 1, { type: 'call' });
+      await put(1, { type: 'check' }); await street();
+      await say('#board .card', 'Diese Karten gehören <b>allen</b>, am Ende sind es fünf. Deine beste Kombi zählt. Du hast schon ein Paar Asse!');
+      await mine('Mit guten Karten willst du, dass andere zahlen. Tippe auf <b>Setzen</b>.', [['call', 'Check'], ['raise', 'Setzen', '300']], 1, { type: 'raise', amount: 300 });
+      await put(1, { type: 'call' }); await street();
+      await say('#info', 'Noch eine Dame! Hier unten steht immer, <b>was du gerade hast</b>.');
+      await mine('<b>Check</b> heißt: dabeibleiben, ohne zu zahlen. Das geht, solange niemand gesetzt hat. Tippe auf <b>Check</b>.', [['call', 'Check'], ['raise', 'Setzen']], 0, { type: 'check' });
+      await put(1, { type: 'check' }); await street();
+      await mine('Wow, ein <b>Full House</b>! Das schlägt fast alles. Setz alles, was du hast: <b>All-in!</b>', [['call', 'Check'], ['raise', 'All-in', full(S.players[0].stack)]], 1, { type: 'raise', amount: S.players[0].stack });
+      await put(1, { type: 'call' }); await street(); sfx('win3'); const cv = document.createElement('canvas'); cv.className = 'fx'; cv.style.cssText = 'inset:0;width:100%;height:100%;pointer-events:none;z-index:33'; stage.append(cv); confetti(cv, 'confetti', 4500); setTimeout(() => cv.remove(), 4700);
+      await Promise.all(S.result.winners.map(w => fly(w.amount, [50, 32], seatXY(w.seat), 650))); live();
+      await say('#banner', '<b>Gewonnen!</b> Hier steht nach jeder Runde, wer warum gewinnt.');
+      S = null;
+    }
+    const want = opts.mode; opts.mode = 'play'; hush(); setup(true); my = run;
+    await say('#tabs', '<b>Spielen:</b> Such dir Gegner aus, vom Anfänger bis zum Profi. Jeder hat seinen eigenen Stil.');
+    if (window.Net) await say('#onmode', '<b>Online:</b> Hier spielst du mit deinen Freunden am selben Tisch.');
+    await say('#mode [data-v=train]', '<b>Lernen:</b> Eine Story mit 25 Leveln macht dich Schritt für Schritt besser.');
+    await say('#gift,#cash', 'Jeden Tag gibt es <b>3 Gratis-Boxen</b>. Daneben stehen deine <b>Chips</b>: nur Spielgeld, nie echtes.');
+    const friend = want === 'online', k = await say(null, 'Das war’s schon! Womit willst du anfangen?', [friend ? ['go', 'Zum Tisch deiner Freunde'] : ['go', 'Story starten'], ['call', friend ? 'Story starten' : 'Gleich spielen']]);
+    close(); if (friend && !k) opts.mode = 'online'; else if (friend ? k : !k) { opts.mode = 'train'; opts.sub = 'story'; } else opts.mode = 'play'; save(); setup(true);
+  } catch (e) { if (e !== STOP) { close(); setup(true); throw e; } if (my === run || dead) { stage.classList.remove('lift'); $('acts').innerHTML = ''; setup(true); } }
+}
+addEventListener('resize', () => setTimeout(() => { if (guidePlace) guidePlace(); }, 60));
+
 /* ---------- Online: Konto, Lobby, gemeinsamer Tisch ---------- */
 let cur = null, netN = 0, bell = null, tab = 'login', joinCode = '', netErr = '', netBusy = false, knocked = '', moodN = {}, form = { stake: 0, size: 6, fill: true, strength: 1 }, sentAt = 0;
 const serverNow = () => Net.now(), ring = () => { const f = bell; bell = null; if (f) f(); }, atTable = () => $('setup').hidden && S && S.online;
@@ -763,7 +862,7 @@ function settle(v) { // Einkauf am Platz genau einmal abziehen
 }
 async function collect() { // Chips vom Tisch zurück ins Konto, jede Gutschrift genau einmal
   try { const l = await Net.credits(); let sum = 0; for (const c of l) if (!purse.cred.includes(c.id)) { purse.cred.push(c.id); Money.cash(purse, +c.amount); sum += +c.amount; } if (!l.length) return false;
-    bank(); if (sum) { toast(full(sum) + ' Chips vom Tisch zurück'); if (!$('setup').hidden) setup(true); } await Net.upload(); for (const c of l) await Net.ack(c.id); return true; } catch (e) { return false; }
+    bank(); if (sum) { toast(full(sum) + ' Chips vom Tisch zurück'); if (!$('setup').hidden) setup(true); } await Net.upload(); if (Net.stopped) return false; /* neuer Stand kommt, Gutschrift bleibt dafür liegen */ for (const c of l) await Net.ack(c.id); return true; } catch (e) { return false; }
 }
 function netStart() {
   $('onmode').hidden = false;
@@ -896,8 +995,8 @@ function unbox(kind) {
   const show = () => {
     if (el.hidden) return; const i = g.item && Money.byId[g.item]; el.onclick = null; el.classList.remove('calmly'); el.style.setProperty('--p', col);
     sfx(['bonus', 'win', 'win3', 'big', 'big', 'big'][big]); if (big >= 2) confetti(el.querySelector('canvas'), big >= 3 ? 'fireworks' : 'confetti', big >= 3 ? 7000 : 3500);
-    const text = K ? (i ? `${Money.TIERS[g.rank]}, liegt im Shop bei deinen Sachen` : 'Von dieser Klasse besitzt du schon alles, dafür gibt es Chips') : i ? (g.rank === 5 ? 'Wow, ein ganz seltenes Teil! Liegt' : 'Seltenes Fundstück! Liegt') + (FOUND.includes(i) ? ' im Shop unter „Funde“' : ' im Shop bei deinen Sachen') : Career.BOXES[kind].rows[g.rank][0];
-    el.querySelector('.in').innerHTML = `${i ? (i.slot === 'emote' ? `<span style="font-size:calc(var(--u)*14);line-height:1.3">${i.x.split(' ')[0]}</span>` : `<span class="fig ${i.slot === 'aura' ? i.id : ''}" style="height:calc(var(--u)*21)">${Faces.figure({ [i.slot]: i.id }, purse.look)}</span>`) + `<div class="loot" style="font-size:calc(var(--u)*4.4)">${i.name}</div>` : `<div class="crate open" style="width:calc(var(--u)*17);height:calc(var(--u)*15)">${chest(kind)}</div><div class="loot" id="sum">0</div>`}<p style="color:${col};font-size:calc(var(--u)*2.4);margin:calc(var(--u)*.6) 0 calc(var(--u)*1.2)">${text}</p><div style="display:flex;gap:calc(var(--u)*1);justify-content:center"><button class="act fold">Fertig</button>${n ? `<button class="act go">Nächste Box<small>noch ${n}</small></button>` : ''}</div>`;
+    const plus = i && g.chips ? ` Dazu +${full(g.chips)} Chips.` : '', text = K ? (i ? `${Money.TIERS[g.rank]}, liegt im Shop bei deinen Sachen` : 'Von dieser Klasse besitzt du schon alles, dafür gibt es Chips') : i ? (g.rank === 5 ? 'Wow, ein ganz seltenes Teil! Liegt' : 'Seltenes Fundstück! Liegt') + (FOUND.includes(i) ? ' im Shop unter „Funde“' : ' im Shop bei deinen Sachen') : Career.BOXES[kind].rows[g.rank][0];
+    el.querySelector('.in').innerHTML = `${i ? (i.slot === 'emote' ? `<span style="font-size:calc(var(--u)*14);line-height:1.3">${i.x.split(' ')[0]}</span>` : `<span class="fig ${i.slot === 'aura' ? i.id : ''}" style="height:calc(var(--u)*21)">${Faces.figure({ [i.slot]: i.id }, purse.look)}</span>`) + `<div class="loot" style="font-size:calc(var(--u)*4.4)">${i.name}</div>` : `<div class="crate open" style="width:calc(var(--u)*17);height:calc(var(--u)*15)">${chest(kind)}</div><div class="loot" id="sum">0</div>`}<p style="color:${col};font-size:calc(var(--u)*2.4);margin:calc(var(--u)*.6) 0 calc(var(--u)*1.2)">${text}${plus && '.' + plus}</p><div style="display:flex;gap:calc(var(--u)*1);justify-content:center"><button class="act fold">Fertig</button>${n ? `<button class="act go">Nächste Box<small>noch ${n}</small></button>` : ''}</div>`;
     const b = el.querySelectorAll('.act'), shut = () => { el.hidden = true; el.innerHTML = ''; setup(true); }; b[0].onclick = e => { e.stopPropagation(); shut(); }; if (b[1]) b[1].onclick = e => { e.stopPropagation(); unbox(kind); };
     if (!i) { const sum = $('sum'), t0 = performance.now(), ms = calm ? 1 : 400 + big * 300; (function up(t) { if (!sum.isConnected) return; const q = Math.min(1, Math.max(0, (t - t0) / ms)); sum.textContent = '+' + full(g.chips * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(up); })(t0); }
   };
@@ -924,10 +1023,10 @@ function prize(id, head, chips) {
 
 /* ---------- Boxen-Seite: im Shop und in der Karriere ---------- */
 function boxPage() {
-  const f = Career.bonusFactor(life.xp), amount = (a, b) => a === b ? fmt(a * f) : `${fmt(a * f)} bis ${fmt(b * f)}`;
-      const free = ['daily', 'level'].map(k => { const n = k === 'daily' ? life.boxes : life.chests; return `<div class="cards3x"><span class="head">${chest(k)}${Career.BOXES[k].name}</span>${Career.BOXES[k].rows.map(([t, o, a, b], i) => `<span class="odd" style="color:${BC[i]}"><span>${i > 3 ? t : amount(a, b)}</span>${String(o).replace('.', ',')} %</span>`).join('')}<div class="duo"><button class="act call" data-u="${k}" ${n ? '' : 'disabled'}>Öffnen<small>du hast ${n}</small></button><button class="act go" data-buy="${k}" ${Career.left(life, k) && purse.chips >= Career.price(life, k) ? '' : 'disabled'}>Kaufen<small>${Career.left(life, k) ? fmt(Career.price(life, k)) : 'morgen'}</small></button></div></div>`; });
-      const paid = Object.entries(Career.CHESTS).map(([k, c]) => `<div class="cards3x"><span class="head">${chest(k)}${c.name}</span>${c.odds.map((o, i) => o ? `<span class="odd" style="color:${TC[i]}"><span>${Money.TIERS[i]}</span>${o} %</span>` : '').join('')}<span>Immer Kleidung oder ein Emote aus dem Shop</span><button class="act go" data-c="${k}" ${purse.chips < c.price ? 'disabled style="opacity:.45"' : ''}>Kaufen<small>${fmt(c.price)}</small></button></div>`);
-      return `<div class="cards4">${free.concat(paid).join('')}</div><p><b>Tagesboxen gratis:</b> 3 am Tag, 1 je Tagesaufgabe, Lektion und Story-Level, 1 für Flush oder Full House. <b>Level-Truhen gratis:</b> beim Levelaufstieg, für alle drei Tagesaufgaben, Story-Duelle, Vierling (1) und Straight Flush (3). Kaufen kannst du heute noch ${Career.left(life, 'daily')} Tagesboxen und ${Career.left(life, 'level')} Level-Truhen. Kleidung kommt spätestens in ${Career.SURE - life.dry} ${Career.SURE - life.dry === 1 ? 'Box' : 'Boxen'}. Nur Spielchips, nie echtes Geld.</p>`;
+  const pct = k => Math.round(Career.value(k) * 100), amount = (a, b) => a === b ? fmt(pay(a)) : `${fmt(pay(a))} bis ${fmt(pay(b))}`;
+      const free = ['daily', 'level'].map(k => { const n = k === 'daily' ? life.boxes : life.chests; return `<div class="cards3x"><span class="head">${chest(k)}${Career.BOXES[k].name}</span>${Career.BOXES[k].rows.map(([t, o, a, b], i) => `<span class="odd" style="color:${BC[i]}"><span>${i > 3 ? t.replace('-Kleidung', '-Teil').replace('Seltene Kleidung', 'Seltenes Teil') + ' + ' + fmt(pay(Career.BOXES[k].rows[0][2])) : amount(a, b)}</span>${String(o).replace('.', ',')} %</span>`).join('')}<div class="duo"><button class="act call" data-u="${k}" ${n ? '' : 'disabled'}>Öffnen<small>du hast ${n}</small></button><button class="act go" data-buy="${k}" ${Career.left(life, k) && purse.chips >= Career.price(life, k) ? '' : 'disabled'}>Kaufen<small>${Career.left(life, k) ? fmt(Career.price(life, k)) : 'morgen'}</small></button></div></div>`; });
+      const paid = Object.entries(Career.CHESTS).map(([k, c]) => `<div class="cards3x"><span class="head">${chest(k)}${c.name}</span>${c.odds.map((o, i) => o ? `<span class="odd" style="color:${TC[i]}"><span>${Money.TIERS[i]}</span>${o} %</span>` : '').join('')}<span>Immer ein Teil aus dem Shop, Chips dazu bis mindestens ${fmt(c.price * .8)} Wert</span><button class="act go" data-c="${k}" ${purse.chips < c.price ? 'disabled style="opacity:.45"' : ''}>Kaufen<small>${fmt(c.price)}</small></button></div>`);
+      return `<div class="cards4">${free.concat(paid).join('')}</div><p><b>Kaufen lohnt sich:</b> Mindestens 80 % des Preises kommen immer zurück, im Schnitt ${pct('daily')} % bei der Tagesbox und ${pct('level')} % bei der Level-Truhe. Mit jedem Level ist mehr drin.</p><p><b>Tagesboxen gratis:</b> 3 am Tag, 1 je Tagesaufgabe, Lektion und Story-Level, 1 für Flush oder Full House. <b>Level-Truhen gratis:</b> beim Levelaufstieg, für alle drei Tagesaufgaben, Story-Duelle, Vierling (1) und Straight Flush (3). Kaufen kannst du heute noch ${Career.left(life, 'daily')} Tagesboxen und ${Career.left(life, 'level')} Level-Truhen. Kleidung kommt spätestens in ${Career.SURE - life.dry} ${Career.SURE - life.dry === 1 ? 'Box' : 'Boxen'}. Nur Spielchips, nie echtes Geld.</p>`;
 }
 function boxWire(el) {
   el.querySelectorAll('[data-u]').forEach(b => b.onclick = () => unbox(b.dataset.u));
@@ -941,17 +1040,17 @@ function careerPage() {
   Career.today(life, today()); keepLife(); const lv = Career.level(life.xp), st = Money.style(purse), stickers = Career.album(life);
   const PAGES = ['Aufgaben', 'Bot-Album', 'Bosse', 'Tisch-Look']; if (page > 3) page = 0;
   const body = [
-    () => `<div class="cards3">${life.tasks.map(t => { const T = Career.taskById[t.id]; return `<div class="${t.done ? 'done' : ''}"><b>${T.text}</b><span>${t.done ? 'Geschafft' : `${full(Career.REWARD.chips)} Chips, 1 Box und ${Career.REWARD.xp} Erfahrung`}</span><div class="bar"><div><i style="width:${t.n / T.goal * 100}%"></i></div><b>${t.n}/${T.goal}</b></div></div>`; }).join('')}</div><p>${life.bonus ? 'Alle drei geschafft, die Level-Truhe hast du schon bekommen.' : 'Schaffst du alle drei, bekommst du dazu eine Level-Truhe.'} Morgen gibt es neue. Verpasste Tage kosten dich nichts.</p>`,
-    () => `<div class="album">${BOTS.map(b => `<button class="${life.stickers[b.id] ? '' : 'no'}" data-b="${b.id}"><span class="ava">${face(b.id)}</span>${b.name}${life.stickers[b.id] > 1 ? ' ×' + life.stickers[b.id] : ''}</button>`).join('')}</div><p>${stickers} von 30. Einen Sticker gibt es, wenn du einem Bot in einer Hand mindestens 15 Big Blinds abnimmst.</p>`,
-    () => `<div class="five5">${Career.BOSS.map(b => { const x = byId[b.id], k = STAKES[b.stake], i = Money.byId[b.item], open = stickers >= b.need, rich = purse.chips + (games.play && !games.play.duel ? games.play.players[0].stack : 0) >= k.buy; return `<div><span class="ava" ${open ? '' : 'style="filter:grayscale(1) brightness(.5)"'}>${face(b.id)}</span><b>${x.name}</b><span>${x.type}</span><span style="color:${k.color};font-weight:600">${k.name}, ${fmt(k.buy)}</span><span>${life.boss[b.stake] ? 'Besiegt. ' : ''}Preis: ${i.name}</span><button class="act go" data-s="${b.stake}" ${open && rich ? '' : 'disabled'}>${open ? (rich ? 'Duell' : 'Zu wenig Chips') : `Ab ${b.need} Stickern`}</button></div>`; }).join('')}</div>`,
+    () => `<div class="cards3">${life.tasks.map(t => { const T = Career.taskById[t.id]; return `<div class="${t.done ? 'done' : ''}"><b>${T.text}</b><span>${t.done ? 'Geschafft' : `${full(pay(Career.REWARD.chips))} Chips, 1 Box und ${Career.REWARD.xp} Erfahrung`}</span><div class="bar"><div><i style="width:${t.n / T.goal * 100}%"></i></div><b>${t.n}/${T.goal}</b></div></div>`; }).join('')}</div><p>${life.bonus ? 'Alle drei geschafft, die Level-Truhe hast du schon bekommen.' : `Schaffst du alle drei, bekommst du dazu ${full(pay(Career.REWARD.all))} Chips und eine Level-Truhe.`} Je höher dein Level, desto mehr gibt es. Morgen gibt es neue. Verpasste Tage kosten dich nichts.</p>`,
+    () => `<div class="album">${BOTS.map(b => `<button class="${life.stickers[b.id] ? '' : 'no'}" data-b="${b.id}"><span class="ava">${face(b.id)}</span>${b.name}${life.stickers[b.id] > 1 ? ' ×' + life.stickers[b.id] : ''}</button>`).join('')}</div><p>${stickers} von 30. Einen Sticker gibt es, wenn du einem Bot in einer Hand mindestens 15 Big Blinds abnimmst, dazu ${full(pay(Career.REWARD.sticker))} Chips.</p>`,
+    () => `<div class="five5">${Career.BOSS.map(b => { const x = byId[b.id], k = STAKES[b.stake], i = Money.byId[b.item], open = stickers >= b.need, rich = purse.chips + onTable() >= k.buy; return `<div><span class="ava" ${open ? '' : 'style="filter:grayscale(1) brightness(.5)"'}>${face(b.id)}</span><b>${x.name}</b><span>${x.type}</span><span style="color:${k.color};font-weight:600">${k.name}, ${fmt(k.buy)}</span><span>${life.boss[b.stake] ? 'Besiegt. ' : ''}Preis: ${i.name}${life.boss[b.stake] ? '' : ' und ' + fmt(k.buy)}</span><button class="act go" data-s="${b.stake}" ${open && rich ? '' : 'disabled'}>${open ? (rich ? 'Duell' : 'Zu wenig Chips') : `Ab ${b.need} Stickern`}</button></div>`; }).join('')}</div>`,
     () => `<p>Kartenrücken</p><div class="look6">${Career.BACKS.map(b => `<button data-back="${b.id}" aria-pressed="${life.back === b.id}" ${lv.level < b.level ? 'disabled' : ''}><span class="card back b_${b.id}"></span>${lv.level < b.level ? 'Ab Level ' + b.level : b.name}</button>`).join('')}</div><p>Tischfarbe</p><div class="look6">${Career.FELTS.map(b => `<button data-felt="${b.id}" aria-pressed="${life.felt === b.id}" ${lv.level < b.level ? 'disabled' : ''}><i style="background:${{ green: '#147a4a', blue: '#1d6a9c', wine: '#8c2238', violet: '#633a9b', black: '#2d333a', gold: '#ab802a' }[b.id]}"></i>${lv.level < b.level ? 'Ab Level ' + b.level : b.name}</button>`).join('')}</div>`
   ][page]();
-  const el = $('career'); el.innerHTML = `<div id="badge"><span class="lvl">${lv.level}</span><div class="bar n"><b>${Career.title(lv.level)}</b><div><i style="width:${lv.need ? lv.have / lv.need * 100 : 100}%"></i></div><span>${lv.need ? `${lv.have} von ${lv.need}` : 'Höchstes Level'}</span></div><span>Stil ${st.name}${st.step ? ': +' + st.step * 5 + ' %' : ''}</span></div><div class="seg" id="pages">${PAGES.map((n, i) => `<button aria-pressed="${i === page}">${n}</button>`).join('')}</div>${body}`;
+  const el = $('career'); el.innerHTML = `<div id="badge"><span class="lvl">${lv.level}</span><div class="bar n"><b>${Career.title(lv.level)}</b><div><i style="width:${lv.need ? lv.have / lv.need * 100 : 100}%"></i></div><span>${lv.need ? `${lv.have} von ${lv.need}` : 'Höchstes Level'}</span></div><span>Belohnungen <b style="color:var(--gold)">×${factor().toLocaleString('de-DE')}</b> · Stil ${st.name}${st.step ? ': +' + st.step * 5 + ' %' : ''}</span></div><div class="seg" id="pages">${PAGES.map((n, i) => `<button aria-pressed="${i === page}">${n}</button>`).join('')}</div>${body}`;
   [...$('pages').children].forEach((b, i) => b.onclick = () => { page = i; careerPage(); });
   el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => sheet(profile(byId[b.dataset.b])));
   el.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { life.back = b.dataset.back; keepLife(); setup(true); });
   el.querySelectorAll('[data-felt]').forEach(b => b.onclick = () => { life.felt = b.dataset.felt; keepLife(); setup(true); });
-  el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const s = +b.dataset.s, g = games.play; const go = () => { $('sheet').hidden = true; wide(); wake(); if (g && !g.duel) Money.cash(purse, g.players[0].stack); games.play = null; if (!Money.sit(purse, s)) { bank(); save(); return setup(true); } opts.mode = 'play'; const k = STAKES[s], x = byId[Career.BOSS[s].id]; S = games.play = P.createGame([ME, x].map(y => ({ id: y.id, name: y.name, stack: k.buy })), { sb: k.bb, bb: k.bb * 2 }); S.buy = k.buy; S.stake = s; S.boss = s; bank(); log = []; save(); build(); setup(false); play(); };
+  el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const s = +b.dataset.s, g = games.play; const go = () => { $('sheet').hidden = true; wide(); wake(); Money.cash(purse, onTable()); games.play = null; if (!Money.sit(purse, s)) { bank(); save(); return setup(true); } opts.mode = 'play'; const k = STAKES[s], x = byId[Career.BOSS[s].id]; S = games.play = P.createGame([ME, x].map(y => ({ id: y.id, name: y.name, stack: k.buy })), { sb: k.bb, bb: k.bb * 2 }); S.buy = k.buy; S.stake = s; S.boss = s; bank(); log = []; save(); build(); setup(false); play(); };
     const x = byId[Career.BOSS[s].id]; sheet(profile(x) + `<p>Duell um ${full(STAKES[s].buy)} Chips, Blinds ${fmt(STAKES[s].bb)}/${fmt(STAKES[s].bb * 2)}.${g && g.phase !== 'done' ? ' Dein laufender Tisch wird beendet, der Einsatz dieser Hand bleibt im Pot.' : ''}</p><button class="act raise" id="fight">Duell starten</button>`); $('fight').onclick = go; });
 }
 
@@ -960,11 +1059,11 @@ const starRow = (n, d) => [1, 2, 3].map(i => `<span class="star ${i <= n ? 'on' 
 function storyMap() {
   scene(taleRoom(Story.LEVELS[(lvNow || Story.LEVELS.filter(x => Story.unlocked(tale, x.id)).pop().id) - 1]));
   const LV = Story.LEVELS, open = LV.filter(l => Story.unlocked(tale, l.id)); if (!lvNow) lvNow = open[open.length - 1].id;
-  const l = LV[lvNow - 1], ch = l.chapter, sum = Object.values(tale.stars).reduce((a, b) => a + b, 0), busy = games.story && games.story.story === l.id && tour, rw = Story.reward(l);
+  const l = LV[lvNow - 1], ch = l.chapter, sum = Object.values(tale.stars).reduce((a, b) => a + b, 0), busy = games.story && games.story.story === l.id && tour, rw = Story.reward(l, factor());
   const T = Object.entries(Story.TOPICS).map(([k, [n, go]]) => { const s = tale.stats[k]; return { n, go, q: s && s[1] >= 4 ? s[0] / s[1] : null }; }), weak = T.filter(t => t.q !== null).sort((a, b) => a.q - b.q)[0];
   $('tale').innerHTML = `<div><div class="seg" id="chap">${Story.CHAPTERS.map((c, i) => `<button class="scene" style="background-image:${Rooms.thumb(Rooms.place(i))}" aria-pressed="${i === ch}"><span>${c.name.replace(/^(Am|Die|Das|Im) /, '')}<br><small>${c.rank}</small></span></button>`).join('')}</div><div id="lv">${LV.filter(x => x.chapter === ch).map(x => `<button data-l="${x.id}" aria-pressed="${x.id === lvNow}" ${Story.unlocked(tale, x.id) ? '' : 'disabled'}><span class="ava">${face(x.who)}</span>${x.id}. ${x.title}<span>${starRow(tale.stars[x.id] || 0)}</span></button>`).join('')}</div>
     <div id="skill"><b>Deine Stärken</b> <span style="color:#b9cdc0">${sum} von 75 Sternen</span><div>${T.map(t => bar(t.n, t.q || 0, t.q === null ? '–' : pc(t.q), weak && t === weak && t.q < .85 ? 'n' : '')).join('')}</div></div><div class="duo">${weak && weak.q < .85 && Story.unlocked(tale, weak.go) ? `<button class="set" id="weak">Schwäche üben: ${weak.n}</button>` : ''}</div></div>
-    <div><div id="brief" class="box"><h3>${l.id}. ${l.title}</h3><p>${l.rule}</p><p><b>Ziel:</b> ${Story.goalText(l)}</p><p class="q">${{ tipp: 'Mit Tipps und Erklärungen.', after: 'Ohne Tipps, mit Erklärung nach jeder Entscheidung.', end: 'Ohne Hilfe. Auswertung erst am Ende.' }[l.help]} ${tale.stars[l.id] ? '' : `Belohnung: ${full(rw.chips)} Chips, ${rw.xp} Erfahrung.`}</p><button class="act go" id="go">${busy ? 'Weiterspielen' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button></div></div>`;
+    <div><div id="brief" class="box"><h3>${l.id}. ${l.title}</h3><p>${l.rule}</p><p><b>Ziel:</b> ${Story.goalText(l)}</p><p class="q">${{ tipp: 'Mit Tipps und Erklärungen.', after: 'Ohne Tipps, mit Erklärung nach jeder Entscheidung.', end: 'Ohne Hilfe. Auswertung erst am Ende.' }[l.help]} ${tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern: ${full(rw.star)} Chips.` : '') : `Belohnung: ${full(rw.chips)} Chips, ${rw.xp} Erfahrung.`}</p><button class="act go" id="go">${busy ? 'Weiterspielen' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button></div></div>`;
   [...$('chap').children].forEach((b, i) => b.onclick = () => { const f = LV.filter(x => x.chapter === i), u = f.filter(x => Story.unlocked(tale, x.id)); if (!u.length) return toast(`Schließe zuerst „${Story.CHAPTERS[i - 1].name}“ ab`); lvNow = u[u.length - 1].id; storyMap(); });
   $('lv').querySelectorAll('button').forEach(b => b.onclick = () => { lvNow = +b.dataset.l; storyMap(); });
   if ($('weak')) $('weak').onclick = () => { lvNow = weak.go; storyMap(); };
@@ -979,8 +1078,8 @@ function startLevel(l) {
   scene(taleRoom(l)); talk(l.talk, 'An den Tisch', () => { opts.mode = 'train'; opts.sub = 'story'; S = games.story = Story.create(l); tour = Story.begin(l); log = []; build(); setup(false); toast('Merke: ' + l.rule.split('.')[0]); play(); });
 }
 function finale(l, c) {
-  run++; skip = null; games.story = null; const first = !tale.stars[l.id], before = tale.stars[l.id] || 0, rw = Story.reward(l), a = Story.accuracy(tour), el = $('talk'), next = Story.LEVELS[l.id];
-  if (c.win) { tale.stars[l.id] = Math.max(before, c.stars); keepTale(); if (first) { Money.cash(purse, rw.chips); life[l.goal.duel ? 'chests' : 'boxes']++; told(Career.gain(life, purse, rw.xp).news); } else if (c.stars > before) told(Career.gain(life, purse, 10 * (c.stars - before)).news); }
+  run++; skip = null; games.story = null; const first = !tale.stars[l.id], before = tale.stars[l.id] || 0, rw = Story.reward(l, factor()), a = Story.accuracy(tour), el = $('talk'), next = Story.LEVELS[l.id];
+  if (c.win) { tale.stars[l.id] = Math.max(before, c.stars); keepTale(); if (first) { Money.cash(purse, rw.chips); life[l.goal.duel ? 'chests' : 'boxes']++; told(Career.gain(life, purse, rw.xp).news); } else if (c.stars > before) { Money.cash(purse, rw.star * (c.stars - before)); told([`Neuer Stern: +${full(rw.star * (c.stars - before))} Chips`, ...Career.gain(life, purse, 10 * (c.stars - before)).news]); } }
   const bad = tour.bad.sort((x, y) => x.x - y.x).slice(0, 3), result = () => {
     el.onclick = null; el.innerHTML = `<div class="res"><h2>${c.win ? (c.unlucky ? 'Pech gehabt, stark gespielt' : 'Geschafft!') : 'Noch nicht ganz'}</h2><div>${starRow(c.stars, true)}</div><div style="font-size:calc(var(--u)*2.2)">${tour.n ? pc(a) + ' richtige Entscheidungen' : ''}${c.win && first ? ` · +${full(rw.chips)} Chips · +${rw.xp} Erfahrung · 1 ${l.goal.duel ? 'Level-Truhe' : 'Box'}` : ''}${!c.win && !l.goal.duel && !l.goal.pots ? `, nötig sind ${pc(l.pass)}` : ''}</div></div>${bad.length ? `<div class="err"><b>${c.win && c.stars === 3 ? 'Kleinigkeiten' : 'Das kannst du besser machen'}</b>${bad.map(b => `<p><b>${b.hand}:</b> ${b.did}${b.same ? '' : ', besser ' + b.best}. ${b.why}</p>`).join('')}</div>` : ''}<div class="btns"><button class="act fold">Übersicht</button><button class="act call">Noch einmal</button>${c.win && next ? '<button class="act go">Nächstes Level</button>' : ''}</div>`;
     el.hidden = false; sfx(c.win ? (c.stars === 3 ? 'win3' : 'win2') : 'lose'); if (c.win && c.stars === 3) effect('confetti'); const b = el.querySelectorAll('.btns button'); tour = null;
@@ -1006,15 +1105,15 @@ function maker(draft) {
   el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { makerTab = +b.dataset.t; maker(l); el.querySelector('.pool').scrollTop = 0; });
   el.querySelectorAll('.sw button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.k; l[k] = Faces.CHOICE[k][+b.dataset.i]; maker(l); });
   $('mix').onclick = () => maker(Faces.randomLook());
-  $('done').onclick = () => { purse.look = l; purse.name = Money.nick(nameDraft); bank(); el.hidden = true; wake(); sfx('buy'); setup(true); if (first) toast('Einfache Kleidung hast du schon. Bessere gibt es im Shop.'); };
+  $('done').onclick = () => { purse.look = l; purse.name = Money.nick(nameDraft); bank(); el.hidden = true; wake(); sfx('buy'); setup(true); if (first && !opts.guided) guide(); };
 }
 
 /* ---------- Comeback ---------- */
 function comeback() {
   const stuff = purse.own.filter(id => Money.byId[id].price), close = () => $('sheet').hidden = true;
-  sheet(`<b style="font-size:1.35em">Pleite? Such dir dein Comeback aus</b><div class="ways"><button><b>Pokerquiz</b>3 Fragen richtig beantworten: 10.000 Chips. So oft du willst.</button><button><b>Letzte Chance</b>Duell gegen Ben mit geliehenen 3.000 Chips. Sieg 15.000, sonst 5.000.</button><button ${stuff.length ? '' : 'disabled style="opacity:.4"'}><b>Pfandhaus</b>${stuff.length ? 'Verkaufe Kleidung und Emotes zum halben Preis.' : 'Du besitzt noch nichts zum Verkaufen.'}</button></div>`);
+  sheet(`<b style="font-size:1.35em">Pleite? Such dir dein Comeback aus</b><div class="ways"><button><b>Pokerquiz</b>3 Fragen richtig beantworten: ${full(pay(Money.QUIZ))} Chips. So oft du willst.</button><button><b>Letzte Chance</b>Duell gegen Ben mit geliehenen 3.000 Chips. Sieg ${full(pay(Money.DUEL.win))}, sonst ${full(pay(Money.DUEL.lose))}.</button><button ${stuff.length ? '' : 'disabled style="opacity:.4"'}><b>Pfandhaus</b>${stuff.length ? 'Verkaufe Kleidung und Emotes zum halben Preis.' : 'Du besitzt noch nichts zum Verkaufen.'}</button></div>`);
   const b = $('sheet').querySelectorAll('.ways button');
-  b[0].onclick = () => { close(); lesson(null, { title: 'Comeback-Quiz', tasks: Lessons.exam().slice(0, 3), need: 3, win: () => { Money.cash(purse, Money.QUIZ); bank(); sfx('buy'); toast('10.000 Chips für dein Comeback'); } }); };
+  b[0].onclick = () => { close(); lesson(null, { title: 'Comeback-Quiz', tasks: Lessons.exam().slice(0, 3), need: 3, win: () => { const n = pay(Money.QUIZ); Money.cash(purse, n); bank(); sfx('buy'); toast(full(n) + ' Chips für dein Comeback'); } }); };
   b[1].onclick = () => { close(); wake(); opts.mode = 'play'; S = games.play = P.createGame([ME, byId.ben].map(x => ({ id: x.id, name: x.name, stack: Money.DUEL.loan })), { sb: 50, bb: 100 }); S.duel = true; S.buy = Money.DUEL.loan; log = []; save(); build(); setup(false); play(); };
   if (stuff.length) b[2].onclick = pawnShop;
 }
@@ -1030,9 +1129,9 @@ try { know = Object.assign(know, JSON.parse(localStorage.getItem(LKEY))); } catc
 const keepKnow = () => { try { localStorage.setItem(LKEY, JSON.stringify(know)); } catch (e) {} };
 function lessons() {
   told(Career.learned(life, purse, know).news);
-  const got = Money.study(purse, know); if (got) { bank(); sfx('buy'); toast(`Belohnung fürs Lernen: ${full(got)} Chips` + (purse.paid.exam && got >= 25000 ? ' und die Profi-Brille' : '')); setTimeout(() => setup(true), 0); }
+  const got = Money.study(purse, know, factor()); if (got) { bank(); sfx('buy'); toast(`Belohnung fürs Lernen: ${full(got)} Chips` + (purse.paid.exam && got >= pay(Money.EXAM) ? ' und die Profi-Brille' : '')); setTimeout(() => setup(true), 0); }
   const all = Lessons.LESSONS.every(l => know.done[l.id]);
-  $('learn').innerHTML = Lessons.LESSONS.map(l => `<button class="${know.done[l.id] ? 'ok' : ''}"><b>${l.id}. ${l.title}</b><span>${know.done[l.id] ? 'Geschafft, noch einmal üben' : 'Kurz erklärt, dann 6 Aufgaben. Belohnung: 5.000 Chips'}</span></button>`).join('') + `<button class="ex"><b>Abschlussprüfung</b><span>${know.exam ? 'Bestanden, bestes Ergebnis ' + know.exam + ' von 15' : all ? '15 Aufgaben, 12 richtige zum Bestehen. Belohnung: 25.000 Chips und die Profi-Brille' : '15 Aufgaben aus allen Lektionen. Am besten erst die Lektionen machen.'}</span></button>`;
+  $('learn').innerHTML = Lessons.LESSONS.map(l => `<button class="${know.done[l.id] ? 'ok' : ''}"><b>${l.id}. ${l.title}</b><span>${know.done[l.id] ? 'Geschafft, noch einmal üben' : 'Kurz erklärt, dann 6 Aufgaben. Belohnung: ' + full(pay(Money.LESSON)) + ' Chips'}</span></button>`).join('') + `<button class="ex"><b>Abschlussprüfung</b><span>${know.exam ? 'Bestanden, bestes Ergebnis ' + know.exam + ' von 15' : all ? '15 Aufgaben, 12 richtige zum Bestehen. Belohnung: ' + full(pay(Money.EXAM)) + ' Chips und die Profi-Brille' : '15 Aufgaben aus allen Lektionen. Am besten erst die Lektionen machen.'}</span></button>`;
   [...$('learn').children].forEach((b, i) => b.onclick = () => lesson(Lessons.LESSONS[i] || null));
 }
 const row = (cs, cls = '') => `<div class="cards">${cs.map(c => card(c, cls)).join('')}</div>`;
@@ -1091,7 +1190,7 @@ function newTable() {
   wide(); wake(); const room = nextRoom();
   if (train()) S = games.train = P.createGame([ME, ...opts.picks.map(who)].map(b => ({ id: b.id, name: b.name, stack: START })), { sb: 50, bb: 100 });
   else {
-    const g = games.play, st = STAKES[opts.stake]; if (g && !g.duel) Money.cash(purse, g.players[0].stack); games.play = null; // alter Tisch wird ausgezahlt
+    const g = games.play, st = STAKES[opts.stake]; Money.cash(purse, onTable()); games.play = null; // alter Tisch wird ausgezahlt
     if (!Money.sit(purse, opts.stake)) { bank(); save(); if (Money.broke(purse)) { setup(true); return comeback(); } opts.stake = 0; return setup(true); }
     S = games.play = P.createGame([ME, ...opts.picks.map(who)].map(b => ({ id: b.id, name: b.name, stack: st.buy })), { sb: st.sb, bb: st.bb }); S.buy = st.buy; S.stake = st.id; bank();
   }
@@ -1099,7 +1198,7 @@ function newTable() {
 }
 $('start').onclick = () => {
   const g = games.play, pot = g && !train() && g.phase !== 'done' ? g.players[0].total : 0;
-  if (!pot && !(g && g.duel && !train())) return newTable();
+  if (!pot && !(g && g.duel && !g.paid && !train())) return newTable();
   sheet(`<b>${g.duel ? 'Das Duell läuft noch.' : 'Du bist noch in einer Hand.'}</b><p>${g.duel ? 'Wenn du abbrichst, gibt es keine Belohnung.' : `Dein Einsatz von ${full(pot)} bleibt im Pot, der Rest geht zurück auf dein Konto.`}</p><button class="act raise" id="quit">Trotzdem neuer Tisch</button>`);
   $('quit').onclick = () => { $('sheet').hidden = true; newTable(); };
 };
@@ -1107,7 +1206,7 @@ $('resume').onclick = () => { wide(); wake(); S = games[opts.mode]; if (!train()
 $('menu').onclick = () => setup(true);
 
 try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) { opts = Object.assign(opts, d.opts); if (opts.sound === false && d.opts.vol === undefined) opts.vol = 0; delete opts.sound; opts.vol = Number.isFinite(opts.vol) ? opts.vol : 70; opts.picks = opts.picks.filter(id => byId[id]); if (!opts.picks.length) opts.picks = ['lisa', 'karl', 'willi']; if (!STAKES[opts.stake]) opts.stake = 0; if (d.S && d.S.v === 1 && d.S.players.every(p => who(p.id))) games.play = d.S; } } catch (e) {}
-if (!window.Net && opts.mode === 'online') opts.mode = 'play'; Sound.volume(opts.vol); if (window.Net) netStart(); setup(true); if (!purse.look) maker(); // beim ersten Start zuerst die eigene Figur
+if (!window.Net && opts.mode === 'online') opts.mode = 'play'; Sound.volume(opts.vol); if (window.Net) netStart(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (!purse.look) maker(); else if (opts.guided === false) guide(); // beim ersten Start zuerst die eigene Figur
 }
 </script>
 <script src="install.js"></script>

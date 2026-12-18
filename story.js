@@ -89,7 +89,8 @@
   const load = d => d && d.v === 1 ? Object.assign(fresh(), d) : fresh();
   function learn(st, r) { const a = st.stats[topic(r)] = st.stats[topic(r)] || [0, 0]; a[0] += r.v === 'good' ? 1 : r.v === 'close' ? .5 : 0; a[1]++; if (a[1] > 60) { a[0] *= 60 / a[1]; a[1] = 60; } } // ältere Fehler verblassen
   const unlocked = (st, id) => id === 1 || !!st.stars[id - 1];
-  const reward = l => ({ chips: 1000 * (l.chapter + 1) * (l.goal.duel ? 3 : 1), xp: 30 + 15 * l.chapter + (l.goal.duel ? 60 : 0) });
+  // f: Staffelung nach Level. star: für jeden später verbesserten Stern
+  const reward = (l, f = 1) => ({ chips: Math.round(50 * (l.chapter + 1) * (l.goal.duel ? 3 : 1) * f) * 100, star: Math.round(20 * (l.chapter + 1) * f) * 100, xp: 30 + 15 * l.chapter + (l.goal.duel ? 60 : 0) });
   const api = { CHAPTERS, LEVELS, TOPICS, COUNT, create, nextHand, begin, note, check, accuracy, goalText, fresh, load, learn, unlocked, reward, future };
   if (node) module.exports = api; else root.Story = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
