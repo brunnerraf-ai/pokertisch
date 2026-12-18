@@ -27,9 +27,26 @@
     if (FAKE) { const r = await fake('login', { name, pass }); ok = !r.error; if (ok) put('pokertisch.login', r.token); }
     else { const { error } = await slow(sb.auth.signInWithPassword({ email: await mail(name), password: pass })); if (error && !/invalid|credential/i.test(error.message)) throw bad('Keine Verbindung zum Server'); ok = !error; }
     if (!ok) throw bad('Name oder Passwort stimmt nicht'); const p = await profile(); if (!p) throw bad('Zu diesem Namen gibt es kein Konto');
-    const other = meta && meta.id !== p.id; meta = { name: p.name, id: p.id, rev: p.rev, sent: '' }; keep();
+    const other = meta && meta.id !== p.id, guest = !meta;
+    // Auf diesem Gerät als Gast gespielt und das Konto hat auch einen Stand: erst fragen, welcher bleibt
+    if (p.save && guest && played() && (p.save['pokertisch.karriere.v1'] || '') !== (get('pokertisch.karriere.v1') || '')) { wait = p; return 'wahl'; }
+    meta = { name: p.name, id: p.id, rev: p.rev, sent: '' }; keep();
     if (p.save) { apply(p.save); return 'geladen'; } // Konto hat schon einen Spielstand
     if (other) KEYS.forEach(k => put(k, null)); else await upload(); return 'neu';
+  }
+  let wait = null; // Konto, bei dem die Wahl noch aussteht
+  const played = () => { try { return (JSON.parse(get('pokertisch.karriere.v1') || '{}').xp || 0) > 0; } catch (e) { return false; } };
+  function choice() { return wait && { konto: wait.save, hier: pack() }; }
+  async function choose(k) { // 'konto': Stand aus dem Konto holen, 'hier': Stand dieses Geräts ins Konto
+    const p = wait; if (!p) return; wait = null; meta = { name: p.name, id: p.id, rev: p.rev, sent: '' }; keep();
+    if (k === 'konto') apply(p.save); else await upload();
+  }
+  /* Spielstand als Code: für Geräte ohne Konto (z. B. vom Browser in die App auf dem iPhone) */
+  function code() { const d = pack(); delete d.von; return 'PT1-' + btoa(unescape(encodeURIComponent(JSON.stringify(d)))); }
+  function read(t) {
+    const m = String(t || '').replace(/\s+/g, '').match(/PT1-([A-Za-z0-9+/=]+)/); if (!m) throw bad('Das ist kein Spielstand-Code');
+    let d; try { d = JSON.parse(decodeURIComponent(escape(atob(m[1])))); } catch (e) { throw bad('Der Code ist unvollständig. Bitte nochmal kopieren.'); }
+    if (!d['pokertisch.geld.v1']) throw bad('Das ist kein Spielstand-Code'); KEYS.forEach(k => put(k, typeof d[k] === 'string' ? d[k] : null)); if (meta) { meta.sent = ''; keep(); }
   }
   const signup = (name, pass, code) => call('signup', { name, pass, code });
   async function logout() { try { await upload(); } catch (e) {} if (FAKE) put('pokertisch.login', null); else await sb.auth.signOut({ scope: 'local' }).catch(() => {}); meta = null; keep(); KEYS.forEach(k => put(k, null)); }
@@ -61,5 +78,5 @@
   const credits = async () => { if (FAKE) return fake('credits'); const { data, error } = await slow(sb.from('credits').select('id,seat,amount')); if (error) throw bad('Keine Verbindung'); return data; };
   const ack = id => FAKE ? fake('ack', { id }) : sb.from('credits').delete().eq('id', id);
   if (meta) { setInterval(() => upload().catch(() => {}), 15000); document.addEventListener('visibilitychange', () => { if (document.hidden) upload().catch(() => {}); else sync().catch(() => {}); }); }
-  window.Net = { call, login, signup, logout, upload, sync, watch, unwatch, look, credits, ack, get stopped() { return stop; }, get me() { return meta; }, get view() { return last; }, now: () => Date.now() - (skew === Infinity ? 0 : skew), forget() { last = null; } };
+  window.Net = { call, login, choice, choose, code, read, played, signup, logout, upload, sync, watch, unwatch, look, credits, ack, get stopped() { return stop; }, get me() { return meta; }, get view() { return last; }, now: () => Date.now() - (skew === Infinity ? 0 : skew), forget() { last = null; } };
 })();
