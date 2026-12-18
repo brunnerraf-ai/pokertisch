@@ -832,7 +832,7 @@ function store() {
   const finds = slotNow === 'finds', list = finds ? FOUND : Money.ITEMS.filter(i => i.slot === slotNow && !FOUND.includes(i)); if (list.length && !list.some(i => i.id === item)) item = list[0].id;
   $('slots').innerHTML = [['boxes', life.boxes + life.chests ? `Boxen (${life.boxes + life.chests})` : 'Boxen']].concat(Object.entries(Money.SLOTS), [['finds', 'Funde']]).map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === slotNow}">${n}</button>`).join('');
   [...$('slots').children].forEach(b => b.onclick = () => { slotNow = b.dataset.k; store(); });
-  $('boxes').innerHTML = boxes ? boxPage() : ''; $('goods').hidden = boxes; if (boxes) { $('rankline').innerHTML = ''; return boxWire($('boxes')); }
+  $('boxes').innerHTML = boxes ? boxPage() : ''; $('goods').hidden = boxes; if (boxes) { $('rankline').innerHTML = ''; tips('shop', [['#slots', 'Willkommen im <b>Shop</b>! Oben wählst du, was du ansehen willst: Boxen, Kleidung, Auras und Emotes.'], ['#boxes .cards3x', '<b>Boxen:</b> Jeden Tag gibt es 3 Tagesboxen gratis, für jedes neue Level eine Level-Truhe. Drin sind Chips oder Kleidung. Kaufen kannst du auch, dann bekommst du immer mindestens 80 % zurück.'], ['#slots [data-k=hat]', '<b>Kleidung:</b> Tipp auf einen Bereich, wähl ein Teil aus und sieh es rechts an deiner Figur, bevor du kaufst. Bessere Teile heben deinen <b>Stil</b>, und der bringt bis zu 20 % mehr Erfahrung.'], ['#slots [data-k=finds]', 'Unter <b>Funde</b> sammelst du lustige und seltene Teile, die es nur in Boxen gibt. Ein paar Auras bekommst du nur durch besondere Hände.']]); return boxWire($('boxes')); }
   $('goods').className = finds ? 'finds' : list.length > 10 ? 'sixc' : list.length > 8 ? 'five' : ''; $('goods').innerHTML = finds ? list.map(i => { const has = Money.owns(purse, i.id); return `<button data-id="${i.id}" style="--t:${TC[i.tier]}" aria-pressed="${i.id === item}" aria-label="${has ? i.name : 'Noch nicht gefunden'}">${has ? dress(i) : '<span class="ava no">?</span>'}</button>`; }).join('') : list.map(i => `<button data-id="${i.id}" style="--t:${TC[i.tier]}" aria-pressed="${i.id === item}">${dress(i)}${i.name}<small>${Money.owns(purse, i.id) ? (purse.wear[i.slot] === i.id ? 'angezogen' : 'gehört dir') : SOURCE[i.x] ? SOURCE[i.x][0] : fmt(i.price)}</small></button>`).join('');
   [...$('goods').children].forEach(b => b.onclick = () => { item = b.dataset.id; store(); });
   const i = Money.byId[item], own = Money.owns(purse, item), on = purse.wear[i.slot] === item, look = Object.assign({}, purse.wear, i.slot === 'emote' ? {} : { [i.slot]: item }), poor = purse.chips < i.price;
@@ -853,6 +853,34 @@ function boxOf(sel) {
   for (const e of els) { const r = e.getBoundingClientRect(); if (!r.width) continue; const q = turned ? [r.top - o.top, o.right - r.right, r.bottom - o.top, o.right - r.left] : [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]; a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[2]); d = Math.max(d, q[3]); }
   return c > a ? { x: Math.max(2, a), y: Math.max(2, b), r: Math.min(W - 2, c), b: Math.min(H - 2, d) } : null;
 }
+/* Kurze Erklärung beim ersten Besuch eines Bereichs: Lisa zeigt der Reihe nach auf Teile der Seite, nur einmal je Bereich */
+let tipBusy = false;
+function tips(key, steps) {
+  opts.seen = opts.seen || {}; if (localStorage.getItem('pokertisch.test') || opts.seen[key] || tipBusy || !$('guide').hidden || $('setup').hidden || opts.guided === false) return;
+  tipBusy = true; const el = $('guide'); let i = 0;
+  const end = () => { opts.seen[key] = 1; save(); tipBusy = false; guidePlace = null; el.hidden = true; el.innerHTML = ''; };
+  const show = () => {
+    if (i >= steps.length || $('setup').hidden) return end(); const [sel, text] = steps[i], last = i === steps.length - 1; el.hidden = false; sfx('turn');
+    el.innerHTML = `<div class="spot2"></div><div class="bub"><i class="tail"></i><span class="ava">${face('lisa')}</span><p>${text}</p><div class="row2"><span class="step">${i + 1} von ${steps.length}</span><button class="act go">${last ? 'Alles klar' : 'Weiter'}</button></div></div><button class="skip">Überspringen</button>`;
+    const bub = el.querySelector('.bub'), spot = el.querySelector('.spot2'), tail = el.querySelector('.tail');
+    (guidePlace = () => {
+      const u = Math.min(W / 100, H / 46), q = sel && boxOf(sel), w = bub.offsetWidth, h = bub.offsetHeight; spot.classList.toggle('none', !q);
+      if (!q) { Object.assign(spot.style, { left: W / 2 + 'px', top: H / 2 + 'px', width: 0, height: 0 }); bub.className = 'bub mid'; bub.style.left = (W - w) / 2 + 'px'; bub.style.top = (H - h) / 2 + 'px'; return; }
+      const p = .8 * u; Object.assign(spot.style, { left: q.x - p + 'px', top: q.y - p + 'px', width: q.r - q.x + 2 * p + 'px', height: q.b - q.y + 2 * p + 'px' });
+      const below = H - q.b > q.y, cx = (q.x + q.r) / 2, x = Math.max(u, Math.min(W - w - u, cx - w / 2)), y = below ? Math.min(H - h - u, q.b + p + 1.9 * u) : Math.max(u, q.y - p - h - 1.9 * u), right = q.r + p + 1.6 * u, left = q.x - p - 1.6 * u;
+      if (y < q.b && y + h > q.y && x < q.r && x + w > q.x) { // oben und unten kein Platz: daneben
+        const side = W - right > left ? right : left - w; bub.className = 'bub mid'; bub.style.left = Math.max(u, Math.min(W - w - u, side)) + 'px'; bub.style.top = Math.max(u, Math.min(H - h - u, (q.y + q.b - h) / 2)) + 'px'; return; }
+      bub.className = 'bub ' + (below ? 'up' : 'down'); bub.style.left = x + 'px'; bub.style.top = y + 'px'; tail.style.left = Math.max(2 * u, Math.min(w - 4 * u, cx - x - 1.2 * u)) + 'px';
+    })();
+    el.querySelector('.act').onclick = () => { i++; show(); }; el.querySelector('.skip').onclick = end;
+  };
+  setTimeout(show, 350);
+}
+const tipOnline = () => {
+  if (!Net.me) return tips('online0', [['#lounge .box:first-child', '<b>Online</b> spielst du mit Freunden am selben Tisch, jeder am eigenen Handy. Leere Plätze füllen Bots.'], ['#lounge .box:last-child', 'Einmal ein <b>Konto</b> anlegen: Spielername, Passwort und der <b>Einladungscode</b>, den du von Rafael bekommst. Danach nur noch anmelden.'], [null, 'Dein Konto speichert Chips, Level, Kleidung und Boxen. So geht nichts verloren, auch auf einem neuen Handy.']]);
+  if (cur) return tips('room', [['.bigcode', 'Das ist der <b>Tisch-Code</b>. Den schicken deine Freunde unter „Bei Freunden mitspielen“ ein.'], ['#oshare', 'Oder tipp hier: Dann geht ein <b>Link</b> raus, mit dem sie direkt an deinen Tisch kommen.'], ['#lounge .folks', 'Hier siehst du, wer schon sitzt.'], [$('ogo') ? '#ogo' : null, $('ogo') ? 'Wenn alle da sind, tippst du auf <b>Karten geben</b>. Wer später kommt, steigt ab der nächsten Hand ein.' : 'Wer den Tisch aufgemacht hat, startet das Spiel.']]);
+  tips('online', [['#lounge .box:first-child', '<b>Tisch aufmachen:</b> Wähle die Stufe und wie viele Chips du mit an den Tisch nimmst.'], ['#omake', 'Dann hier tippen. Du bekommst einen <b>Code</b>, den du deinen Freunden schickst.'], ['#ocode', '<b>Bei Freunden mitspielen:</b> Den Code deines Freundes hier eingeben und auf Beitreten tippen.'], [null, 'Du spielst immer nur mit <b>Spielchips</b>, nie mit echtem Geld. Wenn du aufstehst, kommen deine Chips zurück aufs Konto.']]);
+};
 async function guide() {
   const el = $('guide'), STOP = {}, host = byId.lisa, me = purse.name || ''; let my = ++run, step = 0, total = 0, dead = false;
   opts.guided = false; save(); $('sheet').hidden = true;
@@ -1020,7 +1048,7 @@ function lounge() {
     const isNew = tab === 'new', n = val('lname') || purse.name || '', pw = val('lpass'), c = val('lcode');
     el.innerHTML = `<div class="box"><h3>Mit Freunden spielen</h3><p>Alle sitzen am selben Tisch, jeder am eigenen Handy. Freie Plätze füllen Bots.</p><p>Dein Konto merkt sich Chips, Level, Kleidung und Boxen, auch auf einem neuen Handy. Dein jetziger Spielstand kommt mit hinein.</p><p>Für ein neues Konto brauchst du einen Einladungscode. Nur Spielchips, nie echtes Geld.</p></div>
       <div class="box"><div class="seg"><button data-t="login" aria-pressed="${!isNew}">Anmelden</button><button data-t="new" aria-pressed="${isNew}">Neues Konto</button></div><input class="field" id="lname" maxlength="12" placeholder="Spielername" aria-label="Spielername" autocomplete="username" autocapitalize="words" spellcheck="false"><input class="field" id="lpass" type="password" maxlength="72" placeholder="Passwort${isNew ? ' (mindestens 6 Zeichen)' : ''}" aria-label="Passwort" autocomplete="${isNew ? 'new-password' : 'current-password'}">${isNew ? '<input class="field code" id="lcode" maxlength="12" placeholder="Einladungscode" aria-label="Einladungscode" autocomplete="off" autocapitalize="characters" spellcheck="false">' : ''}${err}<button class="act go" id="lgo" ${off}>${netBusy ? 'Moment …' : isNew ? 'Konto anlegen' : 'Anmelden'}</button>${isNew ? '<p>Nimm ein Passwort, das du sonst nirgends benutzt.</p>' : ''}</div>`;
-    $('lname').value = n; $('lpass').value = pw; if ($('lcode')) $('lcode').value = c;
+    $('lname').value = n; $('lpass').value = pw; if ($('lcode')) $('lcode').value = c; tipOnline();
     el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; netErr = ''; lounge(); }); el.querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') { i.blur(); $('lgo').click(); } });
     $('lgo').onclick = async () => {
       const name = val('lname'), pass = val('lpass'), code = val('lcode'); if (netBusy) return; if (document.activeElement) document.activeElement.blur(); netBusy = true; netErr = ''; lounge();
@@ -1033,12 +1061,12 @@ function lounge() {
     const lobby = cur.state === 'lobby', wait4 = cur.state === 'queue';
     el.innerHTML = `<div class="box"><p>Tisch-Code</p><div class="bigcode">${cur.code}</div><p>${STAKES[cur.stake].name}, Blinds ${fmt(STAKES[cur.stake].sb)}/${fmt(STAKES[cur.stake].bb)}, dein Einkauf ${fmt(cur.me.buy)}. ${cur.fill ? `Bots füllen auf ${cur.size} Plätze auf.` : 'Ohne Bots.'}</p><button class="act call" id="oshare">Freunde einladen</button></div>
       <div class="box"><h3>${lobby ? 'Am Tisch' : wait4 ? 'Gleich geht es los' : 'Du sitzt am Tisch'}</h3>${people(cur.people.concat())}${wait4 ? '<p>Du bist ab der nächsten Hand dabei.</p>' : ''}${err}${lobby ? (cur.host ? `<button class="act go" id="ogo" ${off || (!cur.fill && cur.people.length < 2 ? 'disabled' : '')}>Karten geben<small>Freunde können auch später dazukommen</small></button>` : `<p>${cur.hostName} startet das Spiel.</p>`) : wait4 ? '' : `<button class="act go" id="oback">Zurück an den Tisch</button>`}<button class="act fold" id="oquit" ${off}>Tisch verlassen<small>Chips kommen zurück auf dein Konto</small></button></div>`;
-    $('oshare').onclick = share; $('oquit').onclick = quit; if ($('ogo')) $('ogo').onclick = () => ask4('start'); if ($('oback')) $('oback').onclick = enter; return;
+    $('oshare').onclick = share; $('oquit').onclick = quit; if ($('ogo')) $('ogo').onclick = () => ask4('start'); if ($('oback')) $('oback').onclick = enter; tipOnline(); return;
   }
   if (val('ocode')) joinCode = val('ocode'); const st = STAKES[form.stake], seg = (k, l) => `<div class="seg">${l.map(([v, t, d]) => `<button data-f="${k}" data-v="${v}" aria-pressed="${form[k] === v}" ${d ? 'disabled' : ''}>${t}</button>`).join('')}</div>`; if (form.strength < st.min) form.strength = st.min; const lot = Money.fit(form.stake, opts.lot, purse.chips);
   el.innerHTML = `<div class="box"><h3>Tisch aufmachen</h3>${seg('stake', STAKES.map(x => [x.id, `${x.name}<br><small>ab ${fmt(Money.least(x.id))}</small>`, purse.chips < Money.least(x.id)]))}<div class="lab"><span>Einkauf</span>${lotSeg(form.stake, purse.chips, lot)}</div><div class="lab"><span>Plätze</span>${seg('size', [2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => [n, n]))}</div>${seg('fill', [[true, 'Bots füllen auf'], [false, 'Nur Freunde']])}${form.fill ? seg('strength', LEVELS.slice(1).map((t, i) => [i + 1, t, i + 1 < st.min])) : ''}<button class="act go" id="omake" ${off || (lot ? '' : 'disabled')}>${netBusy ? 'Moment …' : 'Tisch aufmachen'}<small>${lot ? `Einkauf ${full(lot)} Chips` : `mindestens ${full(Money.least(form.stake))} Chips nötig`}</small></button></div>
     <div class="box"><h3>Bei Freunden mitspielen</h3><input class="field code" id="ocode" maxlength="5" placeholder="CODE" aria-label="Tisch-Code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="act call" id="ojoin" ${off}>Beitreten</button>${err}<p>Angemeldet als <b>${Net.me.name}</b>. Dein Spielstand wird automatisch gespeichert. <button id="oout" style="text-decoration:underline;color:var(--gold);font-weight:600">Abmelden</button></p></div>`;
-  $('ocode').value = joinCode; $('ocode').oninput = e => { joinCode = e.target.value; };
+  $('ocode').value = joinCode; $('ocode').oninput = e => { joinCode = e.target.value; }; tipOnline();
   el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { form[b.dataset.f] = JSON.parse(b.dataset.v); lounge(); });
   el.querySelectorAll('[data-lot]').forEach(b => b.onclick = () => { wishLot(form.stake, +b.dataset.lot); lounge(); });
   $('omake').onclick = async () => { wake(); await ask4('create', { table: Object.assign({ buy: lot }, form) }); };
