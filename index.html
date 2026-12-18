@@ -229,6 +229,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #guide{inset:0;z-index:34}#guide[hidden]{display:none}#guide .spot2{position:absolute;border-radius:calc(var(--u)*1.4);box-shadow:0 0 0 calc(var(--u)*200) #04060ac4,0 0 0 calc(var(--u)*.35) #f2c14e,0 0 calc(var(--u)*2.4) calc(var(--u)*.6) #f2c14e99;transition:left .35s,top .35s,width .35s,height .35s}#guide .spot2.none{box-shadow:0 0 0 calc(var(--u)*200) #04060ac4}
 #guide .bub{position:absolute;width:calc(var(--u)*47);display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*1.3);align-items:center;background:#f8f3e8;color:#1d1712;border-radius:calc(var(--u)*1.8);padding:calc(var(--u)*1.3) calc(var(--u)*1.6);box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2.6) #000b;animation:pop .28s both}#guide .bub>.ava{width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);align-self:start}#guide .bub p{margin:0;font-size:calc(var(--u)*2.35);line-height:1.25;font-weight:600}#guide .bub p b{color:#a3480a}
 #guide .bub .tail{position:absolute;width:0;height:0;border:calc(var(--u)*1.2) solid #0000}#guide .up .tail{top:calc(var(--u)*-2.3);border-bottom-color:#f8f3e8}#guide .down .tail{bottom:calc(var(--u)*-2.3);border-top-color:#f8f3e8}#guide .mid .tail{display:none}
+#newver{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;background:#f2c14e;color:#1a1205;font-weight:700;border-radius:999px;padding:10px 18px;box-shadow:0 6px 20px #0008;font-size:15px}
+#guide .vbtn{position:absolute;top:calc(var(--u)*.6);right:calc(var(--u)*.6);width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);border-radius:50%;background:#0000000f;color:#7a5a1e;display:grid;place-items:center;z-index:2}#guide .vbtn svg{width:62%;height:62%}#guide .bub>p{padding-right:calc(var(--u)*3.2)}
 #guide .bub:has(.ranks){width:calc(var(--u)*80)}#guide .ranks{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:calc(var(--u)*.4) calc(var(--u)*2);margin-top:calc(var(--u)*.8)}#guide .ranks span{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*.8);font-size:calc(var(--u)*1.75)}#guide .ranks b{white-space:nowrap}#guide .ranks em{font-style:normal;display:flex}#guide .mc{font-style:normal;font-weight:700;background:#fff;border:1px solid #0003;border-radius:4px;padding:0 3px;margin-left:2px;color:#111;white-space:nowrap}#guide .mc.r{color:#c8202f}
 #guide .row2{grid-column:1/-1;display:flex;gap:calc(var(--u)*.8);align-items:center}#guide .row2 .act{flex:1;min-width:0;height:calc(var(--u)*5);font-size:calc(var(--u)*2.1);padding:0 calc(var(--u)*.6)}#guide .step{flex:none;font-size:calc(var(--u)*1.7);color:#7a6f60;font-weight:600;min-width:calc(var(--u)*6)}#guide .skip{position:absolute;right:calc(var(--u)*1.2);top:calc(var(--u)*1);height:calc(var(--u)*4.6);min-height:36px;padding:0 calc(var(--u)*1.8);border-radius:99px;background:#000a;box-shadow:inset 0 0 0 1px #ffffff59;font-weight:700;font-size:calc(var(--u)*1.9)}
 #stage.lift #acts{z-index:36}#stage.lift #acts .act:disabled{opacity:.35;filter:grayscale(1)}#stage.lift #acts .act:not(:disabled){animation:nudge 1.1s infinite}@keyframes nudge{50%{filter:brightness(1.25);transform:translateY(calc(var(--u)*-.5))}}
@@ -860,11 +862,11 @@ let tipBusy = false;
 function tips(key, steps) {
   opts.seen = opts.seen || {}; if (localStorage.getItem('pokertisch.test') || opts.seen[key] || tipBusy || !$('guide').hidden || $('setup').hidden || opts.guided === false) return;
   tipBusy = true; const el = $('guide'); let i = 0;
-  const end = () => { opts.seen[key] = 1; save(); tipBusy = false; guidePlace = null; el.hidden = true; el.innerHTML = ''; };
+  const end = () => { hush2(); opts.seen[key] = 1; save(); tipBusy = false; guidePlace = null; el.hidden = true; el.innerHTML = ''; };
   const show = () => {
-    if (i >= steps.length || $('setup').hidden) return end(); const [sel, text] = steps[i], last = i === steps.length - 1; el.hidden = false; sfx('turn');
-    el.innerHTML = `<div class="spot2"></div><div class="bub"><i class="tail"></i><span class="ava">${face('lisa')}</span><p>${text}</p><div class="row2"><span class="step">${i + 1} von ${steps.length}</span><button class="act go">${last ? 'Alles klar' : 'Weiter'}</button></div></div><button class="skip">Überspringen</button>`;
-    const bub = el.querySelector('.bub'), spot = el.querySelector('.spot2'), tail = el.querySelector('.tail');
+    if (i >= steps.length || $('setup').hidden) return end(); const [sel, text] = steps[i], last = i === steps.length - 1; el.hidden = false; sfx('turn'); speak(text);
+    el.innerHTML = `<div class="spot2"></div><div class="bub"><i class="tail"></i>${voiceBtn()}<span class="ava">${face('lisa')}</span><p>${text}</p><div class="row2"><span class="step">${i + 1} von ${steps.length}</span><button class="act go">${last ? 'Alles klar' : 'Weiter'}</button></div></div><button class="skip">Überspringen</button>`;
+    const bub = el.querySelector('.bub'), spot = el.querySelector('.spot2'), tail = el.querySelector('.tail'); voiceWire(el, text);
     (guidePlace = () => {
       const u = Math.min(W / 100, H / 46), q = sel && boxOf(sel), w = bub.offsetWidth, h = bub.offsetHeight; spot.classList.toggle('none', !q);
       if (!q) { Object.assign(spot.style, { left: W / 2 + 'px', top: H / 2 + 'px', width: 0, height: 0 }); bub.className = 'bub mid'; bub.style.left = (W - w) / 2 + 'px'; bub.style.top = (H - h) / 2 + 'px'; return; }
@@ -886,13 +888,13 @@ const tipOnline = () => {
 async function guide() {
   const el = $('guide'), STOP = {}, host = byId.lisa, me = purse.name || ''; let my = ++run, step = 0, total = 0, dead = false;
   opts.guided = false; save(); $('sheet').hidden = true;
-  const close = () => { dead = true; guideStop = guidePlace = null; stage.classList.remove('lift'); el.hidden = true; el.innerHTML = ''; opts.guided = true; save(); if (S && S.guide) S = null; };
+  const close = () => { hush2(); dead = true; guideStop = guidePlace = null; stage.classList.remove('lift'); el.hidden = true; el.innerHTML = ''; opts.guided = true; save(); if (S && S.guide) S = null; };
   const live = () => { if (dead || my !== run) throw STOP; };
   // Sprechblase an einem Element; list = Knöpfe, ohne Knöpfe wartet sie auf act()
   const say = (sel, text, list = [['go', 'Weiter']], pad = .8) => new Promise((ok, no) => {
-    live(); step++; el.hidden = false; sfx('turn');
-    el.innerHTML = `<div class="spot2"></div><div class="bub"><i class="tail"></i><span class="ava">${face(host.id)}</span><p>${text}</p>${list.length ? `<div class="row2">${total ? `<span class="step">${step} von ${total}</span>` : ''}${list.map(([c, t], i) => `<button class="act ${c}" data-i="${i}">${t}</button>`).join('')}</div>` : ''}</div><button class="skip">Überspringen</button>`;
-    const bub = el.querySelector('.bub'), spot = el.querySelector('.spot2'), tail = el.querySelector('.tail');
+    live(); step++; el.hidden = false; sfx('turn'); speak(text);
+    el.innerHTML = `<div class="spot2"></div><div class="bub"><i class="tail"></i>${voiceBtn()}<span class="ava">${face(host.id)}</span><p>${text}</p>${list.length ? `<div class="row2">${total ? `<span class="step">${step} von ${total}</span>` : ''}${list.map(([c, t], i) => `<button class="act ${c}" data-i="${i}">${t}</button>`).join('')}</div>` : ''}</div><button class="skip">Überspringen</button>`;
+    const bub = el.querySelector('.bub'), spot = el.querySelector('.spot2'), tail = el.querySelector('.tail'); voiceWire(el, text);
     (guidePlace = () => {
       const u = Math.min(W / 100, H / 46), q = sel && boxOf(sel), w = (bub.style.width = '', bub.offsetWidth), h = bub.offsetHeight; spot.classList.toggle('none', !q);
       if (!q) { Object.assign(spot.style, { left: W / 2 + 'px', top: H / 2 + 'px', width: 0, height: 0 }); bub.className = 'bub mid'; bub.style.left = (W - w) / 2 + 'px'; bub.style.top = (H - h) / 2 + 'px'; return; }
@@ -1206,6 +1208,23 @@ function finale(l, c) {
 let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
+/* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
+const BUILD = '1797600176';
+async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
+/* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
+let voiceMap = null, voiceNow = null; fetch('stimme/voice.json').then(r => r.json()).then(m => { voiceMap = m; }).catch(() => {});
+const hush2 = () => { if (voiceNow) { voiceNow.pause(); voiceNow = null; } };
+function speak(html) {
+  hush2(); if (!voiceMap || opts.voice === false) return; const t = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), list = [];
+  if (/^Hi\b.*ich bin/.test(t)) list.push('greet'); else if (/^Welche Hand gewinnt\?/.test(t)) list.push('ranks');
+  else { const m = t.match(/^(Richtig!|Fast\.) (.*)$/); if (m) list.push(m[1] === 'Richtig!' ? 'right' : 'almost', m[2]); else list.push(t); }
+  const files = list.map(k => voiceMap[k]).filter(Boolean); if (!files.length) return;
+  const go = i => { if (i >= files.length) return; const a = new Audio('stimme/' + files[i]); a.volume = .95; voiceNow = a; a.onended = () => { if (voiceNow === a) go(i + 1); }; a.play().catch(() => {}); };
+  go(0);
+}
+const voiceBtn = () => `<button class="vbtn" aria-label="Stimme an oder aus">${opts.voice === false ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4zM16.500 8.500a5 5 0 010 7M19.500 5.500a9 9 0 010 13"/></svg>'}</button>`;
+const voiceWire = (el, html) => { const b = el.querySelector('.vbtn'); if (b) b.onclick = e => { e.stopPropagation(); opts.voice = opts.voice === false; save(); b.outerHTML = voiceBtn(); voiceWire(el, html); if (opts.voice) speak(html); else hush2(); }; };
 /* Als App holen: Android zeigt den echten Installieren-Dialog, sonst eine kurze Anleitung */
 let installEvt = null; const isApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
@@ -1231,13 +1250,14 @@ function maker(draft) {
   el.innerHTML = `<div class="stand"><span class="fig ${purse.wear.aura || ''}">${Faces.figure(purse.wear, l)}</span></div><div class="side"><div class="namer"><h1>${first ? 'Erstelle deine Figur' : 'Deine Figur'}</h1><input id="name" type="text" maxlength="12" placeholder="Dein Name" aria-label="Dein Name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></div>
     <div class="seg">${MAKER.map(([n], i) => `<button data-t="${i}" aria-pressed="${i === makerTab}">${n}</button>`).join('')}</div>
     <div class="pool">${MAKER[makerTab][1].map(([k, t]) => `<div><p>${t}</p><div class="sw" data-k="${k}">${Faces.CHOICE[k].map((v, i) => `<button data-i="${i}" aria-label="${t} ${i + 1}" aria-pressed="${l[k] === v}" ${color(k) ? `style="background:${v || 'repeating-linear-gradient(45deg,#ccc 0 4px,#888 4px 8px)'}"` : ''}>${color(k) ? '' : zoom(k, v)}</button>`).join('')}</div></div>`).join('')}${makerTab === 2 && purse.wear.suit ? '<p>Du trägst gerade einen Anzug darüber. Im Kleiderschrank kannst du ihn ausziehen.</p>' : ''}${makerTab === 3 ? closet(l) : ''}</div>
-    <div class="duo"><button class="act fold" id="mix">Zufällig</button><button class="act go" id="done">${first ? 'Los geht’s' : 'Speichern'}</button></div></div>`;
+    <div class="duo">${first ? '' : '<button class="act fold" id="quitmk">Beenden<small>ohne Speichern</small></button>'}<button class="act fold" id="mix">Zufällig</button><button class="act go" id="done">${first ? 'Los geht’s' : 'Speichern'}</button></div></div>`;
   const name = $('name'); if (!draft) nameDraft = purse.name; name.value = nameDraft; name.oninput = () => { nameDraft = name.value; }; name.onkeydown = e => { if (e.key === 'Enter') name.blur(); }; name.onblur = () => { nameDraft = name.value = Money.nick(name.value); };
   el.hidden = false; el.querySelector('.pool').scrollTop = y;
   el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { makerTab = +b.dataset.t; maker(l); el.querySelector('.pool').scrollTop = 0; });
   el.querySelectorAll('.sw button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.k; l[k] = Faces.CHOICE[k][+b.dataset.i]; maker(l); });
   el.querySelectorAll('.closet [data-id]').forEach(b => b.onclick = () => { Money.wear(purse, b.dataset.id); bank(); sfx('tap'); maker(l); });
   $('mix').onclick = () => maker(Faces.randomLook());
+  if ($('quitmk')) $('quitmk').onclick = () => { el.hidden = true; nameDraft = purse.name; bank(); setup(true); };
   $('done').onclick = () => { purse.look = l; purse.name = Money.nick(nameDraft); bank(); el.hidden = true; wake(); sfx('buy'); setup(true); if (first && !opts.guided) guide(); };
 }
 
