@@ -67,6 +67,69 @@
     const pos = n === 2 ? 1 : pick([.1, .5, .95]), w = C.openWidth(n, pos); let h, p; const want = P.rnd() < .5; do { h = deal(2); p = B.percentile(h); } while (want ? p > w * .75 : p < Math.min(w * 1.35, (1 + w) / 2) || p > Math.max(.6, w * 2.2));
     return fixed(`${n} Spieler am Tisch, deine Position: ${n === 2 ? 'Dealer' : place(pos)}. Noch hat niemand erhöht. Was tust du?`, ['Fold', 'Erhöhen'], want ? 'Erhöhen' : 'Fold', `Hier sind etwa die besten ${Math.round(w * 100)} % der Hände spielbar. Deine gehört zu den besten ${Math.max(1, Math.ceil(p * 100))} %.`, { hole: h });
   }
+  /* ---------- Stufe 2: nach dem Flop ---------- */
+  const R = c => (c >> 2) + 2, S = c => c & 3, NAME = { 14: 'Ass', 13: 'König', 12: 'Dame', 11: 'Bube', 10: 'Zehn' };
+  const pct = x => Math.round(x * 100) + ' %';
+  // Board-Textur: trocken = alle Farben verschieden und Werte weit auseinander; nass = Flush- und Straßenmöglichkeiten
+  function texture(b) {
+    const r = b.map(R).sort((x, y) => y - x), u = [...new Set(r)], suits = b.map(S), same = Math.max(...[0, 1, 2, 3].map(k => suits.filter(x => x === k).length));
+    const near = u.length === 3 && u[0] - u[2] <= 4, pair = u.length < 3;
+    return { high: r[0], same, near, pair, dry: same === 1 && !near && !pair, wet: same >= 2 && near };
+  }
+  // Wie viele Karten bringen Straße oder besser? (für Draws auf dem Flop)
+  function outs(h, b) { const all = h.concat(b); let k = 0; for (let x = 0; x < 52; x++) if (!all.includes(x) && P.category(P.evaluate(all.concat(x))) >= 4) k++; return k; }
+  function made(h, b) { // 0 nichts, 1 Paar (ohne Top Pair), 2 Top Pair oder Overpair, 3 zwei Paare oder besser
+    const c = P.category(P.evaluate(h.concat(b))), top = Math.max(...b.map(R)), hr = h.map(R);
+    if (c >= 2) { const boardPair = new Set(b.map(R)).size < 3 && c === 2 && !hr.some(x => b.map(R).includes(x)) && hr[0] !== hr[1]; return boardPair ? 1 : 3; }
+    if (c === 1) return (hr[0] === hr[1] && hr[0] > top) || hr.includes(top) ? 2 : 1;
+    return 0;
+  }
+  /* ---- 6 Continuation Bet und Board-Textur ---- */
+  function t6() {
+    if (P.rnd() < .35) { let b, t; do { b = deal(3); t = texture(b); } while (!t.dry && !t.wet);
+      return fixed('Ist dieses Board trocken oder nass?', ['Trocken', 'Nass'], t.dry ? 'Trocken' : 'Nass', t.dry ? 'Drei verschiedene Farben und die Werte liegen weit auseinander: kaum Straßen oder Flushs möglich. Wer hier vorn ist, bleibt meist vorn.' : 'Zwei oder mehr Karten einer Farbe und die Werte liegen nah beieinander: viele Straßen- und Flush-Draws. Hier ändert sich auf Turn und River viel.', { board: b }); }
+    for (;;) {
+      const d = deal(5), h = d.slice(0, 2), b = d.slice(2), t = texture(b), m = made(h, b), o = outs(h, b);
+      if (t.dry && t.high >= 12 && m === 0 && o < 4) return fixed('Du hast vor dem Flop erhöht, ein Gegner ist mitgegangen und checkt. Was tust du?', ['Klein setzen', 'Groß setzen', 'Check'], 'Klein setzen', `Trockenes Board mit ${NAME[t.high]}: Es passt besser zu deinen Erhöhungs-Händen als zu seinen Calls. Ein kleiner Einsatz (etwa ein Drittel des Pots) gewinnt oft sofort und kostet wenig, wenn nicht.`, { hole: h, board: b });
+      if (t.wet && t.high <= 10 && m === 0 && o < 4) return fixed('Du hast vor dem Flop erhöht, ein Gegner ist mitgegangen und checkt. Was tust du?', ['Klein setzen', 'Groß setzen', 'Check'], 'Check', 'Tiefe, verbundene Karten in einer Farbe treffen eher die Hände, die mitgehen. Ohne Paar und ohne Draw lohnt sich kein Einsatz: Check und gib auf, wenn er setzt.', { hole: h, board: b });
+      if (t.wet && m >= 2) return fixed('Du hast vor dem Flop erhöht, ein Gegner ist mitgegangen und checkt. Was tust du?', ['Klein setzen', 'Groß setzen', 'Check'], 'Groß setzen', `Du hast ${m === 3 ? 'eine sehr starke Hand' : 'das höchste Paar'}, aber das Board ist nass. Setz groß (etwa zwei Drittel des Pots): Draws sollen teuer bezahlen und schlechtere Paare zahlen trotzdem.`, { hole: h, board: b });
+    }
+  }
+  /* ---- 7 Einsatzgrößen ---- */
+  function t7() {
+    const k = rnd(3);
+    if (k === 0) { const pot = 300 * (2 + rnd(10)), [f, n] = pick([[1 / 3, 'ein Drittel'], [1 / 2, 'die Hälfte'], [2 / 3, 'zwei Drittel'], [3 / 4, 'drei Viertel']]), x = Math.round(pot * f);
+      return choice(`Im Pot sind ${num(pot)} Chips. Du willst ${n} des Pots setzen. Wie viel ist das?`, num(x), [num(pot), num(Math.round(pot / 4)), num(Math.round(pot * .9)), num(Math.round(pot * f * 1.5)), num(Math.round(pot * f / 2))], `${num(pot)} × ${n.replace('ein ', '1/').replace('die Hälfte', '1/2').replace('zwei Drittel', '2/3').replace('drei Viertel', '3/4')} = ${num(x)}. Ein Drittel für trockene Boards und dünne Value Bets, zwei Drittel bis Pot für nasse Boards und starke Hände.`); }
+    const callers = B.BOTS.filter(b => b.sticky >= .75), scared = B.BOTS.filter(b => b.quirk.includes('scared'));
+    if (k === 1) { const b = pick(callers); return fixed(`Du hast am River eine sehr starke Hand. ${b.name} („${b.type}“) geht fast immer mit. Wie viel setzt du?`, ['Klein, damit er bezahlt', 'Groß, er bezahlt sowieso'], 'Groß, er bezahlt sowieso', `${b.name} steigt kaum aus, egal wie viel du setzt. Gegen solche Spieler bringt ein großer Einsatz am meisten. Bluffen dagegen lohnt sich bei ihm nicht.`, { foes: [b.name] }); }
+    const b = pick(scared); return fixed(`Du hast nichts, ${b.name} („${b.type}“) checkt am River. Wenn du bluffst: wie groß?`, ['Klein', 'Groß'], 'Groß', `${b.name} steigt vor allem bei großen Einsätzen aus. Ein kleiner Bluff lädt ihn zum Mitgehen ein, ein großer setzt ihn unter Druck.`, { foes: [b.name] });
+  }
+  /* ---- 8 Draws richtig spielen ---- */
+  function t8() {
+    if (P.rnd() < .5) { const [h, b, n] = pick(DRAWS.filter(d => d[2] >= 4)), two = 1 - (1 - n / 47) * (1 - n / 46), rule = n * 4 - (n > 8 ? n - 8 : 0);
+      return choice(`Flop: Du hast ${n} Outs und bist All-in, Turn und River kommen beide noch. Wie hoch ist deine Chance etwa?`, Math.round(two * 100) + ' %', [n * 2 + ' %', Math.round(two * 50) + ' %', Math.min(95, n * 6) + ' %', Math.round(n / 47 * 100) + ' %'], `Faustregel: Outs × 4 bei zwei Karten (ab 9 Outs etwas weniger), Outs × 2 bei einer Karte. Genau: ${dec(two * 100)} %. Faustregel: etwa ${rule} %.`, { hole: cards(h), board: cards(b) }); }
+    const callers = B.BOTS.filter(b => b.sticky >= .75), folders = B.BOTS.filter(b => b.sticky <= .3), [h, b, n] = pick(DRAWS.filter(d => d[2] >= 8)), sticky = P.rnd() < .5, foe = pick(sticky ? callers : folders);
+    return fixed(`Flop: Du hast einen Draw mit ${n} Outs. ${foe.name} („${foe.type}“) checkt. Was tust du?`, ['Setzen (Semi-Bluff)', 'Check, freie Karte'], sticky ? 'Check, freie Karte' : 'Setzen (Semi-Bluff)', sticky ? `${foe.name} steigt fast nie aus. Ein Semi-Bluff gewinnt hier nur, wenn du triffst. Nimm lieber die kostenlose Karte.` : `${foe.name} steigt oft aus. Mit dem Einsatz gewinnst du sofort, und wenn er mitgeht, hast du noch ${n} Outs: zwei Wege zum Sieg.`, { hole: cards(h), board: cards(b), foes: [foe.name] });
+  }
+  /* ---- 9 Mehrere Gegner ---- */
+  function t9() {
+    if (P.rnd() < .6) { let d, h, b, m; do { d = deal(5); h = d.slice(0, 2); b = d.slice(2); m = made(h, b); } while (m !== 2);
+      const n = pick([2, 3, 4]), one = P.equity(h, b, 1, 1500), many = P.equity(h, b, n, 1500), right = pct(many);
+      return choice(`Du hast Top Pair. Gegen einen Gegner gewinnst du etwa ${pct(one)}. Wie oft etwa gegen ${n} Gegner?`, right, [pct(Math.min(.97, one + .08)), pct(one), pct(Math.max(.05, many - .25)), pct(Math.min(.95, many + .22))], `Jeder weitere Gegner kann etwas treffen. Gegen ${n} Gegner sinkt deine Chance auf etwa ${right} (gegen zufällige Hände gerechnet, gegen echte Calls eher noch weniger). In Pots mit vielen Gegnern: Top Pair vorsichtig spielen, keine großen Bluffs.`, { hole: h, board: b }); }
+    const n = 2 + rnd(3); return fixed(`Am River checken ${n} Gegner zu dir. Du hast nichts. Bluffen?`, ['Ja, groß bluffen', 'Nein, check'], 'Nein, check', `Ein Bluff muss gegen alle ${n} klappen. Selbst wenn jeder einzeln oft aussteigt, steigen fast nie alle aus. Bluffs gehören in Pots mit einem Gegner.`);
+  }
+  /* ---- 10 Erhöhungen lesen ---- */
+  function t10() {
+    const honest = B.BOTS.filter(b => b.bluff <= .06 && b.level <= 3), wild = B.BOTS.filter(b => b.bluff >= .24), h0 = pick([['Ah Qd', 'Qs 9c 4h 2d 7s'], ['Kc Js', 'Kd 8h 5c 3s 2h'], ['Ts Th', '9d 6c 4h 2s 3d']]), soft = P.rnd() < .5, foe = pick(soft ? honest : wild), when = pick(['am River', 'nach deinem Einsatz mit einem Check-Raise']);
+    return fixed(`Du hast ein gutes Paar und setzt. ${foe.name} („${foe.type}“) erhöht ${when}. Was tust du?`, ['Fold', 'Call'], soft ? 'Fold' : 'Call', soft ? `${foe.name} blufft fast nie. Eine Erhöhung von so jemandem heißt fast immer: Zwei Paare, Drilling oder besser. Ein Paar ist dann meistens hinten. Respektiere die Erhöhung.` : `${foe.name} blufft oft. Seine Erhöhungen enthalten viele schwache Hände, und dein gutes Paar ist oft vorn. Hier bezahlst du.`, { hole: cards(h0[0]), board: cards(h0[1]), foes: [foe.name] });
+  }
+  /* ---- 11 Pot-Kontrolle und Stack-zu-Pot-Verhältnis ---- */
+  function t11() {
+    const pot = 100 * (4 + rnd(16)), spr = pick([1.5, 2, 2.5, 3, 10, 12, 15, 20]), stack = Math.round(pot * spr / 50) * 50, r = stack / pot;
+    if (P.rnd() < .35) return choice(`Im Pot sind ${num(pot)}, du und dein Gegner habt noch ${num(stack)}. Wie groß ist das Stack-zu-Pot-Verhältnis (SPR)?`, dec(r), [dec(pot / stack), dec(r * 2), dec(r / 2), dec(r + 3)], `SPR = Stack ÷ Pot = ${num(stack)} ÷ ${num(pot)} = ${dec(r)}. Unter etwa 3 bist du mit Top Pair schnell „festgelegt“, über 10 braucht ein großer Pot eine große Hand.`);
+    const [h, b] = pick([['Ah Kd', 'Ks 8c 3h'], ['Qc Qd', 'Jh 7s 2c'], ['As Jh', 'Jd 9c 4s']]);
+    return fixed(`Flop, du hast Top Pair mit guter Beikarte. Pot ${num(pot)}, ihr habt beide noch ${num(stack)} (SPR ${dec(r)}). Dein Gegner geht All-in. Was tust du?`, ['Call', 'Fold'], r <= 3 ? 'Call' : 'Fold', r <= 3 ? 'Bei so wenig Chips im Verhältnis zum Pot reicht Top Pair für alles. Er setzt hier oft auch mit Draws und schwächeren Paaren.' : 'Das ist ein riesiger Einsatz im Verhältnis zum Pot. Wer so viel riskiert, hat meist mehr als ein Paar. Mit einem Paar hältst du große Pots lieber klein.', { hole: cards(h), board: cards(b) });
+  }
   const V = id => 'https://www.youtube.com/watch?v=' + id;
   const LESSONS = [
     { id: 1, title: 'Welche Hand schlägt welche?', video: V('XkIpQSxqig4'), task: t1, pages: [{ h: 'Die Rangfolge', ranking: true }, { h: 'Fünf aus sieben', t: ['Du hast 2 Karten, in der Mitte liegen 5. Es zählen immer die besten 5 davon.', 'Haben beide ein Paar, gewinnt das höhere. Ist auch das gleich, entscheidet die höchste Beikarte (der Kicker).', 'Pik, Herz, Karo und Kreuz sind gleich viel wert.'], hole: cards('Ah Kd'), board: cards('As 9c 7d 4h 2s') }] },
@@ -83,8 +146,27 @@
       { h: 'Am Tisch nachsehen', t: ['Tippe am Tisch auf einen Gegner. Sein Steckbrief zeigt, wie er spielt und was gegen ihn hilft.', 'Dieselbe Hand spielst du gegen Lisa und Otto völlig verschieden.'], grid: [['Gegen Lisa', 'lisa', 'Gute Hände groß setzen.'], ['Gegen Otto', 'otto', 'Groß setzen, auch ohne Hand.']] }] },
     { id: 5, title: 'Wie viele sitzen am Tisch?', task: t5, players: true, pages: [
       { h: 'Mehr Gegner, kleinere Chance', t: ['Selbst zwei Asse gewinnen gegen 9 Gegner nur in knapp einem Drittel der Fälle.'], versus: cards('As Ah') },
-      { h: 'Starthände und Position', t: ['Zu zweit kannst du sehr viele Hände spielen, zu zehnt nur die starken.', 'Wer spät dran ist, sieht zuerst, was die anderen tun, und darf mehr Hände spielen.'], width: true }] }
+      { h: 'Starthände und Position', t: ['Zu zweit kannst du sehr viele Hände spielen, zu zehnt nur die starken.', 'Wer spät dran ist, sieht zuerst, was die anderen tun, und darf mehr Hände spielen.'], width: true }] },
+    { id: 6, stage: 2, title: 'Continuation Bet', task: t6, pages: [
+      { h: 'Weiter angreifen', t: ['Wer vor dem Flop erhöht hat und auf dem Flop wieder setzt, macht eine Continuation Bet (C-Bet).', 'Sie funktioniert, weil der Gegner meistens nichts getroffen hat: Zwei Drittel aller Flops verfehlen eine Hand.'] },
+      { h: 'Trocken oder nass?', t: ['Trocken: verschiedene Farben, Werte weit auseinander, gern mit Ass oder König. Hier reicht ein kleiner Einsatz, oft mit fast allem.', 'Nass: gleiche Farben, nahe Werte. Hier triffst du seltener als der Gegner. Ohne Paar oder Draw lieber checken, mit starker Hand groß setzen.'], board: cards('Ks 7d 2c') },
+      { h: 'Nicht immer setzen', t: ['Profis setzen nicht automatisch. Weniger C-Bets ohne Position, weniger gegen mehrere Gegner, weniger auf tiefen, verbundenen Boards.'], board: cards('8h 7h 6c') }] },
+    { id: 7, stage: 2, title: 'Die richtige Größe', task: t7, pages: [
+      { h: 'Drei Größen genügen', t: ['Klein, etwa ein Drittel des Pots: trockene Boards und vorsichtige Value Bets.', 'Mittel bis groß, zwei Drittel bis ganzer Pot: nasse Boards, starke Hände, Bluffs gegen ängstliche Gegner.'] },
+      { h: 'Gegen den Menschen setzen', t: ['Wer fast immer mitgeht: mit starken Händen groß setzen, nie bluffen.', 'Wer bei großen Einsätzen aussteigt: Bluffs groß, Value lieber kleiner, damit er bezahlt.'] }] },
+    { id: 8, stage: 2, title: 'Draws richtig spielen', task: t8, pages: [
+      { h: 'Vier und zwei', t: ['Auf dem Flop, wenn beide Karten noch kommen: Outs × 4. Auf dem Turn: Outs × 2.', 'Ein Flush-Draw mit 9 Outs trifft bis zum River in etwa 35 % der Fälle.'], hole: cards('Ah 9h'), board: cards('Kh 4h 2c') },
+      { h: 'Der Semi-Bluff', t: ['Mit einem Draw setzen heißt Semi-Bluff: Du gewinnst sofort, wenn er aussteigt, oder später, wenn du triffst.', 'Gegen Spieler, die nie aussteigen, klappt das nicht. Dann lieber billig weiter.'] }] },
+    { id: 9, stage: 2, title: 'Gegen mehrere Gegner', task: t9, pages: [
+      { h: 'Jeder Gegner zählt', t: ['Top Pair ist gegen einen Gegner oft vorn, gegen drei oder vier deutlich seltener.', 'Mit mehreren Gegnern: starke Hände spielen, mittelmäßige Hände günstig halten, kaum bluffen.'], versus: cards('Ah Kd') },
+      { h: 'Bluffs nur zu zweit', t: ['Ein Bluff muss alle zum Aussteigen bringen. Gegen drei Gegner klappt das fast nie.'] }] },
+    { id: 10, stage: 2, title: 'Erhöhungen lesen', task: t10, pages: [
+      { h: 'Wer erhöht hier?', t: ['Eine Erhöhung am River oder ein Check-Raise bedeutet bei den meisten Spielern Stärke.', 'Je seltener jemand blufft, desto ernster nimmst du seine Erhöhung. Ein Paar ist dann meistens nicht genug.'] },
+      { h: 'Die Ausnahme', t: ['Gegen Spieler, die viel bluffen, bezahlst du mit guten Paaren. Schau im Steckbrief nach: Wie oft blufft er?'] }] },
+    { id: 11, stage: 2, title: 'Große Pots, große Hände', task: t11, pages: [
+      { h: 'Stack zu Pot', t: ['SPR = deine Chips ÷ Pot. Es sagt, wie viel noch zu gewinnen und zu verlieren ist.', 'Kleines SPR (unter 3): Mit Top Pair kannst du alles riskieren. Großes SPR (über 10): Ein Paar reicht selten für einen riesigen Pot.'] },
+      { h: 'Pot-Kontrolle', t: ['Mit einer mittleren Hand den Pot klein halten: öfter checken, günstig zum Showdown.', 'Starke Hände dagegen schnell spielen, damit der Pot wächst.'] }] }
   ];
-  const api = { LESSONS, RANKING, TYPES, need: 5, count: 6, examCount: 15, examNeed: 12, exam: () => P.shuffle([...Array(15).keys()]).map(i => LESSONS[i % 5].task()) };
+  const api = { LESSONS, RANKING, TYPES, need: 5, count: 6, examCount: 15, examNeed: 12, exam: () => P.shuffle([...Array(15).keys()]).map(i => LESSONS[i % LESSONS.length].task()) };
   if (node) module.exports = api; else root.Lessons = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

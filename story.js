@@ -49,6 +49,9 @@
     L('Auge in Auge', 'vera', [['vera', 'Nur wir zwei. Ich sehe alles.'], ['hans', 'Zu zweit spielst du mehr als die Hälfte deiner Hände. Wer wartet, verliert.']], 'Zu zweit: viele Hände, viel Druck.', { foes: ['vera'], goal: { count: 14 }, pass: .7, help: 'end' }),
     L('Der Diamantkönig', 'magnus', [['magnus', 'Sieh an. Vom Küchentisch bis zu mir.'], ['lisa', 'Wir sitzen alle vor dem Fernseher! Du schaffst das!'], ['hans', 'Ich habe dir nichts mehr beizubringen. Spiel dein Spiel.']], 'Du kannst alles, was du brauchst.', { foes: ['magnus'], goal: { duel: 35 }, stack: 50, pass: .7, help: 'end', win: [['magnus', 'Die Krone gehört dir. Trag sie mit Würde.'], ['chris', 'Ich habe dir alles beigebracht, was du weißt!'], ['hans', 'Weltmeister. Und morgen üben wir weiter.']] })
   ].map((l, i) => Object.assign(l, { id: i + 1, chapter: Math.floor(i / 5) }));
+  // Passende Lektion je Level: erst die Idee lernen, dann am Tisch anwenden
+  const STUDY = { 1: 1, 2: 5, 3: 3, 4: 2, 5: 4, 6: 5, 7: 2, 8: 2, 9: 4, 11: 9, 12: 3, 13: 8, 14: 7, 15: 10, 16: 2, 18: 10, 21: 6, 22: 9, 23: 11 };
+  LEVELS.forEach(l => { if (STUDY[l.id]) l.lesson = STUDY[l.id]; });
 
   const future = s => { const d = s.deck.slice(), b = []; for (const n of [3, 1, 1]) { d.pop(); for (let i = 0; i < n; i++) b.push(d.pop()); } return b; };
   // Nächste Hand mit Karten, die zum Thema passen. Nur die Auswahl ist gelenkt, die Gegner bekommen zufällige Karten.
