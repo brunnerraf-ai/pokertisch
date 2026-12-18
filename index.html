@@ -165,7 +165,7 @@ svg{display:block}[hidden]{display:none!important}
 #raise .row button{flex:1;height:calc(var(--u)*5);min-height:40px;background:#ffffff17;border-radius:calc(var(--u)*.700);font-weight:600;font-size:calc(var(--u)*1.9);white-space:nowrap}
 #raise .row .pm{flex:0 0 calc(var(--u)*5.6);font-size:calc(var(--u)*3)}
 input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;background:none;margin:0;touch-action:none}
-.volume{display:flex;align-items:center;gap:calc(var(--u)*.8)}.volume button{flex:0 0 calc(var(--u)*5.4);height:calc(var(--u)*5);border-radius:calc(var(--u)*1);background:#ffffff1f;font-weight:700;font-size:calc(var(--u)*2.8);line-height:1}#vol::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--gold) var(--v),#ffffff30 var(--v))}#volp{color:var(--gold)}
+.volume{display:flex;align-items:center;gap:calc(var(--u)*.8)}.volume button{flex:0 0 calc(var(--u)*5.4);height:calc(var(--u)*5);border-radius:calc(var(--u)*1);background:#ffffff1f;font-weight:700;font-size:calc(var(--u)*2.8);line-height:1}#sheet:has(#tour) .seg button,#sheet:has(#tour) .set{height:calc(var(--u)*4.5);min-height:0}#sheet:has(#tour) .volume button{height:calc(var(--u)*4.4)}#sheet:has(#tour) .act{height:calc(var(--u)*4.9);margin-top:calc(var(--u)*.7)}#vol::-webkit-slider-runnable-track,#mvol::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--gold) var(--v),#ffffff30 var(--v))}#volp,#mvp{color:var(--gold)}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:#ffffff30}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 2px 5px #000}
 </style>
@@ -369,6 +369,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 <script src="engine.js"></script>
 <script src="rooms.js"></script>
 <script src="sound.js"></script>
+<script src="music.js"></script>
 <script src="bots.js"></script>
 <script src="faces.js"></script>
 <script src="coach.js"></script>
@@ -743,11 +744,22 @@ addEventListener('pointerdown', e => { const b = e.target.closest && e.target.cl
 let loudBefore = 70;
 function options() {
   const row = (t, id, list) => `<p>${t}</p><div class="seg" data-k="${id}">${list.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(opts[id]) === String(v)}">${l}</button>`).join('')}</div>`;
-  sheet(row('Bedenkzeit für dich', 'clock', [[0, 'Ohne'], [20, '20 s'], [40, '40 s']]) + row('Tempo der Gegner', 'pace', [[1, 'Normal'], [.45, 'Schnell']]) + `<p>Lautstärke <b id="volp"></b></p><div class="volume"><button id="mute" aria-label="Ton aus oder an"></button><button data-step="-10" aria-label="Leiser">−</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Lautstärke"><button data-step="10" aria-label="Lauter">+</button></div>` + row('Kartenfarben', 'four', [[false, 'Rot und Schwarz'], [true, 'Vier Farben']]) + '<button class="set" id="tour" style="width:100%;margin-top:calc(var(--u)*1)">Einführung ansehen</button>'); $('tour').onclick = () => guide();
+  sheet(row('Bedenkzeit für dich', 'clock', [[0, 'Ohne'], [20, '20 s'], [40, '40 s']]) + row('Tempo der Gegner', 'pace', [[1, 'Normal'], [.45, 'Schnell']]) + `<p>Lautstärke der Spielgeräusche <b id="volp"></b></p><div class="volume"><button id="mute" aria-label="Ton aus oder an"></button><button data-step="-10" aria-label="Leiser">−</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Lautstärke"><button data-step="10" aria-label="Lauter">+</button></div>` + row('Kartenfarben', 'four', [[false, 'Rot und Schwarz'], [true, 'Vier Farben']]) + `<div class="duo" style="margin-top:calc(var(--u)*1)"><button class="set" id="tomusic">🎵 Musik: ${MUSIC[opts.music][0]}</button><button class="set" id="tour">Einführung ansehen</button></div>`); $('tour').onclick = () => guide(); $('tomusic').onclick = () => { sfx('turn'); musicMenu(); };
   const vol = $('vol'), set = (v, sample) => { opts.vol = Math.max(0, Math.min(100, v)); if (opts.vol) loudBefore = opts.vol; vol.value = opts.vol; vol.style.setProperty('--v', opts.vol + '%'); $('volp').textContent = opts.vol ? opts.vol + ' %' : 'aus'; $('mute').textContent = opts.vol ? (opts.vol < 40 ? '🔉' : '🔊') : '🔇'; Sound.volume(opts.vol); save(); if (sample) { wake(); sfx('win'); } };
   set(opts.vol); vol.oninput = () => set(+vol.value); vol.onchange = () => set(+vol.value, true); $('mute').onclick = () => set(opts.vol ? 0 : loudBefore, true); $('sheet').querySelectorAll('[data-step]').forEach(b => b.onclick = () => set(opts.vol + +b.dataset.step, true));
   $('sheet').querySelectorAll('[data-k] button').forEach(b => b.onclick = () => { opts[b.parentNode.dataset.k] = JSON.parse(b.dataset.v); wake(); save(); stage.classList.toggle('four', opts.four); sfx('turn'); options(); });
 }
+
+/* ---------- Musik ---------- */
+const MUSIC = { ruhig: ['Entspannt', 'Ruhiger Lounge-Jazz mit Piano, Bass und Besen.'], stimme: ['Mit Stimmen', 'Warmer Groove mit gesungener Melodie und Chor.'], aus: ['Aus', 'Nur die Spielgeräusche.'] };
+function musicMenu() {
+  sheet(`<b>Musik</b><div class="seg" id="mkind">${Object.entries(MUSIC).map(([k, [n]]) => `<button data-v="${k}" aria-pressed="${opts.music === k}">${n}</button>`).join('')}</div><p>${MUSIC[opts.music][1]}</p><p>Lautstärke der Musik <b id="mvp"></b></p><div class="volume"><button data-m="-10" aria-label="Musik leiser">−</button><input type="range" id="mvol" min="0" max="100" step="5" aria-label="Lautstärke der Musik"><button data-m="10" aria-label="Musik lauter">+</button></div><button class="set" id="mback" style="width:100%;margin-top:calc(var(--u)*1)">Zurück zu den Einstellungen</button>`);
+  const bar = $('mvol'), set = v => { opts.mvol = Math.max(0, Math.min(100, v)); bar.value = opts.mvol; bar.style.setProperty('--v', opts.mvol + '%'); $('mvp').textContent = opts.mvol ? opts.mvol + ' %' : 'aus'; tuneIn(); save(); }; set(opts.mvol);
+  bar.oninput = () => set(+bar.value); $('sheet').querySelectorAll('[data-m]').forEach(b => b.onclick = () => set(opts.mvol + +b.dataset.m)); $('mback').onclick = () => options();
+  [...$('mkind').children].forEach(b => b.onclick = () => { opts.music = b.dataset.v; if (opts.music !== 'aus' && !opts.mvol) opts.mvol = 40; wake(); tuneIn(); save(); musicMenu(); });
+}
+const tuneIn = () => { Music.set(opts.music, opts.mvol); Music.start(Sound.ctx); };
+for (const ev of ['pointerup', 'click']) addEventListener(ev, () => { wake(); Music.start(Sound.ctx); }, true); // erste Berührung schaltet die Musik frei
 
 /* ---------- Shop ---------- */
 const SOURCE = { prize: ['Prüfung', 'Preis der Abschlussprüfung'], boss: ['Boss', 'Preis für einen besiegten Boss'], junk: ['Box', 'Trash aus einer Box'], rare: ['Box', 'Seltenes Teil aus einer Box'] };
@@ -1206,7 +1218,7 @@ $('resume').onclick = () => { wide(); wake(); S = games[opts.mode]; if (!train()
 $('menu').onclick = () => setup(true);
 
 try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) { opts = Object.assign(opts, d.opts); if (opts.sound === false && d.opts.vol === undefined) opts.vol = 0; delete opts.sound; opts.vol = Number.isFinite(opts.vol) ? opts.vol : 70; opts.picks = opts.picks.filter(id => byId[id]); if (!opts.picks.length) opts.picks = ['lisa', 'karl', 'willi']; if (!STAKES[opts.stake]) opts.stake = 0; if (d.S && d.S.v === 1 && d.S.players.every(p => who(p.id))) games.play = d.S; } } catch (e) {}
-if (!window.Net && opts.mode === 'online') opts.mode = 'play'; Sound.volume(opts.vol); if (window.Net) netStart(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (!purse.look) maker(); else if (opts.guided === false) guide(); // beim ersten Start zuerst die eigene Figur
+if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; Sound.volume(opts.vol); Music.set(opts.music, opts.mvol); if (window.Net) netStart(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (!purse.look) maker(); else if (opts.guided === false) guide(); // beim ersten Start zuerst die eigene Figur
 }
 </script>
 <script src="install.js"></script>

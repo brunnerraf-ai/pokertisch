@@ -9,7 +9,7 @@
     const n = Math.floor(AC.sampleRate * 1.5), b = AC.createBuffer(2, n, AC.sampleRate); for (let k = 0; k < 2; k++) { const a = b.getChannelData(k); for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
     WET = AC.createConvolver(); WET.buffer = b; const g = AC.createGain(); g.gain.value = .26; WET.connect(g).connect(c); // Raumklang
   }
-  function wake() { if (!AC) try { build(new (window.AudioContext || window.webkitAudioContext)()); } catch (e) {} if (AC && AC.state === 'suspended') AC.resume(); }
+  function wake() { if (!AC) try { build(new (window.AudioContext || window.webkitAudioContext)()); } catch (e) {} if (AC && AC.state !== 'running') AC.resume(); }
   const out = (g, wet) => { g.connect(BUS.input); if (wet) g.connect(WET); };
   // Grundton: o = {to: Zielton, a: Anschwellen, cut: [Filter von, bis], wet: Hall, hold: Halten}
   function osc(type, f, t, d, v, o = {}) {
@@ -56,5 +56,5 @@
   function volume(v) { level = v; if (BUS) BUS.gain.setTargetAtTime(loud(v), AC.currentTime, .02); }
   // Zum Testen: Ton ohne Lautsprecher berechnen
   async function render(k, v, sec = 5) { const keep = [AC, BUS, WET, level]; level = v; build(new OfflineAudioContext(1, 44100 * sec, 44100)); const c = AC; SOUND[k](); [AC, BUS, WET, level] = keep; return (await c.startRendering()).getChannelData(0); }
-  root.Sound = { wake, play, volume, render, KINDS: Object.keys(SOUND) };
+  root.Sound = { get ctx() { return AC; }, wake, play, volume, render, KINDS: Object.keys(SOUND) };
 })(globalThis);
