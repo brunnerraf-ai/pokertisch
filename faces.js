@@ -37,11 +37,12 @@
       cowboy: P('M20 21c0-18 6-15 12-13 6-2 12-5 12 13z', H) + P('M6 19c9 7 43 7 52 0-3 11-49 11-52 0z', '#85532b') + P('M20 19q12 5 24 0v3q-12 4-24 0z', '#2a1608'), hood: P('M16 34c-1-21 33-21 32 0-3-11-8-14-16-14s-13 3-16 14z', '#3d444a')
     }[f.h];
     const lid = ['bald', 'curls'].includes(f.h) ? '#8b8b86' : '#3a2418';
-    const eyes = has('shades') ? P('M19 29h26v3c0 5-9 6-11 0h-4c-2 6-11 5-11 0z', '#0c0d0f') + L('M22 31l4-1M37 31l4-1', '#fff8', 1.3) : dots([[26, 32], [38, 32]], 2, '#20140f') + (has('brow') ? L('M21.500 26.500l7 2.500M42.500 26.500l-7 2.500', '#2a1810', 2) : L('M22.500 27.500q3-2 6-.5M35.500 27q3-1.500 6 .5', lid, 1.5));
+    const lash = has('fem') && !has('shades') ? L('M23.300 30.600l-1.600-1.300M24.600 29.900l-.9-1.700M40.700 30.600l1.600-1.300M39.400 29.900l.9-1.700', '#20140f', .9) : '';
+    const eyes = lash + (has('shades') ? P('M19 29h26v3c0 5-9 6-11 0h-4c-2 6-11 5-11 0z', '#0c0d0f') + L('M22 31l4-1M37 31l4-1', '#fff8', 1.3) : dots([[26, 32], [38, 32]], 2, '#20140f') + (has('brow') ? L('M21.500 26.500l7 2.500M42.500 26.500l-7 2.500', '#2a1810', 2) : L('M22.500 27.500q3-2 6-.5M35.500 27q3-1.500 6 .5', lid, 1.5)));
     const mouth = has('lips') ? P('M27 42q3-2.500 5-1 2-1.500 5 1-5 4-10 0z', '#c21b34') : has('smile') ? P('M26 41q6 6 12 0z', '#fff', 'stroke="#7b2f2a" stroke-width="1.200"') : has('smirk') ? L('M27 42q6 2 11-2', '#5a2018', 1.8) : L('M28 42h8', '#7b3a2e', 1.6);
     const G = '<g fill="#ffffff30" stroke="#161616" stroke-width="1.600">';
-    return (o.full ? '' : `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="${f.b}"/>`) + `${behind}${o.body || P('M8 66c0-14 12-17 24-17s24 3 24 17z', f.c)}${P('M26 44h12v7q-6 5-12 0z', f.k, 'style="filter:brightness(.88)"')}<ellipse cx="32" cy="32" rx="14.500" ry="16.500" fill="${f.k}"/>`
-      + (has('beard') ? P('M17.500 33c1 23 28 23 29 0-3 5-6 5-9 4.500q-5.500-2-11 0c-3 .5-6 .5-9-4.500z', id === 'karl' ? '#b9bec0' : H) : '') + mouth + (has('mustache') ? P('M32 37c-4-2-8 0-10 4 4 1 8 0 10-2 2 2 6 3 10 2-2-4-6-6-10-4z', H, 'stroke="#0002" stroke-width=".6"') : '') + L('M32 33l-1.500 4h3', '#0003', 1.3)
+    return (o.full ? '' : `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="${f.b}"/>`) + `${behind}${o.body || P('M8 66c0-14 12-17 24-17s24 3 24 17z', f.c)}${P('M26 44h12v7q-6 5-12 0z', f.k, 'style="filter:brightness(.88)"')}<ellipse cx="32" cy="32" rx="${has('fem') ? 13.600 : 14.500}" ry="${has('fem') ? 16.200 : 16.500}" fill="${f.k}"/>` + (has('fem') ? dots([[22.500, 37.500], [41.500, 37.500]], 2.600, '#ff6f7d40') : '')
+      + (has('beard') ? P('M17.500 33c1 23 28 23 29 0-3 5-6 5-9 4.500q-5.500-2-11 0c-3 .5-6 .5-9-4.500z', id === 'karl' ? '#b9bec0' : f.bc || H) : '') + mouth + (has('mustache') ? P('M32 37c-4-2-8 0-10 4 4 1 8 0 10-2 2 2 6 3 10 2-2-4-6-6-10-4z', f.bc || H, 'stroke="#0002" stroke-width=".6"') : '') + L('M32 33l-1.500 4h3', '#0003', 1.3)
       + (has('freckles') ? dots([[23, 37], [25.5, 38], [39, 38], [41.5, 37]], .8, '#b9683f') : '') + eyes + (has('glasses') ? G + '<circle cx="25.500" cy="32" r="5.300"/><circle cx="38.500" cy="32" r="5.300"/><path d="M30.800 32h2.400"/></g>' : '') + (has('monocle') ? G.replace('#161616', '#c9a227') + '<circle cx="38.500" cy="32" r="5.300"/><path d="M43 36l3 12" fill="none"/></g>' : '')
       + front + (has('phones') ? L('M16 33C13 8 51 8 48 33', '#e33d3d', 3) + '<rect x="12" y="28" width="6" height="12" rx="3" fill="#e33d3d"/><rect x="46" y="28" width="6" height="12" rx="3" fill="#e33d3d"/>' : '') + (has('earring') ? dots([[17.5, 40], [46.5, 40]], 1.8, '#f2c14e') : '') + (has('chain') ? L('M22 52q10 10 20 0', '#f2c14e', 2.4) : '') + (has('bow') ? P('M32 55l-7-4v8zM32 55l7-4v8z', '#a3273b') : '') + (has('crown') ? P('M20 18l-2-11 8 6 6-9 6 9 8-6-2 11z', '#f2c14e', 'stroke="#a87c1c" stroke-width="1"') + dots([[32, 14]], 1.6, '#c8202f') : '') + (o.over || '') + (o.full ? '' : '</svg>');
   }
@@ -129,13 +130,14 @@
     k: ['#fbe0cb', '#f3c9a5', '#eebc95', '#dba47c', '#c68a5e', '#a8693f', '#8d5a3b', '#5e3a26'],
     h: ['short', 'slick', 'curls', 'mohawk', 'bald', 'bob', 'long', 'pony', 'bun', 'braids', 'mane'],
     hc: ['#15151b', '#4a2f1d', '#8a4b2a', '#b9481f', '#d99a3d', '#e8d27a', '#c9ccce', '#d7508f', '#3aa0d8', '#38c172'],
+    g: ['m', 'w'], bc: ['', '#15151b', '#4a2f1d', '#8a4b2a', '#b9481f', '#d99a3d', '#e8d27a', '#c9ccce', '#f4f1ea', '#d7508f', '#3aa0d8'],
     beard: ['', 'mustache', 'beard'], mouth: ['smile', 'smirk', '', 'lips'], extra: ['', 'freckles', 'earring', 'brow'],
     top: ['tee', 'polo', 'hoodie'], tc: ['#f4f1ea', '#3a3f46', '#1c3f77', '#c8202f', '#2f9e63', '#f2a541', '#8e6bb0', '#5fb4d6'],
     b: ['#7fb4d9', '#9ad8c9', '#f3a6b8', '#f7c948', '#c97b3a', '#9d8df1', '#8f9aa0', '#1f3b73']
   };
-  const BASIC = { k: '#eebc95', h: 'short', hc: '#4a2f1d', beard: '', mouth: 'smile', extra: '', top: 'tee', tc: '#f4f1ea', b: '#7fb4d9' };
+  const BASIC = { g: 'm', bc: '', k: '#eebc95', h: 'short', hc: '#4a2f1d', beard: '', mouth: 'smile', extra: '', top: 'tee', tc: '#f4f1ea', b: '#7fb4d9' };
   const clean = l => { const o = {}; for (const k in CHOICE) o[k] = l && CHOICE[k].includes(l[k]) ? l[k] : BASIC[k]; return o; };
-  const randomLook = () => { const o = {}; for (const k in CHOICE) o[k] = CHOICE[k][Math.floor(Math.random() * CHOICE[k].length)]; if (['bob', 'long', 'pony', 'bun', 'braids'].includes(o.h)) o.beard = ''; else if (o.mouth === 'lips') o.mouth = 'smile'; return o; };
+  const randomLook = () => { const o = {}; for (const k in CHOICE) o[k] = CHOICE[k][Math.floor(Math.random() * CHOICE[k].length)]; if (['bob', 'long', 'pony', 'bun', 'braids'].includes(o.h) || o.g === 'w') o.beard = ''; if (o.g === 'w' && Math.random() < .7) o.h = ['bob', 'long', 'pony', 'bun', 'braids'][Math.floor(Math.random() * 5)]; else if (o.mouth === 'lips') o.mouth = 'smile'; return o; };
   // Kragen und Details der einfachen Kleidung
   const DETAIL = {
     tee: k => `<path d="M25 49q7 8 14 0q-7-1.500-14 0z" fill="${k}"/><path d="M24.500 49.500q7.500 9 15 0" stroke="#0003" stroke-width="1.300" fill="none"/>`,
@@ -145,7 +147,7 @@
   function parts(wear, look) {
     const w = wear || {}, l = clean(look), hat = HAT[w.hat], u = SUITS[w.suit];
     const h = !hat ? l.h : { mohawk: 'bald', curls: 'short', bun: 'short', slick: 'short' }[l.h] || l.h; // unter Hüten flach
-    const f = { h, hc: l.hc, k: l.k, c: u ? u[0] : l.tc, b: l.b, x: [l.beard, l.mouth, l.extra].filter(Boolean).join(' ') };
+    const f = { h, hc: l.hc, bc: l.bc, k: l.k, c: u ? u[0] : l.tc, b: l.b, x: [l.beard, l.mouth, l.extra, l.g === 'w' ? 'fem' : ''].filter(Boolean).join(' ') };
     return { w, l, u, f, over: (GLASS[w.glasses] || '') + (hat || ''), front: (u ? LAPEL(u) : DETAIL[l.top](l.k)) + (CHAIN[w.chain] || CHAIN2[w.chain] || '') };
   }
   function me(wear, look) { // Porträt für den Tisch
@@ -155,7 +157,7 @@
   function figure(wear, look) { // ganze Figur für Editor und Shop
     const { l, u, f, over, front } = parts(wear, look), pants = u ? u[3] : '#3d5a86', shoes = u ? u[4] : '#f4f1ea', sleeve = u || l.top === 'hoodie';
     const arm = (x, y, x2) => `<path d="M${x} ${y}L${x2} 80" stroke="${f.k}" stroke-width="6.500" stroke-linecap="round"/><path d="M${x} ${y}L${sleeve ? x2 : (x * .55 + x2 * .45)} ${sleeve ? 77 : 65}" stroke="${f.c}" stroke-width="8.500" stroke-linecap="${sleeve ? 'butt' : 'round'}"/><path d="M${x} ${y}h.1" stroke="${f.c}" stroke-width="8.500" stroke-linecap="round"/>`;
-    const body = `<ellipse cx="32" cy="117" rx="21" ry="3" fill="#0005"/><path d="M20.500 82h23l-1.500 31h-8.500l-1.500-22-1.500 22h-8.500z" fill="${pants}"/><path d="M19 116q0-5 6-5h6v5zM45 116q0-5-6-5h-6v5z" fill="${shoes}" stroke="#0004" stroke-width=".8"/>${arm(19.500, 56, 14)}${arm(44.500, 56, 50)}<path d="M17 54q5-5 15-5t15 5l-1.500 32q-13.500 3-27 0z" fill="${f.c}"/>${u && u[6] ? '' : u ? '<path d="M32 64v22" stroke="#0005" stroke-width="1"/><circle cx="34" cy="70" r="1" fill="#0006"/><circle cx="34" cy="76" r="1" fill="#0006"/>' : l.top === 'hoodie' ? '<path d="M24 73h16l2 8H22z" fill="#0002"/>' : ''}`;
+    const body = `<ellipse cx="32" cy="117" rx="21" ry="3" fill="#0005"/><path d="M20.500 82h23l-1.500 31h-8.500l-1.500-22-1.500 22h-8.500z" fill="${pants}"/><path d="M19 116q0-5 6-5h6v5zM45 116q0-5-6-5h-6v5z" fill="${shoes}" stroke="#0004" stroke-width=".8"/>${arm(19.500, 56, 14)}${arm(44.500, 56, 50)}<path d="${/fem/.test(f.x) ? 'M18 54q5-5 14-5t14 5l-1 9q-3 5-1.500 9l1.500 14q-13 3-26 0l1.500-14q1.500-4-1.500-9z' : 'M17 54q5-5 15-5t15 5l-1.500 32q-13.500 3-27 0z'}" fill="${f.c}"/>${u && u[6] ? '' : u ? '<path d="M32 64v22" stroke="#0005" stroke-width="1"/><circle cx="34" cy="70" r="1" fill="#0006"/><circle cx="34" cy="76" r="1" fill="#0006"/>' : l.top === 'hoodie' ? '<path d="M24 73h16l2 8H22z" fill="#0002"/>' : ''}`;
     return `<svg viewBox="2 -2 60 123" aria-hidden="true">${draw(f, 'me', { full: true, body, over: front + over })}</svg>`;
   }
   root.Faces = { face, me, figure, FACES, CHOICE, clean, randomLook };

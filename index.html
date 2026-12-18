@@ -235,7 +235,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #maker{inset:0;z-index:24;background:radial-gradient(ellipse at 18% 45%,#2a8a5c 0,#0d4a30 34%,#08120d 100%);display:grid;grid-template-columns:calc(var(--u)*30) minmax(0,1fr);gap:calc(var(--u)*2);padding:calc(var(--u)*1.4) calc(var(--u)*2.4);align-items:stretch;overflow:hidden}#maker[hidden]{display:none}
 #maker .fig{height:calc(var(--u)*37);margin:auto 0 0}#maker .stand{display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:calc(var(--u)*2);color:#cfe3d6}
 #maker .side{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);min-height:0}.pill .me{display:inline-block;max-width:calc(var(--u)*9.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.namer{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1.5)}#name{flex:0 1 calc(var(--u)*27);height:calc(var(--u)*5);padding:0 calc(var(--u)*1.4);border-radius:calc(var(--u)*1);border:2px solid #f2c14e88;background:#0008;color:#fff;font:700 max(16px,calc(var(--u)*2.3)) "Barlow Condensed","Roboto Condensed",sans-serif;user-select:text;-webkit-user-select:text}#name::placeholder{color:#ffffff80}#maker h1{white-space:nowrap}#maker h1{margin:0;font-size:calc(var(--u)*3.4);line-height:1}
-#maker .pool{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:calc(var(--u)*.6)}#maker .pool p{margin:0 0 calc(var(--u)*.2);font-size:calc(var(--u)*1.7);color:#cfe3d6}
+#maker .pool{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:calc(var(--u)*.6)}#maker .closet button{width:calc(var(--u)*8.6)!important;border-radius:calc(var(--u)*1)!important;overflow:visible!important;display:flex;flex-direction:column;align-items:center;height:auto!important;padding:calc(var(--u)*.4)}#maker .closet button>span{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;overflow:visible;position:relative}#maker .closet button>span svg{border-radius:50%;width:100%;height:100%}#maker .closet small{font-size:calc(var(--u)*1.2);max-width:calc(var(--u)*8);text-align:center;line-height:1.1;margin-top:2px;color:#cfe3d6}
+#maker .pool p{margin:0 0 calc(var(--u)*.2);font-size:calc(var(--u)*1.7);color:#cfe3d6}
 .sw{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);padding:3px}.sw button{width:calc(var(--u)*4.9);height:calc(var(--u)*4.9);border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px #fff6}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}.sw svg{width:100%;height:100%}
 #cash{margin-left:auto;display:flex;align-items:center;gap:calc(var(--u)*.7);font-weight:700;font-size:calc(var(--u)*2.4);color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
 #top .set{flex:none;padding:0 calc(var(--u)*1.4)}
@@ -1202,20 +1203,28 @@ function finale(l, c) {
 
 /* ---------- Avatar-Editor ---------- */
 let makerTab = 0;
-const MAKER = [['Gesicht', [['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]]];
+const MAKER = [['Gesicht', [['g', 'Typ'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
+/* Kleiderschrank: alles Gekaufte und Gefundene je Bereich, antippen zieht an oder aus */
+function closet(look) {
+  const SL = [['hat', 'Kopf'], ['glasses', 'Brille'], ['chain', 'Kette'], ['suit', 'Anzug'], ['aura', 'Aura']];
+  const rows = SL.map(([k, t]) => { const mine = Money.ITEMS.filter(i => i.slot === k && purse.own.includes(i.id)); if (!mine.length) return '';
+    return `<div><p>${t}</p><div class="sw closet">${mine.map(i => `<button data-id="${i.id}" aria-pressed="${purse.wear[k] === i.id}" title="${i.name}"><span class="${k === 'aura' ? 'ava aura ' + i.id : ''}">${Faces.me(k === 'aura' ? {} : { [k]: i.id }, look)}</span><small>${i.name}</small></button>`).join('')}</div></div>`; }).join('');
+  return rows ? '<p>Tipp an, um es anzuziehen. Nochmal tippen zieht es aus.</p>' + rows : '<p>Dein Kleiderschrank ist noch leer. Kleidung bekommst du im Shop und in Boxen.</p>';
+}
 function maker(draft) {
   scene('boutique');
   const first = !purse.look, l = Faces.clean(draft || purse.look), el = $('maker'), keep = el.querySelector('.pool'), y = keep && !el.hidden ? keep.scrollTop : 0;
-  const color = k => ['k', 'hc', 'tc', 'b'].includes(k), zoom = (k, v) => Faces.me({}, Object.assign({}, l, { [k]: v }));
+  const color = k => ['k', 'hc', 'tc', 'b', 'bc'].includes(k), zoom = (k, v) => Faces.me({}, Object.assign({}, l, { [k]: v }));
   el.innerHTML = `<div class="stand"><span class="fig ${purse.wear.aura || ''}">${Faces.figure(purse.wear, l)}</span></div><div class="side"><div class="namer"><h1>${first ? 'Erstelle deine Figur' : 'Deine Figur'}</h1><input id="name" type="text" maxlength="12" placeholder="Dein Name" aria-label="Dein Name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></div>
     <div class="seg">${MAKER.map(([n], i) => `<button data-t="${i}" aria-pressed="${i === makerTab}">${n}</button>`).join('')}</div>
-    <div class="pool">${MAKER[makerTab][1].map(([k, t]) => `<div><p>${t}</p><div class="sw" data-k="${k}">${Faces.CHOICE[k].map((v, i) => `<button data-i="${i}" aria-label="${t} ${i + 1}" aria-pressed="${l[k] === v}" ${color(k) ? `style="background:${v}"` : ''}>${color(k) ? '' : zoom(k, v)}</button>`).join('')}</div></div>`).join('')}${makerTab === 2 && purse.wear.suit ? '<p>Du trägst gerade einen Anzug darüber. Im Shop kannst du ihn ausziehen.</p>' : ''}</div>
+    <div class="pool">${MAKER[makerTab][1].map(([k, t]) => `<div><p>${t}</p><div class="sw" data-k="${k}">${Faces.CHOICE[k].map((v, i) => `<button data-i="${i}" aria-label="${t} ${i + 1}" aria-pressed="${l[k] === v}" ${color(k) ? `style="background:${v || 'repeating-linear-gradient(45deg,#ccc 0 4px,#888 4px 8px)'}"` : ''}>${color(k) ? '' : zoom(k, v)}</button>`).join('')}</div></div>`).join('')}${makerTab === 2 && purse.wear.suit ? '<p>Du trägst gerade einen Anzug darüber. Im Kleiderschrank kannst du ihn ausziehen.</p>' : ''}${makerTab === 3 ? closet(l) : ''}</div>
     <div class="duo"><button class="act fold" id="mix">Zufällig</button><button class="act go" id="done">${first ? 'Los geht’s' : 'Speichern'}</button></div></div>`;
   const name = $('name'); if (!draft) nameDraft = purse.name; name.value = nameDraft; name.oninput = () => { nameDraft = name.value; }; name.onkeydown = e => { if (e.key === 'Enter') name.blur(); }; name.onblur = () => { nameDraft = name.value = Money.nick(name.value); };
   el.hidden = false; el.querySelector('.pool').scrollTop = y;
   el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { makerTab = +b.dataset.t; maker(l); el.querySelector('.pool').scrollTop = 0; });
   el.querySelectorAll('.sw button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.k; l[k] = Faces.CHOICE[k][+b.dataset.i]; maker(l); });
+  el.querySelectorAll('.closet [data-id]').forEach(b => b.onclick = () => { Money.wear(purse, b.dataset.id); bank(); sfx('tap'); maker(l); });
   $('mix').onclick = () => maker(Faces.randomLook());
   $('done').onclick = () => { purse.look = l; purse.name = Money.nick(nameDraft); bank(); el.hidden = true; wake(); sfx('buy'); setup(true); if (first && !opts.guided) guide(); };
 }
