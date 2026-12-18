@@ -751,7 +751,7 @@ function options() {
 }
 
 /* ---------- Musik ---------- */
-const MUSIC = { ruhig: ['Entspannt', 'Ruhiger Lounge-Jazz mit Piano, Bass und Besen.'], stimme: ['Mit Stimmen', 'Warmer Groove mit gesungener Melodie und Chor.'], aus: ['Aus', 'Nur die Spielgeräusche.'] };
+const MUSIC = { ruhig: ['Entspannt', 'Ruhiger Lounge-Jazz mit Piano, Bass und Besen.'], stimme: ['Vocals', 'Warmer Groove mit gesungener Melodie und Chor.'], beides: ['Beides', 'Entspannt und Vocals im Wechsel.'], aus: ['Aus', 'Nur die Spielgeräusche.'] };
 function musicMenu() {
   sheet(`<b>Musik</b><div class="seg" id="mkind">${Object.entries(MUSIC).map(([k, [n]]) => `<button data-v="${k}" aria-pressed="${opts.music === k}">${n}</button>`).join('')}</div><p>${MUSIC[opts.music][1]}</p><p>Lautstärke der Musik <b id="mvp"></b></p><div class="volume"><button data-m="-10" aria-label="Musik leiser">−</button><input type="range" id="mvol" min="0" max="100" step="5" aria-label="Lautstärke der Musik"><button data-m="10" aria-label="Musik lauter">+</button></div><button class="set" id="mback" style="width:100%;margin-top:calc(var(--u)*1)">Zurück zu den Einstellungen</button>`);
   const bar = $('mvol'), set = v => { opts.mvol = Math.max(0, Math.min(100, v)); bar.value = opts.mvol; bar.style.setProperty('--v', opts.mvol + '%'); $('mvp').textContent = opts.mvol ? opts.mvol + ' %' : 'aus'; tuneIn(); save(); }; set(opts.mvol);
