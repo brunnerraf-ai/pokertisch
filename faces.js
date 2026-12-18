@@ -11,7 +11,7 @@
     susi: F('pony', '#8a4b2a', '#f4caa8', '#f2a541', '#8fd0e6', 'smile'), chris: F('cap', '#e8e3d5', '#e8b38a', '#151515', '#6f5bd0', 'chain smirk'),
     karl: F('cap', '#59636b', '#e0a77e', '#37474f', '#9db0bb', 'beard'), nina: F('bob', '#1d1a1c', '#c98d62', '#f0b429', '#5e8fd6', 'glasses'),
     jonas: F('curls', '#c98a3c', '#f0c09a', '#1f8a8a', '#7fd1c0', 'smirk'), fatima: F('long', '#2b1a14', '#c68a5e', '#0f766e', '#e2b766', 'lips earring'),
-    igor: F('short', '#b08a55', '#efc7a6', '#3a3f58', '#9fb2d0', 'beard brow'), clara: F('bob', '#a8322d', '#f6d0b5', '#e7e3da', '#f2b8a0', 'lips smile'),
+    igor: F('bun', '#c9ccce', '#e3b48c', '#22304a', '#8a3b2a', 'mustache brow'), clara: F('bob', '#a8322d', '#f6d0b5', '#e7e3da', '#f2b8a0', 'lips smile'),
     willi: F('cowboy', '#6b4020', '#dca077', '#8c1c24', '#d8a25a', 'beard smirk'), max: F('hood', '#2c3136', '#e7b48e', '#2c3136', '#4f7f5d', 'shades'),
     yuki: F('bob', '#15151b', '#f3cfae', '#2f4b8f', '#c9b8e8', ''), hans: F('slick', '#c9ccce', '#e4b08a', '#6d4c2f', '#c97b3a', 'mustache monocle'),
     ines: F('pony', '#17120f', '#a8693f', '#d7263d', '#ffd166', 'smirk earring'), falk: F('short', '#9a5a32', '#f0c4a4', '#6b7075', '#4f7f9a', 'beard smile'),

@@ -26,7 +26,7 @@
     B('nina', 'Nina', 3, .24, .6, .5, .1, .36, '', 'Rechnet alles aus', 'Steigt aus, sobald die Zahlen nicht stimmen', 'Setz den ganzen Pot. Dann stimmen ihre Pot Odds nicht mehr.', '🤓 🤔 📈'),
     B('jonas', 'Jonas', 3, .33, .65, .66, .24, .4, '', 'Draufgänger', 'Blufft zu oft', 'Mit mittleren Paaren öfter mitgehen.', '😁 😬 🏄'),
     B('fatima', 'Fatima', 3, .22, .45, .42, .06, .42, 'trap', 'Stellt Fallen', 'Verpasst durch Checken viele Chips', 'Checkt sie und erhöht dann, ist sie stark. Aussteigen.', '😌 😯 🤫'),
-    B('igor', 'Igor', 3, .17, .75, .66, .1, .45, '', 'Wartet, dann Druck', 'Zu wenige Hände', 'Viel stehlen, aber seinen Erhöhungen glauben.', '🐻 😠 🥶'),
+    B('igor', 'Meister Takeo', 3, .17, .75, .66, .1, .45, '', 'Stoischer Kampfkunst-Meister', 'Zu wenige Hände', 'Viel stehlen, aber seinen Erhöhungen glauben.', '🥋 🧘 🍵'),
     B('clara', 'Clara', 3, .34, .5, .5, .16, .52, '', 'Spielfreudig', 'Geht am Ende zu oft mit', 'Am River mit guten Händen noch einmal setzen.', '😄 😖 💃'),
     B('willi', 'Willi', 4, .38, .75, .84, .38, .5, '', 'Aggressiver Cowboy', 'Übertreibt es mit den Bluffs', 'Nicht einschüchtern lassen. Mit guten Paaren mitgehen statt erhöhen.', '🤠 😾 😏'),
     B('max', 'Max', 4, .25, .75, .62, .16, .38, '', 'Kühler Kopf', 'Gibt gegen Gegenwehr oft nach', 'Ab und zu seine Einsätze erhöhen.', '😎 😶 🧊'),
