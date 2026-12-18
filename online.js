@@ -12,20 +12,20 @@
   const copy = o => JSON.parse(JSON.stringify(o));
   // Aussehen kommt vom Handy des Spielers: nur kurze, harmlose Werte durchlassen
   const plain = o => { const r = {}; if (o && typeof o === 'object') for (const k of Object.keys(o).slice(0, 14)) if (/^[a-z]{1,8}$/i.test(k) && typeof o[k] === 'string' && /^[#\w-]{0,24}$/.test(o[k])) r[k] = o[k]; return r; };
-  const buyin = r => M.STAKES[r.stake].buy;
+  const buyin = r => r.lot || M.STAKES[r.stake].buy, lotOf = (r, n) => M.lot(r.stake, n, buyin(r)); // Bots kaufen sich wie der Gastgeber ein, jeder Mensch wählt selbst
   function person(u, r, buy) { return { uid: u.uid, name: M.nick(u.name) || 'Gast', look: plain(u.look), wear: plain(u.wear), lvl: num(u.lvl, 1, 999, 1), key: Math.floor(P.rnd() * 1e9).toString(36) + r.n.toString(36), buy, stack: buy, away: false, miss: 0, gone: false, ready: false, again: 0 }; }
   const CODE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', newCode = () => Array.from({ length: 5 }, () => pick(CODE.split(''))).join('');
 
   function create(o, u) {
     const r = { v: 1, code: newCode(), stake: num(o.stake, 0, M.STAKES.length - 1, 0), size: num(o.size, 2, MAX, 6), fill: o.fill !== false, strength: num(o.strength, 1, 5, 1), seats: [], queue: [], S: null, frames: [], n: 0, deadline: 0, nextAt: 0, out: [], moods: {} };
-    r.strength = Math.max(r.strength, M.STAKES[r.stake].min); r.place = pick(PLACES[r.strength - 1]); r.seats.push(person(u, r, buyin(r))); r.host = u.uid; return r;
+    r.lot = M.lot(r.stake, o.buy); r.strength = Math.max(r.strength, M.STAKES[r.stake].min); r.place = pick(PLACES[r.strength - 1]); r.seats.push(person(u, r, buyin(r))); r.host = u.uid; return r;
   }
   const humans = r => r.seats.filter(x => x.uid && !x.gone), seatOf = (r, uid) => r.seats.findIndex(x => x.uid === uid && !x.gone), running = r => r.S && r.S.phase !== 'done';
   function join(r, u) {
     const i = seatOf(r, u.uid), q = r.queue.find(x => x.uid === u.uid), old = i >= 0 ? r.seats[i] : q;
     if (old) { Object.assign(old, { name: M.nick(u.name) || old.name, look: plain(u.look), wear: plain(u.wear), lvl: num(u.lvl, 1, 999, 1), away: false, miss: 0 }); return; }
     if (humans(r).length + r.queue.length >= MAX) fail('Der Tisch ist voll');
-    const p = person(u, r, buyin(r)); if (r.S) r.queue.push(p); else r.seats.push(p);
+    const p = person(u, r, lotOf(r, u.buy)); if (r.S) r.queue.push(p); else r.seats.push(p);
     if (!humans(r).some(x => x.uid === r.host)) r.host = u.uid;
   }
   function pay(r, x) { const n = x.stack; if (n > 0) r.out.push({ uid: x.uid, key: x.key, amount: n }); x.stack = 0; }
@@ -112,7 +112,7 @@
     return false;
   }
   function ready(r, uid, now) { const i = seatOf(r, uid); if (i < 0) return; const x = r.seats[i]; x.away = false; x.miss = 0; if (r.S && !running(r)) { x.ready = true; tick(r, now); } }
-  function rebuy(r, uid, now) { const i = seatOf(r, uid); if (i < 0 || !r.S) return; const x = r.seats[i], p = r.S.players[i]; if (running(r) && !p.folded) fail('Erst nach der Hand'); if (p.stack + x.again > 0) return; x.again = buyin(r); x.buy += buyin(r); ready(r, uid, now); if (r.S.phase === 'done' && !r.S.result) tick(r, now); }
+  function rebuy(r, uid, now, n) { const i = seatOf(r, uid); if (i < 0 || !r.S) return; const x = r.seats[i], p = r.S.players[i]; if (running(r) && !p.folded) fail('Erst nach der Hand'); if (p.stack + x.again > 0) return; x.again = lotOf(r, n); x.buy += x.again; ready(r, uid, now); if (r.S.phase === 'done' && !r.S.result) tick(r, now); }
   function mood(r, uid, e) { const i = seatOf(r, uid); if (i < 0) return; r.moods[r.seats[i].key] = { e: [...String(e || '')].slice(0, 3).join('').replace(/[<>&"']/g, ''), n: ((r.moods[r.seats[i].key] || {}).n || 0) + 1 }; }
 
   /* ---------- Was ein Spieler sehen darf, mit ihm selbst auf Platz 0 ---------- */
@@ -125,14 +125,16 @@
   function view(r, uid, now) {
     const k = seatOf(r, uid), me = k >= 0 ? r.seats[k] : r.queue.find(x => x.uid === uid); if (!me) return null;
     const who = x => x.bot ? { bot: x.bot } : { name: x.name, look: x.look, wear: x.wear, lvl: x.lvl, away: x.away || x.gone, ready: x.ready, mood: r.moods[x.key] }, n = r.seats.length;
-    const base = { v: 1, code: r.code, stake: r.stake, size: r.size, fill: r.fill, strength: r.strength, place: r.place, n: r.n, now, deadline: r.deadline, nextAt: r.nextAt, turn: TURN, host: r.host === uid, hostName: (r.seats.concat(r.queue).find(x => x.uid === r.host) || {}).name || '', me: { key: me.key, buy: me.buy, again: me.again, ready: me.ready }, queue: r.queue.map(x => x.name) };
+    const base = { v: 1, code: r.code, stake: r.stake, lot: buyin(r), size: r.size, fill: r.fill, strength: r.strength, place: r.place, n: r.n, now, deadline: r.deadline, nextAt: r.nextAt, turn: TURN, host: r.host === uid, hostName: (r.seats.concat(r.queue).find(x => x.uid === r.host) || {}).name || '', me: { key: me.key, buy: me.buy, again: me.again, ready: me.ready }, queue: r.queue.map(x => x.name) };
     if (k < 0 || !r.S) return Object.assign(base, { state: r.S ? 'queue' : 'lobby', people: r.seats.map(who), frames: [] });
     return Object.assign(base, { state: 'table', people: r.seats.slice(k).concat(r.seats.slice(0, k)).map(who), frames: r.frames.map(f => f.k === 'act' ? { n: f.n, k: f.k, i: (f.i - k + n) % n, a: f.a, late: f.late } : { n: f.n, k: f.k, s: turn(f.s, k) }) });
   }
+  // Was jemand vor dem Beitreten sieht: Stufe und Gastgeber
+  const peek = (r, uid) => ({ code: r.code, stake: r.stake, lot: buyin(r), mine: seatOf(r, uid) >= 0 || r.queue.some(x => x.uid === uid), hostName: (r.seats.concat(r.queue).find(x => x.uid === r.host) || {}).name || '' });
   const members = r => [...new Set(r.seats.filter(x => x.uid && !x.gone).concat(r.queue).map(x => x.uid))];
   // Verlassene Tische auflösen: jeder bekommt seine Chips zurück
   function close(r, now) { for (const uid of members(r)) leave(r, uid, now); if (r.S && running(r)) run(r, now); if (r.S) r.seats.forEach((x, i) => { if (x.uid && !x.paid) settle(r, i); }); }
 
-  const api = { create, join, leave, start, act, tick, ready, rebuy, mood, view, members, empty, close, turn, running, buyin, TURN, SLACK, MAX };
+  const api = { create, join, leave, start, act, tick, ready, rebuy, mood, view, peek, members, empty, close, turn, running, buyin, TURN, SLACK, MAX };
   if (node) module.exports = api; else root.Online = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

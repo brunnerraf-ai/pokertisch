@@ -41,9 +41,14 @@
   const worth = id => Math.floor(byId[id].price / 2);
   function pawn(w, id) { if (!owns(w, id) || !byId[id].price) return 0; const v = worth(id); w.own = w.own.filter(x => x !== id); if (w.wear[byId[id].slot] === id) delete w.wear[byId[id].slot]; w.chips += v; return v; }
   // Tisch: Einkauf und Auszahlung
-  function sit(w, stake) { const b = STAKES[stake].buy; if (w.chips < b) return false; w.chips -= b; return true; }
+  // Einkauf: jeder wählt 20, 50, 100 oder 200 Big Blinds
+  const LOTS = [20, 50, 100, 200], lots = stake => LOTS.map(n => n * STAKES[stake].bb), least = stake => lots(stake)[0];
+  const lot = (stake, n, def = STAKES[stake].buy) => lots(stake).includes(+n) ? +n : def;
+  // Größter bezahlbarer Einkauf, der nicht über dem Wunsch (in Big Blinds) liegt
+  const fit = (stake, wish, chips) => lots(stake).filter((x, i) => x <= chips && (LOTS[i] <= wish || !i)).pop() || 0;
+  function sit(w, stake, n) { const b = lot(stake, n); if (w.chips < b) return false; w.chips -= b; return true; }
   const cash = (w, n) => { w.chips += Math.max(0, Math.floor(n)); };
-  const broke = w => w.chips < STAKES[0].buy;
+  const broke = w => w.chips < least(0);
   // Lernen: jede Lektion einmal, Prüfung einmal, auch nachträglich
   function study(w, know, f = 1) { // f: Staffelung nach Level
     const round = n => Math.round(n * f / 100) * 100;
@@ -52,6 +57,6 @@
     w.chips += sum; return sum;
   }
   function practice(w, today, f = 1) { if (w.day !== today) { w.day = today; w.got = 0; } const n = Math.min(Math.round(PRACTICE * f / 10) * 10, Math.round(PRACTICE_DAY * f / 100) * 100 - w.got); if (n <= 0) return 0; w.got += n; w.chips += n; return n; }
-  const api = { nick, START, LESSON, EXAM, PRACTICE, PRACTICE_DAY, STAKES, TIERS, SLOTS, ITEMS, byId, fresh, load, owns, buy, wear, style, worth, pawn, sit, cash, broke, study, practice, QUIZ: 10000, DUEL: { loan: 3000, win: 15000, lose: 5000 } };
+  const api = { nick, START, LESSON, EXAM, PRACTICE, PRACTICE_DAY, STAKES, TIERS, SLOTS, ITEMS, byId, fresh, load, owns, buy, wear, style, worth, pawn, LOTS, lots, least, lot, fit, sit, cash, broke, study, practice, QUIZ: 10000, DUEL: { loan: 3000, win: 15000, lose: 5000 } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Money = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
