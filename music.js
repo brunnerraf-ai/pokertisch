@@ -4,9 +4,15 @@
 (function (root) {
   'use strict';
   // Jazz von Kevin MacLeod, CC BY 4.0: Nennung unter Einstellungen > Musik > Quellen und in musik/QUELLEN.md
-  const JAZZ = {'airport-lounge.m4a': 'Airport Lounge', 'apero-hour.m4a': 'Apero Hour', 'as-i-figure.m4a': 'As I Figure', 'backbay-lounge.m4a': 'Backbay Lounge', 'bossa-antigua.m4a': 'Bossa Antigua', 'backed-vibes-clean.m4a': 'Backed Vibes (clean)', 'bass-walker.m4a': 'Bass Walker', 'george-street-shuffle.m4a': 'George Street Shuffle', 'lobby-time.m4a': 'Lobby Time', 'long-stroll.m4a': 'Long Stroll', 'shades-of-spring.m4a': 'Shades of Spring', 'deuces.m4a': 'Deuces', 'hard-boiled.m4a': 'Hard Boiled', 'sidewalk-shade.m4a': 'Sidewalk Shade'};
+  const JAZZ = {'airport-lounge.m4a': 'Airport Lounge', 'apero-hour.m4a': 'Apero Hour', 'as-i-figure.m4a': 'As I Figure', 'backbay-lounge.m4a': 'Backbay Lounge', 'bossa-antigua.m4a': 'Bossa Antigua', 'backed-vibes-clean.m4a': 'Backed Vibes (clean)', 'bass-walker.m4a': 'Bass Walker', 'george-street-shuffle.m4a': 'George Street Shuffle', 'lobby-time.m4a': 'Lobby Time', 'long-stroll.m4a': 'Long Stroll', 'shades-of-spring.m4a': 'Shades of Spring', 'deuces.m4a': 'Deuces', 'hard-boiled.m4a': 'Hard Boiled', 'sidewalk-shade.m4a': 'Sidewalk Shade',
+    'acid-trumpet.m4a': 'Acid Trumpet', 'deadly-roulette.m4a': 'Deadly Roulette', 'fast-talkin.m4a': 'Fast Talkin', 'faster-does-it.m4a': 'Faster Does It', 'hep-cats.m4a': 'Hep Cats', 'mining-by-moonlight.m4a': 'Mining by Moonlight', 'no-good-layabout.m4a': 'No Good Layabout', 'on-hold-for-you.m4a': 'On Hold for You', 'poppers-and-prosecco.m4a': 'Poppers and Prosecco', 'rollin-at-5.m4a': 'Rollin at 5', 'samba-isobel.m4a': 'Samba Isobel', 'spy-glass.m4a': 'Spy Glass', 'vibing-over-venus.m4a': 'Vibing Over Venus'};
+  // Jeder Bildschirm hat eigene Stücke: ruhig im Menü, leicht und freundlich beim Lernen, mit Schwung am Tisch
+  const SCENES = {
+    menu: ['airport-lounge.m4a', 'backbay-lounge.m4a', 'backed-vibes-clean.m4a', 'lobby-time.m4a', 'shades-of-spring.m4a', 'sidewalk-shade.m4a', 'vibing-over-venus.m4a', 'bossa-antigua.m4a', 'long-stroll.m4a'],
+    lernen: ['apero-hour.m4a', 'poppers-and-prosecco.m4a', 'samba-isobel.m4a', 'on-hold-for-you.m4a', 'rollin-at-5.m4a'],
+    tisch: ['as-i-figure.m4a', 'bass-walker.m4a', 'deuces.m4a', 'george-street-shuffle.m4a', 'hard-boiled.m4a', 'acid-trumpet.m4a', 'deadly-roulette.m4a', 'faster-does-it.m4a', 'hep-cats.m4a', 'mining-by-moonlight.m4a', 'no-good-layabout.m4a', 'spy-glass.m4a', 'fast-talkin.m4a'] };
   const LIST = { ruhig: Object.keys(JAZZ), stimme: ['stimme1.m4a', 'stimme2.m4a'], beides: [] }, KEY = 'pokertisch.musik', RISE = 15;
-  let kind = 'aus', vol = 40, ac = null, gain = null, el = null, own = [], cur = null, url = '', pause = 0, misses = 0, busy = null, fresh = true, want = false, bags = {};
+  let scene = 'menu', tok = 0, soft = 0, kind = 'aus', vol = 40, ac = null, gain = null, el = null, own = [], cur = null, url = '', pause = 0, misses = 0, busy = null, fresh = true, want = false, bags = {};
   try { bags = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   const loud = v => Math.pow(v / 100, 1.6) * 1.4;
 
@@ -15,12 +21,12 @@
   const tx = async (mode, fn) => { const t = (await db()).transaction('lieder', mode), q = fn(t.objectStore('lieder')); return new Promise((ok, no) => { t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }); };
   const ready = (async () => { try { await tx('readonly', s => { const c = s.openCursor(); c.onsuccess = () => { const x = c.result; if (x) { own.push({ id: x.value.id, kind: x.value.kind, name: x.value.name }); x.continue(); } }; }); } catch (e) { own = []; } })();
 
-  const group = k => { const o = own.filter(x => x.kind === k).map(x => x.id); return o.length ? o : LIST[k]; }; // eigene Lieder ersetzen die mitgelieferten
+  const group = k => { const o = own.filter(x => x.kind === k).map(x => x.id); return o.length ? o : k === 'ruhig' ? SCENES[scene] : LIST[k]; }; // eigene Lieder ersetzen die mitgelieferten
   const tracks = () => kind === 'beides' ? group('ruhig').concat(group('stimme')) : kind === 'aus' ? [] : group(kind);
   function next() {
-    const all = tracks(); if (!all.length) return null; const old = bags[kind] || {}; let bag = (old.bag || []).filter(x => all.includes(x));
+    const all = tracks(); if (!all.length) return null; const bk = kind === 'stimme' || own.some(x => x.kind === 'ruhig') ? kind : kind + '/' + scene, old = bags[bk] || {}; let bag = (old.bag || []).filter(x => all.includes(x));
     if (!bag.length) { bag = all.slice(); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } if (bag.length > 1 && bag[0] === old.last) bag.push(bag.shift()); }
-    const id = bag.shift(); bags[kind] = { bag, last: id }; try { localStorage.setItem(KEY, JSON.stringify(bags)); } catch (e) {} return id;
+    const id = bag.shift(); bags[bk] = { bag, last: id }; try { localStorage.setItem(KEY, JSON.stringify(bags)); } catch (e) {} return id;
   }
   async function pick() { // nächstes Lied bereitlegen
     const id = next(); if (id === null) return; let src = 'musik/' + id;
@@ -29,7 +35,7 @@
   }
   const load = () => busy = busy || pick().finally(() => { busy = null; });
   function ramp(sec) { const g = gain.gain, t = ac.currentTime, to = Math.max(.0002, loud(vol)), from = Math.max(to * .012, Math.min(g.value, to * 4)); g.cancelScheduledValues(t); g.setValueAtTime(from, t); g.exponentialRampToValueAtTime(to, t + sec); }
-  const go = () => { const p = el.play(), up = fresh ? RISE : 2.5; if (p) p.then(() => { misses = 0; if (kind === 'aus' || !vol || document.hidden) return el.pause(); if (want) { want = false; fresh = false; ramp(up); } }, () => {}); };
+  const go = () => { const p = el.play(), up = fresh ? RISE : soft || 2.5; soft = 0; if (p) p.then(() => { misses = 0; if (kind === 'aus' || !vol || document.hidden) return el.pause(); if (want) { want = false; fresh = false; ramp(up); } }, () => {}); };
   ready.then(() => { // Player und erstes Lied liegen schon vor der ersten Berührung bereit
     el = new Audio(); el.preload = 'auto';
     el.onended = () => load().then(go); el.onerror = () => { if (cur !== null && ++misses < 5 && kind !== 'aus') setTimeout(() => { if (kind !== 'aus') load().then(go); }, 3000); };
@@ -47,6 +53,13 @@
   function set(k, v) {
     const same = vol === v; kind = LIST[k] ? k : 'aus'; vol = Math.max(0, Math.min(100, v)); if (!el) return; if (kind === 'aus' || !vol) return rest();
     const fits = tracks().includes(cur); if (pause) { clearTimeout(pause); pause = 0; } if (!gain || el.paused) { if (!fits) load(); return; } if (!fits) load().then(go); if (!same || gain.gain.value < .001) ramp(.4); // passt das laufende Lied auch zur neuen Auswahl, läuft es weiter
+  }
+  // Bildschirm gewechselt: passt das laufende Lied nicht mehr, sanft aus- und das nächste passende einblenden
+  function place(s) {
+    if (!SCENES[s] || s === scene) return; scene = s; if (!el || kind === 'aus' || tracks().includes(cur)) return;
+    if (!gain || el.paused || !vol) { load(); return; }
+    const my = ++tok, g = gain.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 1.5);
+    setTimeout(() => { if (my !== tok || kind === 'aus' || el.paused) return; load().then(() => { if (my !== tok) return; want = true; soft = 4; go(); }); }, 1600);
   }
   const skip = () => { if (el && kind !== 'aus') load().then(() => { if (gain) { want = want || el.paused; go(); } }); };
 
@@ -69,5 +82,5 @@
   async function clear(k) { const ids = own.filter(x => x.kind === k).map(x => x.id); await tx('readwrite', s => { ids.forEach(i => s.delete(i)); }); own = own.filter(x => x.kind !== k); bags = {}; if (kind !== 'aus' && !tracks().includes(cur)) skip(); }
 
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (el) { clearTimeout(pause); pause = 0; el.pause(); } } else start(ac); }); // App im Hintergrund: Ruhe
-  root.Music = { LIST, JAZZ, get title() { const o = own.find(x => x.id === cur); return !el || el.paused ? '' : o ? o.name : JAZZ[cur] ? JAZZ[cur] + ', Kevin MacLeod' : ''; }, set, start, skip, add, clear, ready, count: k => own.filter(x => x.kind === k).length, get state() { const o = own.find(x => x.id === cur); return { kind, vol, playing: !!el && !el.paused, file: o ? o.name : cur, at: el ? el.currentTime : 0, gain: gain ? gain.gain.value : 0, full: loud(vol) }; } };
+  root.Music = { LIST, JAZZ, SCENES, place, get title() { const o = own.find(x => x.id === cur); return !el || el.paused ? '' : o ? o.name : JAZZ[cur] ? JAZZ[cur] + ', Kevin MacLeod' : ''; }, set, start, skip, add, clear, ready, count: k => own.filter(x => x.kind === k).length, get state() { const o = own.find(x => x.id === cur); return { kind, scene, vol, playing: !!el && !el.paused, file: o ? o.name : cur, at: el ? el.currentTime : 0, gain: gain ? gain.gain.value : 0, full: loud(vol) }; } };
 })(globalThis);

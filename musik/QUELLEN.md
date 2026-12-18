@@ -16,5 +16,18 @@ Musik von Kevin MacLeod (https://incompetech.com), lizenziert unter Creative Com
 - "Deuces" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Deuces.mp3)
 - "Hard Boiled" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hard%20Boiled.mp3)
 - "Sidewalk Shade" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sidewalk%20Shade.mp3)
+- "Acid Trumpet" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/AcidJazz.mp3)
+- "Deadly Roulette" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Deadly%20Roulette.mp3)
+- "Fast Talkin" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fast%20Talkin.mp3)
+- "Faster Does It" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Faster%20Does%20It.mp3)
+- "Hep Cats" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hep%20Cats.mp3)
+- "Mining by Moonlight" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Mining%20by%20Moonlight.mp3)
+- "No Good Layabout" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/NoGoodLayabout.mp3)
+- "On Hold for You" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/On%20Hold%20for%20You.mp3)
+- "Poppers and Prosecco" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Poppers%20and%20Prosecco.mp3)
+- "Rollin at 5" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Rollin%20at%205.mp3)
+- "Samba Isobel" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Samba%20Isobel.mp3)
+- "Spy Glass" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Spy%20Glass.mp3)
+- "Vibing Over Venus" (https://incompetech.com/music/royalty-free/mp3-royaltyfree/Vibing%20Over%20Venus.mp3)
 
 `stimme1` und `stimme2` sind eigens für das Spiel erzeugt.
