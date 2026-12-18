@@ -1,24 +1,71 @@
-/* Hintergrundmusik: spielt die Stücke aus musik/ abwechselnd, bei jedem Start in anderer Reihenfolge.
-   Neue Stücke: Datei in app/musik legen und hier eintragen. */
+/* Hintergrundmusik. Mitgelieferte Stücke liegen in musik/. Eigene Lieder wählt jeder auf seinem Gerät aus;
+   sie liegen nur dort im Browserspeicher (IndexedDB) und werden nirgends hochgeladen.
+   Reihenfolge: gemischter Stapel je Auswahl, den sich das Gerät merkt. Erst wenn alle dran waren, wird neu gemischt. */
 (function (root) {
   'use strict';
-  const LIST = { ruhig: ['ruhig1.m4a', 'ruhig2.m4a'], stimme: ['stimme1.m4a', 'stimme2.m4a'] };
-  LIST.beides = LIST.ruhig.flatMap((x, i) => [x, LIST.stimme[i]]).concat(LIST.stimme.slice(LIST.ruhig.length)).filter(Boolean); // abwechselnd
-  let kind = 'aus', vol = 40, ac = null, gain = null, el = null, no = Math.floor(Math.random() * 12), playing = '', pause = 0, misses = 0;
+  const LIST = { ruhig: ['ruhig1.m4a', 'ruhig2.m4a'], stimme: ['stimme1.m4a', 'stimme2.m4a'], beides: [] }, KEY = 'pokertisch.musik', RISE = 15;
+  let kind = 'aus', vol = 40, ac = null, gain = null, el = null, own = [], cur = null, url = '', pause = 0, misses = 0, busy = null, fresh = true, want = false, bags = {};
+  try { bags = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   const loud = v => Math.pow(v / 100, 1.6) * 1.4;
-  function src() { el.src = 'musik/' + LIST[kind][no % LIST[kind].length]; playing = kind; }
-  const go = () => { const p = el.play(); if (p) p.then(() => { misses = 0; }, () => {}); };
-  function start(ctx) { // bei jedem Antippen aufrufen: Handys erlauben Musik erst nach einer Berührung
-    if (kind === 'aus' || !vol || document.hidden || !ctx) return;
-    if (!el) {
-      el = new Audio(); el.preload = 'none'; ac = ctx; gain = ctx.createGain(); gain.gain.value = 0; ctx.createMediaElementSource(el).connect(gain).connect(ctx.destination); // über den Regler, weil iPhones el.volume ignorieren
-      el.onended = () => { no++; src(); go(); }; el.onerror = () => { if (++misses < 4 && kind !== 'aus') { no++; setTimeout(() => { if (kind !== 'aus') { src(); go(); } }, 4000); } };
-    }
-    clearTimeout(pause); if (playing !== kind) src(); if (el.paused) { if (misses >= 4) misses = 0; go(); } gain.gain.setTargetAtTime(loud(vol), ac.currentTime, .5);
+
+  // ---- Speicher für eigene Lieder
+  let dbp = null; const db = () => dbp = dbp || new Promise((ok, no) => { const r = indexedDB.open('pokertisch-musik', 1); r.onupgradeneeded = () => r.result.createObjectStore('lieder', { keyPath: 'id', autoIncrement: true }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const tx = async (mode, fn) => { const t = (await db()).transaction('lieder', mode), q = fn(t.objectStore('lieder')); return new Promise((ok, no) => { t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }); };
+  const ready = (async () => { try { await tx('readonly', s => { const c = s.openCursor(); c.onsuccess = () => { const x = c.result; if (x) { own.push({ id: x.value.id, kind: x.value.kind, name: x.value.name }); x.continue(); } }; }); } catch (e) { own = []; } })();
+
+  const group = k => { const o = own.filter(x => x.kind === k).map(x => x.id); return o.length ? o : LIST[k]; }; // eigene Lieder ersetzen die mitgelieferten
+  const tracks = () => kind === 'beides' ? group('ruhig').concat(group('stimme')) : kind === 'aus' ? [] : group(kind);
+  function next() {
+    const all = tracks(); if (!all.length) return null; const old = bags[kind] || {}; let bag = (old.bag || []).filter(x => all.includes(x));
+    if (!bag.length) { bag = all.slice(); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } if (bag.length > 1 && bag[0] === old.last) bag.push(bag.shift()); }
+    const id = bag.shift(); bags[kind] = { bag, last: id }; try { localStorage.setItem(KEY, JSON.stringify(bags)); } catch (e) {} return id;
   }
-  function rest() { if (!el) return; gain.gain.setTargetAtTime(0, ac.currentTime, .12); clearTimeout(pause); pause = setTimeout(() => el.pause(), 500); }
-  function set(k, v) { const other = k !== kind; kind = LIST[k] ? k : 'aus'; vol = Math.max(0, Math.min(100, v)); if (!el) return; if (kind === 'aus' || !vol) return rest(); if (other) { // passt das laufende Stück auch zur neuen Auswahl, läuft es einfach weiter
-      const i = LIST[kind].indexOf(el.src.split('/').pop()); if (i >= 0) { no = i; playing = kind; } else if (!el.paused) { no++; src(); go(); } } gain.gain.setTargetAtTime(loud(vol), ac.currentTime, .08); }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (el) { clearTimeout(pause); el.pause(); } } else start(ac); }); // App im Hintergrund: Ruhe
-  root.Music = { LIST, set, start, get state() { return { kind, vol, playing: !!el && !el.paused, file: el ? el.src.split('/').pop() : '', at: el ? el.currentTime : 0, gain: gain ? gain.gain.value : 0 }; } };
+  async function pick() { // nächstes Lied bereitlegen
+    const id = next(); if (id === null) return; let src = 'musik/' + id;
+    if (typeof id === 'number') { let r = null; try { r = await tx('readonly', s => s.get(id)); } catch (e) {} if (!r) { own = own.filter(x => x.id !== id); return pick(); } if (url) URL.revokeObjectURL(url); src = url = URL.createObjectURL(r.blob); }
+    cur = id; el.src = src;
+  }
+  const load = () => busy = busy || pick().finally(() => { busy = null; });
+  function ramp(sec) { const g = gain.gain, t = ac.currentTime, to = Math.max(.0002, loud(vol)), from = Math.max(to * .012, Math.min(g.value, to * 4)); g.cancelScheduledValues(t); g.setValueAtTime(from, t); g.exponentialRampToValueAtTime(to, t + sec); }
+  const go = () => { const p = el.play(), up = fresh ? RISE : 2.5; if (p) p.then(() => { misses = 0; if (kind === 'aus' || !vol || document.hidden) return el.pause(); if (want) { want = false; fresh = false; ramp(up); } }, () => {}); };
+  ready.then(() => { // Player und erstes Lied liegen schon vor der ersten Berührung bereit
+    el = new Audio(); el.preload = 'auto';
+    el.onended = () => load().then(go); el.onerror = () => { if (cur !== null && ++misses < 5 && kind !== 'aus') setTimeout(() => { if (kind !== 'aus') load().then(go); }, 3000); };
+    if (kind !== 'aus') load();
+  });
+  // tap: kommt von einer Berührung. Ohne sie nur starten, wenn der Browser Ton schon erlaubt (installierte App)
+  function start(ctx, tap) {
+    if (!ctx || kind === 'aus' || !vol || document.hidden) return; if (!el) { ready.then(() => start(ctx, tap)); return; }
+    if (!gain) { ac = ctx; gain = ac.createGain(); gain.gain.value = 0; ac.createMediaElementSource(el).connect(gain).connect(ac.destination); ac.addEventListener('statechange', () => { if (ac.state === 'running') start(ac); }); } // über den Regler, weil iPhones el.volume ignorieren
+    if (!tap && ac.state !== 'running') return; clearTimeout(pause); pause = 0; if (!el.paused) return;
+    if (!want) { want = true; gain.gain.cancelScheduledValues(ac.currentTime); gain.gain.setValueAtTime(0, ac.currentTime); } if (misses >= 5) misses = 0;
+    if (cur === null || !tracks().includes(cur)) load().then(go); else go();
+  }
+  function rest() { if (!gain) return; const g = gain.gain, t = ac.currentTime, v = g.value; g.cancelScheduledValues(t); g.setValueAtTime(v, t); g.linearRampToValueAtTime(0, t + .4); clearTimeout(pause); pause = setTimeout(() => { pause = 0; el.pause(); }, 450); }
+  function set(k, v) {
+    const same = vol === v; kind = LIST[k] ? k : 'aus'; vol = Math.max(0, Math.min(100, v)); if (!el) return; if (kind === 'aus' || !vol) return rest();
+    const fits = tracks().includes(cur); if (pause) { clearTimeout(pause); pause = 0; } if (!gain || el.paused) { if (!fits) load(); return; } if (!fits) load().then(go); if (!same || gain.gain.value < .001) ramp(.4); // passt das laufende Lied auch zur neuen Auswahl, läuft es weiter
+  }
+  const skip = () => { if (el && kind !== 'aus') load().then(() => { if (gain) { want = want || el.paused; go(); } }); };
+
+  // ---- Eigene Lieder: einzelne Musikdateien oder ein ZIP mit Musik
+  const TYPE = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', opus: 'audio/ogg', wav: 'audio/wav', flac: 'audio/flac' }, ext = n => n.split('.').pop().toLowerCase();
+  async function unzip(f) {
+    const tail = new DataView(await f.slice(Math.max(0, f.size - 66000)).arrayBuffer()), base = Math.max(0, f.size - 66000); let e = tail.byteLength - 22; while (e >= 0 && tail.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) return [];
+    const count = tail.getUint16(e + 10, true), at = tail.getUint32(e + 16, true), size = tail.getUint32(e + 12, true), d = new DataView(await f.slice(at, at + size).arrayBuffer()), out = []; let p = 0;
+    for (let i = 0; i < count && p + 46 <= d.byteLength; i++) {
+      const how = d.getUint16(p + 10, true), len = d.getUint32(p + 20, true), n = d.getUint16(p + 28, true), skipTo = p + 46 + n + d.getUint16(p + 30, true) + d.getUint16(p + 32, true), off = d.getUint32(p + 42, true), name = new TextDecoder().decode(new Uint8Array(d.buffer, p + 46, n)).split('/').pop(); p = skipTo;
+      if (!TYPE[ext(name)] || name.startsWith('.')) continue; const head = new DataView(await f.slice(off, off + 30).arrayBuffer()), from = off + 30 + head.getUint16(26, true) + head.getUint16(28, true); let body = f.slice(from, from + len);
+      if (how === 8 && root.DecompressionStream) body = await new Response(body.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob(); else if (how) continue; out.push({ name, blob: body });
+    } return out;
+  }
+  async function add(files, k, tell = () => {}) { // gibt die Zahl der neuen Lieder zurück
+    let list = []; for (const f of files) { if (ext(f.name) === 'zip' || /zip/.test(f.type)) list.push(...await unzip(f)); else if (TYPE[ext(f.name)] || f.type.startsWith('audio/')) list.push({ name: f.name, blob: f }); } let n = 0;
+    for (const x of list) { const name = x.name.replace(/\.[^.]+$/, ''); if (own.some(o => o.kind === k && o.name === name)) continue; const blob = new Blob([await x.blob.arrayBuffer()], { type: TYPE[ext(x.name)] || x.blob.type || 'audio/mpeg' }), id = await tx('readwrite', s => s.add({ kind: k, name, blob })); own.push({ id, kind: k, name }); tell(++n, list.length); }
+    if (n) { bags = {}; if (kind !== 'aus' && !tracks().includes(cur)) skip(); } return n;
+  }
+  async function clear(k) { const ids = own.filter(x => x.kind === k).map(x => x.id); await tx('readwrite', s => { ids.forEach(i => s.delete(i)); }); own = own.filter(x => x.kind !== k); bags = {}; if (kind !== 'aus' && !tracks().includes(cur)) skip(); }
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (el) { clearTimeout(pause); pause = 0; el.pause(); } } else start(ac); }); // App im Hintergrund: Ruhe
+  root.Music = { LIST, set, start, skip, add, clear, ready, count: k => own.filter(x => x.kind === k).length, get state() { const o = own.find(x => x.id === cur); return { kind, vol, playing: !!el && !el.paused, file: o ? o.name : cur, at: el ? el.currentTime : 0, gain: gain ? gain.gain.value : 0, full: loud(vol) }; } };
 })(globalThis);

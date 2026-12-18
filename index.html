@@ -165,7 +165,7 @@ svg{display:block}[hidden]{display:none!important}
 #raise .row button{flex:1;height:calc(var(--u)*5);min-height:40px;background:#ffffff17;border-radius:calc(var(--u)*.700);font-weight:600;font-size:calc(var(--u)*1.9);white-space:nowrap}
 #raise .row .pm{flex:0 0 calc(var(--u)*5.6);font-size:calc(var(--u)*3)}
 input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;background:none;margin:0;touch-action:none}
-.volume{display:flex;align-items:center;gap:calc(var(--u)*.8)}.volume button{flex:0 0 calc(var(--u)*5.4);height:calc(var(--u)*5);border-radius:calc(var(--u)*1);background:#ffffff1f;font-weight:700;font-size:calc(var(--u)*2.8);line-height:1}#sheet:has(#tour) .seg button,#sheet:has(#tour) .set{height:calc(var(--u)*4.5);min-height:0}#sheet:has(#tour) .volume button{height:calc(var(--u)*4.4)}#sheet:has(#tour) .act{height:calc(var(--u)*4.9);margin-top:calc(var(--u)*.7)}#vol::-webkit-slider-runnable-track,#mvol::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--gold) var(--v),#ffffff30 var(--v))}#volp,#mvp{color:var(--gold)}
+.volume{display:flex;align-items:center;gap:calc(var(--u)*.8)}.volume button{flex:0 0 calc(var(--u)*5.4);height:calc(var(--u)*5);border-radius:calc(var(--u)*1);background:#ffffff1f;font-weight:700;font-size:calc(var(--u)*2.8);line-height:1}#sheet .set:disabled{opacity:.45}#sheet:has(#tour) .seg button,#sheet:has(#tour) .set{height:calc(var(--u)*4.5);min-height:0}#sheet:has(#tour) .volume button{height:calc(var(--u)*4.4)}#sheet:has(#tour) .act{height:calc(var(--u)*4.9);margin-top:calc(var(--u)*.7)}#vol::-webkit-slider-runnable-track,#mvol::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--gold) var(--v),#ffffff30 var(--v))}#volp,#mvp{color:var(--gold)}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:#ffffff30}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 2px 5px #000}
 </style>
@@ -753,13 +753,26 @@ function options() {
 /* ---------- Musik ---------- */
 const MUSIC = { ruhig: ['Entspannt', 'Ruhiger Lounge-Jazz mit Piano, Bass und Besen.'], stimme: ['Vocals', 'Warmer Groove mit gesungener Melodie und Chor.'], beides: ['Beides', 'Entspannt und Vocals im Wechsel.'], aus: ['Aus', 'Nur die Spielgeräusche.'] };
 function musicMenu() {
-  sheet(`<b>Musik</b><div class="seg" id="mkind">${Object.entries(MUSIC).map(([k, [n]]) => `<button data-v="${k}" aria-pressed="${opts.music === k}">${n}</button>`).join('')}</div><p>${MUSIC[opts.music][1]}</p><p>Lautstärke der Musik <b id="mvp"></b></p><div class="volume"><button data-m="-10" aria-label="Musik leiser">−</button><input type="range" id="mvol" min="0" max="100" step="5" aria-label="Lautstärke der Musik"><button data-m="10" aria-label="Musik lauter">+</button></div><button class="set" id="mback" style="width:100%;margin-top:calc(var(--u)*1)">Zurück zu den Einstellungen</button>`);
+  sheet(`<b>Musik</b><div class="seg" id="mkind">${Object.entries(MUSIC).map(([k, [n]]) => `<button data-v="${k}" aria-pressed="${opts.music === k}">${n}</button>`).join('')}</div><p>${songs(opts.music) ? songs(opts.music) + ' eigene Lieder, immer neu gemischt.' : MUSIC[opts.music][1]}</p><p>Lautstärke der Musik <b id="mvp"></b></p><div class="volume"><button data-m="-10" aria-label="Musik leiser">−</button><input type="range" id="mvol" min="0" max="100" step="5" aria-label="Lautstärke der Musik"><button data-m="10" aria-label="Musik lauter">+</button></div><div class="duo" style="margin-top:calc(var(--u)*1)"><button class="set" id="mown">📂 Eigene Musik</button><button class="set" id="mnext" ${opts.music === 'aus' ? 'disabled' : ''}>⏭ Nächstes Lied</button></div><button class="set" id="mback" style="width:100%;margin-top:calc(var(--u)*.6)">Zurück zu den Einstellungen</button>`); $('mown').onclick = () => ownMusic(); $('mnext').onclick = () => { wake(); Music.skip(); sfx('turn'); };
   const bar = $('mvol'), set = v => { opts.mvol = Math.max(0, Math.min(100, v)); bar.value = opts.mvol; bar.style.setProperty('--v', opts.mvol + '%'); $('mvp').textContent = opts.mvol ? opts.mvol + ' %' : 'aus'; tuneIn(); save(); }; set(opts.mvol);
   bar.oninput = () => set(+bar.value); $('sheet').querySelectorAll('[data-m]').forEach(b => b.onclick = () => set(opts.mvol + +b.dataset.m)); $('mback').onclick = () => options();
   [...$('mkind').children].forEach(b => b.onclick = () => { opts.music = b.dataset.v; if (opts.music !== 'aus' && !opts.mvol) opts.mvol = 40; wake(); tuneIn(); save(); musicMenu(); });
 }
-const tuneIn = () => { Music.set(opts.music, opts.mvol); Music.start(Sound.ctx); };
-for (const ev of ['pointerup', 'click']) addEventListener(ev, () => { wake(); Music.start(Sound.ctx); }, true); // erste Berührung schaltet die Musik frei
+const songs = k => k === 'beides' ? Music.count('ruhig') + Music.count('stimme') : k === 'aus' ? 0 : Music.count(k);
+// Eigene Lieder vom Handy: bleiben im Speicher dieses Geräts
+function ownMusic() {
+  const row = k => { const n = Music.count(k); return `<p>${MUSIC[k][0]}: <b>${n ? n + (n === 1 ? ' Lied' : ' Lieder') : 'noch keine'}</b></p><div class="duo"><button class="set" data-add="${k}">Dateien wählen</button>${n ? `<button class="set" data-del="${k}">Entfernen</button>` : ''}</div>`; };
+  sheet(`<b>Eigene Musik</b><p>Wähle Lieder oder eine ZIP-Datei mit Liedern von deinem Handy. Sie bleiben nur auf diesem Gerät und ersetzen die mitgelieferte Musik.</p>${row('ruhig')}${row('stimme')}<button class="set" id="oback" style="width:100%;margin-top:calc(var(--u)*1)">Zurück zur Musik</button><input type="file" id="mfile" multiple hidden accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav,.flac,.zip,application/zip,application/x-zip-compressed">`);
+  const f = $('mfile'); let to = 'ruhig'; $('oback').onclick = () => musicMenu(); $('sheet').querySelectorAll('[data-add]').forEach(b => b.onclick = () => { to = b.dataset.add; f.click(); });
+  $('sheet').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Wirklich entfernen?'; return; } await Music.clear(b.dataset.del); ownMusic(); });
+  f.onchange = async () => {
+    const list = [...f.files]; if (!list.length) return; const b = $('sheet').querySelector(`[data-add="${to}"]`); $('sheet').querySelectorAll('button').forEach(x => { x.disabled = true; }); b.textContent = 'Wird geladen …'; let n = 0, bad = '';
+    try { n = await Music.add(list, to, (i, all) => { b.textContent = `Lied ${i} von ${all}`; }); } catch (e) { bad = e && e.name === 'QuotaExceededError' ? 'Dein Handy hat zu wenig freien Speicher.' : 'Das hat nicht geklappt. Versuch es bitte noch einmal.'; }
+    if (n && opts.music !== to && opts.music !== 'beides') { opts.music = to; save(); } tuneIn(); if (!$('sheet').hidden) ownMusic(); toast(bad || (n ? `${n} ${n === 1 ? 'Lied' : 'Lieder'} hinzugefügt` : 'Keine neuen Lieder gefunden')); if (n) sfx('buy');
+  };
+}
+const tuneIn = () => { Music.set(opts.music, opts.mvol); Music.start(Sound.ctx, true); };
+for (const ev of ['pointerup', 'click']) addEventListener(ev, () => { wake(); Music.start(Sound.ctx, true); }, true); // erste Berührung schaltet die Musik frei
 
 /* ---------- Shop ---------- */
 const SOURCE = { prize: ['Prüfung', 'Preis der Abschlussprüfung'], boss: ['Boss', 'Preis für einen besiegten Boss'], junk: ['Box', 'Trash aus einer Box'], rare: ['Box', 'Seltenes Teil aus einer Box'] };
@@ -1218,7 +1231,7 @@ $('resume').onclick = () => { wide(); wake(); S = games[opts.mode]; if (!train()
 $('menu').onclick = () => setup(true);
 
 try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) { opts = Object.assign(opts, d.opts); if (opts.sound === false && d.opts.vol === undefined) opts.vol = 0; delete opts.sound; opts.vol = Number.isFinite(opts.vol) ? opts.vol : 70; opts.picks = opts.picks.filter(id => byId[id]); if (!opts.picks.length) opts.picks = ['lisa', 'karl', 'willi']; if (!STAKES[opts.stake]) opts.stake = 0; if (d.S && d.S.v === 1 && d.S.players.every(p => who(p.id))) games.play = d.S; } } catch (e) {}
-if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; Sound.volume(opts.vol); Music.set(opts.music, opts.mvol); if (window.Net) netStart(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (!purse.look) maker(); else if (opts.guided === false) guide(); // beim ersten Start zuerst die eigene Figur
+if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; Sound.volume(opts.vol); Music.set(opts.music, opts.mvol); wake(); Music.start(Sound.ctx); /* Musik gleich beim Öffnen, wenn der Browser es erlaubt, sonst bei der ersten Berührung */ if (window.Net) netStart(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (!purse.look) maker(); else if (opts.guided === false) guide(); // beim ersten Start zuerst die eigene Figur
 }
 </script>
 <script src="install.js"></script>
