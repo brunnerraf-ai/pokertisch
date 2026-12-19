@@ -627,7 +627,7 @@ async function play() {
       P.act(S, a); save(); draw();
       sfx(S.players[i].bet > before ? (S.players[i].allIn ? 'allin' : 'chip') : S.players[i].last);
       if (verdict && verdict.v === 'good') { verdict.coins = Money.practice(purse, today(), factor()); told(Career.track(life, purse, today(), { train: 1 })); }
-      if (i) chatAct(i);
+      if (i) chatAct(i); if (S.players[i].last === 'All-in') reactAllin(i);
       const pl = S.players[i]; note(`${pl.name}: ${pl.last}${pl.bet > before ? ' ' + fmt(pl.bet) : ''}`, verdict);
       if (S.players[i].bet > before) await slide(betEls[i], seatXY(i), betXY(i), 260); else await wait(160 * speed());
       if (verdict && on() && !(saga() && saga().help === 'end')) await explain(verdict);
@@ -644,7 +644,7 @@ async function play() {
       await next(on); if (!on()) return;
       const tl = saga(); S.players.forEach((p, i) => { if (tl ? !tl.goal.duel : train() || (i && p.stack <= 0)) p.stack = buyIn(); });
       if (S.players[0].stack <= 0) return setup(true);
-      if (tl) Story.nextHand(S, tl); else P.startHand(S); S.mine = []; log = []; note('Karten gegeben'); save(); draw(); await dealHands();
+      if (tl) Story.nextHand(S, tl); else P.startHand(S); S.mine = []; log = []; note('Karten gegeben'); save(); draw(); tableLife(); await dealHands();
     }
   }
 }
@@ -700,13 +700,41 @@ function review() {
 }
 /* Sprüche der Bots: passend zu Charakter und Spielzug, nicht zu oft */
 let talkAt = 0;
-function chat(i, kind, force) {
+function chat(i, kind, force, text) {
   const p = S && S.players[i], b = p && byId[p.id], el = seatEls[i]; if (!b || !el || !i || opts.chat === false) return;
-  if (!force && Date.now() - talkAt < 2600) return; const t = Talk.line(b.id, kind); if (!t) return; talkAt = Date.now();
+  if (!force && Date.now() - talkAt < 2600) return; const t = text || Talk.line(b.id, kind); if (!t) return; talkAt = Date.now();
   document.querySelectorAll('.quip[data-i="' + i + '"]').forEach(x => x.remove()); const rc = (el.querySelector('.ava') || el).getBoundingClientRect(), low = rc.top < innerHeight * .32, e = document.createElement('span');
   e.className = 'quip' + (low ? ' low' : ''); e.dataset.i = i; e.textContent = t; e.style.top = (low ? rc.bottom + 6 : rc.top - 6) + 'px'; document.body.append(e); const w = e.offsetWidth / 2 + 6; e.style.left = Math.min(innerWidth - w, Math.max(w, rc.left + rc.width / 2)) + 'px'; setTimeout(() => e.remove(), 3400);
 }
 function chatAct(i) { const l = S.players[i] && S.players[i].last, k = { Fold: 'fold', Call: 'call', 'All-in': 'allin', Bet: 'raise', Raise: 'raise' }[l], odds = { allin: .85, raise: .35, call: .14, fold: .18 }[k]; if (k && Math.random() < odds) chat(i, k); }
+/* Tisch-Leben: Bots begrüßen, plaudern, sticheln, reagieren aufeinander und schicken selbst Sticker */
+const nameOf = i => { const p = S.players[i]; return !p ? '' : p.name === 'Du' ? (purse.name || 'du') : p.name; };
+const botSeats = () => S.players.map((p, i) => i && byId[p.id] && !p.out ? i : -1).filter(i => i > 0);
+const later = (ms, f) => setTimeout(() => { if (S && opts.chat !== false) f(); }, ms * (opts.pace || 1));
+function emoAt(i, m) { if (!m || !seatEls[i] || opts.chat === false) return; const e = document.createElement('span'); e.className = 'emo'; e.textContent = m; seatEls[i].append(e); setTimeout(() => e.remove(), 3200); }
+function say(i, kind, other) { const b = byId[S.players[i] && S.players[i].id]; if (b) chat(i, kind, true, Talk.social(b.id, kind, other == null ? '' : nameOf(other))); }
+let handsSeen = 0, foldRun = {};
+function tableLife() { // vor jeder neuen Hand
+  const bots = botSeats(); if (!bots.length) return; handsSeen++;
+  if (handsSeen === 1) { P.shuffle(bots.slice()).slice(0, Math.min(2, bots.length)).forEach((i, k) => later(500 + k * 1700, () => say(i, 'greet'))); return; }
+  if (Math.random() < .1) { const i = bots[Math.floor(Math.random() * bots.length)]; later(1200, () => say(i, 'idle')); }
+  const tired = bots.find(i => (foldRun[S.players[i].id] || 0) >= 4); if (tired && Math.random() < .3) later(800, () => emoAt(tired, Talk.emoji(S.players[tired].id, 'bored')));
+}
+function reactAllin(i) { // jemand anderes geht All-in
+  const bots = botSeats().filter(j => j !== i && !S.players[j].folded); if (!bots.length) return; const j = bots[Math.floor(Math.random() * bots.length)];
+  if (Math.random() < .45) later(1100, () => say(j, 'allin', i)); else if (Math.random() < .5) later(700, () => emoAt(j, Talk.emoji(S.players[j].id, 'look')));
+}
+function socialEnd() { // nach dem Showdown: Sticheleien, Komplimente, Sticker
+  const pot = S.players.reduce((a, p) => a + p.total, 0), big = pot >= S.bb * 12, w = S.result.winners[0]; if (!w) return;
+  S.players.forEach((p, i) => { if (i && byId[p.id]) foldRun[p.id] = p.folded && p.total <= S.bb ? (foldRun[p.id] || 0) + 1 : 0; });
+  const losers = S.players.map((p, i) => i !== w.seat && !p.folded && p.total >= S.bb * 6 ? i : -1).filter(i => i >= 0), wb = byId[S.players[w.seat].id];
+  const shown = S.result.shown; if (wb && Math.random() < .45) later(1500, () => emoAt(w.seat, Talk.emoji(wb.id, shown ? 'win' : 'bluff')));
+  losers.forEach(i => { const lb = i && byId[S.players[i].id]; if (lb && Math.random() < .35) later(1900, () => emoAt(i, Talk.emoji(lb.id, 'lose'))); });
+  if (!big || !losers.length) return; const l = losers[Math.floor(Math.random() * losers.length)], r = Math.random();
+  if (wb && r < .3) later(2600, () => say(w.seat, 'tease', l));
+  else if (l && byId[S.players[l].id] && r < .6) later(2600, () => say(l, 'grudge', w.seat));
+  else if (!wb || w.seat === 0) { const fans = botSeats().filter(i => i !== w.seat && !losers.includes(i)); if (fans.length && r < .8) later(2600, () => say(fans[Math.floor(Math.random() * fans.length)], 'praise', w.seat)); }
+}
 function moods() {
   S.players.forEach((p, i) => {
     const b = byId[p.id], w = S.result.winners.find(x => x.seat === i); if (!b) return;
@@ -715,6 +743,7 @@ function moods() {
   });
   const won = S.result.winners.find(x => x.seat), lost = S.players.findIndex((p, i) => i && !S.result.winners.some(x => x.seat === i) && !p.folded && p.total >= S.bb * 8);
   if (won && Math.random() < .7) chat(won.seat, 'win', true); else if (lost > 0 && Math.random() < .6) chat(lost, 'lose', true);
+  socialEnd();
 }
 function sheet(inner) { const el = $('sheet'); el.innerHTML = inner + '<button class="act go">Schließen</button>'; el.hidden = false; el.lastChild.onclick = () => el.hidden = true; }
 const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
@@ -1036,9 +1065,9 @@ async function playNet() {
     }
     if (todo.length) {
       const f = todo[0]; netN = f.n;
-      if (f.k === 'deal' || f.k === 'wait') { put2(f.s); mine = []; log = []; $('setup').hidden = true; $('acts').innerHTML = ''; build(); draw(); moodsNet(); if (f.k === 'deal') { note('Karten gegeben'); await dealHands(); } }
+      if (f.k === 'deal' || f.k === 'wait') { put2(f.s); mine = []; log = []; $('setup').hidden = true; $('acts').innerHTML = ''; build(); draw(); moodsNet(); if (f.k === 'deal') { note('Karten gegeben'); tableLife(); await dealHands(); } }
       else if (f.k === 'act') {
-        if (f.i) { await wait(380 * speed()); if (!on()) return; } const before = S.players[f.i].bet; P.act(S, f.a); draw(); moodsNet(); if (f.i) chatAct(f.i);
+        if (f.i) { await wait(380 * speed()); if (!on()) return; } const before = S.players[f.i].bet; P.act(S, f.a); draw(); moodsNet(); if (f.i) chatAct(f.i); if (S.players[f.i] && S.players[f.i].last === 'All-in') reactAllin(f.i);
         const p = S.players[f.i]; sfx(p.bet > before ? (p.allIn ? 'allin' : 'chip') : p.last); note(`${p.name}: ${p.last}${p.bet > before ? ' ' + fmt(p.bet) : ''}`); if (p.bet > before) await slide(betEls[f.i], seatXY(f.i), betXY(f.i), 260); else await wait(150 * speed());
       } else {
         await wait(350 * speed()); if (!on()) return; const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]), had = S.board.length, people = S.people; put2(f.s); S.people = people;
@@ -1309,7 +1338,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1797723350';
+const BUILD = '1797724549';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */

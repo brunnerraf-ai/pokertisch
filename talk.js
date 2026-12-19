@@ -47,5 +47,23 @@
   const mood = e => MEAN.includes(e) ? 'mean' : NICE.includes(e) ? 'nice' : 'nice';
   // Spruch für einen Bot und ein Ereignis, oder null
   function line(id, kind) { const l = LINES[id] && LINES[id][kind]; return l && l.length ? l[Math.floor(Math.random() * l.length)] : null; }
-  root.Talk = { line, mood, LINES };
+  /* Tisch-Leben: Begrüßung, Smalltalk, Sticheleien mit Namen, Reaktionen auf andere. Je nach Typ des Bots. */
+  const ARCH = {};
+  'lisa emma susi clara gerda paul heidi kalle otto'.split(' ').forEach(id => ARCH[id] = 'warm');
+  'chris toni jonas willi bruno ines'.split(' ').forEach(id => ARCH[id] = 'cocky');
+  'rolf vera max yuki igor karl ben'.split(' ').forEach(id => ARCH[id] = 'cool');
+  'nina viktor aylin fatima hans leo kern falk'.split(' ').forEach(id => ARCH[id] = 'clever');
+  'sophia sina aurelio blanche magnus'.split(' ').forEach(id => ARCH[id] = 'royal');
+  const SOC = {
+    warm: { greet: 'Hallo zusammen!/Schön, dass ihr da seid!/Auf eine lustige Runde!', idle: 'Wer will noch was trinken?/Ich mag diesen Tisch!/Wie war euer Tag so?/Ach, ist das gemütlich hier.', tease: 'Sorry, {n}! War nicht böse gemeint./Oh, {n}, tut mir leid!/Hihi, Glück gehabt, {n}!', grudge: '{n}, du bist gemein!/Glückwunsch, {n}... grummel./Das nächste Mal krieg ich dich, {n}!', allin: 'Uii, {n} geht aufs Ganze!/Oh nein, {n}, bist du sicher?/Jetzt wird es spannend!', praise: 'Toll gespielt, {n}!/Bravo, {n}!/Wow, {n}!' },
+    cocky: { greet: 'Na, wer will heute verlieren?/Bereit für eine Lektion?/Macht Platz, der Profi ist da!', idle: 'Langweilig! Macht mal Action!/Wer traut sich heute was?/Ich gewinn heute alles.', tease: 'Danke für die Chips, {n}!/Zu einfach, {n}!/Geh lieber üben, {n}!', grudge: '{n}, das gibt Rache!/Freu dich nicht zu früh, {n}!/Pures Glück, {n}!', allin: 'Mutig, {n}! Oder dumm?/Na los, {n}, zeig her!/Haha, {n} dreht durch!', praise: 'Glück, {n}. Nur Glück./Okay, das war nicht schlecht, {n}.' },
+    cool: { greet: 'Abend./Fangen wir an./Hallo.', idle: 'Konzentration./.../Weiter.', tease: 'Danke, {n}./Nächstes Mal, {n}.', grudge: 'Gut gespielt, {n}./Merke ich mir, {n}.', allin: 'Hm./Interessant, {n}.', praise: 'Respekt, {n}./Sauber, {n}.' },
+    clever: { greet: 'Möge die Mathematik mit uns sein./Ich hab mir heute viel vorgenommen./Spannende Runde heute.', idle: 'Interessanter Tisch heute./Ich beobachte euch alle./Die Wahrscheinlichkeiten stehen gut.', tease: 'Ich hab dich durchschaut, {n}./Das war absehbar, {n}./Lies mal Lektion 2, {n}.', grudge: 'Glück gehabt, {n}./Statistisch war ich vorn, {n}!/Das war knapp, {n}.', allin: '{n} hat was. Oder blufft./Mal sehen, ob {n} rechnen kann./Gewagt, {n}.', praise: 'Gut gelesen, {n}!/Klug gespielt, {n}.' },
+    royal: { greet: 'Willkommen an meinem Tisch./Ihr dürft beginnen./Mögen die Würdigen gewinnen.', idle: 'Spielt, meine Gäste./Ich warte auf einen würdigen Gegner./Wie amüsant.', tease: 'Verneige dich, {n}./Ein Geschenk an die Krone, danke, {n}.', grudge: 'Das wirst du bereuen, {n}./Genieße es, solange es dauert, {n}.', allin: 'Wie kühn, {n}./Das wird teuer, {n}.', praise: 'Nicht übel, {n}./Du hast Talent, {n}.' }
+  };
+  const EMO = { warm: { win: '🥳😍🎉', lose: '😭🥺', bluff: '🤭😉' }, cocky: { win: '😎💪🤑', lose: '😤💀', bluff: '😈🤫' }, cool: { win: '😌👍', lose: '😐', bluff: '🤫' }, clever: { win: '🤓🧠', lose: '🤔🤯', bluff: '😉👻' }, royal: { win: '👑💎', lose: '😒', bluff: '🤫' } };
+  const pick = l => l[Math.floor(Math.random() * l.length)];
+  function social(id, kind, name) { const a = SOC[ARCH[id] || 'warm'], g = a && a[kind]; return g ? pick(g.split('/')).replace(/\{n\}/g, name || '') : null; }
+  function emoji(id, kind) { if (kind === 'look') return pick([...'👀😱🤯']); if (kind === 'bored') return pick([...'😴🥱']); const e = EMO[ARCH[id] || 'warm'][kind]; return e ? pick([...e]) : null; }
+  root.Talk = { line, mood, social, emoji, LINES };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
