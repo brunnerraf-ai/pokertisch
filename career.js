@@ -66,7 +66,7 @@
     const g = gain(c, w, xp); news.push(...g.news, ...track(c, w, day, ev)); return { xp: g.add, news };
   }
   const album = c => Object.keys(c.stickers).length;
-  function beat(c, w, stake) { const b = BOSS[stake], first = !c.boss[stake]; c.boss[stake] = (c.boss[stake] || 0) + 1; const prize = first ? M.STAKES[stake].buy : M.STAKES[stake].buy / 5, news = [`Siegprämie: +${de(prize)} Chips`]; w.chips += prize; if (first) { if (!w.own.includes(b.item)) w.own.push(b.item); news.push(...gain(c, w, 200).news); } return { first, item: b.item, news }; }
+  function beat(c, w, stake) { const b = BOSS[stake], first = !c.boss[stake]; c.boss[stake] = (c.boss[stake] || 0) + 1; const prize = first ? M.STAKES[stake].buy : M.STAKES[stake].buy / 5, news = [`Siegprämie: +${de(prize)} Chips`]; w.chips += prize; if (first) { if (!w.own.includes(b.item)) w.own.push(b.item); news.push(`Neu im Bot-Album: ${B.byId[b.id].name}`); news.push(...gain(c, w, 200).news); } return { first, item: b.item, news }; }
   function learned(c, w, know) { let xp = 0; for (const id in know.done) if (know.done[id] && !c.learned[id]) { c.learned[id] = 1; xp += 50; c.boxes++; } if (know.exam && !c.learned.exam) { c.learned.exam = 1; xp += 150; c.chests++; } return xp ? gain(c, w, xp) : { add: 0, news: [] }; }
   // Box für eine starke Kombi am Ende der Hand. Nur wenn die eigenen Karten mehr daraus machen als der Tisch allein.
   const COMBO = { 5: ['Flush', 'boxes', 1], 6: ['Full House', 'boxes', 1], 7: ['Vierling', 'chests', 1], 8: ['Straight Flush', 'chests', 3] };
