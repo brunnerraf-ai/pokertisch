@@ -79,6 +79,6 @@
   const ack = id => FAKE ? fake('ack', { id }) : sb.from('credits').delete().eq('id', id);
   if (meta) { setInterval(() => upload().catch(() => {}), 15000); document.addEventListener('visibilitychange', () => { if (document.hidden) upload().catch(() => {}); else sync().catch(() => {}); }); }
   /* Freunde, wer gerade online ist, Einladungen an den Tisch: Datenbank-Funktionen mit Anmeldung */
-  async function rpc(fn, args) { if (FAKE || !meta) return null; const { data, error } = await slow(sb.rpc(fn, args || {})); if (error) throw bad(/JWT|auth/i.test(error.message) ? 'Bitte neu anmelden' : error.message); return data; }
+  async function rpc(fn, args) { if (FAKE || (!meta && fn !== 'online_count')) return null; const { data, error } = await slow(sb.rpc(fn, args || {})); if (error) throw bad(/JWT|auth/i.test(error.message) ? 'Bitte neu anmelden' : error.message); return data; }
   window.Net = { rpc, call, login, choice, choose, code, read, played, signup, logout, upload, sync, watch, unwatch, look, credits, ack, get stopped() { return stop; }, get me() { return meta; }, get view() { return last; }, now: () => Date.now() - (skew === Infinity ? 0 : skew), forget() { last = null; } };
 })();
