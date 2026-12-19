@@ -31,13 +31,15 @@
   function draw(f, id, o = {}) {
     const H = f.hc, has = w => f.x.split(' ').includes(w), P = (d, c, o = '') => `<path d="${d}" fill="${c}" ${o}/>`, L = (d, c, w) => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
     const dots = (a, r, c) => a.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
-    const behind = { long: P('M14 30C12 10 52 10 50 30l3 25H11z', H), bob: P('M14 30C12 9 52 9 50 30l1 13H13z', H), hood: P('M10 64C6 6 58 6 54 64z', H), bun: dots([[32, 9]], 7, H), pony: P('M44 14c16 0 14 22 8 34-2-12-2-20-10-26z', H), mane: dots([[14, 22], [12, 34], [15, 46], [50, 22], [52, 34], [49, 46], [22, 12], [32, 9], [42, 12], [24, 53], [40, 53]], 9, H), braids: P('M14 26c-5 10-4 22-1 30h6c0-10 0-20 1-28zM50 26c5 10 4 22 1 30h-6c0-10 0-20-1-28z', H),
+    const behind = { long: P('M14 30C12 10 52 10 50 30l3 25H11z', H), midlong: P('M14 30C12 10 52 10 50 30l3 25H11z', H), bob: P('M14 30C12 9 52 9 50 30l1 13H13z', H), hood: P('M10 64C6 6 58 6 54 64z', H), bun: dots([[32, 9]], 7, H), pony: P('M44 14c16 0 14 22 8 34-2-12-2-20-10-26z', H), mane: dots([[14, 22], [12, 34], [15, 46], [50, 22], [52, 34], [49, 46], [22, 12], [32, 9], [42, 12], [24, 53], [40, 53]], 9, H), braids: P('M14 26c-5 10-4 22-1 30h6c0-10 0-20 1-28zM50 26c5 10 4 22 1 30h-6c0-10 0-20-1-28z', H),
       afro: P('M8 30C4 1 60 1 56 30c0 8-3 12-5 14H13c-2-2-5-6-5-14z', H), wavy: P('M14 28C12 8 52 8 50 28c2 6-1 10 1 16 1 4 3 7 2 11H11c-1-4 1-7 2-11 2-6-1-10 1-16z', H), spacebuns: dots([[18, 13], [46, 13]], 7, H),
       locs: P('M14 26C12 9 52 9 50 26l1 4H13z', H) + L('M16 28v25M20.500 31v24M43.500 31v24M48 28v25', H, 3.800) + L('M16 28v25M20.500 31v24M43.500 31v24M48 28v25', '#0002', 3.800).replace('stroke-linecap="round"', 'stroke-dasharray=".6 3"') }[f.h] || '';
     // Haaransatz über den ganzen Oberkopf, damit nie Haut durchscheint
     const cover = P('M16.800 30C15 9 49 9 47.200 30c-2-7-7-10.500-15.200-10.500S18.800 23 16.800 30z', H);
     const fringe = P('M17 29c0-19 30-19 30 0-4-8-10-10-15-10s-11 2-15 10z', H);
     const front = {
+      midpart: cover + P('M32 17.500c-7 0-14 4.500-15.500 14 4-6 9-9.500 14.500-10.500zM32 17.500c7 0 14 4.500 15.500 14-4-6-9-9.500-14.500-10.500z', H) + L('M32 15.800v5.500', '#0004', 1),
+      midlong: cover + P('M32 17.500c-7 0-13.500 5-14.500 13 3.500-4.500 8.500-8.500 13.500-9.500zM32 17.500c7 0 13.500 5 14.500 13-3.500-4.500-8.500-8.500-13.500-9.500z', H) + L('M32 15.800v5.500', '#0004', 1),
       long: cover + P('M18 29c1-9 7-13 16-13 8 0 12 5 12 13-6-1-11-4-14-8-3 4-8 7-14 8z', H), bob: cover + P('M17 30c0-19 30-19 30 0-8-5-22-5-30 0z', H), bun: cover + fringe, braids: cover + fringe, pony: cover + fringe, mane: cover + fringe,
       short: cover + P('M17 28c-2-18 32-18 30 0l-3-6c-8 1-16 0-21-2z', H), slick: cover + P('M17 28c-1-19 31-19 30 0-2-5-4-8-8-9-7-1-15 0-22 9z', H), bald: P('M17 33c-2-3-2-8 0-10zM47 33c2-3 2-8 0-10z', H),
       mohawk: P('M27 19c-3-10 0-15 5-17 5 2 8 7 5 17z', H) + P('M17 32c-1-4 0-8 2-10zM47 32c1-4 0-8-2-10z', H, 'opacity=".5"'), curls: cover + dots([[18, 24], [22, 17], [29, 14], [36, 14], [42, 17], [46, 24], [17, 31], [47, 31]], 5.5, H),
@@ -162,7 +164,7 @@
   /* Auswahl im Avatar-Editor */
   const CHOICE = {
     k: ['#fbe0cb', '#f3c9a5', '#eebc95', '#dba47c', '#c68a5e', '#a8693f', '#8d5a3b', '#5e3a26'],
-    h: ['short', 'slick', 'sidepart', 'quiff', 'spiky', 'buzz', 'curls', 'afro', 'locs', 'mohawk', 'bald', 'pixie', 'bob', 'long', 'wavy', 'pony', 'bun', 'spacebuns', 'braids', 'mane'],
+    h: ['short', 'slick', 'sidepart', 'midpart', 'quiff', 'spiky', 'buzz', 'curls', 'afro', 'locs', 'mohawk', 'bald', 'pixie', 'bob', 'long', 'midlong', 'wavy', 'pony', 'bun', 'spacebuns', 'braids', 'mane'],
     fs: ['oval', 'weich', 'rund', 'kantig', 'herz'],
     hc: ['#15151b', '#4a2f1d', '#8a4b2a', '#b9481f', '#d99a3d', '#e8d27a', '#c9ccce', '#d7508f', '#3aa0d8', '#38c172'],
     g: ['m', 'w'], bc: ['', '#15151b', '#4a2f1d', '#8a4b2a', '#b9481f', '#d99a3d', '#e8d27a', '#c9ccce', '#f4f1ea', '#d7508f', '#3aa0d8'],
@@ -172,7 +174,7 @@
   };
   const BASIC = { fs: 'oval', g: 'm', bc: '', k: '#eebc95', h: 'short', hc: '#4a2f1d', beard: '', mouth: 'smile', extra: '', top: 'tee', tc: '#f4f1ea', b: '#7fb4d9' };
   const clean = l => { const o = {}; for (const k in CHOICE) o[k] = l && CHOICE[k].includes(l[k]) ? l[k] : BASIC[k]; if (!l || !CHOICE.fs.includes(l.fs)) o.fs = o.g === 'w' ? 'weich' : 'oval'; return o; };
-  const LONG = ['bob', 'long', 'wavy', 'pixie', 'pony', 'bun', 'spacebuns', 'braids'];
+  const LONG = ['bob', 'long', 'midlong', 'wavy', 'pixie', 'pony', 'bun', 'spacebuns', 'braids'];
   const randomLook = () => { const o = {}; for (const k in CHOICE) o[k] = CHOICE[k][Math.floor(Math.random() * CHOICE[k].length)]; if (LONG.includes(o.h) || o.g === 'w') o.beard = ''; if (o.g === 'w' && Math.random() < .7) o.h = LONG[Math.floor(Math.random() * LONG.length)]; if (o.g !== 'w' && o.top === 'dress') o.top = 'tee'; else if (o.mouth === 'lips') o.mouth = 'smile'; return o; };
   // Kragen und Details der einfachen Kleidung
   const DETAIL = {
@@ -186,7 +188,7 @@
   };
   function parts(wear, look) {
     const w = wear || {}, l = clean(look), hat = HAT[w.hat], u = SUITS[w.suit];
-    const h = !hat ? l.h : { mohawk: 'bald', curls: 'short', bun: 'short', slick: 'short', afro: 'short', quiff: 'short', spiky: 'short', sidepart: 'short', pixie: 'short', spacebuns: 'short', locs: 'locs', buzz: 'buzz' }[l.h] || l.h; // unter Hüten flach
+    const h = !hat ? l.h : { mohawk: 'bald', curls: 'short', bun: 'short', slick: 'short', afro: 'short', quiff: 'short', spiky: 'short', sidepart: 'short', pixie: 'short', spacebuns: 'short', midpart: 'short', locs: 'locs', buzz: 'buzz' }[l.h] || l.h; // unter Hüten flach
     const f = { fs: l.fs, h, hc: l.hc, bc: l.bc, k: l.k, c: u ? u[0] : l.tc, b: l.b, x: [l.beard, l.mouth, l.extra, l.g === 'w' ? 'fem' : ''].filter(Boolean).join(' ') };
     return { w, l, u, f, over: (GLASS[w.glasses] || '') + (hat || ''), front: (u ? LAPEL(u, l.k) : DETAIL[l.top](l.k)) + (CHAIN[w.chain] || CHAIN2[w.chain] || '') };
   }
