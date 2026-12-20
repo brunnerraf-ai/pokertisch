@@ -63,7 +63,57 @@
   };
   const EMO = { warm: { win: '🥳😍🎉', lose: '😭🥺', bluff: '🤭😉' }, cocky: { win: '😎💪🤑', lose: '😤💀', bluff: '😈🤫' }, cool: { win: '😌👍', lose: '😐', bluff: '🤫' }, clever: { win: '🤓🧠', lose: '🤔🤯', bluff: '😉👻' }, royal: { win: '👑💎', lose: '😒', bluff: '🤫' } };
   const pick = l => l[Math.floor(Math.random() * l.length)];
+  const MORE = {
+    warm: { retort: 'Hey {n}, sei nett!/Na warte, {n}!/Pff, {n}, das sag ich deiner Mama!', greetback: 'Hallo {n}! Schön dich zu sehen!/Hi {n}! 😊/Ach, {n} ist auch da, toll!', think: 'Oh je, was mach ich nur.../Hmm, das ist schwierig.../Uff, so viel...' },
+    cocky: { retort: 'Red nicht, {n}, spiel!/Wart es ab, {n}!/Große Klappe, {n}!', greetback: 'Hey {n}, heute bist du fällig!/Na {n}, schon Angst?', think: 'Bluffst du etwa?/Mal sehen, ob du Mut hast./Na gut, na gut...' },
+    cool: { retort: 'Mhm, {n}./Wir werden sehen.', greetback: '{n}./Hallo, {n}.', think: '.../Hm.' },
+    clever: { retort: 'Du überschätzt dich, {n}./Rechne lieber nach, {n}./Wir sprechen uns beim Showdown, {n}.', greetback: 'Ah, {n}. Interessant./Guten Abend, {n}.', think: 'Lass mich kurz rechnen.../Pot Odds... Moment./Was hast du da nur?' },
+    royal: { retort: 'Hüte deine Zunge, {n}./Amüsant, {n}.', greetback: 'Sei gegrüßt, {n}./Ah, {n}. Du darfst bleiben.', think: 'Die Krone überlegt./Einen Moment.' }
+  };
+  for (const k in MORE) Object.assign(SOC[k], MORE[k]);
+  /* Gespräche zwischen zwei Bots: erst feste Paare, sonst nach Typ. 0 = erster Bot ({a}), 1 = zweiter ({b}) */
+  const PAIRS = [
+    ['kern', 'falk', ['0:Lieber Kollege {b}, Ihre Einsätze sind nicht signifikant.', '1:Und Ihre Schätzer sind verzerrt, {a}!'], ['0:{b}, ist Ihr Glück Korrelation oder Kausalität?', '1:Randomisiert, {a}. Reiner Zufall!'], ['1:{a}, wir sollten zusammen ein Paper schreiben.', '0:Nur mit sauberer Identifikationsstrategie, {b}.', '1:Dann eben ohne Sie.'], ['0:{b}, wie groß ist Ihre Stichprobe heute?', '1:Groß genug, um Sie zu schlagen, {a}!']],
+    ['willi', 'bruno', ['0:Ruhig, Partner {b}, nicht gleich explodieren.', '1:ICH BIN RUHIG, {a}!']],
+    ['lisa', 'otto', ['0:{b}, keine Angst, ich geh eh überall mit!', '1:Genau das macht mir ja Angst, {a}.']],
+    ['nina', 'toni', ['0:{b}, deine Einsätze ergeben null Sinn.', '1:Genau das ist der Plan, {a}!']],
+    ['kalle', 'gerda', ['0:{b}, noch ein Schnäpschen?', '1:Aber nur ein kleines, {a}!']],
+    ['leo', 'aylin', ['0:{b}, du wärst die perfekte Kommissarin in meinem Buch.', '1:Und du der perfekte Verdächtige, {a}.']],
+    ['igor', 'bruno', ['0:{b}, atme. Der Zorn ist dein Gegner.', '1:Mein Gegner bist DU, {a}!']],
+    ['chris', 'max', ['0:{b}, schau mal, wie viele Chips ich habe!', '1:Schön für dich, {a}.']],
+    ['hans', 'jonas', ['1:Na, alter Mann, kommst du noch mit, {a}?', '0:Junge, ich hab gepokert, da konntest du noch nicht laufen, {b}.']],
+    ['viktor', 'yuki', ['0:{b}, Schach oder Poker, was ist schwerer?', '1:Poker. Beim Schach sieht man alle Figuren.']],
+    ['susi', 'fatima', ['0:{b}, was hast du da eigentlich immer vor?', '1:Wirst du schon sehen, {a}.']],
+    ['emma', 'heidi', ['0:{b}, ich hab schon wieder zwei Herz!', '1:Und ich warte immer noch auf mein Ass, {a}.']],
+    ['paul', 'clara', ['0:{b}, ein Paar ist doch das Schönste, oder?', '1:Das Schönste ist, wenn alle mitspielen, {a}!']],
+    ['ines', 'rolf', ['0:{b}, sag doch mal was!', '1:Nein.', '0:Unglaublich.']],
+    ['sophia', 'blanche', ['0:{b}, deine Krone ist schief.', '1:Ich trage keine Krone, chérie. Ich trage Stil.']],
+    ['aurelio', 'magnus', ['0:Gold ist mehr wert als Diamanten, {b}.', '1:Sagt der, der noch nie einen Diamanten gewonnen hat, {a}.']]
+  ];
+  const TALKS = {
+    any: [['0:{b}, wie läuft es bei dir?', '1:Frag nicht, {a}. Die Karten hassen mich heute.'], ['0:Was für eine Runde!', '1:Sag ich doch, {a}!'], ['0:{b}, du hast vorhin geblufft, oder?', '1:Das wirst du nie erfahren, {a}.']],
+    'warm-cocky': [['0:{b}, sei heute bitte nett zu mir!', '1:Nett? Ich bin hier zum Gewinnen, {a}!']],
+    'cocky-cool': [['0:Na {b}, sagst du heute auch mal was?', '1:Nein.']],
+    'clever-cocky': [['0:{b}, du spielst viel zu viele Hände.', '1:Und trotzdem hab ich mehr Chips als du, {a}!']],
+    'warm-warm': [['0:{b}, ich hab heute Kuchen gebacken!', '1:Lecker! Gibt es nach der Runde welchen, {a}?']],
+    'clever-clever': [['0:{b}, wie hoch schätzt du meine Gewinnchance?', '1:Ehrlich, {a}? Unter 30 Prozent.', '0:Pah.']],
+    'cool-warm': [['1:{a}, lächelst du eigentlich nie?', '0:Nur wenn ich gewinne, {b}.']],
+    'clever-warm': [['1:{a}, erklärst du mir nochmal Pot Odds?', '0:Gern, {b}. Dein Einsatz geteilt durch den Pot danach.']],
+    'royal-any': [['0:Ihr dürft mir eure Chips gern freiwillig geben, {b}.', '1:Träum weiter, {a}!']]
+  };
+  // zwei Bots am Tisch ins Gespräch bringen: gibt [{who: id, text}] zurück
+  function dialog(ids) {
+    const has = new Set(ids), pairs = PAIRS.filter(p => has.has(p[0]) && has.has(p[1]));
+    let a, b, lines;
+    if (pairs.length && Math.random() < .7) { const p = pick(pairs); [a, b] = p; lines = pick(p.slice(2)); }
+    else {
+      const sh = ids.slice().sort(() => Math.random() - .5); if (sh.length < 2) return null; [a, b] = sh;
+      const A = ARCH[a] || 'warm', B = ARCH[b] || 'warm', keys = [A + '-' + B, B + '-' + A, A + '-any', B + '-any'].filter(k => TALKS[k]);
+      let k = keys.length && Math.random() < .75 ? pick(keys) : 'any'; if (k === B + '-' + A || k === B + '-any') [a, b] = [b, a]; lines = pick(TALKS[k]);
+    }
+    return { a, b, lines: lines.map(l => ({ who: l[0] === '0' ? a : b, text: l.slice(2) })) };
+  }
   function social(id, kind, name) { const a = SOC[ARCH[id] || 'warm'], g = a && a[kind]; return g ? pick(g.split('/')).replace(/\{n\}/g, name || '') : null; }
   function emoji(id, kind) { if (kind === 'look') return pick([...'👀😱🤯']); if (kind === 'bored') return pick([...'😴🥱']); const e = EMO[ARCH[id] || 'warm'][kind]; return e ? pick([...e]) : null; }
-  root.Talk = { line, mood, social, emoji, LINES };
+  root.Talk = { line, mood, social, emoji, dialog, LINES, ARCH };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

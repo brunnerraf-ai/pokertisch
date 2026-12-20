@@ -619,7 +619,7 @@ async function play() {
     save(); draw();
     if (S.phase === 'bet') {
       const i = S.toAct; let a;
-      if (i === 0) { sfx('turn'); a = await ask(on); } else { await wait((420 + Math.random() * 520) * speed()); if (!on()) return; a = Bots.decide(S); }
+      if (i === 0) { sfx('turn'); a = await ask(on); } else { const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } await wait((420 + Math.random() * 520) * speed()); if (!on()) return; a = Bots.decide(S); }
       if (!on()) return;
       const before = S.players[i].bet, seen = i === 0 ? Coach.analyse(S, a) : null, verdict = train() ? seen : null;
       if (seen && !train()) (S.mine = S.mine || []).push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
@@ -716,9 +716,13 @@ function say(i, kind, other) { const b = byId[S.players[i] && S.players[i].id]; 
 let handsSeen = 0, foldRun = {};
 function tableLife() { // vor jeder neuen Hand
   const bots = botSeats(); if (!bots.length) return; handsSeen++;
-  if (handsSeen === 1) { P.shuffle(bots.slice()).slice(0, Math.min(2, bots.length)).forEach((i, k) => later(500 + k * 1700, () => say(i, 'greet'))); return; }
-  if (Math.random() < .1) { const i = bots[Math.floor(Math.random() * bots.length)]; later(1200, () => say(i, 'idle')); }
+  if (handsSeen === 1) { const g = P.shuffle(bots.slice()); later(500, () => say(g[0], 'greet')); if (g[1]) later(2300, () => say(g[1], 'greetback', g[0])); return; }
+  if (bots.length > 1 && Math.random() < .14) talkPair(bots); else if (Math.random() < .08) { const i = bots[Math.floor(Math.random() * bots.length)]; later(1200, () => say(i, 'idle')); }
   const tired = bots.find(i => (foldRun[S.players[i].id] || 0) >= 4); if (tired && Math.random() < .3) later(800, () => emoAt(tired, Talk.emoji(S.players[tired].id, 'bored')));
+}
+function talkPair(bots) { // zwei Bots unterhalten sich
+  const d = Talk.dialog(bots.map(i => S.players[i].id)); if (!d) return; const seat = id => S.players.findIndex(p => p.id === id), sa = seat(d.a), sb = seat(d.b); if (sa < 1 || sb < 1) return;
+  d.lines.forEach((l, k) => later(900 + k * 2300, () => chat(seat(l.who), 'talk', true, l.text.replace(/\{a\}/g, nameOf(sa)).replace(/\{b\}/g, nameOf(sb)))));
 }
 function reactAllin(i) { // jemand anderes geht All-in
   const bots = botSeats().filter(j => j !== i && !S.players[j].folded); if (!bots.length) return; const j = bots[Math.floor(Math.random() * bots.length)];
@@ -731,8 +735,8 @@ function socialEnd() { // nach dem Showdown: Sticheleien, Komplimente, Sticker
   const shown = S.result.shown; if (wb && Math.random() < .45) later(1500, () => emoAt(w.seat, Talk.emoji(wb.id, shown ? 'win' : 'bluff')));
   losers.forEach(i => { const lb = i && byId[S.players[i].id]; if (lb && Math.random() < .35) later(1900, () => emoAt(i, Talk.emoji(lb.id, 'lose'))); });
   if (!big || !losers.length) return; const l = losers[Math.floor(Math.random() * losers.length)], r = Math.random();
-  if (wb && r < .3) later(2600, () => say(w.seat, 'tease', l));
-  else if (l && byId[S.players[l].id] && r < .6) later(2600, () => say(l, 'grudge', w.seat));
+  if (wb && r < .3) { later(2600, () => say(w.seat, 'tease', l)); if (l && byId[S.players[l].id] && Math.random() < .5) later(4900, () => say(l, 'retort', w.seat)); }
+  else if (l && byId[S.players[l].id] && r < .6) { later(2600, () => say(l, 'grudge', w.seat)); if (wb && Math.random() < .4) later(4900, () => say(w.seat, 'retort', l)); }
   else if (!wb || w.seat === 0) { const fans = botSeats().filter(i => i !== w.seat && !losers.includes(i)); if (fans.length && r < .8) later(2600, () => say(fans[Math.floor(Math.random() * fans.length)], 'praise', w.seat)); }
 }
 function moods() {
@@ -1338,7 +1342,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1797724549';
+const BUILD = '1797726717';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
