@@ -405,6 +405,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .chk .duo{display:flex;gap:calc(var(--u)*1)}#learn.chk .duo .set{display:grid;grid-template-columns:auto 1fr;column-gap:calc(var(--u)*.9);align-items:center;flex:1}.chk .duo .ava{grid-row:1/3;width:calc(var(--u)*4.6);height:calc(var(--u)*4.6)}.chk .duo small{color:#b9cdc0}.chk .all{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.8) calc(var(--u)*2.4);background:#0007;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*1.4)}.chk .wait{grid-column:1/-1;max-width:calc(var(--u)*56);margin:auto;display:flex;flex-direction:column;gap:calc(var(--u)*1.2);background:#0007;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2.4)}#stage.tall #learn.chk{grid-template-columns:1fr}
 .chk .all>div{display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*1);border-bottom:1px solid #fff1;padding-bottom:calc(var(--u)*.4)}.chk .all em{font-style:normal;font-weight:700;white-space:nowrap}.chk .all small{color:#b9cdc0;white-space:nowrap}.chk .besser{color:#7fe0a0}.chk .schlechter{color:#ff9d8a}#learn.chk .wk b{font-size:calc(var(--u)*1.55);white-space:nowrap}.wk i{flex:none}.mtr{height:calc(var(--u)*1.2);border-radius:9px;background:#fff2;overflow:hidden}.mtr i{display:block;height:100%;background:var(--gold)}#learn.chk .act.go{align-self:center;text-align:center;display:grid;place-items:center;padding:0 2em;width:auto}#learn.chk .leak>p,#learn.chk .col>p,#learn.chk .wait p{font-size:calc(var(--u)*1.85)}#learn.chk .set{display:grid;align-items:center;font-size:calc(var(--u)*1.85)}#learn.chk #allk{justify-self:start;align-self:start}
 #learn.chk .col>#allk{flex:none}.chk .all h3{grid-column:1/-1}#learn.chk .act.go{background:linear-gradient(#ffe08a,#dfa42b);color:#241803;min-height:44px}.chk .wait{margin-top:0;padding:calc(var(--u)*1.6) calc(var(--u)*2.4)}
+.pal .who{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:none;text-align:left;min-height:38px;justify-content:center;color:inherit}.pal .who span{font-size:.85em;color:#b9cdc0}#learn.chk .col>#mycard{flex:none}
 </style>
 </main>
 
@@ -449,6 +450,7 @@ function payout() {
 }
 const store2 = (key, load) => { let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) {} const o = load(d); return [o, () => { try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {} }]; };
 const [life, keepLife] = store2('pokertisch.karriere.v1', Career.load), [tale, keepTale] = store2('pokertisch.story.v1', Story.load);
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const today = () => new Date().toLocaleDateString('sv');
 const told = news => { news.forEach(toast); if (news.length) { const t = news.join(); setTimeout(() => sfx(t.includes('Level ') ? 'level' : 'bonus'), 1500); } keepLife(); bank(); };
 const buyIn = () => S.duel ? Money.DUEL.loan : S.buy || START;
@@ -530,7 +532,7 @@ function build() {
   $('seats').innerHTML = S.players.map((p, i) => { const [x, y] = seatXY(i), [a, b] = betXY(i); return `<div class="seat ${i ? '' : 'hero'}" style="position:absolute;left:${x}%;top:${y}%;--d:${DEPTH[slot(i)]}"><span class="tag" hidden></span><div class="hand"></div><div class="ava ${auraClass(i ? (folk(i) || {}).wear || {} : purse.wear)}">${i ? (folk(i) ? Faces.me(folk(i).wear, folk(i).look) : face(p.id)) : Faces.me(purse.wear, purse.look)}</div><div class="pill">${i ? (folk(i) ? `<span class="me">${p.name}</span>` : p.name) : `<span class="me">${purse.name || 'Du'}</span> <em>Lv ${Career.level(life.xp).level}</em>`}<i></i></div></div><div class="bet" style="position:absolute;left:${a}%;top:${b}%" hidden></div>`; }).join('');
   seatEls = [...document.querySelectorAll('.seat')]; betEls = [...document.querySelectorAll('.bet')];
   [...$('board').children].forEach(e => { e._h = null; e.innerHTML = ''; });
-  seatEls.forEach((e, i) => e.onclick = () => { if (i && folk(i)) sheet(`<div class="prof"><span class="ava">${Faces.me(folk(i).wear, folk(i).look)}</span><div><h3>${S.players[i].name}</h3><span>Level ${folk(i).lvl}, ${Career.title(folk(i).lvl)}</span></div></div>`); else if (i) sheet(profile(byId[S.players[i].id]) + (S.players[i].tilt && byId[S.players[i].id].quirk.includes('tilt') ? '<p><b>Gerade gereizt: spielt wilder als sonst.</b></p>' : '')); else if (train() && S.players[0].hole.length) versus(S.players[0].hole, S.board); });
+  seatEls.forEach((e, i) => e.onclick = () => { if (i && folk(i)) { const f = folk(i); showPerson({ name: f.name, look: f.look, wear: f.wear, lvl: f.lvl, card: f.look && f.look.stats }); } else if (i) sheet(profile(byId[S.players[i].id]) + (S.players[i].tilt && byId[S.players[i].id].quirk.includes('tilt') ? '<p><b>Gerade gereizt: spielt wilder als sonst.</b></p>' : '')); else if (train() && S.players[0].hole.length) versus(S.players[0].hole, S.board); });
   $('tip').hidden = !train() || (saga() && saga().help !== 'tipp');
   stage.dataset.felt = life.felt; stage.dataset.back = backNow(); stage.dataset.deck = deckNow();
 }
@@ -650,7 +652,7 @@ async function play() {
       const i = S.toAct; let a;
       if (i === 0) { sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a && on()) { seenAct(a.type); if (real()) Memory.seen(mem, botSeats().map(j => S.players[j].id), { toCall: P.legal(S).toCall, type: a.type }); if (S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } } else { const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } await wait((420 + Math.random() * 520) * speed()); if (!on()) return; a = Bots.decide(S); }
       if (!on()) return;
-      const before = S.players[i].bet, seen = i === 0 ? Coach.analyse(S, a) : null; if (seen && !S.guide && tipAt !== S.handNo + S.street) Memory.learn(mem, Object.assign({ after }, seen), today()); const verdict = train() ? seen : null;
+      const before = S.players[i].bet, seen = i === 0 ? Coach.analyse(S, a) : null; if (seen && real()) Memory.own(mem, { toCall: seen.toCall, type: a.type, street: seen.street, pair: seen.pair }); if (seen && !S.guide && tipAt !== S.handNo + S.street) Memory.learn(mem, Object.assign({ after }, seen), today()); const verdict = train() ? seen : null;
       if (seen && !train()) (S.mine = S.mine || []).push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
       if (verdict) { Story.learn(tale, verdict); if (saga() && tour) verdict.counts = Story.note(tour, saga(), verdict); keepTale(); }
       P.act(S, a); save(); draw();
@@ -739,6 +741,24 @@ function chat(i, kind, force, text) {
 }
 function chatAct(i) { const l = S.players[i] && S.players[i].last, k = { Fold: 'fold', Call: 'call', 'All-in': 'allin', Bet: 'raise', Raise: 'raise' }[l], odds = { allin: .85, raise: .35, call: .14, fold: .18 }[k]; if (k && Math.random() < odds) chat(i, k); }
 /* Tisch-Leben: Bots begrüßen, plaudern, sticheln, reagieren aufeinander und schicken selbst Sticker */
+/* Steckbrief echter Mitspieler, aufgebaut wie bei den Bots */
+function mateHand() { // Online-Hand vorbei: eigene Werte und gemeinsame Hände merken
+  const me = S.players[0], w = S.result.winners[0]; if (!(me.hole || []).length) return; Memory.ownHand(mem, played, today()); played = false;
+  if (w) Memory.mates(mem, S.players.map((p, i) => i && folk(i) && (p.hole || []).length ? folk(i).name : '').filter(Boolean), { day: today(), pot: S.players.reduce((a, p) => a + p.total, 0), bb: S.bb, winner: !w.seat ? '' : folk(w.seat) ? folk(w.seat).name : '-', losers: S.players.map((p, i) => i && i !== w.seat && folk(i) && !p.folded && p.total >= S.bb * 6 ? folk(i).name : '').filter(Boolean), me: !me.folded && me.total >= S.bb * 6 }); keepMem();
+}
+function person(p, note = '') { // p: {name, look, wear, lvl, card}
+  const c = Memory.read(p.card), r = (mem.p || {})[p.name], self = p.name === purse.name && !p.other, nm = esc(p.name);
+  return `<div class="two2"><div><div class="prof"><span class="ava ${auraClass(p.wear || {})}">${Faces.me(p.wear || {}, p.look || {})}</span><div><h3>${nm}</h3><span>${c && c.n >= 20 ? c.type : Career.title(p.lvl)}</span><br><em>${c && c.stars ? stars(c.stars) + ' ' + LEVELS[c.stars] : 'Level ' + p.lvl}</em></div></div>${c ? bar('Spielt Hände', c.vpip, '', 's') + bar('Macht Druck', c.aggr, '', 's') + bar('Blufft', c.bluff, '', 's') + bar('Geht mit', c.sticky, '', 's') : `<p>${note || `Noch keine Werte. Sie erscheinen, sobald ${self ? 'du' : nm} mit der neuen Version ein paar Hände gespielt ${self ? 'hast' : 'hat'}.`}</p>`}</div>
+    <div><p><b>Level ${p.lvl}</b>, ${Career.title(p.lvl)}${c ? `<br>${full(c.n)} ${c.n === 1 ? 'Hand' : 'Hände'} gespielt` : ''}</p>${c && c.n < 20 ? '<p class="q">Erst wenige Hände, die Werte sind noch ungenau.</p>' : ''}${c ? c.flaw ? `<p><b>Schwäche:</b> ${c.flaw[0]}.</p><p class="q">${self ? 'So spielen andere dagegen: ' : ''}${c.flaw[1]}</p>` : `<p><b>Schwäche:</b> ${c.stars ? 'Keine klare gefunden.' : 'Noch unbekannt.'}</p>` : ''}${self ? '<p class="us">So sehen dich deine Freunde und alle an deinem Online-Tisch.</p>' : r ? `<div class="us"><b>Ihr zwei</b><span>${full(r.h)} ${r.h === 1 ? 'Hand' : 'Hände'} zusammen. Große Pots: du ${r.you}, ${nm} ${r.he}.${r.big ? ` Der größte: ${full(r.big[1])} Chips für ${r.big[0] === 'du' ? 'dich' : nm}.` : ''}</span></div>` : '<p class="us"><b>Ihr zwei:</b> Ihr habt noch nicht zusammen gespielt.</p>'}</div></div>`;
+}
+let cardAsk = 0;
+async function showPerson(p, friend) { // sofort zeigen, was bekannt ist; bei Freunden danach die neuesten Werte aus dem Konto holen
+  const my = ++cardAsk; p = Object.assign({ other: true, lvl: 1 }, p); sheet(person(p, friend ? 'Werte werden geladen …' : '')); let d = null; const mineBox = $('sheet').firstChild;
+  try { d = await Net.rpc('friend_card', { who: p.name }); } catch (e) {}
+  if (my !== cardAsk || $('sheet').hidden || $('sheet').firstChild !== mineBox) return; // schon geschlossen oder anderes Fenster offen
+  if (d) { const newer = Memory.read(d.card), had = Memory.read(p.card); Object.assign(p, { lvl: d.xp ? Career.level(+d.xp).level : p.lvl }); if (!p.look) { p.look = d.look || {}; p.wear = d.wear || {}; } if (newer && (!had || newer.n >= had.n)) p.card = d.card; }
+  sheet(person(p));
+}
 const nameOf = i => { const p = S.players[i]; return !p ? '' : p.name === 'Du' ? (purse.name || 'du') : p.name; };
 const botSeats = () => S.players.map((p, i) => i && byId[p.id] && !p.out ? i : -1).filter(i => i > 0);
 const later = (ms, f) => setTimeout(() => { if (S && opts.chat !== false) f(); }, ms * Math.max(.9, opts.pace || 1));
@@ -754,6 +774,7 @@ let after = 0, played = false; // after: so viele Hände wirkt ein großer Verlu
 /* Nach jeder Hand: Bots merken sich, was passiert ist */
 function remember() {
   const me = S.players[0], w = S.result.winners[0], lost = !S.result.winners.some(x => !x.seat) && me.total >= S.bb * 15; after = lost ? 3 : Math.max(0, after - 1);
+  if (real()) Memory.ownHand(mem, played, today());
   if (real() && w) {
     const ids = botSeats().map(i => S.players[i].id), id = w.seat ? S.players[w.seat].id : 'du', new0 = Memory.hand(mem, ids, { day: today(), played, pot: S.players.reduce((a, p) => a + p.total, 0), bb: S.bb, winner: id, losers: S.players.filter((p, i) => i && i !== w.seat && p.total >= S.bb * 6 && !p.folded).map(p => p.id), me: !me.folded && me.total >= S.bb * 6 }, Persona.INFO, x => Talk.ARCH[x] || 'warm')[0];
     if (new0) { const n = byId[new0.id].name; setTimeout(() => toast({ 2: `${n} ist jetzt dein Freund`, 1: `${n} mag dich`, '-1': `${n} ist jetzt dein Rivale`, '-2': `${n} ist jetzt dein Erzrivale` }[new0.stage]), 2600); }
@@ -1119,7 +1140,7 @@ addEventListener('resize', () => setTimeout(() => { if (guidePlace) guidePlace()
 /* ---------- Online: Konto, Lobby, gemeinsamer Tisch ---------- */
 let cur = null, netN = 0, bell = null, tab = 'login', joinCode = '', netErr = '', netBusy = false, knocked = '', moodN = {}, form = { stake: 0, size: 6, fill: true, strength: 1 }, sentAt = 0;
 const serverNow = () => Net.now(), ring = () => { const f = bell; bell = null; if (f) f(); }, atTable = () => $('setup').hidden && S && S.online;
-const myself = () => ({ look: purse.look || {}, wear: purse.wear, lvl: Career.level(life.xp).level });
+const myself = () => ({ look: Object.assign(mem.card ? { stats: mem.card } : {}, purse.look), wear: purse.wear, lvl: Career.level(life.xp).level });
 async function ask4(op, d = {}) { // Anfrage mit Fehlermeldung
   if (netBusy) return null; netBusy = true; netErr = ''; if (!$('setup').hidden) lounge();
   try { return await Net.call(op, Object.assign(cur ? { room: cur.code } : {}, myself(), d)); } catch (e) { netErr = e.message; if ($('setup').hidden) toast(e.message); return null; } finally { netBusy = false; if (!$('setup').hidden && opts.mode === 'online') lounge(); }
@@ -1163,7 +1184,7 @@ async function playNet() {
     }
     if (todo.length) {
       const f = todo[0]; netN = f.n;
-      if (f.k === 'deal' || f.k === 'wait') { put2(f.s); mine = []; log = []; $('setup').hidden = true; $('acts').innerHTML = ''; build(); draw(); moodsNet(); if (f.k === 'deal') { note('Karten gegeben'); tableLife(); await dealHands(); } }
+      if (f.k === 'deal' || f.k === 'wait') { put2(f.s); mine = []; played = false; log = []; $('setup').hidden = true; $('acts').innerHTML = ''; build(); draw(); moodsNet(); if (f.k === 'deal') { note('Karten gegeben'); tableLife(); await dealHands(); } }
       else if (f.k === 'act') {
         if (f.i) { await wait(380 * speed()); if (!on()) return; } const before = S.players[f.i].bet; P.act(S, f.a); draw(); moodsNet(); if (f.i) chatAct(f.i); if (S.players[f.i] && S.players[f.i].last === 'All-in') reactAllin(f.i);
         const p = S.players[f.i]; sfx(p.bet > before ? (p.allIn ? 'allin' : 'chip') : p.last); note(`${p.name}: ${p.last}${p.bet > before ? ' ' + fmt(p.bet) : ''}`); if (p.bet > before) await slide(betEls[f.i], seatXY(f.i), betXY(f.i), 260); else await wait(150 * speed());
@@ -1173,7 +1194,7 @@ async function playNet() {
         if (bets.length) { betEls.forEach(e => { e.hidden = true; }); sfx('chip'); await Promise.all(bets.map(([n, i]) => fly(n, betXY(i), [50, 32], 320))); if (!on()) return; }
         draw(); moodsNet(); await Promise.all([...$('board').children].slice(had, S.board.length).map((e, k) => { setTimeout(() => sfx('card'), k * 150); return flip(e.firstChild, k * 150); })); if (S.reveal && S.phase === 'advance') await wait(900);
         if (S.phase === 'done' && S.result) {
-          note('Ergebnis'); told(Career.combo(life, S, purse)); told(Career.hand(life, purse, today(), S, mine).news); mine = []; await party(S.result); if (!on()) return; moods();
+          note('Ergebnis'); mateHand(); told(Career.combo(life, S, purse)); told(Career.hand(life, purse, today(), S, mine).news); mine = []; await party(S.result); if (!on()) return; moods();
           const won = S.result.winners.find(w => !w.seat); sfx(won ? winSound(won.amount / S.bb) : S.players[0].folded ? 'chip' : 'lose'); await Promise.all(S.result.winners.map(w => fly(w.amount, [50, 32], seatXY(w.seat), 650)));
         }
       }
@@ -1181,7 +1202,7 @@ async function playNet() {
     }
     if (S && S.phase === 'bet' && S.toAct === 0 && S.sentN !== netN) {
       S.asking = true; sfx('turn'); if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {} const a = await ask(on); if (!on()) return; S.asking = false; if (!a) continue; S.sentN = netN; if (a === 'late') { toast('Zeit abgelaufen'); continue; }
-      const seen = Coach.analyse(S, a); if (seen) mine.push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
+      const seen = Coach.analyse(S, a); if (seen) { Memory.own(mem, { toCall: seen.toCall, type: a.type, street: seen.street, pair: seen.pair }); if (seen.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } if (seen) mine.push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
       const n = netN, send = async k => { try { await Net.call('act', { room: cur.code, a, n }); } catch (e) { if (!on() || netN !== n) return; if (k < 2) return setTimeout(() => send(k + 1), 900); toast(e.message); S.sentN = 0; ring(); } }; send(0); continue;
     }
     if (S) idle(); await new Promise(r => { bell = r; });
@@ -1218,10 +1239,11 @@ function renderPals() {
       btn = Date.now() - (invited[f.id] || 0) < 60000 ? '<button class="mini sent" disabled>Einladung geschickt ✓</button>' : `<button class="mini go" data-inv="${f.id}">Einladen</button>`;
       if (!at && f.room) btn = `<button class="mini" data-sit="${f.room}">Dazusetzen</button>` + btn;
     }
-    return `<div class="pal">${dot}<b>${f.name}</b><span>${where}</span>${btn}<button class="mini x" data-del="${f.id}" aria-label="Entfernen">×</button></div>`;
+    return `<div class="pal">${dot}${f.state === 'freund' ? `<button class="who" data-who="${esc(f.name)}"><b>${f.name}</b><span>${where} · Werte ansehen</span></button>` : `<b>${f.name}</b><span>${where}</span>`}${btn}<button class="mini x" data-del="${f.id}" aria-label="Entfernen">×</button></div>`;
   };
   el.innerHTML = pals.length ? pals.map(row).join('') : '<p>Noch keine Freunde. Gib unten den Spielernamen ein, mit dem sich dein Freund angemeldet hat.</p>';
   const go = async (fn, a, msg) => { try { await Net.rpc(fn, a); if (msg) toast(msg); sfx('tap'); } catch (e) { palErr = e.message; } await loadPals(true); };
+  el.querySelectorAll('[data-who]').forEach(b => b.onclick = () => showPerson({ name: b.dataset.who }, true));
   el.querySelectorAll('[data-yes]').forEach(b => b.onclick = () => go('friend_answer', { other: b.dataset.yes, yes: true }, 'Ihr seid jetzt Freunde'));
   el.querySelectorAll('[data-no]').forEach(b => b.onclick = () => go('friend_answer', { other: b.dataset.no, yes: false }));
   el.querySelectorAll('[data-inv]').forEach(b => b.onclick = async () => {
@@ -1450,7 +1472,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1797933931';
+const BUILD = '1797935215';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -1560,9 +1582,9 @@ function checkup() {
   const bots = Object.keys(mem.b).filter(id => byId[id] && mem.b[id].f).sort((x, y) => mem.b[y].f - mem.b[x].f), pal = bots[0] && Memory.stage(mem.b[bots[0]]) > 0 ? bots[0] : '', foe = bots.length && Memory.stage(mem.b[bots[bots.length - 1]]) < 0 ? bots[bots.length - 1] : '';
   el.innerHTML = `<div class="col"><h3>${r.weak.length ? (r.weak.length > 1 ? 'Daran solltest du arbeiten' : 'Deine größte Schwäche') : 'Keine klare Schwäche gefunden'}</h3>${r.weak.slice(0, 3).map((x, i) => `<div class="leak"><b>${i + 1}. ${x.l.h}</b>${x.trend ? `<em class="${x.trend}">${ARW[x.trend]}</em>` : ''}<p>${x.l.t(x.m, x.c)}</p><p class="q">${x.l.tip}</p><button class="set" data-l="${x.l.lesson}">Lektion ${x.l.lesson}: ${L(x.l.lesson).title}</button></div>`).join('') || '<p>Stark. In den letzten vier Wochen machst du nirgends auffällig viele Fehler. Spiel weiter, je mehr Hände, desto genauer wird es.</p>'}</div>
     <div class="col"><h3>Richtige Entscheidungen</h3><div class="wk">${wk.map(w => `<div><b>${w.n ? Math.round(w.acc * 100) + ' %' : ''}</b><i style="height:calc(var(--u)*${w.n ? (w.acc * 9).toFixed(2) : 0})" class="${w.n < 10 ? 'thin' : ''}"></i><small>${date(w.k)}</small></div>`).join('')}</div><p>${full(r.n)} Entscheidungen in den letzten vier Wochen, ${pc(r.acc)} davon richtig.${a && b ? d > 1 ? ` Zuletzt ${d} Prozentpunkte besser.` : d < -1 ? ` Zuletzt ${-d} Prozentpunkte schlechter.` : ' Zuletzt etwa gleich gut.' : ''}</p>
-    ${r.strong.length ? `<h3>Das kannst du schon</h3><p>${r.strong.slice(0, 3).map(x => '✓ ' + x.l.good).join('<br>')}</p>` : ''}${pal || foe ? `<h3>Am Tisch</h3><div class="duo">${pal ? `<button class="set" data-b="${pal}"><span class="ava">${face(pal)}</span>${byId[pal].name}<small>mag dich am meisten</small></button>` : ''}${foe ? `<button class="set" data-b="${foe}"><span class="ava">${face(foe)}</span>${byId[foe].name}<small>dein größter Rivale</small></button>` : ''}</div>` : ''}<button class="set" id="allk">${allLeaks ? 'Weniger zeigen' : 'Alle Bereiche zeigen'}</button></div>
+    ${r.strong.length ? `<h3>Das kannst du schon</h3><p>${r.strong.slice(0, 3).map(x => '✓ ' + x.l.good).join('<br>')}</p>` : ''}${pal || foe ? `<h3>Am Tisch</h3><div class="duo">${pal ? `<button class="set" data-b="${pal}"><span class="ava">${face(pal)}</span>${byId[pal].name}<small>mag dich am meisten</small></button>` : ''}${foe ? `<button class="set" data-b="${foe}"><span class="ava">${face(foe)}</span>${byId[foe].name}<small>dein größter Rivale</small></button>` : ''}</div>` : ''}${mem.card ? '<button class="set" id="mycard">So sehen dich deine Freunde</button>' : ''}<button class="set" id="allk">${allLeaks ? 'Weniger zeigen' : 'Alle Bereiche zeigen'}</button></div>
     ${allLeaks ? `<div class="all"><h3>So oft richtig, die letzten vier Wochen</h3>${r.rows.map(x => `<div><span>${x.l.good}</span>${x.c < 8 ? '<small>zu wenig Hände</small>' : `<em class="${x.rate >= .2 ? 'schlechter' : 'besser'}">${pc(1 - x.rate)}</em>`}</div>`).join('')}</div>` : ''}`;
-  el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => lesson(L(+b.dataset.l))); el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => sheet(profile(byId[b.dataset.b]))); $('allk').onclick = () => { allLeaks = !allLeaks; checkup(); if (allLeaks) el.querySelector('.all').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+  el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => lesson(L(+b.dataset.l))); el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => sheet(profile(byId[b.dataset.b]))); if ($('mycard')) $('mycard').onclick = () => sheet(person({ name: purse.name, look: purse.look, wear: purse.wear, lvl: Career.level(life.xp).level, card: Memory.card(mem, today()) })); $('allk').onclick = () => { allLeaks = !allLeaks; checkup(); if (allLeaks) el.querySelector('.all').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
 }
 function lessons() {
   told(Career.learned(life, purse, know).news);

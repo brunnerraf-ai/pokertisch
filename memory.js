@@ -2,6 +2,20 @@
    Kennt keine Anzeige. M = { v, w: {Woche: {n, g, L: {Fehler: [Gelegenheiten, Fehler]}, s: [...]}}, b: {Bot: {...}} } */
 (function (root) {
   'use strict';
+  /* Deine eigenen Werte, die deine Freunde sehen. me = [Hände, gespielt, Züge, erhöht, Einsätze nach dem Flop, davon ohne Treffer, vor Einsatz gestanden, geblieben], all = Hände insgesamt */
+  const ME0 = () => [0, 0, 0, 0, 0, 0, 0, 0];
+  function own(M, a) { const k = M.me || (M.me = ME0()); if (a.toCall) { k[6]++; if (a.type !== 'fold') k[7]++; } if (a.type !== 'fold') { k[2]++; if (a.type === 'raise') { k[3]++; if (a.street !== 'preflop') { k[4]++; if (!a.pair) k[5]++; } } } }
+  function ownHand(M, played, day) { const k = M.me || (M.me = ME0()); M.all = (M.all || 0) + 1; k[0]++; if (played) k[1]++; if (k[0] >= 600) M.me = k.map(x => Math.round(x / 2)); M.card = card(M, day); }
+  // Kurzform zum Verschicken: Hände-Spielt-Druck-Blufft-Gehtmit-Richtig-Schwäche (höchstens 24 Zeichen, nur Ziffern und Striche)
+  function card(M, day) { const k = M.me; if (!k || !k[0]) return ''; const p = (a, b) => b ? Math.min(99, Math.round(a / b * 100)) : 0, r = report(M, day); return [Math.min(99999, M.all || k[0]), p(k[1], k[0]), p(k[3], k[2]), p(k[5], k[4]), p(k[7], k[6]), r.need ? 0 : Math.max(1, p(r.acc, 1)), r.need || !r.weak.length ? 99 : LEAKS.indexOf(r.weak[0].l)].join('-'); }
+  function read(t) {
+    if (!/^\d{1,5}(-\d{1,2}){6}$/.test(t || '')) return null; const [n, v, a, b, c, q, f] = t.split('-').map(Number), loose = v > 45, tight = v < 26, hard = a > 38, soft = a < 20;
+    return { n, vpip: v / 100, aggr: a / 100, bluff: b / 100, sticky: c / 100, stars: q ? q < 60 ? 1 : q < 69 ? 2 : q < 78 ? 3 : q < 87 ? 4 : 5 : 0, type: loose ? hard ? 'Wild und angriffslustig' : 'Geht gern mit' : tight ? hard ? 'Wählerisch und bissig' : 'Vorsichtig' : hard ? 'Macht viel Druck' : soft ? 'Ruhig und abwartend' : 'Ausgewogen', flaw: FOE[(LEAKS[f] || {}).id] || null };
+  }
+  // Gemeinsame Hände mit echten Mitspielern
+  function mates(M, names, r) { const P = M.p || (M.p = {}); names.forEach(n => { const b = P[n] || (P[n] = { h: 0, you: 0, he: 0 }); b.h++; b.t = r.day; if (r.pot < r.bb * 12) return; const mine = r.winner === '' && r.losers.includes(n), his = r.winner === n && r.me; if (mine) b.you++; if (his) b.he++; if ((mine || his) && (!b.big || r.pot > b.big[1])) b.big = [mine ? 'du' : 'er', r.pot]; }); const l = Object.keys(P); if (l.length > 60) l.sort((a, b) => P[a].t < P[b].t ? -1 : 1).slice(0, l.length - 60).forEach(n => delete P[n]); }
+  // Schwäche und Tipp aus Sicht der anderen
+  const FOE = { river: ['Geht am River zu oft mit', 'Am River gute Hände groß setzen, nicht bluffen.'], chase: ['Läuft schwachen Händen hinterher', 'Am Flop und Turn kräftig setzen, das wird bezahlt.'], loose: ['Spielt zu viele Starthände', 'Mit guten Händen erhöhen, da kommt oft etwas Schwächeres mit.'], vsraise: ['Zahlt Erhöhungen mit schwachen Händen', 'Starke Hände vor dem Flop größer erhöhen.'], novalue: ['Setzt gute Hände zu selten', 'Ein Check heißt hier nicht immer Schwäche.'], limp: ['Geht oft nur mit, statt zu erhöhen', 'Mit einer Erhöhung selbst die Führung übernehmen.'], tight: ['Wirft gute Starthände weg', 'Öfter die Blinds stehlen.'], three: ['Erhöht starke Hände kaum noch einmal', 'Nach einem Call vor dem Flop trotzdem vorsichtig sein.'], scared: ['Steigt nach dem Flop zu früh aus', 'Öfter setzen, das reicht häufig schon.'], spew: ['Setzt oft ohne guten Grund', 'Mit ordentlichen Händen ruhig mal mitgehen.'], size: ['Setzt oft zu groß', 'Große Einsätze nur mit starken Händen bezahlen.'], short: ['Unsicher mit wenig Chips', 'Druck machen, wenn der Stapel klein wird.'], tilt: ['Macht nach Verlusten mehr Fehler', 'Direkt nach einem großen Pot gut aufpassen.'] };
   const post = s => s.street !== 'preflop', off = s => s.v !== 'good', put = s => s.type === 'call' || s.type === 'raise';
   /* Jede Schwäche: wann ging es darum (when), wann ging es schief (bad), wie teuer ist sie ungefähr (w), welche Lektion hilft */
   const LEAKS = [
@@ -90,6 +104,6 @@
   function hello(M, id, day, seenLast) { const b = M.b[id]; if (!b || !b.h) return null; const d = seenLast ? days(seenLast, day) : 0, s = stage(b), out = []; if (d >= 5) out.push(['back', { d }]); if (s > 0) out.push(['pal', {}]); if (s < 0) out.push(['foe', {}]); if (b.big) out.push([b.big[0] === 'du' ? 'won' : 'lost', { p: b.big[1].toLocaleString('de-DE') }]); return out.length ? out[d >= 5 ? 0 : Math.floor(Math.random() * out.length)] : null; }
   // Ein Freund verrät dir etwas Wahres über einen anderen am Tisch
   const secret = b => b.sticky > .62 ? `${b.name} geht fast immer mit. Da lohnt kein Bluff.` : b.bluff > .28 ? `${b.name} blufft gern und viel.` : b.vpip < .2 ? `Wenn ${b.name} mitspielt, ist da auch was.` : b.sticky < .32 ? `${b.name} steigt schnell aus, wenn man drückt.` : '';
-  const api = { LEAKS, leak, fresh, learn, report, bot, seen, hand, mood, stage, STAGE, know, trait, SEES, forTable, line, hello, secret, monday, days, MIN };
+  const api = { own, ownHand, card, read, mates, FOE, LEAKS, leak, fresh, learn, report, bot, seen, hand, mood, stage, STAGE, know, trait, SEES, forTable, line, hello, secret, monday, days, MIN };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Memory = api;
 })(typeof window === 'undefined' ? globalThis : window);
