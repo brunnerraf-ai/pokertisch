@@ -81,9 +81,9 @@
     { id: 'cbet', n: 'Weitersetzen am Flop', en: 'C-Bet', tol: .12, pro: '65 bis 70 %', a: s => [s.cb, s.oc], ref: s => s.rcb, min: 15, what: 'So oft setzt du am Flop, nachdem du vorher erhöht hast.', high: 'Du setzt fast automatisch weiter. Gegen mehrere Gegner ohne Treffer lieber checken.', low: 'Du gibst nach deiner Erhöhung zu oft auf. Ein kleiner Einsatz gewinnt den Pot oft sofort.' },
     { id: 'foldf', n: 'Aussteigen am Flop', en: 'Fold to Bet', tol: .1, pro: '35 bis 50 %', a: s => [s.ff, s.of], ref: s => s.rff, min: 15, what: 'So oft steigst du aus, wenn am Flop jemand setzt.', high: 'Du lässt dich leicht vertreiben. Rechne erst den Preis aus.', low: 'Du bleibst zu oft dabei. Ohne Treffer und ohne gute Outs ist Aussteigen billiger.' },
     { id: 'aggr', n: 'Druck nach dem Flop', en: 'AFq', tol: .1, pro: '45 bis 60 %', a: s => [s.ag, (s.ag || 0) + (s.ca || 0) + (s.fo || 0)], ref: s => div(s.rag, (s.rag || 0) + (s.rpa || 0)) * ((s.ag || 0) + (s.ca || 0) + (s.fo || 0)), min: 25, what: 'So oft setzt oder erhöhst du, statt mitzugehen oder auszusteigen.', high: 'Du machst sehr viel Druck. Achte darauf, dass jeder Einsatz einen Grund hat.', low: 'Du reagierst meistens nur. Setz deine guten Hände selbst.' },
-    { id: 'wtsd', n: 'Bis zum Aufdecken', en: 'WTSD', lo: .46, hi: .68, pro: '25 bis 28 %', a: s => [s.sd, s.fl], min: 30, what: 'So oft siehst du den Showdown, wenn du den Flop gesehen hast.', high: 'Du willst zu oft sehen, was der andere hat. Das kostet am River am meisten.', low: 'Du steigst oft vor dem Ende aus. Mittlere Hände darfst du öfter zu Ende spielen.' },
-    { id: 'wsd', n: 'Gewonnen beim Aufdecken', en: 'W$SD', lo: .51, hi: .63, pro: '50 bis 55 %', a: s => [s.ws, s.sd], min: 15, what: 'So oft gewinnst du, wenn die Karten aufgedeckt werden.', high: 'Du deckst fast nur starke Hände auf. Vielleicht wirfst du zu viele mittlere weg.', low: 'Du gehst mit zu schwachen Händen bis zum Ende mit.' },
-    { id: 'wwsf', n: 'Gewonnen nach dem Flop', en: 'WWSF', lo: .35, hi: .46, pro: '44 bis 52 %', a: s => [s.wf, s.fl], min: 30, what: 'So oft gewinnst du den Pot, wenn du den Flop gesehen hast.', high: 'Stark. Du gewinnst viele Pots, auch ohne aufzudecken.', low: 'Du überlässt den anderen zu viele Pots. Setz öfter, wenn alle Schwäche zeigen.' }
+    { id: 'wtsd', n: 'Bis zum Aufdecken', en: 'WTSD', lo: .42, hi: .67, pro: '25 bis 28 %', a: s => [s.sd, s.fl], min: 30, what: 'So oft siehst du den Showdown, wenn du den Flop gesehen hast.', high: 'Du willst zu oft sehen, was der andere hat. Das kostet am River am meisten.', low: 'Du steigst oft vor dem Ende aus. Mittlere Hände darfst du öfter zu Ende spielen.' },
+    { id: 'wsd', n: 'Gewonnen beim Aufdecken', en: 'W$SD', lo: .5, hi: .64, pro: '50 bis 55 %', a: s => [s.ws, s.sd], min: 15, what: 'So oft gewinnst du, wenn die Karten aufgedeckt werden.', high: 'Du deckst fast nur starke Hände auf. Vielleicht wirfst du zu viele mittlere weg.', low: 'Du gehst mit zu schwachen Händen bis zum Ende mit.' },
+    { id: 'wwsf', n: 'Gewonnen nach dem Flop', en: 'WWSF', lo: .33, hi: .46, pro: '44 bis 52 %', a: s => [s.wf, s.fl], min: 30, what: 'So oft gewinnst du den Pot, wenn du den Flop gesehen hast.', high: 'Stark. Du gewinnst viele Pots, auch ohne aufzudecken.', low: 'Du überlässt den anderen zu viele Pots. Setz öfter, wenn alle Schwäche zeigen.' }
   ];
   const sums = (M, keys) => { const o = { n: 0, sc: 0, loss: 0, h: 0, st: {}, s: {} }; keys.forEach(k => { const w = M.w[k]; if (!w) return; o.n += w.n; o.sc += w.sc === undefined ? w.g : w.sc; o.loss += w.loss || 0; o.h += w.h || 0; for (const q in w.st || {}) bump(o.st, q, w.st[q]); for (const q in w.s || {}) o.s[q] = r1((o.s[q] || 0) + w.s[q]); }); return o; };
   const NEED = 30, grade = x => x >= .95 ? 'Profi' : x >= .9 ? 'Stark' : x >= .82 ? 'Solide' : x >= .7 ? 'Ausbaufähig' : 'Am Anfang';
@@ -114,7 +114,7 @@
     const ep = r.pos.find(p => p.k === 'EP' && p.n >= 25), bt = r.pos.find(p => p.k === 'BTN' && p.n >= 25); if (ep && bt && bt.vpip - ep.vpip < .03 && bt.ref - ep.ref > .06) say(6, 'bad', 'Dein Platz ist dir egal', `Vorne spielst du ${pct(ep.vpip)} deiner Hände, am Button ${pct(bt.vpip)}. Gute Spieler spielen am Button deutlich mehr als vorne.`, 'hands');
     if (Math.abs(r.luck) >= 15) say(5, r.luck > 0 ? 'info' : 'good', r.luck > 0 ? 'Du hattest Glück bei All-ins' : 'Du hattest Pech bei All-ins', r.luck > 0 ? `Etwa ${de(r.luck)} Big Blinds deines Ergebnisses kamen von den Karten, nicht von deinem Spiel.` : `Mit normalem Glück hättest du etwa ${de(-r.luck)} Big Blinds mehr. Ein Teil deines Ergebnisses war also Pech.`, 'trend');
     // Gegen diese Bots macht der Trainer beim Aufdecken klar Gewinn und verliert ohne Aufdecken rund 40 je 100 Hände (Blinds)
-    if (r.total >= 80) { const a = r.end.sd / r.total * 100, b = r.end.ns / r.total * 100; if (a < -20) say(7, 'bad', 'Du zahlst zu oft bis zum Ende', `Beim Aufdecken machst du ${sg(a)} Big Blinds je 100 Hände. Dort sollte ein Plus stehen. Meistens heißt das: zu oft mitgegangen.`, 'trend'); else if (b < -75) say(6, 'bad', 'Du gibst viele Pots kampflos ab', `Ohne Aufdecken verlierst du ${de(-b)} Big Blinds je 100 Hände. Normal sind etwa 40. Setz öfter selbst, statt zu warten.`, 'trend'); }
+    if (r.total >= 150) { const a = r.end.sd / r.total * 100, b = r.end.ns / r.total * 100; if (a < -20) say(7, 'bad', 'Du zahlst zu oft bis zum Ende', `Beim Aufdecken machst du ${sg(a)} Big Blinds je 100 Hände. Dort sollte ein Plus stehen. Meistens heißt das: zu oft mitgegangen.`, 'trend'); else if (b < -75) say(6, 'bad', 'Du gibst viele Pots kampflos ab', `Ohne Aufdecken verlierst du ${de(-b)} Big Blinds je 100 Hände. Normal sind etwa 30. Setz öfter selbst, statt zu warten.`, 'trend'); }
     const v = r.lines[0], q = r.lines[1]; if (v.sure && v.v - q.v > .14 && v.ref !== null && v.v - q.v > v.ref - (q.ref || 0) + .05) say(6, 'bad', 'Du gehst oft nur mit', `Du spielst ${pct(v.v)} der Hände, erhöhst aber nur ${pct(q.v)}. Der Abstand sollte klein sein.`, 'pro');
     const F = r.foes.filter(x => x.h >= 25), top = F[0], bad = F[F.length - 1]; if (bad && bad.z <= -20) say(4, 'info', 'Teuerster Gegner', { foe: bad, t: ` hat dir zusammen ${de(-bad.z)} Big Blinds abgenommen.` }, 'trend'); if (top && top.z >= 20) say(3, 'good', 'Lieblingsgegner', { foe: top, t: ` hat dir zusammen ${de(top.z)} Big Blinds gebracht.` }, 'trend');
     const K = Object.keys(r.sh).filter(k => r.sh[k][1] >= 4 && r.sh[k][2] <= -15).sort((a, b) => r.sh[a][2] - r.sh[b][2])[0]; if (K) say(5, 'bad', `Teure Hand: ${K}`, `${r.sh[K][1]} Mal gespielt, zusammen ${sg(r.sh[K][2])} Big Blinds.${r.sh[K][1] < 12 ? ' Bei so wenigen Malen kann das auch Pech sein.' : ''}`, 'hands');
@@ -124,13 +124,13 @@
 
   /* ---------- Wochenplan ---------- */
   const GOAL = { d: 5, h: 40 };
-  function plan(M, rep, day) { // jede Woche ein Schwerpunkt; bleibt bis Sonntag
-    const k = Mem.monday(day), p = M.plan; if (p && p.k === k) return p; if (rep.need || !rep.weak[0]) return null;
-    return M.plan = { k, id: rep.weak[0].id, r0: r1(rep.weak[0].rate * 100) / 100, l: 0, d: 0, h: 0, ok: 0 };
+  function plan(M, rep, day, errs = 99) { // errs: so viele eigene Fehler sind gerade offen, mehr kann man nicht lösen // jede Woche ein Schwerpunkt; bleibt bis Sonntag
+    const k = Mem.monday(day), p = M.plan; if (p && p.k === k) { if (p.g === undefined) p.g = Math.min(GOAL.d, p.d + errs); return p; } if (rep.need || !rep.weak[0]) return null;
+    return M.plan = { k, id: rep.weak[0].id, r0: r1(rep.weak[0].rate * 100) / 100, l: 0, d: 0, h: 0, ok: 0, g: Math.min(GOAL.d, errs) };
   }
   function step(M, day, what, lesson) { // what: 'l' Lektion geschafft, 'd' Fehler gelöst, 'h' Hand gespielt; true = Plan gerade fertig
     const p = M.plan; if (!p || p.k !== Mem.monday(day) || p.ok) return false; if (what === 'l' && Mem.leak[p.id].lesson !== lesson) return false;
-    p[what] = (p[what] || 0) + 1; if (p.l >= 1 && p.d >= GOAL.d && p.h >= GOAL.h) { p.ok = 1; return true; } return false;
+    p[what] = (p[what] || 0) + 1; if (p.l >= 1 && p.d >= (p.g === undefined ? GOAL.d : p.g) && p.h >= GOAL.h) { p.ok = 1; return true; } return false;
   }
 
   /* ---------- Eigene Fehler zum Nachspielen ---------- */
@@ -138,13 +138,19 @@
   const slim = s => ({ handNo: s.handNo, sb: s.sb, bb: s.bb, button: s.button, sbSeat: s.sbSeat, bbSeat: s.bbSeat, phase: s.phase, street: s.street, board: s.board.slice(), pot: s.pot, currentBet: s.currentBet, lastRaise: s.lastRaise, toAct: s.toAct, reveal: false, hard: s.hard, players: s.players.map((p, i) => ({ id: p.id, name: p.name, stack: p.stack, hole: i ? (p.hole || []).map(() => -1) : p.hole.slice(), folded: p.folded, allIn: p.allIn, bet: p.bet, total: p.total, aggr: p.aggr, moves: p.moves, calls: p.calls, pre: p.pre, hits: p.hits, paid: p.paid, last: p.last })) });
   const worth = x => x.v === 'bad' ? (x.loss || 0) >= .2 : x.v === 'close' && (x.loss || 0) >= 1;
   function keepError(list, s, x, lines, day) {
-    const c = {}; for (const k of ['v', 'did', 'best', 'same', 'type', 'want', 'street', 'toCall', 'eq', 'need', 'sum', 'against', 'why', 'extra', 'tip', 'loss']) c[k] = x[k];
+    const c = {}; for (const k of ['v', 'did', 'best', 'same', 'type', 'want', 'street', 'toCall', 'eq', 'need', 'sum', 'against', 'why', 'extra', 'tip', 'loss', 'amount']) c[k] = x[k]; c.v2 = 1;
     list.push({ id: day + '-' + s.handNo + '-' + s.street + '-' + Math.floor(P.rnd() * 1e6).toString(36), d: day, s: slim(s), r: c, lines, leaks: Mem.LEAKS.filter(l => l.when(x) && l.bad(x)).map(l => l.id), ok: 0, bad: 0 });
     while (list.length > CAP) { const i = list.map((e, k) => [e.ok ? -100 : e.r.loss - (list.length - k) * .05, k]).sort((a, b) => a[0] - b[0])[0][1]; list.splice(i, 1); } // Gelöstes und Kleines zuerst weg
     return list[list.length - 1];
   }
+  // Fehler aus der Zeit vor dem genaueren Trainer neu bewerten; was jetzt als richtig gilt, fliegt raus
+  function renew(e) {
+    if (!e || !e.s || !e.r) return null; if (e.r.v2) return e; if (e.r.type === 'raise' || !C()) return null;
+    try { const x = C().analyse(JSON.parse(JSON.stringify(e.s)), { type: e.r.type }); if (!worth(x)) return null; Object.keys(e.r).forEach(k => { if (k in x) e.r[k] = x[k]; }); e.r.v2 = 1; return e; } catch (q) { return null; }
+  }
+  const C = () => node ? require('./coach.js') : root.Coach;
   const open = (list, id) => list.filter(e => !e.ok && (!id || e.leaks.includes(id)));
 
-  const api = { decision, turn, hand, counted, expected, report, insights, plan, step, GOAL, keepError, worth, open, slim, keyOf, posOf, POS, LINES, grade, all, NEED };
+  const api = { renew, decision, turn, hand, counted, expected, report, insights, plan, step, GOAL, keepError, worth, open, slim, keyOf, posOf, POS, LINES, grade, all, NEED };
   if (node) module.exports = api; else root.Stats = api;
 })(typeof window === 'undefined' ? globalThis : window);

@@ -7,24 +7,36 @@
   const MID = { vpip: .28, pfr: .6, aggr: .5, bluff: .15, sticky: .45, quirk: [] };
   const bot = (p, s) => B.byId[p.id] ? s && s.hard ? B.harden(B.byId[p.id]) : B.byId[p.id] : MID;
 
-  function strongEnough(h, board) {
-    const all = h.concat(board);
-    if (P.category(P.evaluate(all)) > (board.length ? P.category(P.evaluate(board)) : 0)) return true;
-    for (let s = 0; s < 4; s++) if (board.length < 5 && all.filter(c => P.suit(c) === s).length >= 4 && h.some(c => P.suit(c) === s)) return true;
-    return false;
+  /* Wie gut trifft eine Hand den Tisch? 0 nichts, 1 Flush-Draw, 2 kleineres Paar, 3 höchstes Paar, 4 zwei Paare oder besser. cb = Kategorie des Tischs allein */
+  function tier(h, board, cb) {
+    const all = h.concat(board), c = P.category(P.evaluate(all));
+    if (c > cb) { if (c >= 3 || (c === 2 && !cb)) return 4; const R = board.map(P.rank), a = P.rank(h[0]), b = P.rank(h[1]), pair = a === b ? a : Math.max(R.includes(a) ? a : 0, R.includes(b) ? b : 0); return pair >= Math.max(...R) ? 3 : 2; }
+    if (board.length < 5) for (let u = 0; u < 4; u++) if (all.filter(x => P.suit(x) === u).length >= 4 && h.some(x => P.suit(x) === u)) return 1;
+    return 0;
+  }
+  /* Was verrät ein Spielzug? Gewicht je Stufe, gemessen an 14.000 Händen der Bots: Wer setzt, hat meistens etwas; wer checkt, selten etwas Starkes */
+  function tells(p, s, b) {
+    const n = s.board.length; if (!n) return null; const w = p.bet > 0 && /Bet|Raise|All-in/.test(p.last || '') && (p.last !== 'All-in' || p.bet >= s.currentBet) ? [clamp(.05 + b.bluff * .95, .08, .5), n === 3 ? .53 : .34, .5, .8, 1]
+      : p.bet > 0 ? [clamp(b.sticky * 1.1 - .25, .12, .75), 1, .95, .62, .45]
+      : p.acted ? [1, .85, .8, clamp(.55 - b.bluff * .8, .2, .55), clamp(.55 - b.bluff * 1.1, .1, .55)]
+      : p.hits ? [clamp((n === 5 ? .2 : .08) + b.bluff * 1.3, .1, .85), .6, .7, .88, 1]
+      : p.paid ? [n === 5 ? .95 : .73, 1, .9, .7, .7]
+      : n === 3 ? null : [1, .95, .72, .44, .53];
+    if (w && p.hits > 1) { w[0] *= .6; w[1] *= .7; w[2] *= .7; }
+    return w;
   }
   // Gewinnchance gegen realistische Hände der Gegner, die noch dabei sind
   function equity(s, seat, iterations) {
     const me = s.players[seat], board = s.board, r = P.rnd, dealt = s.players.filter(p => p.hole.length).length;
     const opp = s.players.filter((p, i) => i !== seat && !p.folded).map(p => {
       const b = bot(p, s), open = Math.min(.96, b.vpip * B.WIDTH[Math.min(10, dealt)]);
-      return { w: p.pre === 'raise' ? Math.max(.03, open * b.pfr) : p.pre === 'call' ? open : 1, leak: !p.hits && !p.paid ? 1 : p.hits ? clamp(.12 + b.bluff * .9, 0, .6) : clamp(.12 + b.sticky * .4, 0, .6) };
+      return { w: p.pre === 'raise' ? Math.max(.03, open * b.pfr) : p.pre === 'call' ? open : 1, t: tells(p, s, b) };
     });
     const known = new Set(me.hole.concat(board)), deck = []; for (let c = 0; c < 52; c++) if (!known.has(c)) deck.push(c);
-    let total = 0;
+    const cb = board.length ? P.category(P.evaluate(board)) : 0; let total = 0;
     for (let it = 0; it < iterations; it++) {
       let end = deck.length; const draw = () => { const i = Math.floor(r() * end--); const t = deck[i]; deck[i] = deck[end]; deck[end] = t; return t; };
-      const hands = opp.map(o => { for (let k = 0; ; k++) { const h = [draw(), draw()]; if (k > 24 || ((B.percentile(h) <= o.w || r() < .05) && (o.leak === 1 || r() < o.leak || strongEnough(h, board)))) return h; end += 2; } });
+      const hands = opp.map(o => { for (let k = 0; ; k++) { const h = [draw(), draw()]; if (k > 40 || ((B.percentile(h) <= o.w || r() < .05) && (!o.t || r() < o.t[tier(h, board, cb)]))) return h; end += 2; } });
       const full = board.slice(); while (full.length < 5) full.push(draw());
       const mine = P.evaluate(me.hole.concat(full)); let ties = 1;
       for (const h of hands) { const v = P.evaluate(h.concat(full)); if (v > mine) { ties = 0; break; } if (v === mine) ties++; }
@@ -39,7 +51,13 @@
     for (let c = 0; c < 52; c++) if (!known.has(c)) { const cat = P.category(P.evaluate(hole.concat(board, c))); if (cat > now && cat > P.category(P.evaluate(board.concat(c))) && cat >= (now ? 2 : 1)) list.push(c); }
     return list;
   }
-  const foldChance = (p, size, s) => { const b = bot(p, s); return clamp(.62 - b.sticky * .66 + size * .18 - (p.paid ? .08 : 0) + (b.quirk.includes('scared') ? .25 : 0), .03, .88); };
+  /* Wie wahrscheinlich steigt dieser Gegner nach meinem Einsatz aus? Kurve aus 90.000 Reaktionen der Bots: Wer viel mitgeht, bleibt; wer selbst gesetzt hat, bleibt fast immer */
+  const foldChance = (p, size, s) => {
+    const b = bot(p, s), z = Math.min(2.5, size), shy = b.quirk.includes('scared') ? 1 : 0;
+    const x = s.board.length ? -.68 - 3.7 * b.sticky + 1.22 * z + .69 * shy + (p.bet > 0 ? -1.96 : p.acted ? 0 : p.hits ? -1.72 : p.paid ? -.69 : 0) + (s.board.length === 5 ? 1.05 : s.board.length === 4 ? .31 : 0)
+      : 2.94 - 4.53 * b.sticky + .64 * z - 1.47 * shy + (p.pre === 'raise' ? -1.91 : p.pre === 'call' ? -.39 : 0);
+    return clamp(1 / (1 + Math.exp(-x)), .01, .95);
+  };
   // Empfehlung vor dem Flop: welcher Anteil der Hände ist hier spielbar?
   const openWidth = (dealt, position) => Math.min(.92, .27 * B.WIDTH[clamp(dealt, 2, 10)] * (1 + (position - .5) * .8));
 
@@ -48,8 +66,9 @@
     const eq = equity(s, seat, n > 5 ? 1200 : 2000), need = L.toCall / (L.pot + L.toCall), fair = 1 / (n + 1);
     const raiseEV = to => {
       const cost = to - s.players[seat].bet, extra = Math.max(0, to - s.currentBet), size = extra / Math.max(1, L.pot + L.toCall);
-      const F = opp.reduce((a, p) => a * (p.allIn ? 0 : foldChance(p, size, s) * (L.toCall ? .6 : 1)), 1), loose = opp.reduce((a, p) => a + bot(p, s).sticky, 0) / n, eqC = clamp(eq - (.07 + .07 * Math.min(2, size)) * (1.3 - loose), .01, .99); // wer viel mitgeht, zahlt auch mit schwachen Händen
-      return { ev: F * L.pot + (1 - F) * (eqC * (L.pot + cost + extra) - cost), F, size, cost };
+      const go = opp.map(p => p.allIn ? 0 : foldChance(p, size, s)), F = go.reduce((a, f) => a * f, 1), stay = opp.reduce((a, p, i) => a + (p.allIn ? 0 : 1 - go[i]), 0) / Math.max(.05, 1 - F); // stay: so viele zahlen im Schnitt, wenn jemand zahlt
+      const eqC = clamp(s.board.length ? eq - .015 : Math.max(eq - .02, .22 + .42 * eq), .01, .99); // gemessen: wer nach einem Einsatz bleibt, ist kaum stärker als vorher gedacht, dafür sind es weniger Gegner
+      return { ev: F * L.pot + (1 - F) * (eqC * (L.pot + cost + extra * stay) - cost), F, size, cost };
     };
     const ev = { fold: 0, passive: eq * (L.pot + L.toCall) - L.toCall };
     const std = L.canRaise ? clamp(Math.round(s.currentBet + (L.pot + L.toCall) * .6), L.minRaiseTo, L.maxRaiseTo) : 0;
@@ -115,8 +134,9 @@
     let loss = 0; if (v !== 'good') {
       const bb = s.bb, gap = Math.max(0, p - width), pass = ev.passive / bb;
       if (k.short) loss = s.currentBet <= s.bb ? .3 + Math.abs(p - width) * 2.5 : Math.max(.3, Math.abs(pass) * .7);
-      else if (pre && s.currentBet <= bb) loss = t === 'fold' ? .1 + 1.6 * Math.max(0, 1 - p / width) ** 2 + (p < .03 ? 3 : 0) : t === 'check' ? .4 : t === 'call' ? (p < width ? .2 : .25 + gap * 1.5) : action.amount >= bb * 25 ? 2 + action.amount / bb * .05 : .4 + gap * 2;
-      else if (pre) loss = t === 'fold' ? Math.max(.1, pass * .5) : t === 'call' ? (best === 'raise' ? Math.max(.2, Math.min(3, k.r ? (k.r.ev - ev.passive) / bb * .5 : 0)) : Math.max(.15, -pass)) : Math.max(.3, (Math.max(0, ev.passive) - raised.ev) / bb);
+      // Vor dem Flop: gemessen an 146.000 Händen, was die Hand an Bot-Tischen wert ist, davon die Hälfte (danach spielt niemand perfekt)
+      else if (pre && s.currentBet <= bb) loss = t === 'fold' ? .4 + 7 * Math.exp(-6 * p / width) + 2 * Math.max(0, 1 - p / width) : t === 'check' ? .4 : t === 'call' ? (p < width ? .2 : .25 + gap * 1.5) : action.amount >= bb * 25 ? 2 + action.amount / bb * .05 : .4 + gap * 2;
+      else if (pre) loss = t === 'fold' ? Math.max(1, pass * .8 + 4 * Math.exp(-40 * p)) : t === 'call' ? (best === 'raise' ? (p < .02 ? .3 : 1.5) : Math.max(.15, -pass * .7)) : Math.max(p > .1 ? 1.5 : .4, (Math.max(0, ev.passive) - raised.ev) / bb);
       else loss = Math.max(0, Math.max(0, ev.passive, k.r ? k.r.ev : -1e9, mine) - mine) / bb;
       loss = Math.round(Math.min(loss, (me.stack / bb) * .6, 60) * 10) / 10;
     }
@@ -127,7 +147,7 @@
       extra = `${o.length} Outs: Faustregel × 2 = ${o.length * 2} %, genau ${(o.length / u * 100).toFixed(1).replace('.', ',')} % für die nächste Karte.` + (s.board.length === 3 ? ` Nur bei All-in × 4 = ${o.length * 4} %, genau ${pct(two)}.` : '');
     }
     const foe = s.players.filter((q, i) => i !== seat && !q.folded).sort((a, b) => b.bet - a.bet || b.hits - a.hits)[0], b = foe && B.byId[foe.id];
-    return { v, loss, short: !!k.short, n, did: word(t, L), best: k.short && best === 'raise' ? 'All-in' : word(best, L), same: t === best, type: t, want: best, street: s.street, toCall: L.toCall, size: raised ? raised.size : 0, pair: P.rank(me.hole[0]) === P.rank(me.hole[1]) || (!pre && P.category(P.evaluate(me.hole.concat(s.board))) >= 1), hand: P.describe(me.hole, s.board), seat, bb: seat === s.bbSeat, open: s.currentBet <= s.bb, outs: o.length, eq, need: L.toCall ? need : null, sum: L.toCall ? `${num(L.toCall)} ÷ ${num(L.pot + L.toCall)}` : '', against, why, extra, tip: b ? `${b.name} (${b.type}): ${b.tip}` : '' };
+    return { v, loss, amount: action.amount, short: !!k.short, n, did: word(t, L), best: k.short && best === 'raise' ? 'All-in' : word(best, L), same: t === best, type: t, want: best, street: s.street, toCall: L.toCall, size: raised ? raised.size : 0, pair: P.rank(me.hole[0]) === P.rank(me.hole[1]) || (!pre && P.category(P.evaluate(me.hole.concat(s.board))) >= 1), hand: P.describe(me.hole, s.board), seat, bb: seat === s.bbSeat, open: s.currentBet <= s.bb, outs: o.length, eq, need: L.toCall ? need : null, sum: L.toCall ? `${num(L.toCall)} ÷ ${num(L.pot + L.toCall)}` : '', against, why, extra, tip: b ? `${b.name} (${b.type}): ${b.tip}` : '' };
   }
   function hint(s) { const k = study(s); return { best: k.short && k.best === 'raise' ? 'All-in' : word(k.best, k.L), eq: k.eq, need: k.L.toCall ? k.need : null, n: k.n }; }
   const versus = (hole, board, it) => [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => P.equity(hole, board, n, it || 2500));

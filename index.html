@@ -428,6 +428,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #lesson .res2 h3{font-size:calc(var(--u)*2.5);display:flex;gap:calc(var(--u)*1);align-items:center}#lesson .res2 h3 span{border-radius:99px;padding:calc(var(--u)*.3) calc(var(--u)*1.2);color:#0d120f}#lesson .res2 .bar{grid-template-columns:calc(var(--u)*19) 1fr calc(var(--u)*5.5);font-size:calc(var(--u)*1.8)}#lesson .res2 p{font-size:calc(var(--u)*1.85);margin:calc(var(--u)*.5) 0 0}#lesson .res2+.q{font-size:calc(var(--u)*1.8);margin-top:calc(var(--u)*.8)}
 #lesson .spot{gap:calc(var(--u)*1)}.cc{display:flex;justify-content:center;gap:calc(var(--u)*2.4);text-align:center}.spot .cards{margin-top:calc(var(--u)*.5)}.spot .card{--w:calc(var(--u)*4.8)}.spot .card.back{opacity:.35}.who9{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*.6) calc(var(--u)*1.2)}.who9>div{display:flex;flex-direction:column;align-items:center;font-size:calc(var(--u)*1.6);line-height:1.15}.who9 .ava{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6)}.who9 small{color:#bfd7df}
 .who9 .ava{margin-bottom:calc(var(--u)*.8);flex:none}.who9 b{color:#fff}
+.seg.six#anseg{grid-template-columns:repeat(6,minmax(0,1fr)) calc(var(--u)*5)}#anwhy{color:var(--gold);font-weight:800}#stage.tall .seg.six#anseg{grid-template-columns:repeat(3,1fr)}
 </style>
 </main>
 
@@ -1064,12 +1065,12 @@ function boxOf(sel) {
 }
 /* Kurze Erklärung beim ersten Besuch eines Bereichs: Lisa zeigt der Reihe nach auf Teile der Seite, nur einmal je Bereich */
 let tipBusy = false;
-function tips(key, steps) {
-  opts.seen = opts.seen || {}; if (localStorage.getItem('pokertisch.test') || opts.seen[key] || tipBusy || document.getElementById('install') || !$('guide').hidden || $('setup').hidden || opts.guided === false) return;
+function tips(key, steps, again) {
+  opts.seen = opts.seen || {}; if (tipBusy || document.getElementById('install') || !$('guide').hidden || $('setup').hidden || (!again && (localStorage.getItem('pokertisch.test') || opts.seen[key] || opts.guided === false))) return; steps = steps.filter(s => !s[0] || document.querySelector(s[0])); if (!steps.length) return;
   tipBusy = true; const el = $('guide'); let i = 0;
   const end = () => { hush2(); opts.seen[key] = 1; save(); tipBusy = false; guidePlace = null; el.hidden = true; el.innerHTML = ''; };
   const show = () => {
-    if (i >= steps.length || $('setup').hidden) return end(); const [sel, text] = steps[i], last = i === steps.length - 1; el.hidden = false; sfx('turn'); speak(text);
+    if (i >= steps.length || $('setup').hidden) return end(); const [sel, text] = steps[i], last = i === steps.length - 1; { const q = sel && document.querySelector(sel); if (q) q.scrollIntoView({ block: 'nearest' }); } el.hidden = false; sfx('turn'); speak(text);
     el.innerHTML = `<div class="spot2"></div><div class="bub"><i class="tail"></i>${voiceBtn()}<span class="ava">${face('lisa')}</span><p>${text}</p><div class="row2"><span class="step">${i + 1} von ${steps.length}</span><button class="act go">${last ? 'Alles klar' : 'Weiter'}</button></div></div><button class="skip">Überspringen</button>`;
     const bub = el.querySelector('.bub'), spot = el.querySelector('.spot2'), tail = el.querySelector('.tail'); voiceWire(el, text);
     (guidePlace = () => {
@@ -1460,6 +1461,7 @@ function careerPage() {
   ][page]();
   const el = $('career'); el.innerHTML = `<div id="badge"><span class="lvl">${lv.level}</span><div class="bar n"><b>${Career.title(lv.level)}</b><div><i style="width:${lv.need ? lv.have / lv.need * 100 : 100}%"></i></div><span>${lv.need ? `${lv.have} von ${lv.need}` : 'Höchstes Level'}</span></div><span>Belohnungen <b style="color:var(--gold)">×${factor().toLocaleString('de-DE')}</b> · Stil ${st.name}${st.step ? ': +' + st.step * 5 + ' %' : ''}</span></div><div class="seg" id="pages">${PAGES.map((n, i) => `<button aria-pressed="${i === page}">${n}</button>`).join('')}</div>${body}`;
   [...$('pages').children].forEach((b, i) => b.onclick = () => { page = i; careerPage(); });
+  if (page === 4 && trTab === 0) tips('antro', ANTIPS.tro);
   if (page === 2) tips('bosse', [['.five5', 'Hier sind die Bosse. Um einen Boss herauszufordern, brauchst du <b>Sticker</b>. Einen Sticker bekommst du, wenn du einem Bot in einer Hand viele Chips abnimmst. <b>Ab 8 Stickern</b> heißt: Du musst schon acht verschiedene Bots so geschlagen haben. Besiegst du einen Boss, kommt er in dein Album.']]);
   el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => sheet(profile(byId[b.dataset.b])));
   if ($('trseg')) [...$('trseg').children].forEach((b, i) => b.onclick = () => { trTab = i; careerPage(); });
@@ -1521,7 +1523,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1797948143';
+const BUILD = '1797953327';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -1624,7 +1626,7 @@ try { know = Object.assign(know, JSON.parse(localStorage.getItem(LKEY))); } catc
 const keepKnow = () => { try { localStorage.setItem(LKEY, JSON.stringify(know)); } catch (e) {} };
 /* ---------- Analyse: deine Schwächen über die Wochen ---------- */
 let classTab = 'learn', anTab = 0, anHeat = 'net', anCell = '', anLine = '';
-const ERRKEY = 'pokertisch.fehler.v1', errs = (() => { try { const l = JSON.parse(localStorage.getItem(ERRKEY)); return Array.isArray(l) ? l : []; } catch (e) { return []; } })();
+const ERRKEY = 'pokertisch.fehler.v1', errs = (() => { try { const l = JSON.parse(localStorage.getItem(ERRKEY)); return Array.isArray(l) ? l.map(Stats.renew).filter(Boolean) : []; } catch (e) { return []; } })();
 const keepErrs = () => { try { localStorage.setItem(ERRKEY, JSON.stringify(errs)); } catch (e) { errs.splice(0, 10); } };
 const clockNow = () => ({ day: today(), hour: new Date().getHours(), now: Date.now() });
 let hand0 = {}, handId = ''; // hand0 sammelt während einer Hand, was die Auswertung braucht
@@ -1642,14 +1644,28 @@ function handOver(count) { // Hand vorbei: Werte, Platz, Starthand, Kurve
 }
 const allIn0 = (had, was) => { if (!was && S.reveal && had < 5) handOf().rv = had; }; // All-in vor dem River: ab hier zählt das Glück
 function planStep(k, id) { if (Stats.step(mem, today(), k, id)) { life.chests++; keepLife(); setTimeout(() => { toast('Wochenplan geschafft! Dafür gibt es eine Level-Truhe'); sfx('bonus'); }, 1200); } keepMem(); }
+// Erklärungen je Seite der Analyse, wie bei der Musik: einmal von selbst, danach über den Fragezeichen-Knopf
+const ANTIPS = {
+  wait: [['#learn .wait h3', 'Das ist deine <b>Analyse</b>. Das Spiel schaut dir beim Pokern zu und zeigt dir dann, was du gut machst und was dich Chips kostet.'], ['#learn .mtr', 'Dafür brauche ich <b>30 Entscheidungen</b> von dir. Jedes Fold, Call, Check oder Erhöhen zählt als eine. Mit jeder füllt sich der Balken.']],
+  0: [['#learn .sc', 'Das ist dein <b>Score</b>. 100 heißt: Du hast immer die beste Entscheidung getroffen. Darunter steht, was dich deine Fehler etwa kosten.'], ['#learn .tips', '<b>Was auffällt:</b> Rot kostet dich Chips, Grün machst du gut. Tipp auf ein Feld, dann siehst du mehr dazu.'], ['#learn .plan', 'Das ist dein <b>Plan</b> für diese Woche. Hakst du alles ab, bekommst du eine Level-Truhe.']],
+  1: [['#learn .leak:first-of-type', 'Ganz oben steht der Fehler, der dich am meisten kostet. Je länger der <b>rote Balken</b>, desto teurer ist er.'], ['#learn .leak:first-of-type .btn2', 'Hier kommst du direkt zur passenden <b>Lektion</b>. Oder du spielst eigene Hände mit genau diesem Fehler noch einmal.']],
+  2: [['#learn .bar2', 'Hier sammeln sich deine <b>teuersten Fehler</b>. Tipp auf Üben, dann bekommst du dieselben Karten noch einmal und entscheidest neu.'], ['#learn .errs button:first-of-type', 'Rechts in Rot steht, was dich der Fehler etwa gekostet hat. Du kannst auch eine einzelne Hand antippen.']],
+  3: [['#learn .pro', 'Der <b>weiße Punkt</b> bist du, der <b>grüne Bereich</b> ist gut. Liegt der Punkt im Grünen, passt alles.'], ['#learn .wideL>.pan:last-child', 'Tipp links auf eine Zeile. Dann steht hier, was der Wert bedeutet und was du ändern kannst.']],
+  4: [['#learn .hx', 'Jedes Feld ist eine <b>Starthand</b>. Blau hat dir Chips gebracht, Rot hat dich Chips gekostet. Tipp auf ein Feld für die Zahlen.'], ['#hseg', 'Hier schaltest du um: dein Gewinn, wie oft du die Hand <b>gespielt</b> hast, oder was der <b>Trainer</b> gemacht hätte.'], ['#learn .pos', 'Auch dein <b>Platz</b> ist wichtig. Am Button solltest du am meisten gewinnen, in den Blinds verliert fast jeder etwas.']],
+  5: [['#cv', 'Die <b>goldene Linie</b> ist dein Ergebnis. Geht sie hoch, gewinnst du. Tipp auf eine Stelle, dann siehst du die Zahlen dazu.'], ['#lg', 'Die <b>weiße Linie</b> zeigt, wo du mit normalem Glück wärst. Liegt Gold darüber, hattest du Glück bei All-ins.']],
+  drill: [['#lesson .spot', 'Diese Hand hast du schon einmal gespielt, und zwar nicht gut. Karten, Pot und Gegner sind <b>genau wie damals</b>.'], ['#lesson .opts', 'Jetzt entscheidest du <b>neu</b>. Danach erklärt dir der Trainer, was richtig ist und warum.']],
+  tro: [['.tr .pan:first-child', 'Dein <b>Temperament</b>: Links im Blauen spielst du vorsichtig, rechts im Roten wagemutig.'], ['#trseg', 'Hier findest du auch deine <b>Pokale</b> und deine <b>besten Hände</b>. Neue kommen beim Spielen von selbst dazu.']]
+};
+const anTips = again => { const k = $('learn').querySelector('.wait') ? 'wait' : anTab; tips('an' + k, ANTIPS[k], again); };
 const lessonOf = id => Lessons.LESSONS.find(l => l.id === id);
 function checkup() {
-  const r = Stats.report(mem, today()), el = $('learn'), had = mem.plan && mem.plan.k, plan = Stats.plan(mem, r, today()); if (plan && plan.k !== had) keepMem();
+  const r = Stats.report(mem, today()), el = $('learn'), had = mem.plan && mem.plan.k, plan = Stats.plan(mem, r, today(), Stats.open(errs).length); if (plan && plan.k !== had) keepMem();
   el.innerHTML = Check.page({ r, plan, tab: anTab, heat: anHeat, cell: anCell, line: anLine, errs, need: Stats.NEED, goal: Stats.GOAL, leak: Memory.leak, open: id => Stats.open(errs, id), full, card, face, esc, name: id => byId[id] ? byId[id].name : id, L: lessonOf });
   if (!r.need && anTab === 0) { const b = document.createElement('button'); b.className = 'set'; b.id = 'mycard'; b.textContent = 'So sehen dich deine Freunde'; b.onclick = () => sheet(person({ name: purse.name, look: purse.look, wear: purse.wear, lvl: Career.level(life.xp).level, card: Memory.card(mem, today()), best: Memory.rec(mem).best[0], cups: mem.cups })); if (mem.card) el.append(b); }
   const on = (q, f) => el.querySelectorAll(q).forEach(b => b.onclick = () => f(b.dataset, b)), go = t => { anTab = t; checkup(); $('setup').scrollTop = Math.min($('setup').scrollTop, el.offsetTop - 50); };
   on('[data-tab]', d => { sfx('tap'); go(+d.tab); }); on('[data-go]', d => go({ leaks: 1, errs: 2, pro: 3, hands: 4, trend: 5 }[d.go])); on('[data-l]', d => lesson(lessonOf(+d.l))); on('[data-play]', () => { opts.mode = 'play'; save(); setup(true); }); on('[data-drill]', d => drill(Stats.open(errs, d.drill || '').length ? d.drill : ''));
   on('[data-line]', d => { anLine = d.line; checkup(); }); on('[data-heat]', d => { anHeat = d.heat; checkup(); }); on('[data-k]', d => { anCell = d.k; checkup(); }); on('[data-e]', d => drill('', errs.find(e => e.id === d.e)));
+  if ($('anwhy')) $('anwhy').onclick = () => anTips(true); setTimeout(() => { if (!$('learn').hidden && classTab === 'check' && $('lesson').hidden) anTips(); }, 250);
   const cv = $('cv'); if (cv) { const C = r.curve, move = e => { const b = cv.getBoundingClientRect(), h = Math.max(0, Math.min(1, b.height > b.width ? (e.clientY - b.top) / b.height : (e.clientX - b.left) / b.width)) * r.total /* im Hochformat ist die Bühne gedreht */, p = C.reduce((a, q) => Math.abs(q.h - h) < Math.abs(a.h - h) ? q : a); $('cross').hidden = false; $('cross').style.left = p.h / r.total * 100 + '%'; $('lg').innerHTML = Check.legend(p); }; cv.onpointerdown = move; cv.onpointermove = e => { if (e.pointerType === 'mouse' || e.buttons) move(e); }; }
 }
 /* Eigene Fehler noch einmal entscheiden: dieselben Karten, derselbe Pot, dieselben Gegner */
@@ -1668,7 +1684,7 @@ function drill(leak, only) {
       el.scrollTop = 0; el.querySelector('.set').onclick = close; if (x) return el.lastElementChild.onclick = () => { n++; only ? close() : show(); };
       el.querySelectorAll('.opts button').forEach((b, k) => b.onclick = () => { const y = Coach.analyse(JSON.parse(JSON.stringify(s)), O[k][1]), good = y.v === 'good'; marks[n] = good; wake(); sfx(good ? 'win' : 'lose'); if (good) { if (!e.ok) { e.ok = 1; planStep('d'); told(Career.track(life, purse, today(), { quiz: 1 })); } } else e.bad = (e.bad || 0) + 1; keepErrs(); paint(y, k); });
     };
-    paint();
+    paint(); if (!n && !marks.length) tips('andrill', ANTIPS.drill);
   };
   show();
 }
