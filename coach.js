@@ -59,6 +59,8 @@
     return clamp(1 / (1 + Math.exp(-x)), .01, .95);
   };
   // Empfehlung vor dem Flop: welcher Anteil der Hände ist hier spielbar?
+  // Echter Verlust geteilt durch geschätzten, gemessen je Fehlerart: [Flop, Turn, River]
+  const CAL = { 'raise-check': [2.1, 1, .55], 'raise-fold': [2.4, 2.1, 1.6], 'raise-call': [1.2, 1, 1], 'raise-raise': [1, 1, 1], 'call-fold': [1, 1.1, 1.8], 'call-raise': [1.1, 1.1, 1.7], 'call-call': [1, 1, 1], 'fold-call': [1.3, 1.2, 1.4], 'fold-raise': [1.2, 1.2, 1.3], 'fold-fold': [1, 1, 1], 'check-raise': [.65, .9, 1.15], 'check-check': [1, 1, 1] };
   const openWidth = (dealt, position) => Math.min(.92, .27 * B.WIDTH[clamp(dealt, 2, 10)] * (1 + (position - .5) * .8));
 
   function study(s) {
@@ -103,17 +105,17 @@
       const place = `Bei ${k.v.dealt} Spielern ${k.v.position > .65 ? 'in später Position' : k.v.position < .35 ? 'in früher Position' : 'in mittlerer Position'} sind etwa die ${top(width)} der Hände spielbar. Deine gehört zu den ${top(Math.max(.01, p))}.`;
       if (t === 'fold') v = ok ? (edge ? 'close' : 'bad') : 'good';
       else if (t === 'check') v = p < width * .4 ? 'close' : 'good';
-      else if (t === 'call') v = ok ? 'close' : edge ? 'close' : 'bad';
-      else v = ok ? 'good' : edge ? 'close' : 'bad';
-      why = place + (t === 'call' && ok ? ' Wenn du sie spielst, dann lieber mit einer Erhöhung: So gewinnst du öfter sofort.' : '') + (t === 'check' && v === 'good' ? ' Der Check kostet nichts.' : '');
+      else if (t === 'call') v = ok || p < width * 1.5 ? 'close' : 'bad';
+      else v = ok ? 'good' : p < width * 1.75 ? 'close' : 'bad'; // gemessen: knapp zu schwache Hände bringen an diesen Tischen etwa null
+      why = place + (!ok && v === 'close' && t !== 'fold' ? ' Weil hier viele mitgehen, kostet sie dich kaum etwas. An stärkeren Tischen lieber weglegen.' : '') + (t === 'call' && ok ? ' Wenn du sie spielst, dann lieber mit einer Erhöhung: So gewinnst du öfter sofort.' : '') + (t === 'check' && v === 'good' ? ' Der Check kostet nichts.' : '');
       if (t === 'raise' && action.amount > s.bb * 8 && action.amount < L.maxRaiseTo * .99) why += ' Das 2,5- bis 4-Fache des Big Blinds hätte gereicht.';
       if (t === 'raise' && action.amount >= s.bb * 25) { v = v === 'good' && p < .03 ? 'close' : 'bad'; why += ' Viel zu groß: Nur bessere Hände gehen dann mit.'; }
     } else if (pre) {
       const d = eq - need;
       if (t === 'fold') v = best === 'fold' ? 'good' : d < .07 && p > .06 ? 'close' : 'bad';
-      else if (t === 'call') v = best === 'raise' ? 'close' : d > .02 ? 'good' : d > -.04 ? 'close' : 'bad';
+      else if (t === 'call') v = best === 'raise' ? 'close' : d > .02 ? 'good' : d > -.15 ? 'close' : 'bad'; // gemessen: bis etwa 15 Punkte unter dem Preis kostet Mitgehen fast nichts, weil nach dem Flop noch Chips dazukommen
       else v = best === 'raise' ? 'good' : p < .14 || (d > .05 && raised.F > .35) ? 'close' : 'bad';
-      why = t === 'raise' ? (best === 'raise' ? 'Mit so einer starken Hand willst du den Pot groß machen.' : 'Noch einmal zu erhöhen lohnt sich fast nur mit Spitzenhänden.') : d > .02 ? 'Deine Chance ist höher als der Preis.' + (t === 'fold' ? ' Aussteigen verschenkt Chips.' : '') : d > -.04 ? 'Chance und Preis liegen fast gleichauf.' : 'Deine Chance deckt den Preis nicht.';
+      why = t === 'raise' ? (best === 'raise' ? 'Mit so einer starken Hand willst du den Pot groß machen.' : 'Noch einmal zu erhöhen lohnt sich fast nur mit Spitzenhänden.') : d > .02 ? 'Deine Chance ist höher als der Preis.' + (t === 'fold' ? ' Aussteigen verschenkt Chips.' : '') : d > -.04 ? 'Chance und Preis liegen fast gleichauf.' : 'Deine Chance deckt den Preis nicht.' + (t === 'call' && d > -.15 ? ' Triffst du den Flop, kannst du aber noch mehr gewinnen. Deshalb ist es nur knapp daneben.' : '');
       if (best === 'raise' && t !== 'raise') why = 'Die Hand ist stark genug, um selbst zu erhöhen.';
     } else {
       const loss = (Math.max(0, ev.passive, k.r ? k.r.ev : -1e9, mine) - mine) / Math.max(1, L.pot);
@@ -134,10 +136,10 @@
     let loss = 0; if (v !== 'good') {
       const bb = s.bb, gap = Math.max(0, p - width), pass = ev.passive / bb;
       if (k.short) loss = s.currentBet <= s.bb ? .3 + Math.abs(p - width) * 2.5 : Math.max(.3, Math.abs(pass) * .7);
-      // Vor dem Flop: gemessen an 146.000 Händen, was die Hand an Bot-Tischen wert ist, davon die Hälfte (danach spielt niemand perfekt)
-      else if (pre && s.currentBet <= bb) loss = t === 'fold' ? .4 + 7 * Math.exp(-6 * p / width) + 2 * Math.max(0, 1 - p / width) : t === 'check' ? .4 : t === 'call' ? (p < width ? .2 : .25 + gap * 1.5) : action.amount >= bb * 25 ? 2 + action.amount / bb * .05 : .4 + gap * 2;
-      else if (pre) loss = t === 'fold' ? Math.max(1, pass * .8 + 4 * Math.exp(-40 * p)) : t === 'call' ? (best === 'raise' ? (p < .02 ? .3 : 1.5) : Math.max(.15, -pass * .7)) : Math.max(p > .1 ? 1.5 : .4, (Math.max(0, ev.passive) - raised.ev) / bb);
-      else loss = Math.max(0, Math.max(0, ev.passive, k.r ? k.r.ev : -1e9, mine) - mine) / bb;
+      // Geeicht an 160.000 nachgespielten Entscheidungen: Mittel aus fehlerfreiem Weiterspielen und einem Menschen, der jeden fünften Zug danebenliegt. x = Hand im Verhältnis zur spielbaren Grenze
+      else if (pre && s.currentBet <= bb) { const x = p / width; loss = t === 'fold' ? 1.5 + 9.3 * Math.max(0, 1 - x) ** 1.2 + 10 * Math.exp(-50 * p) : t === 'check' ? .4 : t === 'call' ? (x < 1 ? .3 + 1.2 * (1 - x) : .2 * x) : action.amount >= bb * 25 ? 2 + action.amount / bb * .05 : .1 * x; }
+      else if (pre) { const d = eq - need; loss = t === 'fold' ? (best === 'raise' ? 20 : 1.5 + 22 * Math.max(0, d)) : t === 'call' ? (best === 'raise' ? .5 : d > -.15 ? .1 : Math.min(2, .3 + 2 * (-d - .15))) : best === 'call' ? 3 : p > .3 ? 2.5 : 1; }
+      else loss = Math.max(0, Math.max(0, ev.passive, k.r ? k.r.ev : -1e9, mine) - mine) / bb * CAL[best + '-' + t][{ flop: 0, turn: 1, river: 2 }[s.street]];
       loss = Math.round(Math.min(loss, (me.stack / bb) * .6, 60) * 10) / 10;
     }
     const o = L.toCall && !pre ? outs(me.hole, s.board) : [];

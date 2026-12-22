@@ -81,7 +81,8 @@
   function report(M, day) {
     const now = monday(day), all = Object.keys(M.w).sort(), from = k => days(k, now) / 7, recent = all.filter(k => from(k) < 4), R = sum(M, recent), fresh2 = sum(M, all.filter(k => from(k) < 2)), before = sum(M, all.filter(k => from(k) >= 2));
     const base = R.n ? 1 - R.g / R.n : 0, rate = e => e && e[0] ? e[1] / e[0] : 0;
-    const rows = LEAKS.map(l => { const e = R.L[l.id] || [0, 0], a = fresh2.L[l.id], b = before.L[l.id], d = a && b && a[0] >= 6 && b[0] >= 6 ? rate(a) - rate(b) : null; return { id: l.id, l, c: e[0], m: e[1], loss: e[2] || 0, rate: rate(e), trend: d === null ? '' : d < -.08 ? 'besser' : d > .08 ? 'schlechter' : 'gleich', cost: l.w * e[1] / Math.max(1, R.n) }; });
+    const chance = (a, b) => { const p = Math.min(.95, Math.max(.05, (a[1] + b[1]) / (a[0] + b[0]))); return 1.7 * Math.sqrt(p * (1 - p) * (1 / a[0] + 1 / b[0])); }; // so viel Unterschied macht schon der Zufall
+    const rows = LEAKS.map(l => { const e = R.L[l.id] || [0, 0], a = fresh2.L[l.id], b = before.L[l.id], d = a && b && a[0] >= 6 && b[0] >= 6 ? rate(a) - rate(b) : null; return { id: l.id, l, c: e[0], m: e[1], loss: e[2] || 0, rate: rate(e), trend: d === null ? '' : Math.abs(d) < Math.max(.08, chance(a, b)) ? 'gleich' : d < 0 ? 'besser' : 'schlechter', cost: l.w * e[1] / Math.max(1, R.n) }; });
     const isBad = r => r.c >= 8 && r.m >= 3 && r.rate >= (r.id === 'tilt' ? Math.max(.12, base * 1.2) : .2);
     return { n: R.n, need: Math.max(0, MIN - R.n), acc: R.n ? R.g / R.n : 0, weak: rows.filter(isBad).sort((a, b) => b.cost - a.cost), strong: rows.filter(r => r.c >= 8 && r.rate <= .12).sort((a, b) => a.rate - b.rate || b.c - a.c), rows,
       weeks: Array.from({ length: 8 }, (_, i) => { const d = new Date(now + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 7 * (7 - i)); const k = d.toISOString().slice(0, 10), w = M.w[k]; return { k, n: w ? w.n : 0, acc: w && w.n ? w.g / w.n : 0 }; }) };
