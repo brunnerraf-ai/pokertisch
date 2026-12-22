@@ -59,7 +59,7 @@
     cocky: { greet: 'Na, wer will heute verlieren?/Bereit für eine Lektion?/Macht Platz, der Profi ist da!', idle: 'Langweilig! Macht mal Action!/Wer traut sich heute was?/Ich gewinn heute alles.', tease: 'Danke für die Chips, {n}!/Zu einfach, {n}!/Geh lieber üben, {n}!', grudge: '{n}, das gibt Rache!/Freu dich nicht zu früh, {n}!/Pures Glück, {n}!', allin: 'Mutig, {n}! Oder dumm?/Na los, {n}, zeig her!/Haha, {n} dreht durch!', praise: 'Glück, {n}. Nur Glück./Okay, das war nicht schlecht, {n}.' },
     cool: { greet: 'Abend./Fangen wir an./Hallo.', idle: 'Konzentration./.../Weiter.', tease: 'Danke, {n}./Nächstes Mal, {n}.', grudge: 'Gut gespielt, {n}./Merke ich mir, {n}.', allin: 'Hm./Interessant, {n}.', praise: 'Respekt, {n}./Sauber, {n}.' },
     clever: { greet: 'Möge die Mathematik mit uns sein./Ich hab mir heute viel vorgenommen./Spannende Runde heute.', idle: 'Interessanter Tisch heute./Ich beobachte euch alle./Die Wahrscheinlichkeiten stehen gut.', tease: 'Ich hab dich durchschaut, {n}./Das war absehbar, {n}./Lies mal Lektion 2, {n}.', grudge: 'Glück gehabt, {n}./Statistisch war ich vorn, {n}!/Das war knapp, {n}.', allin: '{n} hat was. Oder blufft./Mal sehen, ob {n} rechnen kann./Gewagt, {n}.', praise: 'Gut gelesen, {n}!/Klug gespielt, {n}.' },
-    royal: { greet: 'Willkommen an meinem Tisch./Ihr dürft beginnen./Mögen die Würdigen gewinnen.', idle: 'Spielt, meine Gäste./Ich warte auf einen würdigen Gegner./Wie amüsant.', tease: 'Verneige dich, {n}./Ein Geschenk an die Krone, danke, {n}.', grudge: 'Das wirst du bereuen, {n}./Genieße es, solange es dauert, {n}.', allin: 'Wie kühn, {n}./Das wird teuer, {n}.', praise: 'Nicht übel, {n}./Du hast Talent, {n}.' }
+    royal: { greet: 'Willkommen an meinem Tisch./Ihr dürft beginnen./Mögen die Würdigen gewinnen.', idle: 'Spielt, meine Gäste./Ich warte auf einen würdigen Gegner./Wie amüsant.', tease: 'Verneige dich, {n}./Ein Geschenk für mich? Wie aufmerksam, {n}.', grudge: 'Das wirst du bereuen, {n}./Genieße es, solange es dauert, {n}.', allin: 'Wie kühn, {n}./Das wird teuer, {n}.', praise: 'Nicht übel, {n}./Du hast Talent, {n}.' }
   };
   const EMO = { warm: { win: '🥳😍🎉', lose: '😭🥺', bluff: '🤭😉' }, cocky: { win: '😎💪🤑', lose: '😤💀', bluff: '😈🤫' }, cool: { win: '😌👍', lose: '😐', bluff: '🤫' }, clever: { win: '🤓🧠', lose: '🤔🤯', bluff: '😉👻' }, royal: { win: '👑💎', lose: '😒', bluff: '🤫' } };
   const pick = l => l[Math.floor(Math.random() * l.length)];
@@ -68,7 +68,7 @@
     cocky: { retort: 'Red nicht, {n}, spiel!/Wart es ab, {n}!/Große Klappe, {n}!', greetback: 'Hey {n}, heute bist du fällig!/Na {n}, schon Angst?', think: 'Bluffst du etwa?/Mal sehen, ob du Mut hast./Na gut, na gut...' },
     cool: { retort: 'Mhm, {n}./Wir werden sehen.', greetback: '{n}./Hallo, {n}.', think: '.../Hm.' },
     clever: { retort: 'Du überschätzt dich, {n}./Rechne lieber nach, {n}./Wir sprechen uns beim Showdown, {n}.', greetback: 'Ah, {n}. Interessant./Guten Abend, {n}.', think: 'Lass mich kurz rechnen.../Pot Odds... Moment./Was hast du da nur?' },
-    royal: { retort: 'Hüte deine Zunge, {n}./Amüsant, {n}.', greetback: 'Sei gegrüßt, {n}./Ah, {n}. Du darfst bleiben.', think: 'Die Krone überlegt./Einen Moment.' }
+    royal: { retort: 'Hüte deine Zunge, {n}./Amüsant, {n}.', greetback: 'Sei gegrüßt, {n}./Ah, {n}. Du darfst bleiben.', think: 'Geduld. Ich überlege./Einen Moment.' }
   };
   for (const k in MORE) Object.assign(SOC[k], MORE[k]);
   // Gedächtnis, Tageszeit, Glückssträhnen, Bad Beats: macht die Bots menschlicher, ganz ohne Internet
@@ -77,7 +77,7 @@
     cocky: { revenge: '{n}, heute gibt es Rache für letztes Mal!/Da ist ja {n}. Diesmal mach ich dich fertig.', gloat: 'Na {n}, wieder Chips für mich mitgebracht?/{n}! Mein Lieblingsgegner!', morning: 'Morgens gewinnen schmeckt am besten!/Wach werden, Leute! Ich bin schon da.', night: 'Nachtschicht! Da bin ich am stärksten.', hot: 'Genieß es, {n}. Lange hält das nicht.', cold: 'Pfff. Das dreht sich gleich wieder.', badbeat: 'WAS?! Das war meine Hand!/Unglaublich! Wer hat diese Karten gemischt?!', lucky: 'Mit diesem Müll gewinnst du, {n}?!/Pures Glück, {n}. Nicht mehr.', monster: 'Okay, {n}, das war stark.' },
     cool: { revenge: '{n}. Wir haben noch eine Rechnung offen.', gloat: '{n}. Schön.', morning: 'Morgen.', night: 'Spät.', hot: '{n} läuft.', cold: 'Varianz.', badbeat: 'Hm. Passiert.', lucky: 'Glück, {n}.', monster: 'Stark, {n}.' },
     clever: { revenge: 'Ah, {n}. Ich habe deine Spielweise analysiert.', gloat: '{n}, ich erinnere mich an dein Muster.', morning: 'Morgens ist der Kopf am klarsten.', night: 'Müde Spieler machen Fehler. Gut für mich.', hot: '{n} hat gerade eine Glückssträhne. Statistisch hält das nicht.', cold: 'Kurzfristige Varianz. Kein Grund zur Sorge.', badbeat: 'Die Wahrscheinlichkeit dafür war winzig!/Zwei Outs. ZWEI.', lucky: 'Du hattest kaum Chancen, {n}.', monster: 'Beeindruckende Hand, {n}.' },
-    royal: { revenge: 'Ah, {n}. Die Krone vergisst nicht.', gloat: 'Willkommen zurück, {n}. Bringst du wieder Tribut?', morning: 'Der Morgen gehört den Königen.', night: 'Die Nacht ist mein Reich.', hot: 'Genieße deinen Moment, {n}.', cold: 'Selbst Könige haben schlechte Tage.', badbeat: 'Unerhört!', lucky: 'Ein Bettler mit Glück, {n}.', monster: 'Eine königliche Hand, {n}.' }
+    royal: { revenge: 'Ah, {n}. Ich vergesse nie.', gloat: 'Willkommen zurück, {n}. Bringst du wieder Tribut?', morning: 'Der Morgen gehört mir.', night: 'Die Nacht ist mein Reich.', hot: 'Genieße deinen Moment, {n}.', cold: 'Selbst ich habe schlechte Tage.', badbeat: 'Unerhört!', lucky: 'Ein Bettler mit Glück, {n}.', monster: 'Eine königliche Hand, {n}.' }
   };
   for (const k in MORE2) Object.assign(SOC[k], MORE2[k]);
   /* Gespräche zwischen zwei Bots: erst feste Paare, sonst nach Typ. 0 = erster Bot ({a}), 1 = zweiter ({b}) */
@@ -122,7 +122,16 @@
     }
     return { a, b, lines: lines.map(l => ({ who: l[0] === '0' ? a : b, text: l.slice(2) })) };
   }
-  function social(id, kind, name) { const a = SOC[ARCH[id] || 'warm'], g = a && a[kind]; return g ? pick(g.split('/')).replace(/\{n\}/g, name || '') : null; }
+  const MORE3 = {
+    warm: { friend: '{n}! Wie schön, setz dich zu mir!/Juhu, {n} ist da!', rival: 'Oh. {n} ist auch da. Na gut./{n}, heute sei bitte nett zu mir!', cheer: 'Das hast du verdient, {n}!/Ich hab dir die Daumen gedrückt, {n}!', jeer: 'Ausgerechnet {n}.../Muss es immer {n} sein?' },
+    cocky: { friend: '{n}, alte Socke! Heute räumen wir ab!/Mein Kumpel {n} ist da!', rival: '{n}. Heute fliegst du als Erstes./Na super, {n} ist auch hier.', cheer: 'So macht man das, {n}!/{n}, die Hälfte gehört mir!', jeer: 'Blindes Huhn, {n}!/{n} gewinnt? Die Karten sind doch gezinkt!' },
+    cool: { friend: '{n}. Gut./Setz dich, {n}.', rival: '{n}. Natürlich./Du schon wieder, {n}.', cheer: 'Gut, {n}.', jeer: 'Nicht lange, {n}.' },
+    clever: { friend: '{n}! Endlich jemand mit Niveau./Ah, {n}. Auf dich hab ich gehofft.', rival: '{n}. Dann muss ich heute genauer hinsehen./{n}, wir haben noch eine offene Diskussion.', cheer: 'Verdient, {n}. Ich hab es kommen sehen./Genau so hätte ich es auch gespielt, {n}.', jeer: 'Eine Ausnahme, {n}. Keine Regel./Das war nicht dein Verdienst, {n}.' },
+    royal: { friend: '{n}. Wenigstens du./{n}, dein Platz ist neben mir.', rival: '{n}. Man lässt hier wirklich jeden herein./{n}. Wie bedauerlich.', cheer: 'Ich hatte nichts anderes erwartet, {n}.', jeer: '{n} gewinnt. Der Abend verliert an Glanz.' }
+  };
+  for (const k in MORE3) Object.assign(SOC[k], MORE3[k]);
+  // Zuerst die eigenen Sprüche der Figur, sonst die ihres Typs
+  function social(id, kind, name) { const me = root.Persona && (Math.random() < .75 || !(SOC[ARCH[id] || 'warm'] || {})[kind]) && root.Persona.own(id, kind, name); if (me) return me; const a = SOC[ARCH[id] || 'warm'], g = a && a[kind]; return g ? pick(g.split('/')).replace(/\{n\}/g, name || '') : null; }
   function emoji(id, kind) { if (kind === 'look') return pick([...'👀😱🤯']); if (kind === 'bored') return pick([...'😴🥱']); const e = EMO[ARCH[id] || 'warm'][kind]; return e ? pick([...e]) : null; }
   root.Talk = { line, mood, social, emoji, dialog, LINES, ARCH };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

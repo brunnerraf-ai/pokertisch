@@ -1,10 +1,10 @@
-/* Lern-Story: 25 Level vom Anfänger bis zum Profi. Kennt keine Anzeige.
+/* Lern-Story: 30 Level vom Anfänger bis zum Profi. Kennt keine Anzeige.
    Level: foes Gegner, stack in Big Blinds, deal passende Karten, seat eigener Platz, count welche Entscheidungen zählen,
    goal {count: n} | {pots: n} | {duel: Hände}, pass nötige Genauigkeit, help 'tipp' | 'after' | 'end' */
 (function (root) {
   'use strict';
   const node = typeof module !== 'undefined' && module.exports, P = node ? require('./engine.js') : root.Poker, B = node ? require('./bots.js') : root.Bots, C = node ? require('./coach.js') : root.Coach;
-  const CHAPTERS = [['Am Küchentisch', 'Anfänger'], ['Die Kneipenliga', 'Leicht'], ['Das Stadtturnier', 'Mittel'], ['Im Casino', 'Stark'], ['Das Weltfinale', 'Profi']].map(([name, rank], i) => ({ id: i, name, rank }));
+  const CHAPTERS = [['Am Küchentisch', 'Anfänger'], ['Die Kneipenliga', 'Leicht'], ['Das Stadtturnier', 'Mittel'], ['Im Casino', 'Stark'], ['Das Weltfinale', 'Profi'], ['Die Akademie', 'Meister']].map(([name, rank], i) => ({ id: i, name, rank }));
   const post = r => r.street !== 'preflop', pre = r => r.street === 'preflop', all = () => true;
   const COUNT = {
     all, pre, post, bets: r => post(r) && (r.type === 'raise' || r.want === 'raise'), price: r => post(r) && r.toCall > 0, draw: r => post(r) && r.street !== 'river' && r.outs >= 4, pay: r => r.toCall > 0, free: r => post(r) && !r.toCall,
@@ -15,6 +15,7 @@
     any: all, start: (h, b, o) => o.coin ? B.percentile(h) < .25 : true, strong: (h, b) => B.percentile(h) < .45 && flopEq(h, b) > .78, weak: (h, b) => { const e = flopEq(h, b); return B.percentile(h) < .4 && e > .2 && e < .6; },
     draw: (h, b) => { const f = b.slice(0, 3); return B.percentile(h) < .45 && P.category(P.evaluate(h.concat(f))) === 0 && C.outs(h, f).length >= 8; }, mixed: (h, b) => B.percentile(h) < .4, air: (h, b) => B.percentile(h) < .5 && flopEq(h, b) < .42,
     premium: (h, b, o) => B.percentile(h) < (o.coin ? .05 : .16), defend: h => B.percentile(h) < .6, river: (h, b) => { const c = P.category(P.evaluate(h.concat(b))); return B.percentile(h) < .4 && c >= 1 && c <= 3; }
+    , reraise: (h, b, o) => { const p = B.percentile(h); return o.coin ? p < .06 : p > .06 && p < .3; }, shove: (h, b, o) => { const p = B.percentile(h); return o.coin ? p < .35 : p > .25 && p < .8; }
   };
   const L = (title, who, talk, rule, o) => Object.assign({ title, who, talk, rule, stack: 100, deal: 'any', count: 'all', pass: .6, help: 'tipp' }, o);
   const LEVELS = [
@@ -47,11 +48,28 @@
     L('Neun gegen dich', 'sophia', [['sophia', 'Zehn Spieler, ein Platz im Halbfinale. Wie geduldig bist du?'], ['hans', 'Am vollen Tisch gewinnt, wer wegwerfen kann.']], 'Zu zehnt: nur starke Hände, spät etwas mehr.', { foes: ['sophia', 'leo', 'vera', 'viktor', 'aylin', 'kern', 'yuki', 'max', 'hans'], goal: { count: 12 }, deal: 'start', pass: .7, help: 'end' }),
     L('Tiefes Wasser', 'leo', [['leo', 'Jeder hat 250 Big Blinds. Ein Fehler, und alles ist weg.'], ['hans', 'Mit tiefen Stapeln kosten schwache Paare am meisten. Große Pots nur mit großen Händen.']], 'Großer Pot braucht große Hand.', { foes: ['leo', 'vera'], goal: { count: 12 }, count: 'post', deal: 'mixed', stack: 250, pass: .7, help: 'end' }),
     L('Auge in Auge', 'vera', [['vera', 'Nur wir zwei. Ich sehe alles.'], ['hans', 'Zu zweit spielst du mehr als die Hälfte deiner Hände. Wer wartet, verliert.']], 'Zu zweit: viele Hände, viel Druck.', { foes: ['vera'], goal: { count: 14 }, pass: .7, help: 'end' }),
-    L('Der Diamantkönig', 'magnus', [['magnus', 'Sieh an. Vom Küchentisch bis zu mir.'], ['lisa', 'Wir sitzen alle vor dem Fernseher! Du schaffst das!'], ['hans', 'Ich habe dir nichts mehr beizubringen. Spiel dein Spiel.']], 'Du kannst alles, was du brauchst.', { foes: ['magnus'], goal: { duel: 35 }, stack: 50, pass: .7, help: 'end', win: [['magnus', 'Die Krone gehört dir. Trag sie mit Würde.'], ['chris', 'Ich habe dir alles beigebracht, was du weißt!'], ['hans', 'Weltmeister. Und morgen üben wir weiter.']] })
+    L('Der Diamantkönig', 'magnus', [['magnus', 'Sieh an. Vom Küchentisch bis zu mir.'], ['lisa', 'Wir sitzen alle vor dem Fernseher! Du schaffst das!'], ['hans', 'Ich habe dir nichts mehr beizubringen. Spiel dein Spiel.']], 'Du kannst alles, was du brauchst.', { foes: ['magnus'], goal: { duel: 35 }, stack: 50, pass: .7, help: 'end', win: [['magnus', 'Die Krone gehört dir. Trag sie mit Würde.'], ['chris', 'Ich habe dir alles beigebracht, was du weißt!'], ['hans', 'Weltmeister. Und morgen üben wir weiter.']] }),
+    // Kapitel 6
+    L('Noch einmal erhöhen', 'hans', [['hans', 'Weltmeister sein ist das eine. Es zu bleiben ist schwerer. Willkommen in meiner Akademie.'], ['willi', 'Ich erhöhe hier alles, Partner. Trau dich und halt dagegen!'], ['hans', 'Spitzenhand: 3-Bet. Gute Hand: mitgehen, wenn der Preis stimmt. Der Rest fliegt weg.']], 'Gegen Erhöhungen: 3-Bet mit Spitzenhänden, sonst Preis prüfen.', { foes: ['willi', 'ines', 'jonas', 'max'], goal: { count: 10 }, count: 'raised', deal: 'reraise', pass: .7, help: 'after' }),
+    L('Was hat er wirklich?', 'aylin', [['aylin', 'Du schaust auf deine Karten. Ich schaue auf ihn.'], ['aylin', 'Setzt Rolf, sind es wenige Hände. Setzt Toni, kann es alles sein. Gleicher Einsatz, andere Antwort.']], 'Frag bei jedem Einsatz: Welche Hände spielt genau dieser Gegner so?', { foes: ['rolf', 'toni'], goal: { count: 10 }, count: 'price', deal: 'mixed', pass: .75, help: 'after' }),
+    L('Nach Maß', 'fatima', [['fatima', 'Drei Gäste, drei Schwächen. Findest du sie?'], ['otto', 'Schwächen? Ich? Oh nein, sieht man das?'], ['hans', 'Lisa zahlt immer. Otto zahlt nie. Gerda liebt ihre Bildkarten. Spiel gegen den Menschen, nicht gegen die Karten.']], 'Gegen Lisa und Gerda Value, gegen Otto Druck.', { foes: ['lisa', 'otto', 'gerda'], goal: { count: 15 }, count: 'post', deal: 'mixed', pass: .82, help: 'after' }),
+    L('Acht Blinds', 'ines', [['ines', 'Acht Big Blinds. Jede Runde frisst dich weiter auf.'], ['hans', 'Zwei Knöpfe, mehr nicht: All-in oder Fold. Spät am Tisch mehr Hände, früh weniger.'], ['ines', 'Und wenn ich All-in gehe, rechnest du besser richtig.']], 'Bis 12 Big Blinds: All-in oder Fold, spät mehr Hände als früh.', { foes: ['ines', 'max', 'yuki', 'clara', 'karl'], goal: { count: 12 }, count: 'pre', deal: 'shove', stack: 8, pass: .75, help: 'end' }),
+    L('Ruhig bleiben', 'blanche', [['blanche', 'Oh, du hast gerade viele Chips verloren? Quel dommage.'], ['bruno', 'Ich würde jetzt ALLES reinstellen!'], ['hans', 'Genau das wirst du nicht tun. Du startest mit weniger Chips als sie. Spiel jede Hand so, als wäre nichts passiert.']], 'Du liegst hinten. Trotzdem zählt nur die nächste richtige Entscheidung.', { foes: ['blanche'], goal: { duel: 35 }, mine: 40, stack: 60, pass: .7, help: 'end', win: [['blanche', 'Kein Zittern, kein Zorn. Das hat wirklich Stil.'], ['igor', 'Ein ruhiger Geist. Ich verneige mich.'], ['hans', 'Jetzt kannst du es wirklich. Ab morgen unterrichtest du.']] })
   ].map((l, i) => Object.assign(l, { id: i + 1, chapter: Math.floor(i / 5) }));
+  /* Geheime Runde: Level 31 bis 60. Gleiche Themen und Bosse, aber die Gegner haben dazugelernt, es gibt keine Hilfe, mehr Aufgaben, strengere Wertung und im Duell startest du mit weniger Chips */
+  const DARK = [["lisa", "Du schon wieder! Ich hab geübt. Ich geh jetzt nicht mehr bei allem mit. Nur noch bei fast allem."], ["hans", "Die Regel ist dieselbe wie am ersten Tag. Nur verzeiht dir hier niemand mehr einen Fehler."], ["gerda", "Oma hat einen Kurs belegt, Schätzchen. So leicht zahl ich dir nichts mehr."], ["rolf", "Ich habe trainiert."], ["chris", "Rückrunde! Diesmal ohne Glück für dich. Ich hab sogar ein Buch gelesen. Fast ganz."], ["paul", "Ich weiß jetzt, dass nicht jedes Paar ein gutes Paar ist. Es tut noch weh."], ["nina", "Ich rechne jetzt doppelt so schnell. Du auch?"], ["clara", "Früher wollte ich nur dabei sein. Jetzt will ich gewinnen!"], ["otto", "Ich hab immer noch Angst. Aber ich hab gelernt, sie nicht zu zeigen."], ["kalle", "Zehn Jahre König, dann kommst du. Das passiert mir kein zweites Mal!"], ["jonas", "Vier gegen einen. Und keiner von uns schenkt dir noch was."], ["susi", "Bluff mich ruhig. Ich bin jetzt neugierig genug, um auch mal zu bezahlen."], ["jonas", "Den Semi-Bluff kennst du jetzt. Ich kenne ihn besser."], ["nina", "Ich sehe an deiner Einsatzgröße, was du hast. Pass auf, was du mir verrätst."], ["sina", "Einmal durchschaut zu werden ist Pech. Zweimal wäre peinlich. Für mich."], ["max", "Dein Big Blind gehört heute uns. Hol ihn dir zurück, wenn du kannst."], ["willi", "Yeehaw, Partner! Mein Colt ist geölt und ich ziehe jetzt schneller."], ["yuki", "Am River trennt sich alles. Letztes Mal war es knapp. Heute nicht."], ["ines", "Zehn Blinds und keine Gnade. Ich habe jede deiner Hände von damals studiert."], ["aurelio", "Du hast mir mein Gold genommen. Heute hole ich es zurück. Mit Zinsen."], ["viktor", "Ich habe unsere letzte Partie nachgespielt. Siebzehn Mal."], ["sophia", "Neun gegen dich, und diesmal schauen wir alle genau hin."], ["leo", "Das zweite Kapitel ist immer das gefährlichste. Da stirbt gern mal der Held."], ["vera", "Ich habe dich erwartet."], ["magnus", "Die Krone war nur geliehen. Heute fordere ich sie zurück."], ["willi", "Diesmal hab ich auch was, wenn ich erhöhe. Manchmal. Rate mal, wann."], ["aylin", "Du liest jetzt Ranges. Gut. Ich lese dich beim Lesen."], ["fatima", "Die Schwächen von damals? Die haben wir abgestellt. Neue zu finden ist deine Aufgabe."], ["ines", "Acht Blinds. Alle hier können jetzt rechnen."], ["blanche", "Du hast damals mit Stil gewonnen. Zeig mir, dass es kein Zufall war, chéri."]];
+  const DARKWIN = {"5": [["chris", "Okay. Okay! Ich sag nie wieder, dass du nur Glück hast."]], "10": [["kalle", "Ich häng dein Bild über den Tresen. Neben meins."]], "15": [["sina", "Zweimal. Du bist gefährlicher als ich."]], "20": [["aurelio", "Behalte das Gold. Du hast es verdient."]], "25": [["magnus", "Dann soll sie dir gehören. Diesmal für immer."]], "30": [["blanche", "Magnifique. Es war kein Zufall."], ["hans", "Ich habe viele unterrichtet. Du bist der Erste, der die geheime Runde geschafft hat."], ["lisa", "Wir sind alle so stolz auf dich!"]]};
+  LEVELS.push(...LEVELS.map((l, i) => Object.assign({}, l, { id: l.id + 30, dark: true, who: DARK[i][0], talk: [DARK[i]], help: 'end', pass: Math.min(.85, Math.max(.7, l.pass + .08)), goal: l.goal.count ? { count: l.goal.count + 4 } : l.goal.pots ? { pots: 5 } : { duel: l.goal.duel + 5 } }, l.goal.duel ? { mine: Math.round((l.mine || l.stack) * .8), win: DARKWIN[l.id] } : {})));
+  // Geheime Preise: was es ab wie vielen geschafften Leveln gibt
+  const SECRETS = [
+    { need: 30, kind: 'deck', id: 'midnight', name: 'Mitternachtsdeck' }, { need: 30, kind: 'back', id: 'shadow', name: 'Nachtschatten' }, { need: 30, kind: 'table', id: 'stars', name: 'Sternkarte' },
+    { need: 40, kind: 'table', id: 'deco', name: 'Goldener Fächer' }, { need: 45, kind: 'back', id: 'dragon', name: 'Drachenschuppen' }, { need: 50, kind: 'deck', id: 'antique', name: 'Schatzkarten-Deck' }, { need: 55, kind: 'table', id: 'dragon', name: 'Drachennest' }, { need: 60, kind: 'table', id: 'obsidian', name: 'Obsidian' }, { need: 60, kind: 'aura', id: 'aura_shadow', name: 'Aura „Meister der Schatten“' }
+  ];
+  const has = (st, x) => !!st.stars[x.need];
+
   // Passende Lektion je Level: erst die Idee lernen, dann am Tisch anwenden
-  const STUDY = { 1: 1, 2: 5, 3: 3, 4: 2, 5: 4, 6: 5, 7: 2, 8: 2, 9: 4, 11: 9, 12: 3, 13: 8, 14: 7, 15: 10, 16: 2, 18: 10, 21: 6, 22: 9, 23: 11 };
-  LEVELS.forEach(l => { if (STUDY[l.id]) l.lesson = STUDY[l.id]; });
+  const STUDY = { 1: 1, 2: 5, 3: 3, 4: 2, 5: 4, 6: 5, 7: 2, 8: 2, 9: 4, 11: 9, 12: 3, 13: 8, 14: 7, 15: 10, 16: 2, 17: 12, 18: 10, 19: 15, 21: 6, 22: 9, 23: 11, 24: 5, 26: 12, 27: 13, 28: 14, 29: 15, 30: 16 };
+  LEVELS.forEach(l => { const k = l.dark ? l.id - 30 : l.id; if (STUDY[k]) l.lesson = STUDY[k]; });
 
   const future = s => { const d = s.deck.slice(), b = []; for (const n of [3, 1, 1]) { d.pop(); for (let i = 0; i < n; i++) b.push(d.pop()); } return b; };
   // Nächste Hand mit Karten, die zum Thema passen. Nur die Auswahl ist gelenkt, die Gegner bekommen zufällige Karten.
@@ -65,8 +83,8 @@
     Object.assign(s, t); return s;
   }
   function create(l) {
-    const bb = 100, s = P.createGame([{ id: 'du', name: 'Du', stack: l.stack * bb }, ...l.foes.map(id => ({ id, name: B.byId[id].name, stack: l.stack * bb }))], { sb: bb / 2, bb });
-    s.story = l.id; s.buy = l.stack * bb; return s;
+    const bb = 100, s = P.createGame([{ id: 'du', name: 'Du', stack: (l.mine || l.stack) * bb }, ...l.foes.map(id => ({ id, name: B.byId[id].name, stack: l.stack * bb }))], { sb: bb / 2, bb });
+    s.story = l.id; if (l.dark) s.hard = true; s.buy = (l.mine || l.stack) * bb; return s;
   }
   const value = (l, r) => l.count === 'sized' && r.type === 'raise' && r.v === 'good' && (r.size < .33 || r.size > 1.2) ? .5 : r.v === 'good' ? 1 : r.v === 'close' ? .5 : 0;
   const begin = l => ({ id: l.id, n: 0, sum: 0, pots: 0, hands: 0, bad: [] });
@@ -93,7 +111,7 @@
   function learn(st, r) { const a = st.stats[topic(r)] = st.stats[topic(r)] || [0, 0]; a[0] += r.v === 'good' ? 1 : r.v === 'close' ? .5 : 0; a[1]++; if (a[1] > 60) { a[0] *= 60 / a[1]; a[1] = 60; } } // ältere Fehler verblassen
   const unlocked = (st, id) => id === 1 || !!st.stars[id - 1];
   // f: Staffelung nach Level. star: für jeden später verbesserten Stern
-  const reward = (l, f = 1) => ({ chips: Math.round(50 * (l.chapter + 1) * (l.goal.duel ? 3 : 1) * f) * 100, star: Math.round(20 * (l.chapter + 1) * f) * 100, xp: 30 + 15 * l.chapter + (l.goal.duel ? 60 : 0) });
-  const api = { CHAPTERS, LEVELS, TOPICS, COUNT, create, nextHand, begin, note, check, accuracy, goalText, fresh, load, learn, unlocked, reward, future };
+  const reward = (l, f = 1) => ({ chips: Math.round((l.dark ? 100 : 50) * (l.chapter + 1) * (l.goal.duel ? 3 : 1) * f) * 100, star: Math.round((l.dark ? 40 : 20) * (l.chapter + 1) * f) * 100, xp: (30 + 15 * l.chapter + (l.goal.duel ? 60 : 0)) * (l.dark ? 2 : 1) });
+  const api = { SECRETS, has, CHAPTERS, LEVELS, TOPICS, COUNT, create, nextHand, begin, note, check, accuracy, goalText, fresh, load, learn, unlocked, reward, future };
   if (node) module.exports = api; else root.Story = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

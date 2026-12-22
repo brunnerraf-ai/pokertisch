@@ -5,7 +5,7 @@
   const node = typeof module !== 'undefined' && module.exports, P = node ? require('./engine.js') : root.Poker, B = node ? require('./bots.js') : root.Bots;
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), pct = x => Math.round(x * 100) + ' %', num = n => Math.round(n).toLocaleString('de-DE');
   const MID = { vpip: .28, pfr: .6, aggr: .5, bluff: .15, sticky: .45, quirk: [] };
-  const bot = p => B.byId[p.id] || MID;
+  const bot = (p, s) => B.byId[p.id] ? s && s.hard ? B.harden(B.byId[p.id]) : B.byId[p.id] : MID;
 
   function strongEnough(h, board) {
     const all = h.concat(board);
@@ -17,7 +17,7 @@
   function equity(s, seat, iterations) {
     const me = s.players[seat], board = s.board, r = P.rnd, dealt = s.players.filter(p => p.hole.length).length;
     const opp = s.players.filter((p, i) => i !== seat && !p.folded).map(p => {
-      const b = bot(p), open = Math.min(.96, b.vpip * B.WIDTH[Math.min(10, dealt)]);
+      const b = bot(p, s), open = Math.min(.96, b.vpip * B.WIDTH[Math.min(10, dealt)]);
       return { w: p.pre === 'raise' ? Math.max(.03, open * b.pfr) : p.pre === 'call' ? open : 1, leak: !p.hits && !p.paid ? 1 : p.hits ? clamp(.12 + b.bluff * .9, 0, .6) : clamp(.12 + b.sticky * .4, 0, .6) };
     });
     const known = new Set(me.hole.concat(board)), deck = []; for (let c = 0; c < 52; c++) if (!known.has(c)) deck.push(c);
@@ -39,7 +39,7 @@
     for (let c = 0; c < 52; c++) if (!known.has(c)) { const cat = P.category(P.evaluate(hole.concat(board, c))); if (cat > now && cat > P.category(P.evaluate(board.concat(c))) && cat >= (now ? 2 : 1)) list.push(c); }
     return list;
   }
-  const foldChance = (p, size) => { const b = bot(p); return clamp(.62 - b.sticky * .66 + size * .18 - (p.paid ? .08 : 0) + (b.quirk.includes('scared') ? .25 : 0), .03, .88); };
+  const foldChance = (p, size, s) => { const b = bot(p, s); return clamp(.62 - b.sticky * .66 + size * .18 - (p.paid ? .08 : 0) + (b.quirk.includes('scared') ? .25 : 0), .03, .88); };
   // Empfehlung vor dem Flop: welcher Anteil der Hände ist hier spielbar?
   const openWidth = (dealt, position) => Math.min(.92, .27 * B.WIDTH[clamp(dealt, 2, 10)] * (1 + (position - .5) * .8));
 
@@ -48,7 +48,7 @@
     const eq = equity(s, seat, n > 5 ? 1200 : 2000), need = L.toCall / (L.pot + L.toCall), fair = 1 / (n + 1);
     const raiseEV = to => {
       const cost = to - s.players[seat].bet, extra = Math.max(0, to - s.currentBet), size = extra / Math.max(1, L.pot + L.toCall);
-      const F = opp.reduce((a, p) => a * (p.allIn ? 0 : foldChance(p, size) * (L.toCall ? .6 : 1)), 1), loose = opp.reduce((a, p) => a + bot(p).sticky, 0) / n, eqC = clamp(eq - (.07 + .07 * Math.min(2, size)) * (1.3 - loose), .01, .99); // wer viel mitgeht, zahlt auch mit schwachen Händen
+      const F = opp.reduce((a, p) => a * (p.allIn ? 0 : foldChance(p, size, s) * (L.toCall ? .6 : 1)), 1), loose = opp.reduce((a, p) => a + bot(p, s).sticky, 0) / n, eqC = clamp(eq - (.07 + .07 * Math.min(2, size)) * (1.3 - loose), .01, .99); // wer viel mitgeht, zahlt auch mit schwachen Händen
       return { ev: F * L.pot + (1 - F) * (eqC * (L.pot + cost + extra) - cost), F, size, cost };
     };
     const ev = { fold: 0, passive: eq * (L.pot + L.toCall) - L.toCall };

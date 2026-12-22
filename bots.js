@@ -65,8 +65,12 @@
   const NOISE = [0, .13, .09, .06, .04, 0], ITER = [0, 50, 90, 150, 250, 700], POS = [0, 0, 0, .4, .7, 1], RESPECT = [0, 0, .02, .045, .07, .085];
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
+  // Geheime Runde: derselbe Charakter, aber er hat dazugelernt. Die gröbsten Schwächen sind weg, der Stil bleibt erkennbar
+  const HARD = {}, mixIn = (x, y) => Math.round((x * .4 + y * .6) * 1000) / 1000;
+  const harden = b => HARD[b.id] || (HARD[b.id] = Object.assign({}, b, { level: 5, vpip: mixIn(b.vpip, .3), pfr: mixIn(b.pfr, .8), aggr: mixIn(b.aggr, .7), bluff: mixIn(b.bluff, .21), sticky: mixIn(b.sticky, .38), quirk: b.quirk.filter(q => q === 'trap') }));
+
   function decide(s, id) {
-    const b = byId[id || s.players[s.toAct].id] || byId.karl, v = P.botView(s), r = P.rnd, q = k => b.quirk.includes(k);
+    const b0 = byId[id || s.players[s.toAct].id] || byId.karl, b = s.hard ? harden(b0) : b0, v = P.botView(s), r = P.rnd, q = k => b.quirk.includes(k);
     const hot = q('tilt') && v.tilt > 0, n = Math.max(1, v.nOpp), bb = v.bigBlind;
     let aggr = b.aggr, bluff = b.bluff, sticky = b.sticky, vpip = b.vpip;
     if (hot) { aggr = Math.min(.92, aggr + .25); bluff = Math.min(.55, bluff + .25); sticky += .25; vpip = Math.min(.8, vpip * 1.7); }
@@ -134,6 +138,6 @@
     if (n === 1 && !river && v.chips > v.toCall * 3 && r() < bluff * .22) return potRaise(.8);
     return give;
   }
-  const api = { BOTS, BOSSES, LEVELS, byId, decide, percentile, WIDTH, ORDER };
+  const api = { BOTS, BOSSES, LEVELS, byId, harden, decide, percentile, WIDTH, ORDER };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Bots = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

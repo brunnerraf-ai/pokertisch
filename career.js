@@ -27,7 +27,7 @@
   const CHESTS = { wood: { name: 'Holztruhe', price: 50000, odds: [62, 33, 5, 0] }, gold: { name: 'Goldtruhe', price: 2000000, odds: [0, 58, 38, 4] } };
   const INSTEAD = [3000, 25000, 200000, 2000000];
 
-  const fresh = () => ({ v: 1, xp: 0, stickers: {}, boss: {}, day: '', tasks: [], bonus: false, chests: 0, boxes: 0, boxDay: '', bought: {}, dry: 0, back: 'red', felt: 'green', learned: {} });
+  const fresh = () => ({ v: 1, xp: 0, stickers: {}, boss: {}, day: '', tasks: [], bonus: false, chests: 0, boxes: 0, boxDay: '', bought: {}, dry: 0, back: 'red', felt: 'green', deck: 'classic', desk: 'room', learned: {} });
   function load(d) { const c = fresh(); if (!d || d.v !== 1) return c; Object.assign(c, d); c.xp = Math.max(0, Math.floor(+d.xp || 0)); c.top = Number.isFinite(+d.top) && d.top > 0 ? Math.floor(+d.top) : oldLevel(c.xp); /* schon erreichte Level geben keine Truhe ein zweites Mal */ for (const k of ['chests', 'boxes', 'dry']) c[k] = Math.max(0, Math.floor(+d[k] || 0)); c.bought = Object.assign({}, d.bought); c.tasks = (d.tasks || []).filter(t => taskById[t.id]); return c; }
   const step = l => 80 + 25 * (l - 1) + 4 * Math.max(0, l - 5) ** 2; // Erfahrung von Level l zu l + 1, ab Level 6 wächst der Abstand immer schneller
   const oldStep = l => 80 + 25 * (l - 1), oldLevel = xp => { let l = 1; while (l < MAX && xp >= oldStep(l)) { xp -= oldStep(l); l++; } return l; };
