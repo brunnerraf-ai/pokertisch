@@ -4,7 +4,36 @@
   'use strict';
   /* Deine eigenen Werte, die deine Freunde sehen. me = [Hände, gespielt, Züge, erhöht, Einsätze nach dem Flop, davon ohne Treffer, vor Einsatz gestanden, geblieben], all = Hände insgesamt */
   const ME0 = () => [0, 0, 0, 0, 0, 0, 0, 0];
-  function own(M, a) { const k = M.me || (M.me = ME0()); if (a.toCall) { k[6]++; if (a.type !== 'fold') k[7]++; } if (a.type !== 'fold') { k[2]++; if (a.type === 'raise') { k[3]++; if (a.street !== 'preflop') { k[4]++; if (!a.pair) k[5]++; } } } }
+  /* Rekorde für den Trophäenraum: h Hände, w gewonnen, net Ergebnis, sum gewonnene Pots, pot größter Pot, f Ausstiege je Straße, on Online-Hände, best die stärksten Hände, since seit wann */
+  const rec = M => M.rec || (M.rec = { h: 0, w: 0, net: 0, sum: 0, pot: 0, f: [0, 0, 0, 0], on: 0, best: [] });
+  const ST = ['preflop', 'flop', 'turn', 'river'];
+  // r: {day, won (Chips aus dem Pot), put (eigene Chips im Pot), online, hand: {c: fünf Karten, n: Name, s: Wert, foe}}
+  function record(M, r) {
+    const R = rec(M); if (!R.since) R.since = r.day; R.h++; R.net += r.won - r.put; if (r.online) R.on++; if (r.won) { R.w++; R.sum += r.won; if (r.won > R.pot) R.pot = r.won; }
+    if (r.hand) { R.best.push({ c: r.hand.c, n: r.hand.n, s: r.hand.s, p: r.won, foe: r.hand.foe || '', d: r.day }); R.best.sort((a, b) => b.s - a.s || b.p - a.p); R.best.length = Math.min(8, R.best.length); }
+  }
+  /* Pokale in Bronze, Silber und Gold. have(x) mit x = {R, M, stars, lessons, album, bosses, level} */
+  const CUPS = [
+    { id: 'play', icon: '🃏', n: 'Stammspieler', t: 'Hände gespielt', at: [100, 1000, 5000], have: x => x.R.h },
+    { id: 'win', icon: '⭐', n: 'Siegertyp', t: 'Hände gewonnen', at: [25, 250, 1000], have: x => x.R.w },
+    { id: 'pot', icon: '💰', n: 'Dicker Fisch', t: 'Chips im größten Pot', at: [10000, 250000, 5000000], have: x => x.R.pot },
+    { id: 'hand', icon: '🔥', n: 'Traumhand', t: 'Full House, Vierling, Straight Flush', at: [6, 7, 8], have: x => x.R.best[0] ? x.R.best[0].s >> 20 : 0, step: true },
+    { id: 'story', icon: '📖', n: 'Geschichte geschrieben', t: 'Story-Level geschafft', at: [10, 30, 60], have: x => x.stars },
+    { id: 'learn', icon: '🎓', n: 'Streber', t: 'Lektionen geschafft', at: [5, 11, 16], have: x => x.lessons },
+    { id: 'album', icon: '📒', n: 'Sammler', t: 'Sticker im Bot-Album', at: [8, 18, 30], have: x => x.album },
+    { id: 'boss', icon: '👑', n: 'Bossbezwinger', t: 'Bosse besiegt', at: [1, 3, 5], have: x => x.bosses },
+    { id: 'level', icon: '🚀', n: 'Aufsteiger', t: 'Dein Level', at: [10, 25, 50], have: x => x.level },
+    { id: 'pal', icon: '🤝', n: 'Beliebt', t: 'Bots als Freunde', at: [1, 3, 8], have: x => Object.values(x.M.b).filter(b => stage(b) === 2).length },
+    { id: 'foe', icon: '⚔️', n: 'Gefürchtet', t: 'Erzrivalen', at: [1, 3, 8], have: x => Object.values(x.M.b).filter(b => stage(b) === -2).length },
+    { id: 'net', icon: '🌍', n: 'Gute Gesellschaft', t: 'Hände online gespielt', at: [20, 200, 1000], have: x => x.R.on }
+  ];
+  const tier = (c, v) => c.at.filter(a => v >= a).length;
+  // Neue Pokale seit dem letzten Mal; einmal gewonnene bleiben
+  function cups(M, x) { const C = M.cups || (M.cups = {}), out = []; x = Object.assign({ R: rec(M), M }, x); for (const c of CUPS) { const t = tier(c, c.have(x)); if (t > (C[c.id] || 0)) { C[c.id] = t; out.push({ c, t }); } } return out; }
+  const progress = (M, x) => { x = Object.assign({ R: rec(M), M }, x); return CUPS.map(c => { const v = c.have(x), t = Math.max((M.cups || {})[c.id] || 0, tier(c, v)); return { c, v, t, next: c.at[t] }; }); };
+  // Temperament von 0 (kalt) bis 1 (heiß): wie viele Hände und wie viel Druck
+  const heat = c => Math.max(0, Math.min(1, .5 * Math.min(1, c.vpip / .65) + .5 * Math.min(1, c.aggr / .6))), HEAT = ['Eiskalt', 'Kühl', 'Ausgeglichen', 'Warm', 'Heiß'], heatName = h => HEAT[Math.min(4, Math.floor(h * 5))];
+  function own(M, a) { const k = M.me || (M.me = ME0()); if (a.type === 'fold') rec(M).f[Math.max(0, ST.indexOf(a.street))]++; if (a.toCall) { k[6]++; if (a.type !== 'fold') k[7]++; } if (a.type !== 'fold') { k[2]++; if (a.type === 'raise') { k[3]++; if (a.street !== 'preflop') { k[4]++; if (!a.pair) k[5]++; } } } }
   function ownHand(M, played, day) { const k = M.me || (M.me = ME0()); M.all = (M.all || 0) + 1; k[0]++; if (played) k[1]++; if (k[0] >= 600) M.me = k.map(x => Math.round(x / 2)); M.card = card(M, day); }
   // Kurzform zum Verschicken: Hände-Spielt-Druck-Blufft-Gehtmit-Richtig-Schwäche (höchstens 24 Zeichen, nur Ziffern und Striche)
   function card(M, day) { const k = M.me; if (!k || !k[0]) return ''; const p = (a, b) => b ? Math.min(99, Math.round(a / b * 100)) : 0, r = report(M, day); return [Math.min(99999, M.all || k[0]), p(k[1], k[0]), p(k[3], k[2]), p(k[5], k[4]), p(k[7], k[6]), r.need ? 0 : Math.max(1, p(r.acc, 1)), r.need || !r.weak.length ? 99 : LEAKS.indexOf(r.weak[0].l)].join('-'); }
@@ -104,6 +133,6 @@
   function hello(M, id, day, seenLast) { const b = M.b[id]; if (!b || !b.h) return null; const d = seenLast ? days(seenLast, day) : 0, s = stage(b), out = []; if (d >= 5) out.push(['back', { d }]); if (s > 0) out.push(['pal', {}]); if (s < 0) out.push(['foe', {}]); if (b.big) out.push([b.big[0] === 'du' ? 'won' : 'lost', { p: b.big[1].toLocaleString('de-DE') }]); return out.length ? out[d >= 5 ? 0 : Math.floor(Math.random() * out.length)] : null; }
   // Ein Freund verrät dir etwas Wahres über einen anderen am Tisch
   const secret = b => b.sticky > .62 ? `${b.name} geht fast immer mit. Da lohnt kein Bluff.` : b.bluff > .28 ? `${b.name} blufft gern und viel.` : b.vpip < .2 ? `Wenn ${b.name} mitspielt, ist da auch was.` : b.sticky < .32 ? `${b.name} steigt schnell aus, wenn man drückt.` : '';
-  const api = { own, ownHand, card, read, mates, FOE, LEAKS, leak, fresh, learn, report, bot, seen, hand, mood, stage, STAGE, know, trait, SEES, forTable, line, hello, secret, monday, days, MIN };
+  const api = { rec, record, CUPS, cups, progress, heat, heatName, own, ownHand, card, read, mates, FOE, LEAKS, leak, fresh, learn, report, bot, seen, hand, mood, stage, STAGE, know, trait, SEES, forTable, line, hello, secret, monday, days, MIN };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Memory = api;
 })(typeof window === 'undefined' ? globalThis : window);
