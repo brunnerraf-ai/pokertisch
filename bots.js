@@ -84,8 +84,16 @@
     };
     const potRaise = f => raiseTo(v.currentBet + (v.pot + v.toCall) * f * (q('big') ? 1.7 : 1));
     // Starke Bots merken sich, wer zu viel mitgeht: weniger Bluffs, mehr und größere Einsätze mit guten Händen
-    const read = b.level >= 4 ? clamp((v.oppCalls - .22) * 4, 0, 1) * (b.level === 5 ? 1 : .4) : 0;
-    bluff *= 1 - .8 * read;
+    /* Langzeitgedächtnis (s.know aus memory.js): was dieser Bot über dich gelernt hat, solange du in der Hand bist */
+    const K = s.know && s.know[b.id], me = s.players[0], on = K && me && s.toAct !== 0 && !me.folded; let paid = 0;
+    if (on) {
+      const w = K.w / n, up = (x, a, z) => clamp((x - a) / (z - a), 0, 1), folds = up(K.fold, .5, .75) * w, calls = up(.42 - K.fold, 0, .22) * w;
+      bluff = Math.min(.6, bluff + .4 * folds) * (1 - .75 * calls); paid = calls;
+      sticky += .16 * up(K.raise, .32, .55) * w; if (v.toCall > 0 && me.bet === s.currentBet && me.aggr > 0) sticky -= .2 * up(.2 - K.raise, 0, .12) * w; sticky = clamp(sticky, .02, .98);
+      if (K.feel < 0) aggr = Math.min(.95, aggr + .05); else if (K.feel > 0) bluff *= .85; // Rivalen drücken etwas mehr, Freunde bluffen dich seltener
+    }
+    const read0 = b.level >= 4 ? clamp((v.oppCalls - .22) * 4, 0, 1) * (b.level === 5 ? 1 : .4) : 0, read = Math.max(read0, paid);
+    bluff *= 1 - .8 * read0;
     const noise = (r() + r() - 1) * NOISE[b.level];
 
     if (v.street === 'preflop') {

@@ -278,7 +278,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 </style>
   <section id="setup">
     <header id="top"><div class="seg" id="mode"><button data-v="play">Spielen</button><button data-v="online" id="onmode" hidden>Online</button><button data-v="train">Lernen</button><button data-v="shop">Shop</button><button data-v="career">Karriere</button></div><button id="gift" aria-label="Gratis-Boxen öffnen" hidden></button><span id="cash"></span><button class="ava" id="self" aria-label="Avatar bearbeiten"></button><button class="set" id="getapp" aria-label="Als App aufs Handy holen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 7v7M9 11.500l3 3 3-3M10.500 18.500h3"/></svg></button><button class="set" id="gear" aria-label="Optionen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button></header>
-    <div class="seg" id="school" hidden><button data-s="story">Story</button><button data-s="free">Freies Üben</button><button data-s="learn">Lektionen</button></div>
+    <div class="seg" id="school" hidden><button data-s="story">Story</button><button data-s="free">Freies Üben</button><button data-s="learn">Lektionen</button><button data-s="check">Analyse</button></div>
     <div id="picker">
       <div>
         <div class="seg" id="nums" aria-label="Anzahl Gegner"></div>
@@ -399,6 +399,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #sheet:has(.two2){width:calc(var(--u)*82)}.two2{display:grid;grid-template-columns:1fr 1.15fr;gap:0 calc(var(--u)*2.6)}.two2 p{margin:0 0 calc(var(--u)*.7)}.two2>div:first-child p{margin:calc(var(--u)*.9) 0 0}#stage.tall #sheet:has(.two2){width:calc(var(--u)*50)}
 .seg.seven{grid-template-columns:repeat(7,minmax(0,1fr))}#chap.seven button{font-size:calc(var(--u)*1.45)}#chap .moon{border-radius:calc(var(--u)*.7);box-shadow:0 0 0 1px #9d7bff,0 0 calc(var(--u)*1.2) #9d7bff66}
 .rows.r4{display:grid!important;grid-template-columns:repeat(2,auto);justify-content:center;gap:calc(var(--u)*1.4) calc(var(--u)*3)}.ppl .ava{margin-bottom:calc(var(--u)*.5)}#chap.seven button{font-size:calc(var(--u)*1.3)}
+.us{display:flex;flex-direction:column;gap:calc(var(--u)*.5);border-top:1px solid #fff2;margin-top:calc(var(--u)*.6);padding-top:calc(var(--u)*.8)}.us i{position:relative;height:calc(var(--u)*.7);border-radius:9px;background:linear-gradient(90deg,#e0564c,#556 50%,#4fbf78)}.us u{position:absolute;top:50%;width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);margin:calc(var(--u)*-.85);border-radius:50%;background:#fff;box-shadow:0 1px 4px #000}
+#learn.chk{grid-template-columns:1.25fr 1fr;gap:calc(var(--u)*1.4) calc(var(--u)*2.4);align-content:start}#learn.chk[hidden]{display:none}.chk .col{display:flex;flex-direction:column;gap:calc(var(--u)*1);min-width:0}.chk h3{margin:0;font-size:calc(var(--u)*2.4);color:var(--gold)}.chk p{margin:0}.leak{background:#0007;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*1.2) calc(var(--u)*1.4);display:grid;grid-template-columns:1fr auto;gap:calc(var(--u)*.5) calc(var(--u)*1)}.leak>p,.leak>button{grid-column:1/-1}.leak>b{font-size:calc(var(--u)*2.15)}#learn.chk .set{justify-self:start;width:auto;text-align:left;padding:calc(var(--u)*.6) calc(var(--u)*1.4);min-height:36px;height:auto}.leak em{font-style:normal;font-weight:600;font-size:calc(var(--u)*1.6);color:#b9cdc0}.leak .besser{color:#7fe0a0}.leak .schlechter{color:#ff9d8a}.leak .q{color:#cfe0d6}
+.wk{display:flex;gap:calc(var(--u)*.8);height:calc(var(--u)*15);background:#0007;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*1)}.wk>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:calc(var(--u)*.3);min-width:0;font-size:calc(var(--u)*1.55)}.wk>div::before{content:none}.wk i{width:70%;flex:0 1 auto;border-radius:calc(var(--u)*.5) calc(var(--u)*.5) 0 0;background:linear-gradient(#f7d47c,#c98a22)}.wk i.thin{opacity:.4}
+.chk .duo{display:flex;gap:calc(var(--u)*1)}#learn.chk .duo .set{display:grid;grid-template-columns:auto 1fr;column-gap:calc(var(--u)*.9);align-items:center;flex:1}.chk .duo .ava{grid-row:1/3;width:calc(var(--u)*4.6);height:calc(var(--u)*4.6)}.chk .duo small{color:#b9cdc0}.chk .all{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.8) calc(var(--u)*2.4);background:#0007;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*1.4)}.chk .wait{grid-column:1/-1;max-width:calc(var(--u)*56);margin:auto;display:flex;flex-direction:column;gap:calc(var(--u)*1.2);background:#0007;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2.4)}#stage.tall #learn.chk{grid-template-columns:1fr}
+.chk .all>div{display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*1);border-bottom:1px solid #fff1;padding-bottom:calc(var(--u)*.4)}.chk .all em{font-style:normal;font-weight:700;white-space:nowrap}.chk .all small{color:#b9cdc0;white-space:nowrap}.chk .besser{color:#7fe0a0}.chk .schlechter{color:#ff9d8a}#learn.chk .wk b{font-size:calc(var(--u)*1.55);white-space:nowrap}.wk i{flex:none}.mtr{height:calc(var(--u)*1.2);border-radius:9px;background:#fff2;overflow:hidden}.mtr i{display:block;height:100%;background:var(--gold)}#learn.chk .act.go{align-self:center;text-align:center;display:grid;place-items:center;padding:0 2em;width:auto}#learn.chk .leak>p,#learn.chk .col>p,#learn.chk .wait p{font-size:calc(var(--u)*1.85)}#learn.chk .set{display:grid;align-items:center;font-size:calc(var(--u)*1.85)}#learn.chk #allk{justify-self:start;align-self:start}
+#learn.chk .col>#allk{flex:none}.chk .all h3{grid-column:1/-1}#learn.chk .act.go{background:linear-gradient(#ffe08a,#dfa42b);color:#241803;min-height:44px}.chk .wait{margin-top:0;padding:calc(var(--u)*1.6) calc(var(--u)*2.4)}
 </style>
 </main>
 
@@ -413,6 +419,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 <script src="glossar.js"></script>
 <script src="persona.js"></script>
 <script src="talk.js"></script>
+<script src="memory.js"></script>
 <script src="money.js"></script>
 <script src="career.js"></script>
 <script src="story.js"></script>
@@ -596,6 +603,7 @@ function emote(id) {
   const [m, fx] = Money.byId[id].x.split(' '), e = document.createElement('span'); e.className = 'emo me'; e.textContent = m; seatEls[0].append(e); setTimeout(() => e.remove(), 3000);
   if (S.online) Net.call('mood', { room: S.online, e: m }).catch(() => {});
   if (fx) { effect(fx === 'king' ? 'confetti' : fx); sfx(fx === 'king' ? 'big' : 'win'); } else sfx('turn');
+  if (real()) { Memory.mood(mem, botSeats().map(i => S.players[i].id), Talk.mood(m), today()); keepMem(); }
   // Wer noch am Tisch ist, reagiert manchmal
   const i = 1 + Math.floor(Math.random() * (S.players.length - 1)), b = byId[S.players[i].id]; setTimeout(() => { if (!seatEls[i] || !b) return; chat(i, Talk.mood(m), true); }, 900);
 }
@@ -640,9 +648,9 @@ async function play() {
     save(); draw();
     if (S.phase === 'bet') {
       const i = S.toAct; let a;
-      if (i === 0) { sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a) seenAct(a.type); } else { const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } await wait((420 + Math.random() * 520) * speed()); if (!on()) return; a = Bots.decide(S); }
+      if (i === 0) { sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a && on()) { seenAct(a.type); if (real()) Memory.seen(mem, botSeats().map(j => S.players[j].id), { toCall: P.legal(S).toCall, type: a.type }); if (S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } } else { const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } await wait((420 + Math.random() * 520) * speed()); if (!on()) return; a = Bots.decide(S); }
       if (!on()) return;
-      const before = S.players[i].bet, seen = i === 0 ? Coach.analyse(S, a) : null, verdict = train() ? seen : null;
+      const before = S.players[i].bet, seen = i === 0 ? Coach.analyse(S, a) : null; if (seen && !S.guide && tipAt !== S.handNo + S.street) Memory.learn(mem, Object.assign({ after }, seen), today()); const verdict = train() ? seen : null;
       if (seen && !train()) (S.mine = S.mine || []).push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
       if (verdict) { Story.learn(tale, verdict); if (saga() && tour) verdict.counts = Story.note(tour, saga(), verdict); keepTale(); }
       P.act(S, a); save(); draw();
@@ -655,7 +663,7 @@ async function play() {
     } else if (S.phase === 'advance') {
       await wait(350 * speed()); if (!on()) return;
       const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]), had = S.board.length;
-      P.advance(S); let news = null; if (S.phase === 'done') { news = Career.combo(life, S, purse); if (!train()) { news.push(...Career.hand(life, purse, today(), S, S.mine || []).news); S.mine = []; payout(); } keepLife(); bank(); } save(); /* Gewinne vor den Animationen sichern */ if (S.phase !== 'done') note({ flop: 'Der Flop', turn: 'Der Turn', river: 'Der River' }[S.street]);
+      P.advance(S); let news = null; if (S.phase === 'done') { remember(); news = Career.combo(life, S, purse); if (!train()) { news.push(...Career.hand(life, purse, today(), S, S.mine || []).news); S.mine = []; payout(); } keepLife(); bank(); } save(); /* Gewinne vor den Animationen sichern */ if (S.phase !== 'done') note({ flop: 'Der Flop', turn: 'Der Turn', river: 'Der River' }[S.street]);
       if (bets.length) { betEls.forEach(e => e.hidden = true); sfx('chip'); await Promise.all(bets.map(([n, i]) => fly(n, betXY(i), [50, 32], 320))); if (!on()) return; }
       draw();
       await Promise.all([...$('board').children].slice(had, S.board.length).map((e, k) => { setTimeout(() => sfx('card'), k * 150); return flip(e.firstChild, k * 150); }));
@@ -737,8 +745,30 @@ const later = (ms, f) => setTimeout(() => { if (S && opts.chat !== false) f(); }
 function emoAt(i, m) { if (!m || !seatEls[i] || opts.chat === false) return; const e = document.createElement('span'); e.className = 'emo'; e.textContent = m; seatEls[i].append(e); setTimeout(() => e.remove(), 3200); }
 function say(i, kind, other) { const b = byId[S.players[i] && S.players[i].id]; if (b) chat(i, kind, true, Talk.social(b.id, kind, other == null ? '' : nameOf(other))); }
 let handsSeen = 0, seatedIds = [], foldRun = {}, streak = {}, coldRun = {};
-const rivals = (() => { try { return JSON.parse(localStorage.getItem('pokertisch.rivalen') || '{}'); } catch (e) { return {}; } })();
-const keepRivals = () => { try { localStorage.setItem('pokertisch.rivalen', JSON.stringify(rivals)); } catch (e) {} };
+const MEMKEY = 'pokertisch.gedaechtnis.v1', oldRivals = (() => { try { return JSON.parse(localStorage.getItem('pokertisch.rivalen') || '{}'); } catch (e) { return {}; } })();
+const mem = (() => { let m = null; try { m = JSON.parse(localStorage.getItem(MEMKEY)); } catch (e) {} return Memory.fresh(m, oldRivals); })(), rivals = mem.b;
+const keepMem = () => { try { localStorage.setItem(MEMKEY, JSON.stringify(mem)); } catch (e) {} };
+const real = () => S && !train() && !S.online && !S.guide && S.mode !== 'online'; // nur echte Hände gegen Bots zählen für ihr Gedächtnis
+const facts = () => { if (real()) S.know = Memory.forTable(mem, botSeats().map(i => byId[S.players[i].id])); else if (S) delete S.know; };
+let after = 0, played = false; // after: so viele Hände wirkt ein großer Verlust noch nach
+/* Nach jeder Hand: Bots merken sich, was passiert ist */
+function remember() {
+  const me = S.players[0], w = S.result.winners[0], lost = !S.result.winners.some(x => !x.seat) && me.total >= S.bb * 15; after = lost ? 3 : Math.max(0, after - 1);
+  if (real() && w) {
+    const ids = botSeats().map(i => S.players[i].id), id = w.seat ? S.players[w.seat].id : 'du', new0 = Memory.hand(mem, ids, { day: today(), played, pot: S.players.reduce((a, p) => a + p.total, 0), bb: S.bb, winner: id, losers: S.players.filter((p, i) => i && i !== w.seat && p.total >= S.bb * 6 && !p.folded).map(p => p.id), me: !me.folded && me.total >= S.bb * 6 }, Persona.INFO, x => Talk.ARCH[x] || 'warm')[0];
+    if (new0) { const n = byId[new0.id].name; setTimeout(() => toast({ 2: `${n} ist jetzt dein Freund`, 1: `${n} mag dich`, '-1': `${n} ist jetzt dein Rivale`, '-2': `${n} ist jetzt dein Erzrivale` }[new0.stage]), 2600); }
+  }
+  played = false; keepMem();
+}
+const recall = (i, kind, o) => { const b = byId[S.players[i] && S.players[i].id]; if (b) chat(i, kind, true, Memory.line(Talk.ARCH[b.id] || 'warm', kind, Object.assign({ n: nameOf(0) }, o))); };
+let lastSeen = {}, toldAt = {}; // toldAt: hat dieser Bot heute schon gesagt, was er über dich weiß?
+function memoryTalk(bots) { // ein Bot sagt, was er gelernt hat, oder ein Freund gibt dir einen Tipp
+  if (!real()) return false;
+  const wise = P.shuffle(bots.slice()).find(i => { const b = byId[S.players[i].id], k = Memory.know(mem, b.id, b.level), t = Memory.trait(k); return b.level > 1 && t && t !== 'even' && toldAt[b.id] !== t; });
+  if (wise && Math.random() < .3) { const b = byId[S.players[wise].id], t = Memory.trait(Memory.know(mem, b.id, b.level)); toldAt[b.id] = t; later(1200, () => recall(wise, t)); return true; }
+  const pal = bots.find(i => Memory.stage(mem.b[S.players[i].id]) > 0); if (pal && Math.random() < .08) { const x = P.shuffle(bots.filter(i => i !== pal).map(i => Memory.secret(byId[S.players[i].id])).filter(Boolean))[0]; if (x) { later(1200, () => recall(pal, 'tip', { x })); return true; } }
+  return false;
+}
 /* Dein Spielstil fällt auf: die letzten 24 Entscheidungen am Tisch */
 let myActs = [], styleAt = 0, slowAt = 0;
 const seenAct = t => { myActs.push(t); if (myActs.length > 24) myActs.shift(); };
@@ -756,14 +786,14 @@ function flopTalk() { // ein Bot kommentiert den Flop. Anfänger sind dabei ehrl
 }
 const bond = (i, j) => { const b = S.players[i] && Persona.INFO[S.players[i].id], o = S.players[j] && S.players[j].id; return !b ? '' : b.friend === o ? 'friend' : b.rival === o ? 'rival' : ''; };
 function tableLife() { // vor jeder neuen Hand
-  const bots = botSeats(); if (!bots.length) return; handsSeen++;
+  facts(); const bots = botSeats(); if (!bots.length) return; handsSeen++;
   const ids = S.players.slice(1).map(p => p.id), neu = bots.filter(i => !seatedIds.includes(S.players[i].id)), moved = !seatedIds.length || neu.length > ids.length / 2; seatedIds = ids;
   if (!moved && neu.length) { later(700, () => say(neu[0], 'greet')); const o = bots.find(i => i !== neu[0] && bond(i, neu[0])); if (o) later(2700, () => say(o, bond(o, neu[0]), neu[0])); return; } // jemand Neues setzt sich dazu
   if (moved) {
-    const g = P.shuffle(bots.slice()), h = new Date().getHours(), rv = bots.find(i => rivals[S.players[i].id]), first = rv || g[0], k = rv ? (rivals[S.players[rv].id].last === 'l' ? 'revenge' : 'gloat') : h < 10 && Math.random() < .5 ? 'morning' : (h >= 23 || h < 4) && Math.random() < .6 ? 'night' : 'greet';
-    later(500, () => say(first, k, 0)); const two = g.find(i => i !== first && bond(i, first)) || g.find(i => i !== first); if (two) later(2500, () => say(two, bond(two, first) || 'greetback', first)); const more = g.find(i => i !== first && i !== two && g.some(j => j !== i && bond(i, j))); if (more) later(5000, () => { const j = g.find(j => j !== more && bond(more, j)); say(more, bond(more, j), j); }); return;
+    const g = P.shuffle(bots.slice()), h = new Date().getHours(), feel = i => Math.abs((mem.b[S.players[i].id] || {}).f || 0), hi = real() ? g.slice().sort((a, b) => feel(b) - feel(a)).map(i => [i, Memory.hello(mem, S.players[i].id, today(), lastSeen[S.players[i].id] || (mem.b[S.players[i].id] || {}).t)]).find(x => x[1]) : null, rv = hi ? 0 : bots.find(i => (rivals[S.players[i].id] || {}).last), first = hi ? hi[0] : rv || g[0], k = rv ? (rivals[S.players[rv].id].last === 'l' ? 'revenge' : 'gloat') : h < 10 && Math.random() < .5 ? 'morning' : (h >= 23 || h < 4) && Math.random() < .6 ? 'night' : 'greet';
+    later(500, () => hi ? recall(first, hi[1][0], hi[1][1]) : say(first, k, 0)); const two = g.find(i => i !== first && bond(i, first)) || g.find(i => i !== first); if (two) later(2500, () => say(two, bond(two, first) || 'greetback', first)); const more = g.find(i => i !== first && i !== two && g.some(j => j !== i && bond(i, j))); if (more) later(5000, () => { const j = g.find(j => j !== more && bond(more, j)); say(more, bond(more, j), j); }); return;
   }
-  if (styleTalk(bots)) return; if (bots.length > 1 && Math.random() < .17) talkPair(bots); else if (Math.random() < .2) { const i = bots[Math.floor(Math.random() * bots.length)]; later(1200, () => say(i, 'idle')); }
+  if (memoryTalk(bots) || (!real() && styleTalk(bots))) return; if (bots.length > 1 && Math.random() < .17) talkPair(bots); else if (Math.random() < .2) { const i = bots[Math.floor(Math.random() * bots.length)]; later(1200, () => say(i, 'idle')); }
   const tired = bots.find(i => (foldRun[S.players[i].id] || 0) >= 4); if (tired && Math.random() < .3) later(800, () => emoAt(tired, Talk.emoji(S.players[tired].id, 'bored')));
 }
 function talkPair(bots) { // zwei Bots unterhalten sich
@@ -778,8 +808,6 @@ function socialEnd() { // nach dem Showdown: Sticheleien, Komplimente, Sticker
   const pot = S.players.reduce((a, p) => a + p.total, 0), big = pot >= S.bb * 12, w = S.result.winners[0]; if (!w) return;
   // Strähnen merken
   S.players.forEach((p, i) => { const won = S.result.winners.some(x => x.seat === i); streak[i] = won ? (streak[i] || 0) + 1 : 0; if (i && byId[p.id]) coldRun[p.id] = !won && p.total >= S.bb * 3 ? (coldRun[p.id] || 0) + 1 : 0; });
-  // Gedächtnis: wer hat wen in einem großen Pot geschlagen (nur zwischen dir und Bots)
-  if (big && S.mode !== 'online') { const youWon = w.seat === 0; S.players.forEach((p, i) => { if (!i || !byId[p.id] || p.folded || p.total < S.bb * 6) return; const r = rivals[p.id] || {}; if (youWon) rivals[p.id] = { last: 'l', you: (r.you || 0) + 1, bot: r.bot || 0 }; else if (w.seat === i && !S.players[0].folded && S.players[0].total >= S.bb * 6) rivals[p.id] = { last: 'w', you: r.you || 0, bot: (r.bot || 0) + 1 }; }); keepRivals(); }
   const bots0 = botSeats(), cat = i => S.result.scores && S.result.scores[i] != null ? P.category(S.result.scores[i]) : -1;
   if (S.result.shown) {
     const wc = w.category, bad = S.players.map((p, i) => i !== w.seat && !p.folded && cat(i) >= 4 ? i : -1).filter(i => i > 0 && byId[S.players[i].id]);
@@ -810,11 +838,17 @@ function moods() {
 }
 function sheet(inner) { const el = $('sheet'); el.innerHTML = inner + '<button class="act go">Schließen</button>'; el.hidden = false; el.lastChild.onclick = () => el.hidden = true; }
 const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
-const about = id => { const w = Persona.INFO[id], r = rivals[id]; return !w ? '' : `<p>${w.bio}</p><p class="motto">„${w.motto}“</p><p><b>Lieblingshand:</b> ${w.hand}</p><p><b>Verrät sich:</b> ${w.tell}</p><p><b>Mag:</b> ${byId[w.friend].name} · <b>Kann nicht ab:</b> ${byId[w.rival].name}</p>${r && (r.you || r.bot) ? `<p><b>Große Pots zwischen euch:</b> du ${r.you || 0}, ${byId[id].name} ${r.bot || 0}</p>` : ''}`; };
+// Was ihr zwei zusammen erlebt habt und was der Bot über dich weiß
+const usTwo = id => {
+  const r = mem.b[id], b = byId[id]; if (!r || !(r.h || r.you || r.bot)) return '<p class="us"><b>Ihr zwei:</b> Ihr habt noch nicht zusammen gespielt.</p>'; const k = Memory.know(mem, id, b.level), t = Memory.trait(k), s = Memory.stage(r);
+  return `<div class="us s${s}"><b>${Memory.STAGE[s]}</b><i><u style="left:${50 + (r.f || 0) / 12 * 46}%"></u></i><span>${full(r.h || 0)} ${r.h === 1 ? 'Hand' : 'Hände'} zusammen. Große Pots: du ${r.you || 0}, ${b.name} ${r.bot || 0}.${r.big ? ` Der größte: ${full(r.big[1])} Chips für ${r.big[0] === 'du' ? 'dich' : b.name}.` : ''}</span><span><b>Weiß über dich:</b> ${b.level < 2 ? 'Merkt sich Gesichter, aber keine Spielweise.' : t ? Memory.SEES[t].join(' ') : 'Kennt dein Spiel noch nicht gut genug.'}</span></div>`;
+};
+const about = id => { const w = Persona.INFO[id], r = rivals[id]; return !w ? '' : `<p>${w.bio}</p><p class="motto">„${w.motto}“</p><p><b>Lieblingshand:</b> ${w.hand}</p><p><b>Verrät sich:</b> ${w.tell}</p><p><b>Mag:</b> ${byId[w.friend].name} · <b>Kann nicht ab:</b> ${byId[w.rival].name}</p>${usTwo(id)}`; };
 const profile = (b, short) => `${short ? '' : '<div class="two2"><div>'}<div class="prof"><span class="ava">${face(b.id)}</span><div><h3>${b.name}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Spielt Hände', b.vpip, '', 's')}${bar('Macht Druck', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Geht mit', b.sticky, '', 's')}${short ? `<p>${Persona.INFO[b.id].bio}</p><p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p>` : `<p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p></div><div>${about(b.id)}</div></div>`}`;
 const versusHTML = (hole, board, mark) => `<div class="vs">${Coach.versus(hole, board).map((x, i) => `<div class="${i + 1 === mark ? 'me' : ''}">${pc(x).replace(' %', '')}<i style="height:${x * 80}%"></i>${i + 1}</div>`).join('')}</div>`;
 function versus(hole, board) { const n = S.players.filter((p, i) => i && !p.folded).length; sheet(`<b>Gewinnchance deiner Hand in %, je nach Zahl der Gegner</b>${versusHTML(hole, board, n)}<p class="q">Gegen zufällige Karten gerechnet. Gelb: so viele Gegner sind gerade noch dabei.</p>`); }
-$('tip').onclick = () => { if (!S || S.phase !== 'bet' || S.toAct !== 0) return; const h = Coach.hint(S); sheet(`<b>${P.describe(S.players[0].hole, S.board)}</b>${bar('Deine Chance', h.eq, pc(h.eq))}${h.need === null ? '' : bar('Nötig', h.need, pc(h.need), 'n')}<p>Empfehlung: <b>${h.best}</b></p>`); };
+let tipAt = ''; // mit Tipp getroffene Entscheidungen zählen nicht für die Analyse
+$('tip').onclick = () => { if (!S || S.phase !== 'bet' || S.toAct !== 0) return; tipAt = S.handNo + S.street; const h = Coach.hint(S); sheet(`<b>${P.describe(S.players[0].hole, S.board)}</b>${bar('Deine Chance', h.eq, pc(h.eq))}${h.need === null ? '' : bar('Nötig', h.need, pc(h.need), 'n')}<p>Empfehlung: <b>${h.best}</b></p>`); };
 function ask(on) {
   return new Promise(done => {
     const L = P.legal(S); let amount = L.minRaiseTo, timer = 0, bar = null;
@@ -860,12 +894,12 @@ let homeT = 0;
 function setup(open) {
   if (open && life.away) { if (!life.away.got) life.away.got = Career.since(life, life.away); clearTimeout(homeT); homeT = setTimeout(homecoming, 450); }
   $('setup').hidden = !open; if (!open) return;
-  document.querySelectorAll('.fx,.fly').forEach(e => e.remove());
+  document.querySelectorAll('.fx,.fly,.quip').forEach(e => e.remove());
   run++; $('coach').hidden = $('sheet').hidden = true; if (skip) skip();
   const net = opts.mode === 'online', learn = opts.mode === 'learn', shop = opts.mode === 'shop', tell = train() && opts.sub === 'story', kar = opts.mode === 'career', st = STAKES[opts.stake];
   $('getapp').hidden = isApp(); $('getapp').classList.toggle('new', !opts.appSeen); $('getapp').onclick = appSheet; $('party').hidden = $('emotes').hidden = true; $('cash').innerHTML = tower('#d9a02b', 2).replace('<svg', '<svg class="coin"') + (purse.chips >= 1e7 ? fmt(purse.chips) : full(purse.chips)); stage.classList.toggle('four', opts.four); $('gear').onclick = options; Career.refill(life, today()); keepLife(); $('gift').hidden = false; $('gift').classList.toggle('rest', !life.boxes); $('gift').innerHTML = chest('daily') + (life.boxes ? `<b>${life.boxes}</b>` : ''); $('gift').onclick = () => { if (life.boxes) return unbox('daily'); slotNow = 'boxes'; opts.mode = 'shop'; save(); setup(true); }; $('self').className = 'ava ' + auraClass(purse.wear); { const lv = Career.level(life.xp); $('self').innerHTML = Faces.me(purse.wear, purse.look) + `<b class="lvtag"><small>LV</small>${lv.level}</b>`; $('self').style.setProperty('--xp', (lv.need ? lv.have / lv.need * 100 : 100) + '%'); $('self').title = `Level ${lv.level}`; } stage.dataset.felt = life.felt; stage.dataset.back = life.back; $('talk').hidden = true; $('self').onclick = () => maker();
-  press($('mode'), b => b.dataset.v === (learn ? 'train' : opts.mode)); $('school').hidden = !(train() || learn); press($('school'), b => b.dataset.s === (learn ? 'learn' : opts.sub)); [...$('school').children].forEach(b => b.onclick = () => { const k = b.dataset.s; opts.mode = k === 'learn' ? 'learn' : 'train'; if (k !== 'learn') opts.sub = k; save(); setup(true); }); [...$('mode').children].forEach(b => b.onclick = () => { opts.mode = b.dataset.v; save(); setup(true); });
-  $('lounge').hidden = !net; $('learn').hidden = !learn; $('shop').hidden = !shop; $('picker').hidden = learn || shop || tell || kar || net; $('tale').hidden = !tell; $('career').hidden = !kar; if (!tell) scene(learn ? 'library' : shop ? 'boutique' : kar ? 'trophy' : net ? 'beach' : nextRoom()); if (tell) return storyMap(); if (net) return lounge(); if (kar) return careerPage(); if (learn) return lessons(); if (shop) return store();
+  press($('mode'), b => b.dataset.v === (learn ? 'train' : opts.mode)); $('school').hidden = !(train() || learn); press($('school'), b => b.dataset.s === (learn ? classTab : opts.sub)); [...$('school').children].forEach(b => b.onclick = () => { const k = b.dataset.s, c = k === 'learn' || k === 'check'; opts.mode = c ? 'learn' : 'train'; if (c) classTab = k; else opts.sub = k; save(); setup(true); }); [...$('mode').children].forEach(b => b.onclick = () => { opts.mode = b.dataset.v; save(); setup(true); });
+  $('lounge').hidden = !net; $('learn').hidden = !learn; $('shop').hidden = !shop; $('picker').hidden = learn || shop || tell || kar || net; $('tale').hidden = !tell; $('career').hidden = !kar; if (!tell) scene(learn ? 'library' : shop ? 'boutique' : kar ? 'trophy' : net ? 'beach' : nextRoom()); if (tell) return storyMap(); if (net) return lounge(); if (kar) return careerPage(); $('learn').classList.toggle('chk', classTab === 'check'); if (learn) return classTab === 'check' ? checkup() : lessons(); if (shop) return store();
   const min = train() ? 1 : st.min; if (level < min) { level = min; shown = BOTS.find(x => x.level === level).id; }
   { const need = opts.picks.length, ok = opts.picks.filter(id => byId[id].level >= min); for (const b of P.shuffle(BOTS.slice())) if (ok.length < need && b.level >= min && !ok.includes(b.id)) ok.push(b.id); opts.picks = ok; }
   scene(nextRoom()); $('resume').hidden = !games[opts.mode] || games[opts.mode].paid; $('start').textContent = !train() && Money.broke(purse) && !games.play ? 'Comeback starten' : games[opts.mode] ? 'Neuer Tisch' : 'Karten geben';
@@ -1416,7 +1450,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1797926924';
+const BUILD = '1797933931';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -1517,6 +1551,19 @@ function pawnShop() {
 const LKEY = 'pokertisch.lern.v1'; let know = { done: {}, exam: 0 };
 try { know = Object.assign(know, JSON.parse(localStorage.getItem(LKEY))); } catch (e) {}
 const keepKnow = () => { try { localStorage.setItem(LKEY, JSON.stringify(know)); } catch (e) {} };
+/* ---------- Analyse: deine Schwächen über die Wochen ---------- */
+let classTab = 'learn', allLeaks = false;
+function checkup() {
+  const r = Memory.report(mem, today()), el = $('learn'), L = id => Lessons.LESSONS.find(l => l.id === id), date = k => `${+k.slice(8)}.${+k.slice(5, 7)}.`, ARW = { besser: 'wird besser', schlechter: 'wird schlechter', gleich: 'bleibt gleich' };
+  if (r.need) { el.innerHTML = `<div class="wait"><h3>Deine Spielanalyse</h3><p>Das Spiel schaut bei jeder deiner Entscheidungen mit und findet deine Schwächen.</p><p><b>${r.n} von ${Memory.MIN} Entscheidungen</b></p><div class="mtr"><i style="width:${r.n / Memory.MIN * 100}%"></i></div><p>Es zählen Hände gegen Bots, im freien Üben und in der Story. Online-Tische und Entscheidungen mit Tipp zählen nicht.</p><button class="act go" id="chkgo">Jetzt spielen</button></div>`; $('chkgo').onclick = () => { opts.mode = 'play'; save(); setup(true); }; return; }
+  const used = r.weeks.filter(w => w.n >= 10), a = used[used.length - 1], b = used[used.length - 2], d = a && b ? Math.round((a.acc - b.acc) * 100) : 0, i0 = r.weeks.findIndex(w => w.n), wk = r.weeks.slice(Math.min(i0 < 0 ? 0 : i0, 4));
+  const bots = Object.keys(mem.b).filter(id => byId[id] && mem.b[id].f).sort((x, y) => mem.b[y].f - mem.b[x].f), pal = bots[0] && Memory.stage(mem.b[bots[0]]) > 0 ? bots[0] : '', foe = bots.length && Memory.stage(mem.b[bots[bots.length - 1]]) < 0 ? bots[bots.length - 1] : '';
+  el.innerHTML = `<div class="col"><h3>${r.weak.length ? (r.weak.length > 1 ? 'Daran solltest du arbeiten' : 'Deine größte Schwäche') : 'Keine klare Schwäche gefunden'}</h3>${r.weak.slice(0, 3).map((x, i) => `<div class="leak"><b>${i + 1}. ${x.l.h}</b>${x.trend ? `<em class="${x.trend}">${ARW[x.trend]}</em>` : ''}<p>${x.l.t(x.m, x.c)}</p><p class="q">${x.l.tip}</p><button class="set" data-l="${x.l.lesson}">Lektion ${x.l.lesson}: ${L(x.l.lesson).title}</button></div>`).join('') || '<p>Stark. In den letzten vier Wochen machst du nirgends auffällig viele Fehler. Spiel weiter, je mehr Hände, desto genauer wird es.</p>'}</div>
+    <div class="col"><h3>Richtige Entscheidungen</h3><div class="wk">${wk.map(w => `<div><b>${w.n ? Math.round(w.acc * 100) + ' %' : ''}</b><i style="height:calc(var(--u)*${w.n ? (w.acc * 9).toFixed(2) : 0})" class="${w.n < 10 ? 'thin' : ''}"></i><small>${date(w.k)}</small></div>`).join('')}</div><p>${full(r.n)} Entscheidungen in den letzten vier Wochen, ${pc(r.acc)} davon richtig.${a && b ? d > 1 ? ` Zuletzt ${d} Prozentpunkte besser.` : d < -1 ? ` Zuletzt ${-d} Prozentpunkte schlechter.` : ' Zuletzt etwa gleich gut.' : ''}</p>
+    ${r.strong.length ? `<h3>Das kannst du schon</h3><p>${r.strong.slice(0, 3).map(x => '✓ ' + x.l.good).join('<br>')}</p>` : ''}${pal || foe ? `<h3>Am Tisch</h3><div class="duo">${pal ? `<button class="set" data-b="${pal}"><span class="ava">${face(pal)}</span>${byId[pal].name}<small>mag dich am meisten</small></button>` : ''}${foe ? `<button class="set" data-b="${foe}"><span class="ava">${face(foe)}</span>${byId[foe].name}<small>dein größter Rivale</small></button>` : ''}</div>` : ''}<button class="set" id="allk">${allLeaks ? 'Weniger zeigen' : 'Alle Bereiche zeigen'}</button></div>
+    ${allLeaks ? `<div class="all"><h3>So oft richtig, die letzten vier Wochen</h3>${r.rows.map(x => `<div><span>${x.l.good}</span>${x.c < 8 ? '<small>zu wenig Hände</small>' : `<em class="${x.rate >= .2 ? 'schlechter' : 'besser'}">${pc(1 - x.rate)}</em>`}</div>`).join('')}</div>` : ''}`;
+  el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => lesson(L(+b.dataset.l))); el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => sheet(profile(byId[b.dataset.b]))); $('allk').onclick = () => { allLeaks = !allLeaks; checkup(); if (allLeaks) el.querySelector('.all').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+}
 function lessons() {
   told(Career.learned(life, purse, know).news);
   const got = Money.study(purse, know, factor()); if (got) { bank(); sfx('buy'); toast(`Belohnung fürs Lernen: ${full(got)} Chips` + (purse.paid.exam && got >= pay(Money.EXAM) ? ' und die Profi-Brille' : '')); setTimeout(() => setup(true), 0); }
