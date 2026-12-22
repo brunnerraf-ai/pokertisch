@@ -16,19 +16,30 @@
   // Chancen je Preisklasse in Prozent. Nichts doppelt: Ist eine Klasse leer, gibt es Chips.
   /* Gratis-Boxen: meistens Chips, Kleidung sehr selten. [Name, Chance in %, von, bis]; die Beträge wachsen mit dem Level.
      Wer kauft, bekommt immer mindestens 80 % des Preises zurück (auch zur Kleidung gibt es diese Chips), im Schnitt deutlich mehr als bezahlt.
-     Kein Beinahe-Gewinn. Nach 100 Boxen ohne Kleidung ist sicher ein Teil dabei. */
+     Kein Beinahe-Gewinn. Nach 100 Boxen ohne Kleidung ist sicher ein Teil dabei (fällt genau dann ein Jackpot, kommt es in der nächsten). */
   const BOXES = {
     daily: { name: 'Tagesbox', rows: [['Kleine Chips', 55.8, 4000, 5000], ['Gute Chips', 31, 5500, 8000], ['Viele Chips', 11, 10000, 18700], ['Jackpot', 1, 100000, 100000], ['Trash-Kleidung', 1], ['Seltene Kleidung', .2]] },
     level: { name: 'Level-Truhe', rows: [['Kleine Chips', 51.5, 6400, 7600], ['Gute Chips', 33, 7800, 11000], ['Viele Chips', 11, 13000, 26000], ['Jackpot', 2, 80000, 80000], ['Trash-Kleidung', 2], ['Seltene Kleidung', .5]] }
   };
   const PER_DAY = 3, STASH = 30, SURE = 100;
+  /* Pechschutz: So viele Boxen in Folge ohne gutes Teil, dann steigt die Chance in Stufen. Ein gutes Teil setzt den Zähler auf null.
+     Gut heißt: Jackpot oder seltene Kleidung (Gratis-Boxen), Luxus (Holztruhe), Legendär (Goldtruhe). Trash-Kleidung zählt nicht.
+     [ab so vielen, Prozentpunkte mehr Jackpot, mehr seltene Kleidung, mehr für die gute Klasse der Truhen]; ab LUCK_SURE ist es sicher. */
+  const LUCK = [[50, 1.5, 1.5], [60, 2, 3], [70, 3, 5], [80, 4, 8], [90, 6, 14]], LUCK_CHEST = { 50: 5, 60: 10, 70: 15, 80: 25, 90: 40 }, LUCK_SURE = 100, GOOD = { wood: 2, gold: 3 };
+  const luck = n => LUCK.reduce((a, s) => n >= s[0] ? s : a, null);
+  // Chancen einer Box nach n Boxen ohne gutes Teil; was oben dazukommt, geht bei der häufigsten Klasse weg
+  function oddsNow(kind, n) {
+    const K = CHESTS[kind], o = K ? K.odds.slice() : BOXES[kind].rows.map(r => r[1]), s = luck(n), most = o.indexOf(Math.max(...o)); if (!s) return o;
+    if (K) { o[GOOD[kind]] += LUCK_CHEST[s[0]]; o[most] -= LUCK_CHEST[s[0]]; } else { o[3] += s[1]; o[5] += s[2]; o[most] -= s[1] + s[2]; }
+    return o;
+  }
   // Nachkaufen mit Spielchips: lohnt sich im Schnitt, darum je Tag begrenzt. Der Preis wächst mit dem Level wie der Inhalt.
   const SHOP = { daily: { price: 5000, max: 5 }, level: { price: 8000, max: 2 } }; // Level-Truhe: Inhalt und Preis mal Level (Level 2: 16.000, Level 10: 80.000)
   const CHESTS = { wood: { name: 'Holztruhe', price: 50000, odds: [62, 33, 5, 0] }, gold: { name: 'Goldtruhe', price: 2000000, odds: [0, 58, 38, 4] } };
   const INSTEAD = [3000, 25000, 200000, 2000000];
 
-  const fresh = () => ({ v: 1, xp: 0, stickers: {}, boss: {}, day: '', tasks: [], bonus: false, chests: 0, boxes: 0, boxDay: '', bought: {}, dry: 0, back: 'red', felt: 'green', deck: 'classic', desk: 'room', learned: {} });
-  function load(d) { const c = fresh(); if (!d || d.v !== 1) return c; Object.assign(c, d); c.xp = Math.max(0, Math.floor(+d.xp || 0)); c.top = Number.isFinite(+d.top) && d.top > 0 ? Math.floor(+d.top) : oldLevel(c.xp); /* schon erreichte Level geben keine Truhe ein zweites Mal */ for (const k of ['chests', 'boxes', 'dry']) c[k] = Math.max(0, Math.floor(+d[k] || 0)); c.bought = Object.assign({}, d.bought); c.tasks = (d.tasks || []).filter(t => taskById[t.id]); return c; }
+  const fresh = () => ({ v: 1, xp: 0, stickers: {}, boss: {}, day: '', tasks: [], bonus: false, chests: 0, boxes: 0, boxDay: '', bought: {}, dry: 0, cold: { box: 0, wood: 0, gold: 0 }, back: 'red', felt: 'green', deck: 'classic', desk: 'room', learned: {} });
+  function load(d) { const c = fresh(); if (!d || d.v !== 1) return c; Object.assign(c, d); c.xp = Math.max(0, Math.floor(+d.xp || 0)); c.top = Number.isFinite(+d.top) && d.top > 0 ? Math.floor(+d.top) : oldLevel(c.xp); /* schon erreichte Level geben keine Truhe ein zweites Mal */ for (const k of ['chests', 'boxes', 'dry']) c[k] = Math.max(0, Math.floor(+d[k] || 0)); c.bought = Object.assign({}, d.bought); c.cold = d.cold ? { box: 0, wood: 0, gold: 0 } : { box: Math.min(c.dry, LUCK_SURE - 1), wood: 0, gold: 0 }; if (d.cold) for (const k in c.cold) c.cold[k] = Math.max(0, Math.floor(+d.cold[k] || 0)); c.tasks = (d.tasks || []).filter(t => taskById[t.id]); return c; }
   const step = l => 80 + 25 * (l - 1) + 4 * Math.max(0, l - 5) ** 2; // Erfahrung von Level l zu l + 1, ab Level 6 wächst der Abstand immer schneller
   const oldStep = l => 80 + 25 * (l - 1), oldLevel = xp => { let l = 1; while (l < MAX && xp >= oldStep(l)) { xp -= oldStep(l); l++; } return l; };
   function level(xp) { let l = 1; while (l < MAX && xp >= step(l)) { xp -= step(l); l++; } return { level: l, have: l === MAX ? 0 : xp, need: l === MAX ? 0 : step(l) }; }
@@ -89,10 +100,12 @@
   function refill(c, day) { if (c.boxDay === day) return 0; c.boxDay = day; c.bought = {}; const n = Math.max(0, Math.min(PER_DAY, STASH - c.boxes)); c.boxes += n; return n; }
   function openBox(c, w, kind) {
     const key = kind === 'daily' ? 'boxes' : 'chests'; if (!c[key]) return null; c[key]--;
-    const rows = BOXES[kind].rows; let r = P.rnd() * 100, rank = 0; while (rank < 5 && r >= rows[rank][1]) r -= rows[rank++][1];
+    const rows = BOXES[kind].rows, n = c.cold.box++, odds = oddsNow(kind, n); let r = P.rnd() * 100, rank = 0; while (rank < 5 && r >= odds[rank]) r -= odds[rank++];
+    if (n + 1 >= LUCK_SURE && rank !== 3) rank = 5;
     const mine = i => w.own.includes(i.id), rest = f => M.ITEMS.filter(i => f(i) && !mine(i)), rare = rest(i => i.x === 'rare'), sure = ++c.dry >= SURE;
     if (rank === 5 && !rare.length) rank = 3; // alle seltenen Teile da: Jackpot
-    if (sure && rank < 4) rank = 4;
+    if (rank === 3 || rank === 5) c.cold.box = 0;
+    if (sure && rank < 3) rank = 4;
     if (rank >= 4) {
       c.dry = 0; const pool = rank === 5 ? rare : [rest(i => i.x === 'junk'), rest(i => i.tier === 0 && i.price), rare].find(x => x.length);
       if (pool) { const item = pool[Math.floor(P.rnd() * pool.length)]; w.own.push(item.id); const chips = payBox(c, kind, rows[0][2]); w.chips += chips; return { rank, item: item.id, chips }; }
@@ -102,7 +115,8 @@
   }
   function open(c, w, kind) {
     const K = CHESTS[kind]; if (w.chips < K.price) return null; w.chips -= K.price;
-    let r = P.rnd() * 100, tier = 0; while (tier < 3 && r >= K.odds[tier]) r -= K.odds[tier++];
+    const n = c.cold[kind]++, odds = oddsNow(kind, n); let r = P.rnd() * 100, tier = 0; while (tier < 3 && r >= odds[tier]) r -= odds[tier++];
+    if (n + 1 >= LUCK_SURE && tier < GOOD[kind]) tier = GOOD[kind]; if (tier >= GOOD[kind]) c.cold[kind] = 0;
     const left = M.ITEMS.filter(i => i.tier === tier && i.price && !w.own.includes(i.id));
     const floor = K.price * .8; // Ist das Teil weniger wert als 80 % des Preises, kommt der Rest in Chips dazu
     if (!left.length) { const chips = Math.max(floor, INSTEAD[tier]); w.chips += chips; return { tier, chips }; }
@@ -113,6 +127,6 @@
   function since(c, m) { const a = level(m.xp).level, b = level(c.xp).level, more = k => Math.max(0, c[k] - m[k]); let chips = 0; for (let l = a + 1; l <= b; l++) chips += REWARD.level * l; return { from: a, to: b, up: b - a, chips, boxes: more('boxes'), chests: more('chests'), stickers: Math.max(0, Object.keys(c.stickers).length - m.stickers) }; }
   // Mittlerer Inhalt einer Box im Verhältnis zum Preis
   const value = kind => BOXES[kind].rows.reduce((a, [, o, x, y]) => a + o / 100 * (x ? (x + y) / 2 : BOXES[kind].rows[0][2]), 0) / SHOP[kind].price;
-  const api = { payBox: (c, kind, n) => payBox(c, kind, n), mark, since, pay, value, MAX, TITLES, BACKS, FELTS, BOSS, TASKS, taskById, REWARD, CHESTS, INSTEAD, fresh, load, step, level, title, gain, today, track, hand, album, beat, learned, open, openBox, buyBox, price, left, combo, refill, bonusFactor, SHOP, BOXES, PER_DAY, STASH, SURE };
+  const api = { payBox: (c, kind, n) => payBox(c, kind, n), mark, since, pay, value, MAX, TITLES, BACKS, FELTS, BOSS, TASKS, taskById, REWARD, CHESTS, INSTEAD, fresh, load, step, level, title, gain, today, track, hand, album, beat, learned, open, openBox, buyBox, price, left, combo, refill, bonusFactor, SHOP, BOXES, PER_DAY, STASH, SURE, LUCK_SURE, oddsNow };
   if (node) module.exports = api; else root.Career = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
