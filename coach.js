@@ -111,6 +111,15 @@
       else if (t === 'call') why = best === 'raise' ? 'Mitgehen ist in Ordnung, aber die Hand ist stark genug für eine Erhöhung.' : eq > need ? 'Deine Chance ist höher als der Preis, also lohnt sich der Call auf Dauer.' : 'Deine Chance ist niedriger als der Preis. Auf Dauer verlierst du damit Chips.';
       else why = best === 'fold' ? 'Deine Chance deckt den Preis nicht. Aussteigen spart Chips.' : 'Deine Chance war höher als der Preis. Aussteigen verschenkt hier Chips.';
     }
+    // Was kostet der Fehler ungefähr, in Big Blinds? Vor dem Flop geschätzt, danach aus dem Vergleich mit der besten Wahl
+    let loss = 0; if (v !== 'good') {
+      const bb = s.bb, gap = Math.max(0, p - width), pass = ev.passive / bb;
+      if (k.short) loss = s.currentBet <= s.bb ? .3 + Math.abs(p - width) * 2.5 : Math.max(.3, Math.abs(pass) * .7);
+      else if (pre && s.currentBet <= bb) loss = t === 'fold' ? .1 + 1.6 * Math.max(0, 1 - p / width) ** 2 + (p < .03 ? 3 : 0) : t === 'check' ? .4 : t === 'call' ? (p < width ? .2 : .25 + gap * 1.5) : action.amount >= bb * 25 ? 2 + action.amount / bb * .05 : .4 + gap * 2;
+      else if (pre) loss = t === 'fold' ? Math.max(.1, pass * .5) : t === 'call' ? (best === 'raise' ? Math.max(.2, Math.min(3, k.r ? (k.r.ev - ev.passive) / bb * .5 : 0)) : Math.max(.15, -pass)) : Math.max(.3, (Math.max(0, ev.passive) - raised.ev) / bb);
+      else loss = Math.max(0, Math.max(0, ev.passive, k.r ? k.r.ev : -1e9, mine) - mine) / bb;
+      loss = Math.round(Math.min(loss, (me.stack / bb) * .6, 60) * 10) / 10;
+    }
     const o = L.toCall && !pre ? outs(me.hole, s.board) : [];
     let extra = '';
     if (o.length && o.length < 18 && P.category(P.evaluate(me.hole.concat(s.board))) < 2) {
@@ -118,7 +127,7 @@
       extra = `${o.length} Outs: Faustregel × 2 = ${o.length * 2} %, genau ${(o.length / u * 100).toFixed(1).replace('.', ',')} % für die nächste Karte.` + (s.board.length === 3 ? ` Nur bei All-in × 4 = ${o.length * 4} %, genau ${pct(two)}.` : '');
     }
     const foe = s.players.filter((q, i) => i !== seat && !q.folded).sort((a, b) => b.bet - a.bet || b.hits - a.hits)[0], b = foe && B.byId[foe.id];
-    return { v, short: !!k.short, n, did: word(t, L), best: k.short && best === 'raise' ? 'All-in' : word(best, L), same: t === best, type: t, want: best, street: s.street, toCall: L.toCall, size: raised ? raised.size : 0, pair: P.rank(me.hole[0]) === P.rank(me.hole[1]) || (!pre && P.category(P.evaluate(me.hole.concat(s.board))) >= 1), hand: P.describe(me.hole, s.board), seat, bb: seat === s.bbSeat, open: s.currentBet <= s.bb, outs: o.length, eq, need: L.toCall ? need : null, sum: L.toCall ? `${num(L.toCall)} ÷ ${num(L.pot + L.toCall)}` : '', against, why, extra, tip: b ? `${b.name} (${b.type}): ${b.tip}` : '' };
+    return { v, loss, short: !!k.short, n, did: word(t, L), best: k.short && best === 'raise' ? 'All-in' : word(best, L), same: t === best, type: t, want: best, street: s.street, toCall: L.toCall, size: raised ? raised.size : 0, pair: P.rank(me.hole[0]) === P.rank(me.hole[1]) || (!pre && P.category(P.evaluate(me.hole.concat(s.board))) >= 1), hand: P.describe(me.hole, s.board), seat, bb: seat === s.bbSeat, open: s.currentBet <= s.bb, outs: o.length, eq, need: L.toCall ? need : null, sum: L.toCall ? `${num(L.toCall)} ÷ ${num(L.pot + L.toCall)}` : '', against, why, extra, tip: b ? `${b.name} (${b.type}): ${b.tip}` : '' };
   }
   function hint(s) { const k = study(s); return { best: k.short && k.best === 'raise' ? 'All-in' : word(k.best, k.L), eq: k.eq, need: k.L.toCall ? k.need : null, n: k.n }; }
   const versus = (hole, board, it) => [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => P.equity(hole, board, n, it || 2500));

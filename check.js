@@ -1,0 +1,79 @@
+/* Analyse-Seite: baut nur HTML aus dem Bericht von stats.js. c = Helfer und Daten aus index.html */
+(function (root) {
+  'use strict';
+  const TABS = ['Überblick', 'Schwächen', 'Meine Fehler', 'Vergleich', 'Starthände', 'Verlauf'];
+  const de = (x, k = 1) => (Math.round(x * 10 ** k) / 10 ** k).toLocaleString('de-DE'), sg = (x, k = 0) => (x > 0 ? '+' : x < 0 ? '−' : '') + de(Math.abs(x), k), pct = x => Math.round(x * 100) + ' %';
+  const BB = 'Big Blinds', date = d => `${+d.slice(8, 10)}.${+d.slice(5, 7)}.`, ARW = { besser: 'wird besser', schlechter: 'wird schlechter', gleich: 'bleibt gleich' };
+  const note = t => `<p class="fine">${t}</p>`, box = (h, body, cls = '') => `<section class="pan ${cls}">${h ? `<h3>${h}</h3>` : ''}${body}</section>`;
+  const meter = (n, v, c, extra = '') => `<div class="ln"><span>${n}</span><i><u style="width:${v * 100}%"></u></i><b>${c < 10 ? '–' : Math.round(v * 100)}</b>${extra}</div>`;
+  const ring = v => { const L = 2 * Math.PI * 42; return `<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Score ${Math.round(v * 100)} von 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#ffffff1c" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#e9b84a" stroke-width="9" stroke-linecap="round" stroke-dasharray="${L * v} ${L}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle">${Math.round(v * 100)}</text></svg>`; };
+  const who = (f, c) => f.bot ? c.name(f.bot) : c.esc(f.name);
+
+  function overview(c) {
+    const r = c.r, p = c.plan, G = c.goal;
+    const tips = r.tips.map(t => `<button class="tipp ${t.kind}" data-go="${t.go}"><b>${t.head}</b><span>${typeof t.text === 'string' ? t.text : who(t.text.foe, c) + t.text.t}</span></button>`).join('') || note('Noch nichts Auffälliges. Je mehr Hände du spielst, desto mehr findet die Analyse.');
+    const task = (on, t, btn) => `<div class="task ${on ? 'on' : ''}"><i>${on ? '✓' : ''}</i><span>${t}</span>${btn && !on ? btn : ''}</div>`;
+    const open = c.open(p && p.id).length || c.open().length;
+    const plan = p ? `<p><b>Schwerpunkt:</b> ${c.leak[p.id].h}</p>${task(p.l >= 1, `Lektion ${c.leak[p.id].lesson} schaffen`, `<button class="mini go" data-l="${c.leak[p.id].lesson}">Los</button>`)}${task(p.d >= G.d, `Eigene Fehler lösen: ${Math.min(p.d, G.d)} von ${G.d}`, open ? '<button class="mini go" data-drill="' + p.id + '">Üben</button>' : '')}${task(p.h >= G.h, `Hände spielen: ${Math.min(p.h, G.h)} von ${G.h}`, '<button class="mini go" data-play="1">Spielen</button>')}<p class="rule"><b>Deine Regel:</b> ${c.leak[p.id].tip}</p>${p.ok ? note('Geschafft. Am Montag kommt ein neuer Plan.') : note('Wenn alles abgehakt ist, bekommst du eine Level-Truhe.')}` : note('Sobald eine klare Schwäche gefunden ist, steht hier dein Plan für die Woche.');
+    const wk = r.weeks.slice(Math.max(0, Math.min(r.weeks.findIndex(w => w.n), 3)));
+    return `<div class="an top">${box('', `<div class="sc">${ring(r.score)}<div><small>Dein Score</small><b>${r.grade}</b><span>${r.trend === null ? 'Vergleich ab nächster Woche' : r.trend === 0 ? 'wie zuletzt' : `${sg(r.trend)} Punkte zu vorher`}</span></div></div><p>100 heißt: immer die beste Entscheidung.</p>${r.cost === null ? '' : `<p class="big">Deine Fehler kosten dich etwa <b>${de(r.cost, r.cost < 20 ? 1 : 0)} ${BB}</b> je 100 Hände.</p>`}${note(`${c.full(r.n)} Entscheidungen in den letzten vier Wochen`)}`)}
+      ${box('Was auffällt', `<div class="tips">${tips}</div>`)}</div>
+      <div class="an two">${box('Dein Plan für diese Woche', plan, 'plan')}${box('Score je Spielphase', r.streets.map(s => meter(s.n, s.v, s.c)).join('') + `<h3 class="sub">Score je Woche</h3><div class="wk">${wk.map(w => `<div><b>${w.n ? Math.round(w.v * 100) : ''}</b><i style="height:calc(var(--u)*${w.n ? (w.v * 8).toFixed(2) : 0})" class="${w.n < 10 ? 'thin' : ''}"></i><small>${date(w.k)}</small></div>`).join('')}</div>`)}</div>`;
+  }
+
+  function leaks(c) {
+    const r = c.r, card = (x, i) => { const n = c.open(x.id).length; return `<div class="leak"><b>${i + 1}. ${x.l.h}</b>${x.bb !== null && x.loss ? `<em class="cost">${de(x.bb, x.bb < 20 ? 1 : 0)} ${BB} je 100 Hände</em>` : x.trend ? `<em class="${x.trend}">${ARW[x.trend]}</em>` : ''}${x.share ? `<div class="share"><i style="width:${Math.max(2, x.share * 100)}%"></i><span>${pct(x.share)} deiner Fehlerkosten${x.trend ? `, ${ARW[x.trend]}` : ''}</span></div>` : ''}<p>${x.l.t(x.m, x.c)}</p><p class="q">${x.l.tip}</p><div class="btn2"><button class="set" data-l="${x.l.lesson}">Lektion ${x.l.lesson}: ${c.L(x.l.lesson).title}</button>${n ? `<button class="set" data-drill="${x.id}">${n} eigene ${n === 1 ? 'Hand' : 'Hände'} nochmal spielen</button>` : ''}</div></div>`; };
+    return `<div class="an two wideL"><section class="col">${r.weak.length ? r.weak.map(card).join('') : box('Keine klare Schwäche gefunden', '<p>Stark. In den letzten vier Wochen machst du nirgends auffällig viele Fehler.</p>')}</section>
+      <section class="col">${box('Alle Bereiche', `<div class="rows1">${r.rows.map(x => `<div><span>${x.l.good}</span>${x.c < 8 ? '<small>zu wenig Hände</small>' : `<em class="${x.rate >= .2 ? 'schlechter' : 'besser'}">${pct(1 - x.rate)}</em>`}</div>`).join('')}</div>${note('So oft hast du dich dort richtig entschieden.')}`)}
+      ${box('Wie die Kosten entstehen', `<p>Bei jeder Entscheidung vergleicht der Trainer deine Wahl mit der besten. Der Unterschied sind die Kosten.</p>${note('Das ist eine gute Schätzung, aber kein Profi-Solver. Vor dem Flop ist sie gröber als danach.')}`)}</section></div>`;
+  }
+
+  const actText = e => `${{ preflop: 'Vor dem Flop', flop: 'Flop', turn: 'Turn', river: 'River' }[e.r.street]}: ${e.r.did}`;
+  function errors(c) {
+    const L = c.errs.slice().sort((a, b) => (a.ok ? 1 : 0) - (b.ok ? 1 : 0) || b.r.loss - a.r.loss), open = c.open().length;
+    if (!L.length) return box('Meine Fehler', '<p>Hier landen deine teuersten Fehler von selbst. Du kannst jede Hand noch einmal spielen, bis du sie richtig löst.</p>' + note('Bisher ist nichts dabei. Spiel ein paar Hände.'));
+    return `<div class="bar2"><div><b>${open ? `${open} ${open === 1 ? 'Fehler' : 'Fehler'} offen` : 'Alles gelöst'}</b><span>Du bekommst genau die Situation von damals und entscheidest neu.</span></div>${open ? '<button class="act go" data-drill="">Fehler üben</button>' : ''}</div>
+      <div class="errs">${L.map(e => `<button data-e="${e.id}" class="${e.ok ? 'done' : ''}"><span class="five">${e.s.players[0].hole.map(x => c.card(x)).join('')}</span><span><b>${actText(e)}</b><small>${e.ok ? 'Gelöst ✓' : `besser: ${e.r.best}`}, ${date(e.d)}</small></span><em>${e.r.loss ? '−' + de(e.r.loss) : ''}<small>${BB}</small></em></button>`).join('')}</div>${note('Die 40 wichtigsten Fehler bleiben auf diesem Gerät gespeichert.')}`;
+  }
+
+  function pro(c) {
+    const T = { high: 'zu oft', low: 'zu selten', ok: 'passt', '': 'zu wenig Hände' }, W = { high: 'sehr hoch', low: 'niedrig', ok: 'passt', '': 'zu wenig Hände' }, lines = c.r.lines, sel = lines.find(x => x.l.id === c.line) || lines.find(x => x.state === 'high' || x.state === 'low') || lines[0], l = sel.l, word = x => (/wsd|wwsf/.test(x.l.id) ? W : T)[x.state];
+    const track = x => `<i class="zone"><s style="left:${x.lo * 100}%;width:${(x.hi - x.lo) * 100}%"></s>${x.n ? `<u style="left:${Math.min(98, Math.max(2, x.v * 100))}%"></u>` : ''}</i>`;
+    return `<div class="an two wideL"><section class="pan pro">${lines.map(x => `<button data-line="${x.l.id}" aria-pressed="${x === sel}"><span>${x.l.n}</span>${track(x)}<b>${x.n ? pct(x.v) : '–'}</b><em class="s-${x.state || 'none'}">${word(x)}</em></button>`).join('')}</section>
+      <section class="pan"><h3>${l.n}</h3><p>${l.what}</p><div class="vs3"><div><b>${sel.n ? pct(sel.v) : '–'}</b>du</div>${sel.ref === null ? '' : `<div><b>${sel.n ? pct(sel.ref) : '–'}</b>Trainer</div>`}<div><b>${Math.round(sel.lo * 100)}–${Math.round(sel.hi * 100)} %</b>gut</div></div><p>${sel.state === 'high' ? l.high : sel.state === 'low' ? l.low : sel.state === 'ok' ? 'Das passt so.' : `Noch zu wenig Hände: ${sel.n} von ${l.min}.`}</p>${note(`${sel.ref === null ? 'Gut heißt: so spielt der Trainer an diesen Tischen.' : 'Der Trainer hatte dieselben Karten und dieselben Situationen wie du.'} Profis nennen den Wert ${l.en}. An echten Tischen mit 6 Leuten sind ${l.pro} üblich, hier wird aber viel öfter mitgegangen.`)}${note(`Punkt: du. Grün: guter Bereich. Berechnet aus ${sel.n} Situationen.`)}</section></div>`;
+  }
+
+  const R = 'AKQJT98765432';
+  // Rot für Verlust, Blau für Gewinn, Grau in der Mitte; Farbe wird mit dem Betrag kräftiger
+  const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+  function hands(c) {
+    const S = c.r.sh, mode = c.heat, val = k => S[k] || [0, 0, 0, 0, 0], top = Math.max(8, ...Object.values(S).map(e => Math.abs(e[2])).sort((a, b) => b - a).slice(4, 5)), seen = Object.keys(S).length;
+    const cell = (i, j) => { const k = i === j ? R[i] + R[i] : i < j ? R[i] + R[j] + 's' : R[j] + R[i] + 'o', e = val(k); let bg = ''; if (e[0]) bg = mode === 'net' ? (e[1] ? mix('#4a4f52', e[2] >= 0 ? '#3987e5' : '#e05a50', Math.min(1, Math.sqrt(Math.abs(e[2]) / top))) : '#2b3033') : mix('#2b3033', '#e9b84a', mode === 'play' ? e[1] / e[0] : e[4] / e[0]); return `<button data-k="${k}" aria-pressed="${k === c.cell}" ${bg ? `style="background:${bg}"` : 'class="no"'}>${k.slice(0, 2)}</button>`; };
+    const e = c.cell && S[c.cell], kind = c.cell ? (c.cell.length === 2 ? 'Paar' : c.cell[2] === 's' ? 'gleiche Farbe' : 'verschiedene Farben') : '';
+    const info = !c.cell ? '<p>Tippe auf eine Hand. Oben rechts sind zwei Karten gleicher Farbe, unten links verschiedene Farben, in der Mitte die Paare.</p>' : `<div class="kh"><b>${c.cell.slice(0, 2)}</b><span>${kind}</span></div>` + (e ? `<div class="vs3"><div><b>${e[0]}</b>bekommen</div><div><b>${e[1]}</b>gespielt</div><div><b>${sg(e[2])}</b>${BB}</div></div><p>${e[4] / e[0] > .6 ? 'Der Trainer spielt sie meistens.' : e[4] / e[0] < .25 ? 'Der Trainer wirft sie fast immer weg.' : 'Der Trainer spielt sie je nach Platz.'}</p>` : '<p>Diese Hand hattest du noch nicht.</p>');
+    const P = c.r.pos, mx = Math.max(1, ...P.map(p => Math.abs(p.bb)));
+    return `<div class="an hm"><section class="pan"><div class="seg" id="hseg">${[['net', 'Gewinn'], ['play', 'Gespielt'], ['ref', 'Trainer']].map(([k, n]) => `<button data-heat="${k}" aria-pressed="${k === mode}">${n}</button>`).join('')}</div><div class="hx">${[...R].map((_, i) => [...R].map((_, j) => cell(i, j)).join('')).join('')}</div>${note(mode === 'net' ? 'Blau: Gewinn. Rot: Verlust. Grau: weggeworfen oder null.' : mode === 'play' ? 'Je goldener, desto öfter hast du die Hand gespielt.' : 'Je goldener, desto öfter hätte der Trainer die Hand gespielt.')}</section>
+      <section class="col">${box('', info, 'kinfo')}${box('Dein Platz am Tisch', P.length ? `<div class="pos"><div class="hd"><span></span><small>je 100 Hände</small><small>gespielt</small></div>${P.map(p => `<div><span>${p.name}</span><i class="bal"><u class="${p.bb >= 0 ? 'p' : 'm'}" style="${p.bb >= 0 ? 'left:50%' : 'right:50%'};width:${Math.abs(p.bb) / mx * 48}%"></u></i><b>${sg(p.bb)}</b><small>${pct(p.vpip)}</small></div>`).join('')}</div>${note('In den Blinds verliert fast jeder etwas, weil man dort zahlen muss. Am Button sollte am meisten stehen.' + (c.r.total < 300 ? ' Bei so wenigen Händen schwankt das noch stark.' : ''))}` : note('Kommt nach der ersten echten Hand.'))}</section></div>`;
+  }
+
+  const LINE = [['net', 'Ergebnis', '#e9b84a', ''], ['sd', 'Mit Aufdecken', '#3987e5', ''], ['ns', 'Ohne Aufdecken', '#199e70', ''], ['fair', 'Bei normalem Glück', '#e8ece9', '5 4']];
+  function course(c) {
+    const r = c.r, C = r.curve;
+    let chart = note('Die Kurve kommt nach den ersten echten Händen.');
+    if (C.length > 2) {
+      const all = C.flatMap(p => LINE.map(l => p[l[0]])), hi = Math.max(5, ...all), lo = Math.min(-5, ...all), X = h => h / r.total * 300, Y = v => 4 + (hi - v) / (hi - lo) * 102;
+      chart = `<div class="cv" id="cv"><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="300" y1="${Y(0)}" y2="${Y(0)}" stroke="#ffffff40" vector-effect="non-scaling-stroke"/>${LINE.slice().reverse().map(([k, , col, dash]) => `<polyline points="${C.map(p => X(p.h).toFixed(1) + ',' + Y(p[k]).toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''} vector-effect="non-scaling-stroke"/>`).join('')}</svg><span class="ax" style="top:0">${sg(hi)}</span><span class="ax" style="bottom:0">${sg(lo)}</span><u id="cross" hidden></u></div><div class="lg" id="lg">${legend(C[C.length - 1])}</div>`;
+    }
+    const strip = (L, min) => L.some(x => x.c >= min) ? L.map(x => meter(x.n, x.v, x.c >= min ? x.c : 0)).join('') : note('Braucht noch mehr Hände.');
+    return `<div class="an two wideL"><section class="col">${box(`Deine Kurve${r.total ? ` über ${c.full(r.total)} Hände` : ''}`, chart + (C.length > 2 ? note('In Big Blinds. Tippe auf die Kurve für die Werte an der Stelle. „Mit Aufdecken“ sollte steigen. „Ohne Aufdecken“ fällt bei fast allen leicht, weil die Blinds dort abgehen.') : ''))}
+      ${box('Letzte Sitzungen', r.ses.length ? `<div class="sess"><div class="hd"><small>Tag</small><small>Hände</small><small>Ergebnis</small><small>Score</small></div>${r.ses.slice(0, 6).map(s => `<div><span>${date(s.d)}</span><span>${s.h || '–'}</span><b class="${s.net > 0 ? 'besser' : s.net < 0 ? 'schlechter' : ''}">${s.h ? sg(s.net) + ' ' + BB : 'nur geübt'}</b><span>${s.n >= 5 ? Math.round(s.sc / s.n * 100) : '–'}</span></div>`).join('')}</div>` : note('Noch keine Sitzung.'))}</section>
+      <section class="col">${box('Glück oder Können?', Math.abs(r.luck) < 1 ? '<p>Bei All-ins lief es bisher genau im Schnitt.</p>' : `<p class="big">Bei All-ins hattest du <b>${r.luck > 0 ? 'Glück' : 'Pech'}: ${sg(r.luck)} ${BB}</b></p>${note('Verglichen wird, was du nach deinen Chancen hättest bekommen müssen und was du bekommen hast.')}`)}
+      ${box('Score nach Dauer', strip(r.len, 20))}${box('Score nach Uhrzeit', strip(r.hours, 20))}
+      ${box('Gegen wen du gewinnst', r.foes.length ? `<div class="foes">${(r.foes.length > 6 ? r.foes.slice(0, 3).concat(r.foes.slice(-3)) : r.foes).map(f => `<div>${f.bot ? `<span class="ava">${c.face(f.bot)}</span>` : '<span class="ava"></span>'}<span>${who(f, c)}</span><b class="${f.z >= 0 ? 'besser' : 'schlechter'}">${sg(f.z)}</b></div>`).join('')}</div>${note('Zusammen in Big Blinds, ab 10 gemeinsamen Händen.')}` : note('Kommt ab 10 gemeinsamen Händen.'))}</section></div>`;
+  }
+  const legend = p => LINE.map(([k, n, col, d]) => `<span><i style="${d ? `background:repeating-linear-gradient(90deg,${col} 0 4px,#0000 4px 7px)` : `background:${col}`}"></i>${n} <b>${sg(p[k])}</b></span>`).join('') + `<span>nach Hand <b>${p.h}</b></span>`;
+
+  function wait(c) { const r = c.r, n = c.need; return `<div class="wait"><h3>Deine Spielanalyse</h3><p>Das Spiel bewertet jede deiner Entscheidungen. Daraus entstehen dein Score, deine Schwächen, deine teuersten Fehler zum Nachspielen und ein Plan für die Woche.</p><p><b>${r.n} von ${n} Entscheidungen</b></p><div class="mtr"><i style="width:${r.n / n * 100}%"></i></div><p>Entscheidungen mit Tipp zählen nicht.</p><button class="act go" data-play="1">Jetzt spielen</button></div>`; }
+  const page = c => c.r.need ? wait(c) : `<div class="seg six" id="anseg">${TABS.map((t, i) => `<button data-tab="${i}" aria-pressed="${i === c.tab}">${t}${i === 2 && c.open().length ? ` <small>${c.open().length}</small>` : ''}</button>`).join('')}</div>` + [overview, leaks, errors, pro, hands, course][c.tab](c);
+  root.Check = { page, legend, TABS, actText, de, sg };
+})(window);

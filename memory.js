@@ -75,13 +75,13 @@
   // Eine bewertete Entscheidung merken
   function learn(M, s, day) {
     const w = week(M, day); w.n++; if (s.v === 'good') w.g++;
-    for (const l of LEAKS) if (l.when(s)) { const e = w.L[l.id] || (w.L[l.id] = [0, 0]); e[0]++; if (l.bad(s)) e[1]++; }
+    for (const l of LEAKS) if (l.when(s)) { const e = w.L[l.id] || (w.L[l.id] = [0, 0, 0]); e[0]++; if (l.bad(s)) { e[1]++; e[2] = Math.round(((e[2] || 0) + (s.loss || 0)) * 10) / 10; } }
   }
-  const sum = (M, keys) => { const o = { n: 0, g: 0, L: {} }; keys.forEach(k => { const w = M.w[k]; if (!w) return; o.n += w.n; o.g += w.g; for (const id in w.L) { const e = o.L[id] || (o.L[id] = [0, 0]); e[0] += w.L[id][0]; e[1] += w.L[id][1]; } }); return o; };
+  const sum = (M, keys) => { const o = { n: 0, g: 0, L: {} }; keys.forEach(k => { const w = M.w[k]; if (!w) return; o.n += w.n; o.g += w.g; for (const id in w.L) { const e = o.L[id] || (o.L[id] = [0, 0, 0]); e[0] += w.L[id][0]; e[1] += w.L[id][1]; e[2] += w.L[id][2] || 0; } }); return o; };
   function report(M, day) {
     const now = monday(day), all = Object.keys(M.w).sort(), from = k => days(k, now) / 7, recent = all.filter(k => from(k) < 4), R = sum(M, recent), fresh2 = sum(M, all.filter(k => from(k) < 2)), before = sum(M, all.filter(k => from(k) >= 2));
     const base = R.n ? 1 - R.g / R.n : 0, rate = e => e && e[0] ? e[1] / e[0] : 0;
-    const rows = LEAKS.map(l => { const e = R.L[l.id] || [0, 0], a = fresh2.L[l.id], b = before.L[l.id], d = a && b && a[0] >= 6 && b[0] >= 6 ? rate(a) - rate(b) : null; return { id: l.id, l, c: e[0], m: e[1], rate: rate(e), trend: d === null ? '' : d < -.08 ? 'besser' : d > .08 ? 'schlechter' : 'gleich', cost: l.w * e[1] / Math.max(1, R.n) }; });
+    const rows = LEAKS.map(l => { const e = R.L[l.id] || [0, 0], a = fresh2.L[l.id], b = before.L[l.id], d = a && b && a[0] >= 6 && b[0] >= 6 ? rate(a) - rate(b) : null; return { id: l.id, l, c: e[0], m: e[1], loss: e[2] || 0, rate: rate(e), trend: d === null ? '' : d < -.08 ? 'besser' : d > .08 ? 'schlechter' : 'gleich', cost: l.w * e[1] / Math.max(1, R.n) }; });
     const isBad = r => r.c >= 8 && r.m >= 3 && r.rate >= (r.id === 'tilt' ? Math.max(.12, base * 1.2) : .2);
     return { n: R.n, need: Math.max(0, MIN - R.n), acc: R.n ? R.g / R.n : 0, weak: rows.filter(isBad).sort((a, b) => b.cost - a.cost), strong: rows.filter(r => r.c >= 8 && r.rate <= .12).sort((a, b) => a.rate - b.rate || b.c - a.c), rows,
       weeks: Array.from({ length: 8 }, (_, i) => { const d = new Date(now + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 7 * (7 - i)); const k = d.toISOString().slice(0, 10), w = M.w[k]; return { k, n: w ? w.n : 0, acc: w && w.n ? w.g / w.n : 0 }; }) };
@@ -133,6 +133,6 @@
   function hello(M, id, day, seenLast) { const b = M.b[id]; if (!b || !b.h) return null; const d = seenLast ? days(seenLast, day) : 0, s = stage(b), out = []; if (d >= 5) out.push(['back', { d }]); if (s > 0) out.push(['pal', {}]); if (s < 0) out.push(['foe', {}]); if (b.big) out.push([b.big[0] === 'du' ? 'won' : 'lost', { p: b.big[1].toLocaleString('de-DE') }]); return out.length ? out[d >= 5 ? 0 : Math.floor(Math.random() * out.length)] : null; }
   // Ein Freund verrät dir etwas Wahres über einen anderen am Tisch
   const secret = b => b.sticky > .62 ? `${b.name} geht fast immer mit. Da lohnt kein Bluff.` : b.bluff > .28 ? `${b.name} blufft gern und viel.` : b.vpip < .2 ? `Wenn ${b.name} mitspielt, ist da auch was.` : b.sticky < .32 ? `${b.name} steigt schnell aus, wenn man drückt.` : '';
-  const api = { rec, record, CUPS, cups, progress, heat, heatName, own, ownHand, card, read, mates, FOE, LEAKS, leak, fresh, learn, report, bot, seen, hand, mood, stage, STAGE, know, trait, SEES, forTable, line, hello, secret, monday, days, MIN };
+  const api = { week, rec, record, CUPS, cups, progress, heat, heatName, own, ownHand, card, read, mates, FOE, LEAKS, leak, fresh, learn, report, bot, seen, hand, mood, stage, STAGE, know, trait, SEES, forTable, line, hello, secret, monday, days, MIN };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Memory = api;
 })(typeof window === 'undefined' ? globalThis : window);
