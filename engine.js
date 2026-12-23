@@ -15,6 +15,7 @@
     random = () => { if (i > 255) { root.crypto.getRandomValues(buf); i = 0; } return buf[i++] / 4294967296; };
   }
   const setRandom = f => { random = f; };
+  const withRandom = (f, run) => { const keep = random; random = f; try { return run(); } finally { random = keep; } }; // Zufall nur kurz austauschen
   function shuffle(a) {
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
@@ -319,6 +320,6 @@
       oppAggression: m[1] > 12 ? m[0] / m[1] : 0.25
     };
   }
-  const api = { rank, suit, rankText, evaluate, category, handName, bestFive, describe, equity, createGame, startHand, legal, act, advance, sidePots, potTotal, viewFor, botView, rnd: () => random(), setRandom, shuffle };
+  const api = { rank, suit, rankText, evaluate, category, handName, bestFive, describe, equity, createGame, startHand, legal, act, advance, sidePots, potTotal, viewFor, botView, rnd: () => random(), setRandom, withRandom, shuffle };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Poker = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

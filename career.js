@@ -8,11 +8,19 @@
   const BACKS = [['red', 1, 'Klassisch Rot'], ['blue', 2, 'Nachtblau'], ['green', 6, 'Smaragd'], ['noir', 12, 'Schwarz-Gold'], ['galaxy', 20, 'Galaxie'], ['diamond', 35, 'Diamant']].map(([id, level, name]) => ({ id, level, name }));
   const FELTS = [['green', 1, 'Passend zum Raum'], ['blue', 4, 'Ozean'], ['wine', 9, 'Bordeaux'], ['violet', 15, 'Violett'], ['black', 24, 'Mitternacht'], ['gold', 40, 'Goldsaal']].map(([id, level, name]) => ({ id, level, name }));
   const BOSS = [['kalle', 'boss_chain', 3], ['sina', 'boss_mask', 8], ['aurelio', 'boss_hat', 13], ['blanche', 'boss_suit', 18], ['magnus', 'boss_aura', 24]].map(([id, item, need], stake) => ({ id, item, need, stake }));
-  // ev: Ereignis, das zählt (siehe hand() und track())
-  const TASKS = [['play', 15, 'Spiele 15 Hände'], ['win', 4, 'Gewinne 4 Hände'], ['show', 2, 'Gewinne 2 Hände im Showdown'], ['good', 20, 'Triff 20 richtige Entscheidungen'], ['foldpair', 1, 'Folde ein Paar, wenn es richtig ist'], ['steal', 2, 'Gewinne 2 Hände, ohne deine Karten zu zeigen'], ['value', 3, 'Mache 3 richtige Einsätze nach dem Flop'], ['strong', 1, 'Gewinne mit einem Drilling oder besser'], ['bust', 1, 'Nimm einem Gegner alle Chips ab'], ['train', 10, 'Triff 10 richtige Entscheidungen im Übungsmodus'], ['quiz', 5, 'Löse 5 Aufgaben unter Lernen'], ['clean', 5, 'Spiele 5 Hände ohne falsche Entscheidung']].map(([ev, goal, text]) => ({ id: ev, ev, goal, text }));
+  // ev: Ereignis, das zählt (siehe hand() und track()). Erste Zahl: 1 leicht, 2 mittel, 3 schwer
+  const TASKS = [[1, 'play', 15, 'Spiele 15 Hände'], [1, 'win', 4, 'Gewinne 4 Hände'], [1, 'flop', 6, 'Sieh dir 6 Flops an'], [1, 'pre', 10, 'Triff 10 richtige Entscheidungen vor dem Flop'], [1, 'foldgood', 6, 'Steige 6-mal richtig aus'], [1, 'quiz', 5, 'Löse 5 Aufgaben unter Lernen'], [1, 'box', 2, 'Öffne 2 Boxen'], [1, 'hdt', 1, 'Spiele die Hand des Tages'],
+    [2, 'good', 20, 'Triff 20 richtige Entscheidungen'], [2, 'show', 2, 'Gewinne 2 Hände im Showdown'], [2, 'steal', 2, 'Gewinne 2 Hände, ohne deine Karten zu zeigen'], [2, 'value', 3, 'Mache 3 richtige Einsätze nach dem Flop'], [2, 'callgood', 3, 'Gehe 3-mal richtig mit'], [2, 'train', 10, 'Triff 10 richtige Entscheidungen im Übungsmodus'], [2, 'clean', 5, 'Spiele 5 Hände ohne falsche Entscheidung'], [2, 'river', 3, 'Spiele 3 Hände bis zum River'], [2, 'dealer', 1, 'Gewinne eine Hand als Dealer'],
+    [3, 'strong', 1, 'Gewinne mit einem Drilling oder besser'], [3, 'bust', 1, 'Nimm einem Gegner alle Chips ab'], [3, 'foldpair', 1, 'Folde ein Paar, wenn es richtig ist'], [3, 'big', 1, 'Gewinne einen Pot ab 40 Big Blinds'], [3, 'allin', 1, 'Gewinne ein All-in'], [3, 'story', 1, 'Schaffe ein Story-Level']].map(([hard, ev, goal, text]) => ({ id: ev, ev, goal, text, hard }));
+  const MIX = [1, 2, 1, 2, 3]; // fünf Aufgaben je Tag: zwei leichte, zwei mittlere, eine schwere
+  // Wochenziele: das erste steht immer fest, zwei weitere wechseln. Neu jeden Montag.
+  const WEEKS = [['days', 4, 'Spiele an 4 verschiedenen Tagen'], ['play', 120, 'Spiele 120 Hände'], ['task', 12, 'Schaffe 12 Tagesaufgaben'], ['good', 150, 'Triff 150 richtige Entscheidungen'], ['win', 30, 'Gewinne 30 Hände'], ['hdt', 4, 'Spiele 4-mal die Hand des Tages'], ['show', 12, 'Gewinne 12 Hände im Showdown'], ['train', 50, 'Triff 50 richtige Entscheidungen im Übungsmodus']].map(([ev, goal, text]) => ({ id: ev, ev, goal, text }));
+  const weekById = Object.fromEntries(WEEKS.map(t => [t.id, t]));
+  // Tages-Serie: Belohnung je Tag [Chips, Tagesboxen, Level-Truhen], nach sieben Tagen von vorn
+  const RUN = [[3000, 0, 0], [4000, 1, 0], [5000, 0, 0], [6000, 1, 0], [7000, 0, 0], [8000, 2, 0], [15000, 0, 1]];
   const taskById = Object.fromEntries(TASKS.map(t => [t.id, t]));
   // Grundbeträge für Level 1. Ausgezahlt wird über pay(), also mit dem Level gestaffelt.
-  const REWARD = { chips: 8000, all: 15000, level: 2500, sticker: 5000, xp: 40 };
+  const REWARD = { task: [0, 5000, 7000, 12000], taskXp: [0, 30, 40, 70], all: 10000, five: 12000, week: 20000, weekXp: 100, hdt: 8000, hdtXp: 40, level: 2500, sticker: 5000 };
   // Chancen je Preisklasse in Prozent. Nichts doppelt: Ist eine Klasse leer, gibt es Chips.
   /* Gratis-Boxen: meistens Chips, Kleidung sehr selten. [Name, Chance in %, von, bis]; die Beträge wachsen mit dem Level.
      Wer kauft, bekommt immer mindestens 80 % des Preises zurück (auch zur Kleidung gibt es diese Chips), im Schnitt deutlich mehr als bezahlt.
@@ -38,8 +46,8 @@
   const CHESTS = { wood: { name: 'Holztruhe', price: 50000, odds: [62, 33, 5, 0] }, gold: { name: 'Goldtruhe', price: 2000000, odds: [0, 58, 38, 4] } };
   const INSTEAD = [3000, 25000, 200000, 2000000];
 
-  const fresh = () => ({ v: 1, xp: 0, stickers: {}, boss: {}, day: '', tasks: [], bonus: false, chests: 0, boxes: 0, boxDay: '', bought: {}, dry: 0, cold: { box: 0, wood: 0, gold: 0 }, back: 'red', felt: 'green', deck: 'classic', desk: 'room', learned: {} });
-  function load(d) { const c = fresh(); if (!d || d.v !== 1) return c; Object.assign(c, d); c.xp = Math.max(0, Math.floor(+d.xp || 0)); c.top = Number.isFinite(+d.top) && d.top > 0 ? Math.floor(+d.top) : oldLevel(c.xp); /* schon erreichte Level geben keine Truhe ein zweites Mal */ for (const k of ['chests', 'boxes', 'dry']) c[k] = Math.max(0, Math.floor(+d[k] || 0)); c.bought = Object.assign({}, d.bought); c.cold = d.cold ? { box: 0, wood: 0, gold: 0 } : { box: Math.min(c.dry, LUCK_SURE - 1), wood: 0, gold: 0 }; if (d.cold) for (const k in c.cold) c.cold[k] = Math.max(0, Math.floor(+d.cold[k] || 0)); c.tasks = (d.tasks || []).filter(t => taskById[t.id]); return c; }
+  const fresh = () => ({ v: 1, xp: 0, stickers: {}, boss: {}, day: '', tasks: [], bonus: false, five: false, swap: '', week: '', goals: [], run: { n: 0, best: 0, last: '', free: '' }, hdt: null, chests: 0, boxes: 0, boxDay: '', bought: {}, dry: 0, cold: { box: 0, wood: 0, gold: 0 }, back: 'red', felt: 'green', deck: 'classic', desk: 'room', learned: {} });
+  function load(d) { const c = fresh(); if (!d || d.v !== 1) return c; Object.assign(c, d); c.xp = Math.max(0, Math.floor(+d.xp || 0)); c.top = Number.isFinite(+d.top) && d.top > 0 ? Math.floor(+d.top) : oldLevel(c.xp); /* schon erreichte Level geben keine Truhe ein zweites Mal */ for (const k of ['chests', 'boxes', 'dry']) c[k] = Math.max(0, Math.floor(+d[k] || 0)); c.bought = Object.assign({}, d.bought); c.cold = d.cold ? { box: 0, wood: 0, gold: 0 } : { box: Math.min(c.dry, LUCK_SURE - 1), wood: 0, gold: 0 }; if (d.cold) for (const k in c.cold) c.cold[k] = Math.max(0, Math.floor(+d.cold[k] || 0)); c.tasks = (d.tasks || []).filter(t => taskById[t.id]); c.goals = (d.goals || []).filter(t => weekById[t.id]); c.run = Object.assign(fresh().run, d.run); return c; }
   const step = l => 80 + 25 * (l - 1) + 4 * Math.max(0, l - 5) ** 2; // Erfahrung von Level l zu l + 1, ab Level 6 wächst der Abstand immer schneller
   const oldStep = l => 80 + 25 * (l - 1), oldLevel = xp => { let l = 1; while (l < MAX && xp >= oldStep(l)) { xp -= oldStep(l); l++; } return l; };
   function level(xp) { let l = 1; while (l < MAX && xp >= step(l)) { xp -= step(l); l++; } return { level: l, have: l === MAX ? 0 : xp, need: l === MAX ? 0 : step(l) }; }
@@ -52,25 +60,55 @@
     for (let l = c.top + 1; l <= b; l++) { c.chests++; const n = REWARD.level * l; w.chips += n; news.push(`Level ${l}${title(l) !== title(l - 1) ? ': ' + title(l) : ''}! +${de(n)} Chips und eine Level-Truhe`); for (const x of BACKS) if (x.level === l) news.push('Neuer Kartenrücken: ' + x.name); for (const x of FELTS) if (x.level === l) news.push('Neue Tischfarbe: ' + x.name); }
     c.top = Math.max(c.top, b); return { add, news };
   }
-  // Drei Aufgaben je Tag, aus dem Datum bestimmt. Was gestern offen blieb, verfällt ohne Nachteil.
+  // Aufgaben und Wochenziele kommen aus dem Datum. Was offen blieb, verfällt ohne Nachteil.
+  function pick(text) { let h = 2166136261; for (const ch of text) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return n => { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; h = (h ^ (h >>> 13)) >>> 0; return h % n; }; }
+  const num = day => { const t = Date.parse(day + 'T12:00:00Z'); return Number.isFinite(t) ? Math.floor(t / 864e5) : null; }, monday = day => { const n = num(day); return n === null ? day : new Date((n - (n + 3) % 7) * 864e5).toISOString().slice(0, 10); };
+  const task = t => ({ id: t.id, n: 0, done: false });
   function today(c, day) {
-    if (c.day === day && c.tasks.length === 3) return; c.day = day; c.bonus = false;
-    let h = 2166136261; for (const ch of day) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
-    const pool = TASKS.slice(), out = []; while (out.length < 3) { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; h = (h ^ (h >>> 13)) >>> 0; out.push(pool.splice(h % pool.length, 1)[0]); }
-    c.tasks = out.map(t => ({ id: t.id, n: 0, done: false }));
+    const w = monday(day); if (c.week !== w) { c.week = w; const r = pick('w' + w), pool = WEEKS.slice(1), out = [WEEKS[0]]; while (out.length < 3) out.push(pool.splice(r(pool.length), 1)[0]); c.goals = out.map(task); }
+    const same = c.day === day, have = same ? c.tasks.filter(t => taskById[t.id]) : []; if (same && have.length === MIX.length && have.length === c.tasks.length) return;
+    if (!same) { c.bonus = false; c.five = false; c.swap = ''; } c.day = day; const r = pick(day), out = have; // am Tag der Umstellung bleiben die alten Aufgaben, neue kommen dazu
+    while (out.length < MIX.length) { const pool = TASKS.filter(t => t.hard === MIX[out.length] && !out.some(o => o.id === t.id)); out.push(task(pool[r(pool.length)])); }
+    c.tasks = out;
+  }
+  function swap(c, i, day) { // einmal am Tag eine offene Aufgabe gegen eine gleich schwere tauschen
+    today(c, day); const t = c.tasks[i]; if (!t || t.done || c.swap === day) return false; c.swap = day;
+    const pool = TASKS.filter(x => x.hard === taskById[t.id].hard && !c.tasks.some(o => o.id === x.id)); c.tasks[i] = task(pool[pick(day + t.id)(pool.length)]); return true;
+  }
+  // Stand der Serie: today = heute schon gespielt, n = Tage (offen: so viele wären es mit heute), lost = die alte Serie ist gerissen
+  function series(c, day) {
+    const R = c.run, a = num(R.last), b = num(day), gap = a === null || b === null ? 99 : b - a, week = monday(day);
+    if (R.last === day || gap < 0) return { today: true, n: R.n, best: R.best, free: R.free !== week };
+    const free = R.free !== week, joker = gap === 2 && free && R.n > 0, on = gap === 1 || joker; return { today: false, n: on ? R.n + 1 : 1, best: R.best, joker, free: free && !joker, lost: !on && R.n > 1 };
+  }
+  function alive(c, w, day) { // erste Aktion des Tages: Serie weiterzählen und Tagesbelohnung geben
+    const s = series(c, day); if (s.today) return []; const [chips, boxes, chests] = RUN[(s.n - 1) % RUN.length], n = pay(c, chips);
+    if (s.joker) c.run.free = monday(day); c.run.n = s.n; c.run.best = Math.max(c.run.best, s.n); c.run.last = day; w.chips += n; c.boxes += boxes; c.chests += chests;
+    return [`Tag ${s.n} deiner Serie: +${de(n)} Chips${boxes ? (boxes > 1 ? `, ${boxes} Tagesboxen` : ' und eine Tagesbox') : chests ? ' und eine Level-Truhe' : ''}`];
+  }
+  function weekly(c, w, ev) {
+    const news = []; for (const t of c.goals) { const T = weekById[t.id], k = T && ev[T.ev] || 0; if (!k || t.done) continue; t.n = Math.min(T.goal, t.n + k); if (t.n >= T.goal) { t.done = true; const n = pay(c, REWARD.week); w.chips += n; c.chests++; news.push(`Wochenziel geschafft: +${de(n)} Chips und eine Level-Truhe`, ...gain(c, w, REWARD.weekXp).news); } }
+    return news;
   }
   function track(c, w, day, ev) { // ev: {play: 1, win: 1, ...}
-    today(c, day); const news = [];
-    for (const t of c.tasks) { const T = taskById[t.id], k = ev[T.ev] || 0; if (!k || t.done) continue; t.n = Math.min(T.goal, t.n + k); if (t.n >= T.goal) { t.done = true; const n = pay(c, REWARD.chips); w.chips += n; c.boxes++; news.push(`Aufgabe geschafft: +${de(n)} Chips und eine Box`); news.push(...gain(c, w, REWARD.xp).news); } }
-    if (!c.bonus && c.tasks.every(t => t.done)) { c.bonus = true; c.chests++; const n = pay(c, REWARD.all); w.chips += n; news.push(`Alle Tagesaufgaben geschafft: +${de(n)} Chips und eine Level-Truhe`); }
-    return news;
+    today(c, day); const first = !ev.box || Object.keys(ev).length > 1, news = first ? alive(c, w, day) : [], got = Object.assign({}, ev, { task: 0, days: news.length ? 1 : 0 }); // nur Boxen öffnen zählt nicht als Spieltag
+    for (const t of c.tasks) { const T = taskById[t.id], k = ev[T.ev] || 0; if (!k || t.done) continue; t.n = Math.min(T.goal, t.n + k); if (t.n >= T.goal) { t.done = true; got.task++; const n = pay(c, REWARD.task[T.hard]); w.chips += n; c.boxes++; news.push(`Aufgabe geschafft: +${de(n)} Chips und eine Box`); news.push(...gain(c, w, REWARD.taskXp[T.hard]).news); } }
+    const done = c.tasks.filter(t => t.done).length;
+    if (!c.bonus && done >= 3) { c.bonus = true; c.chests++; const n = pay(c, REWARD.all); w.chips += n; news.push(`3 Aufgaben geschafft: +${de(n)} Chips und eine Level-Truhe`); }
+    if (!c.five && done >= MIX.length) { c.five = true; c.boxes += 2; const n = pay(c, REWARD.five); w.chips += n; news.push(`Alle 5 Aufgaben geschafft: +${de(n)} Chips und 2 Tagesboxen`); }
+    return news.concat(weekly(c, w, got));
+  }
+  // Hand des Tages fertig: r = {bb, ok, of, tr, moves}. Belohnung nur beim ersten Mal am Tag.
+  function dayHand(c, w, day, r, now) { // now: heutiges Datum, falls die Hand über Mitternacht lief
+    if (c.hdt && c.hdt.d === day && c.hdt.done) return []; c.hdt = Object.assign({ d: day, done: true }, r); const n = pay(c, REWARD.hdt), extra = r.of > 0 && !r.bad; w.chips += n; c.boxes += extra ? 2 : 1;
+    return [`Hand des Tages: +${de(n)} Chips und ${extra ? '2 Tagesboxen' : 'eine Tagesbox'}`, ...gain(c, w, REWARD.hdtXp).news, ...track(c, w, now || day, { hdt: 1 })];
   }
   /* Nach einer Hand im echten Spiel. verdicts: Liste {v, type, street, pair} der eigenen Entscheidungen */
   function hand(c, w, day, s, verdicts) {
     const me = s.players[0], mine = s.result.winners.find(x => x.seat === 0), count = f => verdicts.filter(f).length;
     let xp = verdicts.length ? 5 : 2; for (const v of verdicts) xp += v.v === 'good' ? (v.type === 'fold' && v.street === 'preflop' ? 1 : 4) : v.v === 'close' ? 1 : 0;
     if (mine) xp += 4;
-    const ev = { play: 1, good: count(v => v.v === 'good'), win: mine ? 1 : 0, show: mine && s.result.shown ? 1 : 0, steal: mine && !s.result.shown && verdicts.some(v => v.type === 'raise') ? 1 : 0, value: count(v => v.v === 'good' && v.type === 'raise' && v.street !== 'preflop'), foldpair: count(v => v.v === 'good' && v.type === 'fold' && v.pair), strong: mine && s.result.shown && mine.category >= 3 ? 1 : 0, clean: verdicts.length && !count(v => v.v === 'bad') ? 1 : 0, bust: 0 };
+    const ev = { play: 1, good: count(v => v.v === 'good'), win: mine ? 1 : 0, show: mine && s.result.shown ? 1 : 0, steal: mine && !s.result.shown && verdicts.some(v => v.type === 'raise') ? 1 : 0, value: count(v => v.v === 'good' && v.type === 'raise' && v.street !== 'preflop'), foldpair: count(v => v.v === 'good' && v.type === 'fold' && v.pair), strong: mine && s.result.shown && mine.category >= 3 ? 1 : 0, clean: verdicts.length && !count(v => v.v === 'bad') ? 1 : 0, flop: !me.folded && s.board.length >= 3 || verdicts.some(v => v.street && v.street !== 'preflop') ? 1 : 0, river: !me.folded && s.board.length === 5 ? 1 : 0, pre: count(v => v.v === 'good' && v.street === 'preflop'), foldgood: count(v => v.v === 'good' && v.type === 'fold'), callgood: count(v => v.v === 'good' && v.type === 'call'), dealer: mine && s.button === 0 ? 1 : 0, big: mine && mine.amount >= s.bb * 40 ? 1 : 0, allin: mine && s.result.shown && s.players.some(p => !p.folded && p.allIn) && me.total >= s.bb * 5 ? 1 : 0, bust: 0 };
     const news = [], got = [];
     if (mine && !s.duel) s.players.forEach((p, i) => { if (!i || !B.byId[p.id] || B.BOSSES.some(b => b.id === p.id) || s.result.winners.some(x => x.seat === i)) return; if (p.total > 0 && p.stack === 0) ev.bust++; if (p.total >= s.bb * 15) { /* Sticker: ihm in einer Hand mindestens 15 Big Blinds abgenommen */ if (!c.stickers[p.id]) { got.push(p.id); xp += 40; } c.stickers[p.id] = (c.stickers[p.id] || 0) + 1; } });
     for (const id of got) { const n = pay(c, REWARD.sticker); w.chips += n; news.push(`Neuer Sticker: ${B.byId[id].name} (${Object.keys(c.stickers).length} von 30), +${de(n)} Chips`); }
@@ -127,6 +165,6 @@
   function since(c, m) { const a = level(m.xp).level, b = level(c.xp).level, more = k => Math.max(0, c[k] - m[k]); let chips = 0; for (let l = a + 1; l <= b; l++) chips += REWARD.level * l; return { from: a, to: b, up: b - a, chips, boxes: more('boxes'), chests: more('chests'), stickers: Math.max(0, Object.keys(c.stickers).length - m.stickers) }; }
   // Mittlerer Inhalt einer Box im Verhältnis zum Preis
   const value = kind => BOXES[kind].rows.reduce((a, [, o, x, y]) => a + o / 100 * (x ? (x + y) / 2 : BOXES[kind].rows[0][2]), 0) / SHOP[kind].price;
-  const api = { payBox: (c, kind, n) => payBox(c, kind, n), mark, since, pay, value, MAX, TITLES, BACKS, FELTS, BOSS, TASKS, taskById, REWARD, CHESTS, INSTEAD, fresh, load, step, level, title, gain, today, track, hand, album, beat, learned, open, openBox, buyBox, price, left, combo, refill, bonusFactor, SHOP, BOXES, PER_DAY, STASH, SURE, LUCK_SURE, oddsNow };
+  const api = { payBox: (c, kind, n) => payBox(c, kind, n), mark, since, pay, value, MAX, TITLES, BACKS, FELTS, BOSS, TASKS, taskById, WEEKS, weekById, RUN, MIX, REWARD, swap, series, monday, dayHand, CHESTS, INSTEAD, fresh, load, step, level, title, gain, today, track, hand, album, beat, learned, open, openBox, buyBox, price, left, combo, refill, bonusFactor, SHOP, BOXES, PER_DAY, STASH, SURE, LUCK_SURE, oddsNow };
   if (node) module.exports = api; else root.Career = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

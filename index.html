@@ -393,6 +393,18 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #boxes .foot{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.6);flex-wrap:wrap;margin-top:calc(var(--u)*.3)!important;text-align:center}
 .oddlist{display:grid;gap:calc(var(--u)*.5);margin:calc(var(--u)*1) 0}.oddrow{display:flex;align-items:center;gap:.6em;padding:.35em .7em;border-radius:.5em;background:#ffffff12}.oddrow i{width:.8em;height:.8em;border-radius:50%;background:var(--c);flex:none}.oddrow span{flex:1}.oddrow b{font-variant-numeric:tabular-nums}
 #sheet h4{margin:.7em 0 .15em;color:var(--gold);font-size:1.05em}#sheet ul{margin:0;padding-left:1.2em}#sheet li{margin:.1em 0}
+/* Heute */
+#career.heut #badge{display:none}#career.heut{gap:calc(var(--u)*.8)}
+#mode .ping{position:relative}#mode .ping::after{content:"";position:absolute;right:calc(var(--u)*.5);top:calc(var(--u)*.5);width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 2px #0008}
+.runbox{display:flex;gap:calc(var(--u)*1);align-items:stretch}.fire{flex:none;width:calc(var(--u)*13);border-radius:calc(var(--u)*1.2);display:grid;place-content:center;justify-items:center;background:linear-gradient(160deg,#ffffff24,#ffffff0a);box-shadow:inset 0 0 0 1px #ffffff1f;line-height:1.05}.fire b{font-size:calc(var(--u)*3.8)}.fire span{font-size:calc(var(--u)*1.7);opacity:.9}.fire.on{background:linear-gradient(160deg,#ffb52e,#d9441c);box-shadow:inset 0 1px 0 #fff8,0 0 calc(var(--u)*2) #ff7a2e66;text-shadow:0 1px 3px #0007}
+.days{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(var(--u)*.6)}.days>div{position:relative;border-radius:calc(var(--u)*1);background:#0000004d;box-shadow:inset 0 0 0 1px #ffffff1c;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--u)*.6) calc(var(--u)*.2);height:calc(var(--u)*8)}.days small{font-size:calc(var(--u)*1.55);opacity:.85;white-space:nowrap}.days b{font-size:calc(var(--u)*1.6);white-space:nowrap}.days svg{height:calc(var(--u)*2.9);width:auto}.days .ok{font-style:normal;font-weight:700;font-size:calc(var(--u)*2.6);line-height:1}.days em{position:absolute;right:calc(50% - var(--u)*3);top:calc(var(--u)*3);font-style:normal;font-weight:700;font-size:calc(var(--u)*1.5);color:var(--gold)}.days .got{background:linear-gradient(160deg,#39b878,#125f39)}.days .now{box-shadow:0 0 0 2px var(--gold),0 0 calc(var(--u)*1.6) #f2c14e88}
+.runt{font-size:calc(var(--u)*1.75);opacity:.92}
+.heute{align-items:start;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:calc(var(--u)*1)}.hdt{border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.1);display:flex;flex-direction:column;gap:calc(var(--u)*.6);background:linear-gradient(160deg,#5b2fa8,#221147);box-shadow:inset 0 1px 0 #ffffff55,inset 0 0 0 1px #ffffff22}.hdt h3{margin:0;font-size:calc(var(--u)*2.4)}.hdt p{color:#eee6ff!important;font-size:calc(var(--u)*1.75);line-height:1.22}.hdt .act{margin-top:auto;width:100%;height:calc(var(--u)*6)}
+.bb{color:#9ff0bf}.bb b{font-size:calc(var(--u)*4);line-height:1}.bb.neg{color:#ffb3b0}
+.todo{display:flex;flex-direction:column;gap:calc(var(--u)*.45)}.todo>div{position:relative;overflow:hidden;display:flex;align-items:center;gap:calc(var(--u)*.8);min-height:calc(var(--u)*4);padding:calc(var(--u)*.3) calc(var(--u)*1);border-radius:calc(var(--u)*.9);background:#0000004d;box-shadow:inset 0 0 0 1px #ffffff1a;font-size:calc(var(--u)*1.85);line-height:1.12}.todo>div>*{position:relative}.todo span{flex:1}.todo small{color:var(--gold);white-space:nowrap}.todo b{font-variant-numeric:tabular-nums;white-space:nowrap}.todo .hard{font-style:normal;font-size:calc(var(--u)*1);letter-spacing:.1em;width:calc(var(--u)*3.4);color:#ffb74a;flex:none}.todo>div>u{position:absolute;left:0;bottom:0;height:calc(var(--u)*.4);background:var(--gold)}.todo .done{background:linear-gradient(160deg,#39b878,#125f39)}.todo .done>u{display:none}.todo button{font-size:calc(var(--u)*2.2);width:calc(var(--u)*4);height:calc(var(--u)*3.4);border-radius:calc(var(--u)*.7);background:#ffffff1f}.todo p{font-size:calc(var(--u)*1.7)!important}
+.sh small{font-size:.7em;font-weight:500;opacity:.85;text-transform:none;letter-spacing:0}.wk>div{gap:calc(var(--u)*.5)!important}.wk>div>b{font-size:calc(var(--u)*1.9)!important}
+.dres{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2);text-align:left}.dres h4{margin-top:0!important}.mv,.rk{display:flex;align-items:center;gap:.5em;padding:.25em 0;border-bottom:1px solid #fff2}.mv span{width:6em;opacity:.8}.mv b{flex:1}.mv em{font-style:normal}.m_good em{color:#9ff0bf}.m_bad em{color:#ffb3b0}.m_close em{color:#ffe28a}.rk i{font-style:normal;width:1.2em;font-weight:700;color:var(--gold)}.rk .ava{width:calc(var(--u)*4);height:calc(var(--u)*4);position:relative;inset:auto;flex:none}.rk span:not(.ava){flex:1;line-height:1.1}.rk small{display:block;opacity:.75}.rk b{font-variant-numeric:tabular-nums}.rk.me{color:var(--gold)}
+.hello h2{margin:0 0 calc(var(--u)*.8)}.hello .fire{width:calc(var(--u)*8.5)}.hello .fire span{font-size:calc(var(--u)*1.45)}.hello .runbox,.hello .days{gap:calc(var(--u)*.4)}.hello .days b{font-size:calc(var(--u)*1.3)}.hello .days small{font-size:calc(var(--u)*1.35)}
 /* Überschriften mit Goldglanz */
 #maker h1,#brief h3,.full h2,.txt h2,#talk .res h2{background:linear-gradient(#fffbe8,#f6d27a 60%,#d79a2e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px #000a)}
 #learn b{text-shadow:0 1px 3px #0009}#learn .ex b{text-shadow:none}
@@ -484,6 +496,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 <script src="check.js"></script>
 <script src="money.js"></script>
 <script src="career.js"></script>
+<script src="daily.js"></script>
 <script src="story.js"></script>
 <script src="supabase.js"></script>
 <script src="net.js"></script>
@@ -527,7 +540,7 @@ const HERO = [50, 83.5], BET = { 1: [25, 66], 2: [22.5, 50], 3: [29, 36], 4: [36
 const DEAL = { 1: [20.5, 72], 2: [17.5, 41], 3: [26.5, 28.5], 4: [42, 25], 5: [43, 23.5], 6: [58.5, 24.5], 7: [73.5, 28.5], 8: [82.5, 41], 9: [79, 72], 0: [35.5, 72] };
 const DEPTH = { 1: 1, 2: .97, 3: .93, 4: .9, 5: .9, 6: .9, 7: .93, 8: .97, 9: 1, 0: 1 }; // hinten etwas kleiner
 let W = 800, H = 360, S = null, opts = { picks: ['lisa', 'karl', 'willi', 'emma', 'vera'], clock: 0, pace: 1, mode: 'play', vol: 70, four: false, stake: 0, lot: 100, sub: 'story' }, run = 0, skip = null;
-const games = { play: null, train: null, story: null }; let tour = null, lvNow = 0; // tour: laufendes Story-Level
+const games = { play: null, train: null, story: null, day: null }; let tour = null, lvNow = 0; // tour: laufendes Story-Level
 const num = l => l.dark ? l.id - 30 : l.id; // Nummer, wie sie der Spieler sieht
 const saga = () => S && S.story ? Story.LEVELS[S.story - 1] : null; // laufende Tische: echtes Spiel und Übung
 let log = [], bare = false;                 // Rückblick: gespeicherte Schritte, bare = alle Karten offen
@@ -571,6 +584,7 @@ function tableScene() {
   if (S.guide) return scene('kitchen', true, 'Küchentisch');
   if (S.online) return scene(S.room, true, STAKES[S.stake].name, st);
   if (l) return scene(taleRoom(l), true, Rooms.NAMES[taleRoom(l)], '', l.dark);
+  if (S.day) return scene(Rooms.place(+S.day.d.slice(8) % 5, 0), true, S.day.again ? 'Hand des Tages, Übung' : 'Hand des Tages');
   if (S.duel) return scene('kitchen', true, 'Duell'); if (S.boss !== undefined) return scene(st, true, byId[Career.BOSS[S.boss].id].name);
   const room = Rooms.NAMES[S.room] ? S.room : Rooms.place(gradeOf(S.players.slice(1).map(p => p.id))); scene(room, true, S === games.train ? Rooms.NAMES[room] : STAKES[S.stake || 0].name, S === games.train ? '' : st);
 }
@@ -710,7 +724,7 @@ async function dealHands() {
 }
 
 /* ---------- Spielschleife ---------- */
-function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, S: games.play, opts })); } catch (e) {} }
+function save() { if (S && S.day && !S.day.again && S.phase !== 'done') { life.hdt = { d: S.day.d, S }; keepLife(); } try { localStorage.setItem(KEY, JSON.stringify({ v: 1, S: games.play, opts })); } catch (e) {} }
 async function play() {
   sitDown();
   const my = ++run, on = () => my === run;
@@ -720,12 +734,12 @@ async function play() {
     save(); draw();
     if (S.phase === 'bet') {
       const i = S.toAct; let a;
-      if (i === 0) { sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a && on()) { seenAct(a.type); if (real()) Memory.seen(mem, botSeats().map(j => S.players[j].id), { toCall: P.legal(S).toCall, type: a.type }); if (S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } } else { const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } await wait((420 + Math.random() * 520) * speed()); if (!on()) return; a = Bots.decide(S); }
+      if (i === 0) { sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a && on()) { seenAct(a.type); if (real()) Memory.seen(mem, botSeats().map(j => S.players[j].id), { toCall: P.legal(S).toCall, type: a.type }); if (S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } } else { const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } await wait((420 + Math.random() * 520) * speed()); if (!on()) return; a = S.day ? Daily.decide(S) : Bots.decide(S); }
       if (!on()) return;
-      const before = S.players[i].bet, seen = i === 0 ? Coach.analyse(S, a) : null; if (seen && real()) Memory.own(mem, { toCall: seen.toCall, type: a.type, street: seen.street, pair: seen.pair }); if (seen && !S.guide) judge(seen, real(), tipAt === S.handNo + S.street); const verdict = train() ? seen : null;
+      const before = S.players[i].bet, seen = i === 0 ? (S.day ? Daily.seeded(S, () => Coach.analyse(S, a)) : Coach.analyse(S, a)) : null; if (seen && S.day) S.day.moves.push({ st: S.street, did: seen.did, best: seen.best, same: seen.same, v: seen.v }); if (seen && real()) Memory.own(mem, { toCall: seen.toCall, type: a.type, street: seen.street, pair: seen.pair }); if (seen && !S.guide) judge(seen, real(), tipAt === S.handNo + S.street); const verdict = train() ? seen : null;
       if (seen && !train()) (S.mine = S.mine || []).push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
       if (verdict) { Story.learn(tale, verdict); if (saga() && tour) verdict.counts = Story.note(tour, saga(), verdict); keepTale(); }
-      P.act(S, a); save(); draw();
+      P.act(S, a); if (S.day) Daily.step(S); save(); draw();
       sfx(S.players[i].bet > before ? (S.players[i].allIn ? 'allin' : 'chip') : S.players[i].last);
       if (verdict && verdict.v === 'good') { verdict.coins = Money.practice(purse, today(), factor()); told(Career.track(life, purse, today(), { train: 1 })); }
       if (i) chatAct(i); if (S.players[i].last === 'All-in') reactAllin(i);
@@ -735,7 +749,7 @@ async function play() {
     } else if (S.phase === 'advance') {
       await wait(350 * speed()); if (!on()) return;
       const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]), had = S.board.length;
-      const was = S.reveal; P.advance(S); allIn0(had, was); let news = null; if (S.phase === 'done') { if (!S.guide) handOver(real()); remember(); news = Career.combo(life, S, purse); if (!train()) { news.push(...Career.hand(life, purse, today(), S, S.mine || []).news); S.mine = []; payout(); } keepLife(); bank(); } save(); /* Gewinne vor den Animationen sichern */ if (S.phase !== 'done') note({ flop: 'Der Flop', turn: 'Der Turn', river: 'Der River' }[S.street]);
+      const was = S.reveal; P.advance(S); allIn0(had, was); let news = null; if (S.phase === 'done') { if (!S.guide) handOver(real()); remember(); news = S.day && S.day.again ? [] : Career.combo(life, S, purse); if (S.day) news.push(...dayDone()); if (!train() && !(S.day && S.day.again)) { news.push(...Career.hand(life, purse, today(), S, S.mine || []).news); S.mine = []; payout(); } keepLife(); bank(); } save(); /* Gewinne vor den Animationen sichern */ if (S.phase !== 'done') note({ flop: 'Der Flop', turn: 'Der Turn', river: 'Der River' }[S.street]);
       if (bets.length) { betEls.forEach(e => e.hidden = true); sfx('chip'); await Promise.all(bets.map(([n, i]) => fly(n, betXY(i), [50, 32], 320))); if (!on()) return; }
       draw();
       await Promise.all([...$('board').children].slice(had, S.board.length).map((e, k) => { setTimeout(() => sfx('card'), k * 150); return flip(e.firstChild, k * 150); }));
@@ -755,6 +769,7 @@ function buttons(list) {
   for (const [cls, text, sub, fn] of list) { const b = document.createElement('button'); b.className = 'act ' + cls; b.innerHTML = text + (sub ? `<small>${sub}</small>` : ''); b.onclick = fn; box.append(b); }
 }
 function next(on) {
+  if (S.day) return dayEnd(on);
   if (!S.handNo) return Promise.resolve();
   return new Promise(done => {
     const me = S.players[0], out = !train() && me.stack <= 0, won = (S.duel || S.boss !== undefined) && S.players[1].stack <= 0, tl = saga(); let t = 0;
@@ -865,7 +880,7 @@ let handsSeen = 0, seatedIds = [], foldRun = {}, streak = {}, coldRun = {};
 const MEMKEY = 'pokertisch.gedaechtnis.v1', oldRivals = (() => { try { return JSON.parse(localStorage.getItem('pokertisch.rivalen') || '{}'); } catch (e) { return {}; } })();
 const mem = (() => { let m = null; try { m = JSON.parse(localStorage.getItem(MEMKEY)); } catch (e) {} return Memory.fresh(m, oldRivals); })(), rivals = mem.b;
 const keepMem = () => { try { localStorage.setItem(MEMKEY, JSON.stringify(mem)); } catch (e) {} };
-const real = () => S && !train() && !S.online && !S.guide && S.mode !== 'online'; // nur echte Hände gegen Bots zählen für ihr Gedächtnis
+const real = () => S && !train() && !S.online && !S.guide && !S.day && S.mode !== 'online'; // nur echte Hände gegen Bots zählen für ihr Gedächtnis
 const facts = () => { if (real()) S.know = Memory.forTable(mem, botSeats().map(i => byId[S.players[i].id])); else if (S) delete S.know; };
 let after = 0, played = false; // after: so viele Hände wirkt ein großer Verlust noch nach
 /* Nach jeder Hand: Bots merken sich, was passiert ist */
@@ -1016,6 +1031,7 @@ function setup(open) {
   run++; $('coach').hidden = $('sheet').hidden = true; if (skip) skip();
   const net = opts.mode === 'online', learn = opts.mode === 'learn', shop = opts.mode === 'shop', tell = train() && opts.sub === 'story', kar = opts.mode === 'career', st = STAKES[opts.stake];
   $('getapp').hidden = isApp(); $('getapp').classList.toggle('new', !opts.appSeen); $('getapp').onclick = appSheet; $('party').hidden = $('emotes').hidden = true; $('cash').innerHTML = tower('#d9a02b', 2).replace('<svg', '<svg class="coin"') + (purse.chips >= 1e7 ? fmt(purse.chips) : full(purse.chips)); stage.classList.toggle('four', opts.four); $('gear').onclick = options; Career.refill(life, today()); keepLife(); $('gift').hidden = false; $('gift').classList.toggle('rest', !life.boxes); $('gift').innerHTML = chest('daily') + (life.boxes ? `<b>${life.boxes}</b>` : ''); $('gift').onclick = () => { if (life.boxes) return unbox('daily'); slotNow = 'boxes'; opts.mode = 'shop'; save(); setup(true); }; $('self').className = 'ava ' + auraClass(purse.wear); { const lv = Career.level(life.xp); $('self').innerHTML = Faces.me(purse.wear, purse.look) + `<b class="lvtag"><small>LV</small>${lv.level}</b>`; $('self').style.setProperty('--xp', (lv.need ? lv.have / lv.need * 100 : 100) + '%'); $('self').title = `Level ${lv.level}`; } stage.dataset.felt = life.felt; stage.dataset.back = life.back; $('talk').hidden = true; $('self').onclick = () => maker();
+  $('mode').querySelector('[data-v=career]').classList.toggle('ping', dayOpen() || !Career.series(life, today()).today);
   press($('mode'), b => b.dataset.v === (learn ? 'train' : opts.mode)); $('school').hidden = !(train() || learn); press($('school'), b => b.dataset.s === (learn ? classTab : opts.sub)); [...$('school').children].forEach(b => b.onclick = () => { const k = b.dataset.s, c = k === 'learn' || k === 'check'; opts.mode = c ? 'learn' : 'train'; if (c) classTab = k; else opts.sub = k; save(); setup(true); }); [...$('mode').children].forEach(b => b.onclick = () => { opts.mode = b.dataset.v; save(); setup(true); });
   $('lounge').hidden = !net; $('learn').hidden = !learn; $('shop').hidden = !shop; $('picker').hidden = learn || shop || tell || kar || net; $('tale').hidden = !tell; $('career').hidden = !kar; if (!tell) scene(learn ? 'library' : shop ? 'boutique' : kar ? 'trophy' : net ? 'beach' : nextRoom()); if (tell) return storyMap(); if (net) return lounge(); if (kar) return careerPage(); $('learn').classList.toggle('chk', classTab === 'check'); if (learn) return classTab === 'check' ? checkup() : lessons(); if (shop) return store();
   const min = train() ? 1 : st.min; if (level < min) { level = min; shown = BOTS.find(x => x.level === level).id; }
@@ -1451,7 +1467,7 @@ function reel(kind, g) {
 }
 function unbox(kind) {
   wake(); const K = Career.CHESTS[kind], g = K ? Career.open(life, purse, kind) : Career.openBox(life, purse, kind); if (!g) return; // Gewinn ist sofort gutgeschrieben
-  if (K) g.rank = g.item ? Money.byId[g.item].tier : g.tier; keepLife(); bank();
+  if (K) g.rank = g.item ? Money.byId[g.item].tier : g.tier; told(Career.track(life, purse, today(), { box: 1 }));
   const lv = Career.level(life.xp).level, mult = kind === 'level' ? lv : Career.bonusFactor(life.xp); g.base = g.item || mult <= 1 ? g.chips : Math.max(100, Math.round(g.chips / mult / 100) * 100);
   const el = $('party'), col = (K ? TC : BC)[g.rank], big = K ? g.rank + 1 : g.rank, n = K ? 0 : kind === 'daily' ? life.boxes : life.chests;
   el.classList.add('calmly', 'dark'); el.style.setProperty('--p', '#8fd6ea'); el.style.setProperty('--glow', .8);
@@ -1502,7 +1518,7 @@ function boxOdds(k) { // Chancen einer Box in Ruhe
   const rows = K ? K.odds.map((o, i) => o ? line(TC[i], 'Kleidung, Klasse ' + Money.TIERS[i], o) : '').join('') : Career.BOXES[k].rows.map(([t, o, a, b], i) => line(BC[i], i > 3 ? (i === 5 ? 'Seltenes Teil' : 'Trash-Teil') + ` und ${q(Career.BOXES[k].rows[0][2])} Chips` : (a === b ? q(a) : `${q(a)} bis ${q(b)}`) + ' Chips', o)).join('');
   sheet(`<b>${K ? K.name : Career.BOXES[k].name}: Was ist drin?</b><div class="oddlist">${rows}</div><p>${K ? `Du bekommst immer ein Teil aus dem Shop und dazu Chips, bis die Truhe mindestens ${fmt(K.price * .8)} wert war.` : `Gekauft bekommst du immer mindestens 80 % zurück, im Schnitt mehr als ${Math.round(Career.value(k) * 100)} %. Mit jedem Level ist mehr drin.`} Die Prozente sind Grundwerte.</p>`);
 }
-const boxHow = () => sheet(`<b>So bekommst du Boxen</b><h4>Tagesbox</h4><ul><li>3 gratis am Tag</li><li>1 je Tagesaufgabe, Lektion und Story-Level</li><li>1 für Flush oder Full House</li></ul><h4>Level-Truhe</h4><ul><li>1 bei jedem neuen Level</li><li>1, wenn du alle drei Tagesaufgaben schaffst</li><li>für gewonnene Story-Duelle</li><li>1 für einen Vierling, 3 für einen Straight Flush</li></ul><p>Kaufen kannst du heute noch ${Career.left(life, 'daily')} Tagesboxen und ${Career.left(life, 'level')} Level-Truhen. Alles nur mit Spielchips, nie mit echtem Geld.</p>`);
+const boxHow = () => sheet(`<b>So bekommst du Boxen</b><h4>Tagesbox</h4><ul><li>3 gratis am Tag</li><li>1 je Tagesaufgabe, Lektion und Story-Level</li><li>1 für Flush oder Full House</li></ul><h4>Level-Truhe</h4><ul><li>1 bei jedem neuen Level</li><li>1, wenn du 3 Tagesaufgaben schaffst</li><li>1 je Wochenziel und an Tag 7 deiner Serie</li><li>für gewonnene Story-Duelle</li><li>1 für einen Vierling, 3 für einen Straight Flush</li></ul><p>Kaufen kannst du heute noch ${Career.left(life, 'daily')} Tagesboxen und ${Career.left(life, 'level')} Level-Truhen. Alles nur mit Spielchips, nie mit echtem Geld.</p>`);
 function boxWire(el) {
   el.querySelectorAll('[data-odds]').forEach(b => b.onclick = () => { sfx('tap'); boxOdds(b.dataset.odds); }); $('boxhow').onclick = () => { sfx('tap'); boxHow(); };
   el.querySelectorAll('[data-u]').forEach(b => b.onclick = () => unbox(b.dataset.u));
@@ -1527,12 +1543,70 @@ function trophyRoom() {
   if (trTab === 1) return tabs + `<div class="shelf">${pr.map(x => `<div class="t${x.t}">${cupArt(x.t, x.c.icon)}<b>${x.c.n}</b><small>${x.t ? METAL[x.t] : 'Noch offen'}</small><span>${x.c.step ? (x.t < 3 ? 'Nächster: ' + ['Full House', 'Vierling', 'Straight Flush'][x.t] : 'Alles geschafft') : x.next ? `${x.c.t}: ${fmt(x.v)} von ${fmt(x.next)}` : `${x.c.t}: ${fmt(x.v)}`}</span></div>`).join('')}</div><h3 class="sh">Bosspreise</h3><div class="shelf boss">${Career.BOSS.map(b => { const n = life.boss[b.stake], i = Money.byId[b.item]; return `<div class="${n ? 't3' : 't0'}"><span class="fig ${n && i.slot === 'aura' ? i.id : ''}">${n ? Faces.figure({ [i.slot]: i.id }, purse.look) : '<b class="q">?</b>'}</span><b>${n ? i.name : 'Boss ' + (b.stake + 1)}</b><small>${n ? `von ${byId[b.id].name}${n > 1 ? ', ' + n + '× besiegt' : ''}` : 'noch nicht besiegt'}</small></div>`; }).join('')}</div>`;
   return tabs + (R.best.length ? `<div class="hands">${R.best.map((b, i) => `<div><em>${i + 1}</em>${fiveCards(b.c)}<span><b>${b.n}</b><small>${b.p ? `${full(b.p)} Chips gewonnen${b.foe ? ' gegen ' + esc(b.foe) : ''}` : `Verloren${b.foe ? ' gegen ' + esc(b.foe) : ''}`} · ${day(b.d)}</small></span></div>`).join('')}</div>` : '<p class="empty">Deine stärksten Hände landen von selbst hier, ab zwei Paaren. Es zählt nur, was du mit deinen eigenen Karten gebaut hast.</p>');
 }
+/* ---------- Heute: Serie, Hand des Tages, Aufgaben, Wochenziele ---------- */
+const dayOpen = () => !(life.hdt && life.hdt.d === today() && life.hdt.done), dayDate = d => `${+d.slice(8)}.${+d.slice(5, 7)}.`;
+function runStrip() {
+  const r = Career.series(life, today()), n = Math.max(1, r.n), at = (n - 1) % 7, from = n - at;
+  return `<div class="runbox"><div class="fire ${r.today ? 'on' : ''}"><b>${r.today ? r.n : r.n - 1}</b><span>${(r.today ? r.n : r.n - 1) === 1 ? 'Tag' : 'Tage'} Serie</span></div><div class="days">${Career.RUN.map(([c, b, t], i) => { const got = i < at || (i === at && r.today); return `<div class="${got ? 'got' : ''} ${i === at && !r.today ? 'now' : ''}"><small>${i === at ? 'Heute' : 'Tag ' + (from + i)}</small>${got ? '<i class="ok">✓</i>' : t ? chest('level') : b ? chest('daily') + (b > 1 ? `<em>×${b}</em>` : '') : tower('#d9a02b', 3)}<b>${fmt(pay(c))}</b></div>`; }).join('')}</div></div>`;
+}
+const runText = () => { const r = Career.series(life, today()); return r.today ? `Heute ist gesichert.${r.best > r.n ? ` Dein Rekord: ${r.best} Tage.` : ''} ${r.free ? 'Ein Pausentag pro Woche ist frei.' : 'Der freie Pausentag dieser Woche ist verbraucht.'}` : `${r.lost ? 'Eine neue Serie beginnt. ' : r.joker ? 'Gestern war dein freier Pausentag, die Serie läuft weiter. ' : ''}Eine Hand oder eine Übung reicht, dann zählt der Tag.`; };
+function todayPage() {
+  const h = life.hdt, open = dayOpen(), mid = open && h && h.d === today() && h.S, W = life.goals, done = life.tasks.filter(t => t.done).length, R = Career.REWARD;
+  return `${runStrip()}<p class="runt">${runText()}</p><div class="heute"><div class="hdt"><h3>Hand des Tages</h3>${open ? `<p>Dieselben Karten und Bots für alle. Wer holt am meisten raus? Du hast einen Versuch.</p><button class="act go" id="hdgo">${mid ? 'Weiterspielen' : 'Spielen'}<small>${fmt(pay(R.hdt))} Chips und 1 Box</small></button>` : `<p class="bb ${h.bb < 0 ? 'neg' : ''}"><b>${Daily.de(h.bb)}</b> Big Blinds</p><p>${h.ok} von ${h.of} Entscheidungen ohne Fehler. Der Trainer holt ${Daily.de(h.tr)}.</p><button class="act call" id="hdres">Ergebnis<small>und Freunde</small></button>`}</div>
+    <div class="todo">${life.tasks.map((t, i) => { const T = Career.taskById[t.id]; return `<div class="${t.done ? 'done' : ''}"><i class="hard" aria-label="${['', 'leicht', 'mittel', 'schwer'][T.hard]}">${'●'.repeat(T.hard)}</i><span>${T.text}</span>${t.done ? '<b>✓</b>' : `<small>${fmt(pay(R.task[T.hard]))} + Box</small><b>${t.n}/${T.goal}</b>${life.swap === today() ? '' : `<button data-swap="${i}" aria-label="Aufgabe tauschen">⇄</button>`}`}<u style="width:${t.done ? 100 : t.n / T.goal * 100}%"></u></div>`; }).join('')}<p>${done} von 5 geschafft. Ab 3: <b>${fmt(pay(R.all))} und Level-Truhe</b>${life.bonus ? ' ✓' : ''}. Alle 5: <b>${fmt(pay(R.five))} und 2 Boxen</b>${life.five ? ' ✓' : ''}.</p></div></div>
+    <h3 class="sh">Wochenziele <small>bis Sonntag, je ${fmt(pay(R.week))} Chips und eine Level-Truhe</small></h3><div class="cards3 wk">${W.map(t => { const T = Career.weekById[t.id]; return `<div class="${t.done ? 'done' : ''}"><b>${T.text}</b><div class="bar"><div><i style="width:${t.n / T.goal * 100}%"></i></div><b>${t.done ? '✓' : t.n + '/' + T.goal}</b></div></div>`; }).join('')}</div><p>Je höher dein Level, desto mehr gibt es. Verpasste Tage kosten dich nichts.</p>`;
+}
+function todayWire(el) {
+  if ($('hdgo')) $('hdgo').onclick = () => dayStart(); if ($('hdres')) $('hdres').onclick = dayResult;
+  el.querySelectorAll('[data-swap]').forEach(b => b.onclick = () => { const i = +b.dataset.swap, T = Career.taskById[life.tasks[i].id]; sheet(`<b>Aufgabe tauschen?</b><p>„${T.text}“ wird durch eine andere, gleich schwere Aufgabe ersetzt. Das geht einmal am Tag.</p><button class="act go" id="yes">Tauschen</button>`); cancel(); $('yes').onclick = () => { $('sheet').hidden = true; if (Career.swap(life, i, today())) { keepLife(); sfx('buy'); careerPage(); } }; });
+}
+function dayStart(again) {
+  $('sheet').hidden = true; wide(); wake(); const d = today(), h = life.hdt; if (!again && !dayOpen()) return dayResult();
+  const back = !again && h && h.d === d && h.S; S = games.day = back || Daily.make(d, { id: ME.id, name: ME.name }); if (again) S.day.again = 1;
+  opts.mode = 'career'; page = 0; log = []; if (!back) S.mine = []; save(); build(); setup(false); if (back) return play();
+  note('Karten gegeben'); draw(); sitDown(); const r = run; dealHands().then(() => { if (run === r) play(); });
+}
+function dayDone() { // Hand vorbei: Ergebnis festhalten, Belohnung nur beim ersten Mal
+  const D = S.day, m = D.moves, r = { bb: Daily.net(S), ok: m.filter(x => x.v !== 'bad').length, of: m.length, bad: m.filter(x => x.v === 'bad').length, moves: m }; D.r = r; if (D.again) return [];
+  r.tr = Daily.trainer(D.d); const news = Career.dayHand(life, purse, D.d, r, today()); if (purse.look) purse.look.hd = { d: D.d, bb: r.bb, ok: r.ok, of: r.of }; dayPals = null; return news;
+}
+function dayEnd(on) { // statt „Nächste Hand“
+  return new Promise(() => { skip = null; const show = () => buttons([log.length > 1 && ['fold', 'Rückblick', '', async () => { $('acts').innerHTML = ''; await review(); if (on()) show(); }], ['go', 'Ergebnis', S.day.again ? 'zählt nicht' : '', () => { const r = S.day.again ? S.day.r : null; games.day = null; opts.mode = 'career'; page = 0; setup(true); dayResult(r); }]].filter(Boolean)); show(); });
+}
+const STREET = { preflop: 'Vor dem Flop', flop: 'Flop', turn: 'Turn', river: 'River' };
+function dayResult(again) {
+  const h = life.hdt, r = again && again.moves ? again : h, mine = r === h; if (!r || !r.moves) return;
+  sheet(`<b>Hand des Tages, ${dayDate(h.d)}${mine ? '' : ' (Übung)'}</b><div class="dres"><div><p class="bb ${r.bb < 0 ? 'neg' : ''}"><b>${Daily.de(r.bb)}</b> Big Blinds</p><p>${mine ? '' : `Dein gewertetes Ergebnis: ${Daily.de(h.bb)}. `}Der Trainer holt ${Daily.de(h.tr)}.</p>${r.moves.map(x => `<div class="mv m_${x.v}"><span>${STREET[x.st]}</span><b>${x.did}</b><em>${x.v === 'good' ? '✓' : x.v === 'close' ? 'knapp' : 'besser: ' + x.best}</em></div>`).join('') || '<p>Du musstest nichts entscheiden.</p>'}</div><div><h4>Heute bei deinen Freunden</h4><div id="dayfr"><p>${window.Net && Net.me ? 'Wird geladen …' : 'Melde dich unter Online an, dann siehst du hier deine Freunde.'}</p></div></div></div><div class="duo"><button class="act fold" id="dagain">Noch mal üben<small>zählt nicht</small></button><button class="act call" id="dshare">Freunde<small>herausfordern</small></button></div>`);
+  $('dshare').onclick = dayShare; $('dagain').onclick = () => dayStart(true); if (window.Net && Net.me) dayFriends();
+}
+async function dayShare() {
+  const text = Daily.share(life.hdt.d, life.hdt), url = location.origin + location.pathname;
+  try { if (navigator.share) await navigator.share({ title: 'Hand des Tages', text, url }); else { await navigator.clipboard.writeText(text + ' ' + url); toast('Text kopiert'); } } catch (e) { if (e.name !== 'AbortError') toast('Teilen geht hier leider nicht'); }
+}
+let dayPals = null; // {at, list}: Ergebnisse der Freunde von heute, kurz gemerkt
+async function dayFriends() {
+  const d = life.hdt.d, box = () => $('sheet').hidden ? null : $('dayfr');
+  try {
+    if (!dayPals || Date.now() - dayPals.at > 60000) { const l = ((await Net.rpc('friends_list')) || []).filter(p => p.state === 'freund').slice(0, 25), c = await Promise.all(l.map(p => Net.rpc('friend_card', { who: p.name }).catch(() => null))); dayPals = { at: Date.now(), all: l.length, list: c.map((x, i) => ({ name: l[i].name, look: x && x.look, wear: x && x.wear, r: x && x.look && x.look.hd })).filter(x => x.r && x.r.d === d && Number.isFinite(+x.r.bb)) }; }
+    if (!box()) return; const L = dayPals.list.concat({ name: purse.name || 'Du', look: purse.look, wear: purse.wear, r: life.hdt, me: 1 }).sort((a, b) => b.r.bb - a.r.bb);
+    box().innerHTML = L.map((x, i) => `<div class="rk ${x.me ? 'me' : ''}"><i>${i + 1}</i><span class="ava">${Faces.me(x.wear || {}, x.look || {})}</span><span>${esc(x.name)}<small>${+x.r.ok || 0} von ${+x.r.of || 0} ohne Fehler</small></span><b>${Daily.de(+x.r.bb)}</b></div>`).join('') + (L.length > 1 ? '' : `<p>${dayPals.all ? 'Von deinen Freunden hat heute noch niemand gespielt.' : 'Füge unter Online Freunde hinzu, dann vergleicht ihr euch hier.'}</p>`);
+  } catch (e) { if (box()) box().innerHTML = '<p>Die Ergebnisse sind gerade nicht erreichbar.</p>'; }
+}
+function hello() { // einmal am Tag beim Öffnen: was heute ansteht
+  const d = today(); if (opts.hello === d || localStorage.getItem('pokertisch.test') || !opts.guided || !purse.look || $('setup').hidden || opts.mode === 'online') return;
+  if (tipBusy || document.getElementById('install') || ['sheet', 'party', 'talk', 'maker', 'guide', 'lesson'].some(id => !$(id).hidden)) return void setTimeout(hello, 1500);
+  opts.hello = d; save(); if (!dayOpen() && Career.series(life, d).today) return; helloSheet();
+}
+function helloSheet() {
+  Career.today(life, today()); keepLife(); sheet(`<div class="hello"><h2>${purse.name ? 'Hallo ' + esc(purse.name) + '!' : 'Heute für dich'}</h2>${runStrip()}<p>${runText()}</p></div>${dayOpen() ? `<button class="act go" id="hgo">Hand des Tages<small>${fmt(pay(Career.REWARD.hdt))} Chips und 1 Box</small></button>` : ''}<div class="duo"><button class="act fold" id="hlater">Später</button><button class="act call" id="hall">Alle Aufgaben</button></div>`); $('sheet').lastChild.remove(); $('hlater').onclick = () => { $('sheet').hidden = true; };
+  if ($('hgo')) $('hgo').onclick = () => dayStart(); $('hall').onclick = () => { $('sheet').hidden = true; opts.mode = 'career'; page = 0; save(); setup(true); };
+}
 let page = 0, lookTab = 0;
 function careerPage() {
   Career.today(life, today()); keepLife(); const lv = Career.level(life.xp), st = Money.style(purse), stickers = Career.album(life);
-  const PAGES = ['Aufgaben', 'Bot-Album', 'Bosse', 'Tisch-Look', 'Trophäen']; if (page > 4) page = 0;
+  const PAGES = ['Heute', 'Bot-Album', 'Bosse', 'Tisch-Look', 'Trophäen']; if (page > 4) page = 0;
   const body = [
-    () => `<div class="cards3">${life.tasks.map(t => { const T = Career.taskById[t.id]; return `<div class="${t.done ? 'done' : ''}"><b>${T.text}</b><span>${t.done ? 'Geschafft' : `${full(pay(Career.REWARD.chips))} Chips, 1 Box und ${Career.REWARD.xp} Erfahrung`}</span><div class="bar"><div><i style="width:${t.n / T.goal * 100}%"></i></div><b>${t.n}/${T.goal}</b></div></div>`; }).join('')}</div><p>${life.bonus ? 'Alle drei geschafft, die Level-Truhe hast du schon bekommen.' : `Schaffst du alle drei, bekommst du dazu ${full(pay(Career.REWARD.all))} Chips und eine Level-Truhe.`} Je höher dein Level, desto mehr gibt es. Morgen gibt es neue. Verpasste Tage kosten dich nichts.</p>`,
+    todayPage,
     () => `<div class="album">${BOTS.map(b => `<button class="${life.stickers[b.id] ? '' : 'no'}" data-b="${b.id}"><span class="ava">${face(b.id)}</span>${b.name}${life.stickers[b.id] > 1 ? ' ×' + life.stickers[b.id] : ''}</button>`).join('')}</div><p>${stickers} von 30. Einen Sticker gibt es, wenn du einem Bot in einer Hand mindestens 15 Big Blinds abnimmst, dazu ${full(pay(Career.REWARD.sticker))} Chips.</p><p class="stage">Bosse: ${Career.BOSS.filter(b => life.boss[b.stake]).length} von 5</p><div class="album boss">${Career.BOSS.map(b => { const x = byId[b.id], n = life.boss[b.stake] || 0; return `<button class="${n ? 'won' : 'no'}" ${n ? `data-b="${b.id}"` : ''}><span class="ava">${n ? face(b.id) : '<b class="q">?</b>'}</span>${n ? x.name : 'Boss ' + (b.stake + 1)}${n > 1 ? ' ×' + n : ''}</button>`; }).join('')}</div><p>Einen Boss bekommst du ins Album, wenn du ihn im Duell besiegst.</p>`,
     () => `<div class="five5">${Career.BOSS.map(b => { const x = byId[b.id], k = STAKES[b.stake], i = Money.byId[b.item], open = stickers >= b.need, rich = purse.chips + onTable() >= k.buy; return `<div><span class="ava" ${open ? '' : 'style="filter:grayscale(1) brightness(.5)"'}>${face(b.id)}</span><b>${x.name}</b><span>${x.type}</span><span style="color:${k.color};font-weight:600">${k.name}, ${fmt(k.buy)}</span><span>${life.boss[b.stake] ? 'Besiegt. ' : ''}Preis: ${i.name}${life.boss[b.stake] ? '' : ' und ' + fmt(k.buy)}</span><button class="act go" data-s="${b.stake}" ${open && rich ? '' : 'disabled'}>${open ? (rich ? 'Duell' : 'Zu wenig Chips') : `Ab ${b.need} Stickern`}</button></div>`; }).join('')}</div><p><b>Was heißt „Ab 8 Stickern“?</b> So viele verschiedene Bots musst du schon geschlagen haben, bevor du den Boss herausfordern darfst. Einen Sticker gibt es, wenn du einem Bot in einer Hand mindestens 15 Big Blinds abnimmst. Du hast ${stickers}. Besiegte Bosse kommen in dein Bot-Album.</p>`,
     () => { const q = kind => Story.SECRETS.filter(x => x.kind === kind).map(x => Story.has(tale, x) ? { id: x.id, name: x.name, pic: sample(kind, x.id) } : { id: '', name: tale.stars[30] ? `Geheime Runde, Level ${x.need - 30}` : 'Geheim', pic: '<span class="qq">?</span>' }), own = (list, pic) => list.map(b => ({ id: lv.level < b.level ? '' : b.id, name: lv.level < b.level ? 'Ab Level ' + b.level : b.name, pic: pic(b.id) }));
@@ -1540,8 +1614,8 @@ function careerPage() {
       return `<div class="seg" id="lookseg">${TABS.map((x, i) => `<button aria-pressed="${i === lookTab}">${x[0]}</button>`).join('')}</div><div class="look6 big">${t[3]().map(x => `<button data-look="${t[1]}" data-id="${x.id}" aria-pressed="${x.id === t[2]}" ${x.id ? '' : 'disabled'}>${x.pic}${x.name}</button>`).join('')}</div>${t[1] === 'felt' && deskNow() !== 'room' ? '<p>Dein Tischdesign bringt eigene Farben mit. Wählst du hier eine Farbe, wechselt der Tisch zurück zum normalen Design.</p>' : t[1] === 'felt' ? '<p>Die erste Wahl nimmt immer die Farbe, die zum Raum passt.</p>' : t[1] === 'back' ? '' : '<p>Die Fragezeichen kannst du nicht kaufen.</p>'}`; }
     , trophyRoom
   ][page]();
-  const el = $('career'); el.innerHTML = `<div id="badge"><span class="lvl">${lv.level}</span><div class="bar n"><b>${Career.title(lv.level)}</b><div><i style="width:${lv.need ? lv.have / lv.need * 100 : 100}%"></i></div><span>${lv.need ? `${lv.have} von ${lv.need}` : 'Höchstes Level'}</span></div><span>Belohnungen <b style="color:var(--gold)">×${factor().toLocaleString('de-DE')}</b> · Stil ${st.name}${st.step ? ': +' + st.step * 5 + ' %' : ''}</span></div><div class="seg" id="pages">${PAGES.map((n, i) => `<button aria-pressed="${i === page}">${n}</button>`).join('')}</div>${body}`;
-  [...$('pages').children].forEach((b, i) => b.onclick = () => { page = i; careerPage(); });
+  const el = $('career'); el.classList.toggle('heut', page === 0); el.innerHTML = `<div id="badge"><span class="lvl">${lv.level}</span><div class="bar n"><b>${Career.title(lv.level)}</b><div><i style="width:${lv.need ? lv.have / lv.need * 100 : 100}%"></i></div><span>${lv.need ? `${lv.have} von ${lv.need}` : 'Höchstes Level'}</span></div><span>Belohnungen <b style="color:var(--gold)">×${factor().toLocaleString('de-DE')}</b> · Stil ${st.name}${st.step ? ': +' + st.step * 5 + ' %' : ''}</span></div><div class="seg" id="pages">${PAGES.map((n, i) => `<button aria-pressed="${i === page}">${n}</button>`).join('')}</div>${body}`;
+  [...$('pages').children].forEach((b, i) => b.onclick = () => { page = i; careerPage(); }); if (page === 0) { todayWire(el); tips('heute', [['.runbox', 'Neu: deine <b>Tages-Serie</b>. Spielst du jeden Tag mindestens eine Hand, wird die Belohnung größer. Am siebten Tag wartet eine Level-Truhe. Einen Pausentag pro Woche hast du frei.'], ['.hdt', 'Die <b>Hand des Tages</b> bekommen alle Spieler genau gleich: dieselben Karten, dieselben Bots. Danach siehst du, was deine Freunde daraus gemacht haben.'], ['.todo', 'Jeden Tag gibt es <b>fünf Aufgaben</b>. Mehr Punkte links heißen schwerer und mehr Belohnung. Passt dir eine nicht, tausch sie einmal am Tag mit den Pfeilen.']]); }
   if (page === 4 && trTab === 0) tips('antro', ANTIPS.tro);
   if (page === 2) tips('bosse', [['.five5', 'Hier sind die Bosse. Um einen Boss herauszufordern, brauchst du <b>Sticker</b>. Einen Sticker bekommst du, wenn du einem Bot in einer Hand viele Chips abnimmst. <b>Ab 8 Stickern</b> heißt: Du musst schon acht verschiedene Bots so geschlagen haben. Besiegst du einen Boss, kommt er in dein Album.']]);
   el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => sheet(profile(byId[b.dataset.b])));
@@ -1579,7 +1653,7 @@ function startLevel(l) {
 }
 function finale(l, c) {
   document.querySelectorAll('.quip').forEach(x => x.remove()); run++; skip = null; games.story = null; const first = !tale.stars[l.id], before = tale.stars[l.id] || 0, rw = Story.reward(l, factor()), a = Story.accuracy(tour), el = $('talk'), next = Story.LEVELS[l.id];
-  if (c.win) { tale.stars[l.id] = Math.max(before, c.stars); keepTale(); if (first) { Money.cash(purse, rw.chips); life[l.goal.duel ? 'chests' : 'boxes']++; told(Career.gain(life, purse, rw.xp).news); if (l.id === 25 && !Money.owns(purse, 'aura_legend')) { purse.own.push('aura_legend'); bank(); told(['Legenden-Aura freigeschaltet!']); } if (l.id === 60 && !Money.owns(purse, 'aura_shadow')) { purse.own.push('aura_shadow'); bank(); } } else if (c.stars > before) { Money.cash(purse, rw.star * (c.stars - before)); told([`Neuer Stern: +${full(rw.star * (c.stars - before))} Chips`, ...Career.gain(life, purse, 10 * (c.stars - before)).news]); } }
+  if (c.win) { tale.stars[l.id] = Math.max(before, c.stars); keepTale(); told(Career.track(life, purse, today(), { story: 1 })); if (first) { Money.cash(purse, rw.chips); life[l.goal.duel ? 'chests' : 'boxes']++; told(Career.gain(life, purse, rw.xp).news); if (l.id === 25 && !Money.owns(purse, 'aura_legend')) { purse.own.push('aura_legend'); bank(); told(['Legenden-Aura freigeschaltet!']); } if (l.id === 60 && !Money.owns(purse, 'aura_shadow')) { purse.own.push('aura_shadow'); bank(); } } else if (c.stars > before) { Money.cash(purse, rw.star * (c.stars - before)); told([`Neuer Stern: +${full(rw.star * (c.stars - before))} Chips`, ...Career.gain(life, purse, 10 * (c.stars - before)).news]); } }
   const won = c.win && first ? Story.SECRETS.filter(x => x.need === l.id) : [], bad = tour.bad.sort((x, y) => x.x - y.x).slice(0, 3), result = () => {
     el.onclick = null; el.innerHTML = `<div class="res"><h2>${c.win ? (c.unlucky ? 'Pech gehabt, stark gespielt' : 'Geschafft!') : 'Noch nicht ganz'}</h2><div>${starRow(c.stars, true)}</div><div style="font-size:calc(var(--u)*2.2)">${tour.n ? pc(a) + ' richtige Entscheidungen' : ''}${c.win && first ? ` · +${full(rw.chips)} Chips · +${rw.xp} Erfahrung · 1 ${l.goal.duel ? 'Level-Truhe' : 'Box'}` : ''}${!c.win && !l.goal.duel && !l.goal.pots ? `, nötig sind ${pc(l.pass)}` : ''}</div></div>${bad.length ? `<div class="err"><b>${c.win && c.stars === 3 ? 'Kleinigkeiten' : 'Das kannst du besser machen'}</b>${bad.map(b => `<p><b>${b.hand}:</b> ${b.did}${b.same ? '' : ', besser ' + b.best}. ${b.why}</p>`).join('')}</div>` : ''}<div class="btns"><button class="act fold">Übersicht</button><button class="act call">Noch einmal</button>${won.length ? `<button class="act go">${l.id === 30 ? 'Moment … was ist das?' : 'Geheimer Preis!'}</button>` : c.win && next ? '<button class="act go">Nächstes Level</button>' : ''}</div>`;
     el.hidden = false; sfx(c.win ? (c.stars === 3 ? 'win3' : 'win2') : 'lose'); if (c.win && c.stars === 3) effect('confetti'); const b = el.querySelectorAll('.btns button'); tour = null;
@@ -1604,7 +1678,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1797984044';
+const BUILD = '1798021408';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -1869,7 +1943,7 @@ $('resume').onclick = () => { wide(); wake(); S = games[opts.mode]; if (!train()
 $('menu').onclick = () => setup(true);
 
 try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) { opts = Object.assign(opts, d.opts); if (opts.sound === false && d.opts.vol === undefined) opts.vol = 0; delete opts.sound; opts.vol = Number.isFinite(opts.vol) ? opts.vol : 70; opts.picks = opts.picks.filter(id => byId[id]); if (!opts.picks.length) opts.picks = ['lisa', 'karl', 'willi']; if (!STAKES[opts.stake]) opts.stake = 0; if (!Money.LOTS.includes(opts.lot)) opts.lot = 100; if (d.S && d.S.v === 1 && d.S.players.every(p => who(p.id))) games.play = d.S; } } catch (e) {}
-if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; Sound.volume(opts.vol); Music.like(opts.likes); Music.set(opts.music, opts.mvol); wake(); Music.start(Sound.ctx); /* Musik gleich beim Öffnen, wenn der Browser es erlaubt, sonst bei der ersten Berührung */ if (window.Net) netStart(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (opts.guided && purse.look) { let n = 0; const t = setInterval(() => { if (++n > 30 || (opts.seen && opts.seen.musik0)) return clearInterval(t); if (opts.mode === 'play' && $('sheet').hidden) tips('musik0', [['#gear', 'Kleiner Tipp: Tipp hier auf die <b>Einstellungen</b> und dann auf <b>Musik</b>. Dort wählst du zwischen Liedern mit Gesang (<b>Vocals</b>) und ohne Gesang (<b>Entspannt</b>), machst sie leiser oder magst Lieder, die dann öfter laufen.']]); }, 2500); } if (!purse.look && isApp() && window.Net && !Net.me && !opts.pasteSeen) pasteSave(() => maker()); else if (!purse.look) maker(); else if (opts.guided === false) guide(); // beim ersten Start zuerst die eigene Figur
+if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; Sound.volume(opts.vol); Music.like(opts.likes); Music.set(opts.music, opts.mvol); wake(); Music.start(Sound.ctx); /* Musik gleich beim Öffnen, wenn der Browser es erlaubt, sonst bei der ersten Berührung */ if (window.Net) netStart(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (opts.guided && purse.look) { let n = 0; const t = setInterval(() => { if (++n > 30 || (opts.seen && opts.seen.musik0)) return clearInterval(t); if (opts.mode === 'play' && $('sheet').hidden) tips('musik0', [['#gear', 'Kleiner Tipp: Tipp hier auf die <b>Einstellungen</b> und dann auf <b>Musik</b>. Dort wählst du zwischen Liedern mit Gesang (<b>Vocals</b>) und ohne Gesang (<b>Entspannt</b>), machst sie leiser oder magst Lieder, die dann öfter laufen.']]); }, 2500); } if (!purse.look && isApp() && window.Net && !Net.me && !opts.pasteSeen) pasteSave(() => maker()); else if (!purse.look) maker(); else if (opts.guided === false) guide(); else setTimeout(hello, 900); // beim ersten Start zuerst die eigene Figur
 }
 </script>
 <div id="gloss" role="dialog" hidden></div>
