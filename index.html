@@ -560,7 +560,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .h-clap .hw{animation:hClap .19s ease-in-out infinite alternate}@keyframes hClap{from{transform:translateX(calc(6*var(--q)))}to{transform:translateX(calc(-.6*var(--q)))}}
 .h-fist .r .hw,.h-fists .hw{animation:hFist .24s ease-in-out infinite alternate}@keyframes hFist{from{transform:translateY(calc(-2*var(--q))) rotate(-6deg)}to{transform:translateY(calc(2*var(--q))) rotate(6deg)}}
 .h-flex .r .hw{animation:hFlex .8s ease-in-out infinite alternate}@keyframes hFlex{from{transform:translateY(calc(1*var(--q)))}to{transform:translateY(calc(-3*var(--q))) rotate(-8deg)}}
-.h-knock .r .hw{animation:hKnock .3s ease-in-out 3 both}@keyframes hKnock{0%,100%{transform:translateY(calc(-3*var(--q)))}50%{transform:translateY(calc(3.5*var(--q)))}}
+.h-knock .lv-h.r{transition-duration:.18s}.h-knock .r .hw{animation:hKnock .19s ease-in-out .065s 2 both}@keyframes hKnock{0%,100%{transform:translateY(calc(-3*var(--q)))}50%{transform:translateY(calc(3.5*var(--q)))}}
 .h-drum .r .hw{animation:hDrum .26s ease-in-out infinite alternate}@keyframes hDrum{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(calc(-1*var(--q)))}}
 .h-push .hw{animation:hPush .9s cubic-bezier(.3,1.3,.5,1) both}@keyframes hPush{0%{transform:translateY(calc(7*var(--q))) scale(.9)}100%{transform:translateY(calc(-5*var(--q))) scale(1.28)}}
 .h-one .r .hw{animation:hOne .7s ease-in-out infinite alternate}@keyframes hOne{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
@@ -903,7 +903,7 @@ async function acted(i, before) {
   if (p.last === 'Fold') { feel(i, 'fold', 1500); muck(i); return wait(220 * q); }
   await wait(160 * q);
 }
-function knock(i) { if (calm) return; const [x, y] = seatPot(i); for (let j = 0; j < 2; j++) setTimeout(() => { const e = document.createElement('div'); e.className = 'rip one'; e.style.left = x + '%'; e.style.top = y + '%'; stage.append(e); setTimeout(() => e.remove(), 650); }, 120 + j * 230); }
+function knock(i) { if (calm) return; const [x, y] = seatPot(i); for (let j = 0; j < 2; j++) setTimeout(() => { const e = document.createElement('div'); e.className = 'rip one'; e.style.left = x + '%'; e.style.top = y + '%'; stage.append(e); setTimeout(() => e.remove(), 650); }, 160 + j * 190); }
 function muck(i) { if (calm || !i) return; const from = seatPot(i); for (let j = 0; j < 2; j++) { const e = document.createElement('div'); e.className = 'card back one'; e.style.cssText = `left:${from[0]}%;top:${from[1]}%`; stage.append(e); const [a, b] = px([DECK[0] - from[0], DECK[1] - from[1]]); done1(e.animate([{ translate: '0 0', opacity: 1 }, { translate: `${a}px ${b}px`, rotate: 200 + j * 60 + 'deg', opacity: 0, scale: .6 }], { duration: 420, delay: j * 50, easing: 'ease-in', fill: 'both' })).then(() => e.remove()); } }
 // Einsätze in die Mitte
 async function sweep(bets) {
@@ -1770,7 +1770,7 @@ function unbox(kind) {
       el.onclick = null; tiles[STOP].classList.add('hit'); band.classList.add('still'); sfx('land'); { const h = el.querySelector('.hint small'); if (h) h.style.visibility = 'hidden'; } if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} setTimeout(show, quick ? 500 : 950);
     })(t0);
   };
-  el.onclick = () => { el.onclick = null; const box = el.querySelector('.crate'); if (calm) return show(); sfx('Check'); box.animate([0, -1, 1, -1, 1, 0].map(x => ({ transform: `translateX(${x * 10}px) rotate(${x * 4}deg)` })), { duration: 320 }).onfinish = () => { box.classList.add('open'); el.style.setProperty('--glow', 4); sfx('open'); setTimeout(spin, 420); }; };
+  el.onclick = () => { el.onclick = null; const box = el.querySelector('.crate'); if (calm) return show(); sfx('crate'); box.animate([0, -1, 1, -1, 1, 0].map(x => ({ transform: `translateX(${x * 10}px) rotate(${x * 4}deg)` })), { duration: 320 }).onfinish = () => { box.classList.add('open'); el.style.setProperty('--glow', 4); sfx('open'); setTimeout(spin, 420); }; };
 }
 
 /* ---------- Preise und Truhen ---------- */
@@ -1954,7 +1954,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798040044';
+const BUILD = '1798040303';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */

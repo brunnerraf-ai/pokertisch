@@ -36,10 +36,28 @@
   const thud = (t, v = .5, f = 92) => { osc('sine', f, t, .42, v, { to: 44, a: .006 }); noise(t, .09, v * .35, 'lowpass', 260, { a: .004 }); };
   const swish = (t, d, v, f, to) => noise(t, d, v, 'bandpass', f, { to, a: d * .35, q: .7 });
   const hands = (a, b, n, v) => { for (let i = 0; i < n; i++) { const q = i / n; noise(a + (b - a) * q + R() * .05, .05 + R() * .03, v * Math.sin(Math.min(1, q * 1.4 + .22) * 3.1) * (.5 + R() * .5) + .001, 'bandpass', 850 + R() * 850, { q: 1.2, a: .004 }); } };   // ferner Applaus
+  /* Klopfen auf den Holztisch: Schwingungen einer dicken Platte [Hz, Stärke, Abklingzeit in ms], angestoßen von zwei, drei Knöcheln kurz nacheinander.
+     Tonlage, Ausklang und Abstand sind an Messwerte echter Klopfaufnahmen angelehnt. Einmal gerechnet, danach nur noch abgespielt */
+  const PLATE = [[96, .30, 20], [148, .62, 19], [217, .95, 19], [288, 1, 18], [371, .92, 17], [463, .86, 15], [588, .80, 13], [742, .70, 11], [905, .68, 9], [1130, .62, 7.500], [1420, .50, 6], [1790, .30, 5], [2300, .13, 4]];
+  let KNOCKS = null;
+  function knocks() {
+    if (KNOCKS && KNOCKS.rate === AC.sampleRate) return KNOCKS; const sr = AC.sampleRate, n = Math.floor(sr * .42); KNOCKS = []; KNOCKS.rate = sr;
+    for (let k = 0; k < 4; k++) {
+      const dry = new Float32Array(n), tips = [[0, 1], [.0016 + R() * .0012, .55], [.0042 + R() * .002, .28]], modes = PLATE.map(([f, a, d]) => [f * (.985 + R() * .03), a * (.8 + R() * .4), d / 1000]);
+      for (const [at, v] of tips) { const o = Math.floor(at * sr); let lp = 0, l2 = 0; const ph = modes.map(() => R() * .9);
+        for (let i = 0; i < n - o; i++) { const t = i / sr, rise = 1 - Math.exp(-t / .00045); let y = 0; if (t < .16) for (let m = 0; m < modes.length; m++) { const q = modes[m]; y += q[1] * Math.exp(-t / q[2]) * Math.sin(6.2832 * q[0] * t + ph[m]); }
+          if (t < .04) { lp += .3 * (R() * 2 - 1 - lp); l2 += .3 * (lp - l2); y += l2 * 3.200 * Math.exp(-t / .0035); } dry[i + o] += y * rise * v; } }
+      const b = AC.createBuffer(1, n, sr), a = b.getChannelData(0); let top = 0, w = 0, h = 0, h2 = 0; // dazu ein paar frühe Rückwürfe und ein leiser Nachhall vom Raum
+      for (let i = 0; i < n; i++) { let e = 0; for (const [d, g] of [[.0113, .16], [.0191, .11], [.0307, .08], [.0473, .05]]) { const j = i - Math.floor(d * sr); if (j >= 0) e += dry[j] * g; } w += .22 * (e - w); const t = i / sr; h += .07 * (R() * 2 - 1 - h); h2 += .07 * (h - h2); a[i] = (dry[i] + w + (t > .006 ? h2 * 2.600 * Math.exp(-t / .065) : 0)) * Math.min(1, (n - i) / (sr * .03)); top = Math.max(top, Math.abs(a[i])); }
+      for (let i = 0; i < n; i++) a[i] /= top; KNOCKS.push(b);
+    }
+    return KNOCKS;
+  }
+  const knock = (t, v, pitch = 1) => { const l = knocks(), x = AC.createBufferSource(), g = AC.createGain(); x.buffer = l[Math.floor(R() * l.length)]; x.playbackRate.value = pitch * (.98 + R() * .04); g.gain.value = v; x.connect(g); out(g); x.start(AC.currentTime + t); };
   const run = (l, t, step, v, d) => l.forEach((f, i) => mallet(f, t + i * step, v, d));
   const SOUND = {
     card: () => { swish(0, .12, .9, 900, 2300); noise(.075, .03, .35, 'lowpass', 900); }, deal: () => { for (let i = 0; i < 6; i++) swish(i * .09, .085, .5, 950 + i * 60, 2100); },
-    chip: () => { glint(.01, .07); glint(.06, .05); clack(0, .42); clack(.05, .3); clack(.11, .22); }, Check: () => { thud(0, .34, 150); thud(.13, .26, 140); }, Fold: () => swish(0, .24, .75, 1300, 420),
+    chip: () => { glint(.01, .07); glint(.06, .05); clack(0, .42); clack(.05, .3); clack(.11, .22); }, Check: () => { const p = .94 + R() * .12; knock(.16, .5, p); knock(.35, .4, p); }, crate: () => { thud(0, .34, 150); thud(.13, .26, 140); }, Fold: () => swish(0, .24, .75, 1300, 420),
     turn: () => { mallet(392, 0, .15, .45); mallet(523, .11, .15, .6); },
     allin: () => { thud(0, .75, 80); thud(.26, .5, 74); pad([110, 165, 220], .02, 1, .05); spill(.08, .5, 9, .3); },
     win: () => { run([523, 659, 784], 0, .09, .2, .7); spill(.12, .42, 5, .26); },
