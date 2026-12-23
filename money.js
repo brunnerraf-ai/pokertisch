@@ -6,9 +6,13 @@
   // min: ab dieser Stärke spielen die Bots dort mit
   const STAKES = [['Bronze', 100, 1, '#cd7f32'], ['Silber', 1000, 1, '#c8ccd4'], ['Gold', 10000, 2, '#f2c14e'], ['Platin', 100000, 3, '#9fdcf5'], ['Diamant', 1000000, 4, '#c79bff']].map(([name, bb, min, color], id) => ({ id, name, bb, sb: bb / 2, buy: bb * 100, min, color }));
   const TIERS = ['Günstig', 'Mittel', 'Luxus', 'Legendär'];
-  const SLOTS = { hat: 'Kopf', glasses: 'Brille', chain: 'Kette', suit: 'Outfit', aura: 'Aura', emote: 'Emotes' };
+  const SLOTS = { hat: 'Kopf', glasses: 'Brille', chain: 'Kette', suit: 'Outfit', aura: 'Aura', back: 'Karten', win: 'Siege', emote: 'Emotes' }, DECO = ['back', 'win']; // DECO: Kartenrücken und Siegeffekte. Nur kaufbar, nie in Truhen, zählen nicht zum Stil
   const I = (id, slot, tier, price, name, x) => ({ id, slot, tier, price, name, x });
   const ITEMS = [
+    I('bk_wave', 'back', 0, 25000, 'Seegang'), I('bk_race', 'back', 0, 40000, 'Zielflagge'), I('bk_pizza', 'back', 0, 60000, 'Pizza'), I('bk_paw', 'back', 1, 150000, 'Katzenpfoten'), I('bk_circuit', 'back', 1, 300000, 'Platine'), I('bk_rose', 'back', 1, 500000, 'Rosen'), I('bk_me', 'back', 2, 1000000, 'Dein Porträt'),
+    I('bk_koi', 'back', 2, 1500000, 'Koi-Teich'), I('bk_lion', 'back', 2, 2500000, 'Löwenwappen'), I('bk_neon', 'back', 2, 4000000, 'Neonstadt'), I('bk_aurora', 'back', 3, 10000000, 'Polarlicht'), I('bk_phoenix', 'back', 3, 30000000, 'Phönix'), I('bk_holo', 'back', 3, 90000000, 'Hologramm'),
+    I('fx_confetti', 'win', 0, 20000, 'Konfettikanone'), I('fx_hearts', 'win', 0, 75000, 'Herzen'), I('fx_coins', 'win', 1, 250000, 'Münzregen'), I('fx_cards', 'win', 1, 600000, 'Kartenwirbel'), I('fx_bolt', 'win', 2, 1500000, 'Blitzschlag'), I('fx_firework', 'win', 2, 3000000, 'Feuerwerk'), I('fx_gold', 'win', 2, 6000000, 'Goldregen'),
+    I('fx_ufo', 'win', 3, 15000000, 'Ufo'), I('fx_dragon', 'win', 3, 40000000, 'Drache'), I('fx_hole', 'win', 3, 150000000, 'Schwarzes Loch'),
     I('cap_black', 'hat', 0, 2500, 'Street Cap'), I('cap_red', 'hat', 0, 6000, 'Snapback Rot'), I('fedora', 'hat', 1, 45000, 'Fedora Classic'), I('cap_mono', 'hat', 1, 180000, 'Cap „Valdoré“'), I('tophat', 'hat', 2, 900000, 'Zylinder Noir'), I('cap_gold', 'hat', 2, 4000000, 'Goldene Valdoré-Cap'), I('crown_gold', 'hat', 3, 35000000, 'Königskrone'), I('crown_diamond', 'hat', 3, 250000000, 'Diamantkrone'),
     I('shades', 'glasses', 0, 4000, 'Sonnenbrille'), I('round', 'glasses', 0, 12000, 'Retro Rund'), I('aviator', 'glasses', 1, 350000, 'Gold-Pilotenbrille'), I('visor', 'glasses', 2, 3500000, 'Neon-Visor'), I('glasses_diamond', 'glasses', 3, 60000000, 'Diamantbrille'), I('pro', 'glasses', 2, 0, 'Profi-Brille', 'prize'),
     I('chain_silver', 'chain', 0, 9000, 'Silberkette'), I('chain_gold', 'chain', 1, 450000, 'Goldkette'), I('chain_spade', 'chain', 2, 8000000, 'Pik-Ass-Anhänger'), I('chain_diamond', 'chain', 3, 120000000, 'Iced-Out-Kette'),
@@ -61,7 +65,7 @@
   function wear(w, id) { const i = byId[id]; if (!i || !owns(w, id) || i.slot === 'emote') return; if (w.wear[i.slot] === id) delete w.wear[i.slot]; else w.wear[i.slot] = id; }
   // Wie beeindruckend ist das Outfit? Jedes Teil zählt nach Preisklasse
   const STYLES = [[0, 'Basic'], [1, 'Aufsteiger'], [5, 'Stilvoll'], [10, 'High Roller'], [16, 'Legende']];
-  function style(w) { const p = Object.values(w.wear).reduce((a, id) => a + byId[id].tier + 1, 0); let i = 0; STYLES.forEach((s, k) => { if (p >= s[0]) i = k; }); return { points: p, name: STYLES[i][1], step: i, next: STYLES[i + 1] ? STYLES[i + 1][0] - p : 0 }; }
+  function style(w) { const p = Object.values(w.wear).reduce((a, id) => a + (DECO.includes(byId[id].slot) ? 0 : byId[id].tier + 1), 0); let i = 0; STYLES.forEach((s, k) => { if (p >= s[0]) i = k; }); return { points: p, name: STYLES[i][1], step: i, next: STYLES[i + 1] ? STYLES[i + 1][0] - p : 0 }; }
   const worth = id => Math.floor(byId[id].price / 2);
   function pawn(w, id) { if (!owns(w, id) || !byId[id].price) return 0; const v = worth(id); w.own = w.own.filter(x => x !== id); if (w.wear[byId[id].slot] === id) delete w.wear[byId[id].slot]; w.chips += v; return v; }
   // Tisch: Einkauf und Auszahlung
@@ -81,6 +85,6 @@
     w.chips += sum; return sum;
   }
   function practice(w, today, f = 1) { if (w.day !== today) { w.day = today; w.got = 0; } const n = Math.min(Math.round(PRACTICE * f / 10) * 10, Math.round(PRACTICE_DAY * f / 100) * 100 - w.got); if (n <= 0) return 0; w.got += n; w.chips += n; return n; }
-  const api = { MAXEMO, bar, pick, nick, START, LESSON, EXAM, PRACTICE, PRACTICE_DAY, STAKES, TIERS, SLOTS, ITEMS, byId, fresh, load, owns, buy, wear, style, worth, pawn, LOTS, lots, least, lot, fit, sit, cash, broke, study, practice, QUIZ: 10000, DUEL: { loan: 3000, win: 15000, lose: 5000 } };
+  const api = { DECO, MAXEMO, bar, pick, nick, START, LESSON, EXAM, PRACTICE, PRACTICE_DAY, STAKES, TIERS, SLOTS, ITEMS, byId, fresh, load, owns, buy, wear, style, worth, pawn, LOTS, lots, least, lot, fit, sit, cash, broke, study, practice, QUIZ: 10000, DUEL: { loan: 3000, win: 15000, lose: 5000 } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Money = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

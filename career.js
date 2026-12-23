@@ -155,7 +155,7 @@
     const K = CHESTS[kind]; if (w.chips < K.price) return null; w.chips -= K.price;
     const n = c.cold[kind]++, odds = oddsNow(kind, n); let r = P.rnd() * 100, tier = 0; while (tier < 3 && r >= odds[tier]) r -= odds[tier++];
     if (n + 1 >= LUCK_SURE && tier < GOOD[kind]) tier = GOOD[kind]; if (tier >= GOOD[kind]) c.cold[kind] = 0;
-    const left = M.ITEMS.filter(i => i.tier === tier && i.price && !w.own.includes(i.id));
+    const left = M.ITEMS.filter(i => i.tier === tier && i.price && !M.DECO.includes(i.slot) && !w.own.includes(i.id));
     const floor = K.price * .8; // Ist das Teil weniger wert als 80 % des Preises, kommt der Rest in Chips dazu
     if (!left.length) { const chips = Math.max(floor, INSTEAD[tier]); w.chips += chips; return { tier, chips }; }
     const item = left[Math.floor(P.rnd() * left.length)], chips = Math.max(0, floor - item.price); w.own.push(item.id); w.chips += chips; return { tier, item: item.id, chips };
