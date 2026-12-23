@@ -53,7 +53,7 @@
   function level(xp) { let l = 1; while (l < MAX && xp >= step(l)) { xp -= step(l); l++; } return { level: l, have: l === MAX ? 0 : xp, need: l === MAX ? 0 : step(l) }; }
   const title = l => TITLES.filter(t => l >= t[0]).pop()[1];
   // Staffelung: Jedes Level macht alle Belohnungen, Boxen und Boxpreise 15 % vom Grundwert größer (Level 10: 2,35-fach, Level 50: 8,35-fach)
-  const bonusFactor = xp => 1 + (level(xp).level - 1) * .15, pay = (c, n) => Math.round(n * bonusFactor(c.xp) / 100) * 100, /* Tägliches (Serie, Aufgaben, Hand des Tages, Woche) wächst viel schneller: Level 1: 1,5-fach, jedes Level +0,5 */ dayFactor = xp => 1 + level(xp).level * .5, dayPay = (c, n) => Math.round(n * dayFactor(c.xp) / 100) * 100, times = (c, kind) => kind === 'level' ? level(c.xp).level : bonusFactor(c.xp), payBox = (c, kind, n) => Math.round(n * times(c, kind) / 100) * 100, de = n => n.toLocaleString('de-DE');
+  const bonusFactor = xp => 1 + (level(xp).level - 1) * .15, pay = (c, n) => Math.round(n * bonusFactor(c.xp) / 100) * 100, /* Tägliches (Serie, Aufgaben, Hand des Tages, Woche) wächst viel schneller: Level 1: 1,5-fach, jedes Level +0,5 */ dayFactor = xp => 1 + level(xp).level * .5, DAY_PLUS = 1.08, dayPay = (c, n) => Math.round(n * DAY_PLUS * dayFactor(c.xp) / 100) * 100, times = (c, kind) => kind === 'level' ? level(c.xp).level : bonusFactor(c.xp), payBox = (c, kind, n) => Math.round(n * times(c, kind) / 100) * 100, de = n => n.toLocaleString('de-DE');
   // Erfahrung gutschreiben. Besseres Outfit bringt bis zu 20 % mehr.
   function gain(c, w, n) {
     const a = level(c.xp).level, add = Math.round(n * (1 + M.style(w).step * .05)); c.xp += add; const b = level(c.xp).level, news = []; c.top = Math.max(c.top || 0, a);
