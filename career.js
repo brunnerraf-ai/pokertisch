@@ -17,10 +17,10 @@
   const WEEKS = [['days', 4, 'Spiele an 4 verschiedenen Tagen'], ['play', 120, 'Spiele 120 Hände'], ['task', 12, 'Schaffe 12 Tagesaufgaben'], ['good', 150, 'Triff 150 richtige Entscheidungen'], ['win', 30, 'Gewinne 30 Hände'], ['hdt', 4, 'Spiele 4-mal die Hand des Tages'], ['show', 12, 'Gewinne 12 Hände im Showdown'], ['train', 50, 'Triff 50 richtige Entscheidungen im Übungsmodus']].map(([ev, goal, text]) => ({ id: ev, ev, goal, text }));
   const weekById = Object.fromEntries(WEEKS.map(t => [t.id, t]));
   // Tages-Serie: Belohnung je Tag [Chips, Tagesboxen, Level-Truhen], nach sieben Tagen von vorn
-  const RUN = [[3000, 0, 0], [4000, 1, 0], [5000, 0, 0], [6000, 1, 0], [7000, 0, 0], [8000, 2, 0], [15000, 0, 1]];
+  const RUN = [[6000, 0, 0], [7000, 1, 0], [8000, 0, 0], [10000, 1, 0], [12000, 0, 0], [15000, 2, 0], [25000, 0, 1]];
   const taskById = Object.fromEntries(TASKS.map(t => [t.id, t]));
   // Grundbeträge für Level 1. Ausgezahlt wird über pay(), also mit dem Level gestaffelt.
-  const REWARD = { task: [0, 5000, 7000, 12000], taskXp: [0, 30, 40, 70], all: 10000, five: 12000, week: 20000, weekXp: 100, hdt: 8000, hdtXp: 40, level: 2500, sticker: 5000 };
+  const REWARD = { task: [0, 7000, 10000, 16000], taskXp: [0, 30, 40, 70], all: 15000, five: 20000, week: 30000, weekXp: 100, hdt: 12000, hdtXp: 40, level: 2500, sticker: 5000 };
   // Chancen je Preisklasse in Prozent. Nichts doppelt: Ist eine Klasse leer, gibt es Chips.
   /* Gratis-Boxen: meistens Chips, Kleidung sehr selten. [Name, Chance in %, von, bis]; die Beträge wachsen mit dem Level.
      Wer kauft, bekommt immer mindestens 80 % des Preises zurück (auch zur Kleidung gibt es diese Chips), im Schnitt deutlich mehr als bezahlt.
@@ -53,7 +53,7 @@
   function level(xp) { let l = 1; while (l < MAX && xp >= step(l)) { xp -= step(l); l++; } return { level: l, have: l === MAX ? 0 : xp, need: l === MAX ? 0 : step(l) }; }
   const title = l => TITLES.filter(t => l >= t[0]).pop()[1];
   // Staffelung: Jedes Level macht alle Belohnungen, Boxen und Boxpreise 15 % vom Grundwert größer (Level 10: 2,35-fach, Level 50: 8,35-fach)
-  const bonusFactor = xp => 1 + (level(xp).level - 1) * .15, pay = (c, n) => Math.round(n * bonusFactor(c.xp) / 100) * 100, times = (c, kind) => kind === 'level' ? level(c.xp).level : bonusFactor(c.xp), payBox = (c, kind, n) => Math.round(n * times(c, kind) / 100) * 100, de = n => n.toLocaleString('de-DE');
+  const bonusFactor = xp => 1 + (level(xp).level - 1) * .15, pay = (c, n) => Math.round(n * bonusFactor(c.xp) / 100) * 100, /* Tägliches (Serie, Aufgaben, Hand des Tages, Woche) wächst viel schneller: Level 1: 1,5-fach, jedes Level +0,5 */ dayFactor = xp => 1 + level(xp).level * .5, dayPay = (c, n) => Math.round(n * dayFactor(c.xp) / 100) * 100, times = (c, kind) => kind === 'level' ? level(c.xp).level : bonusFactor(c.xp), payBox = (c, kind, n) => Math.round(n * times(c, kind) / 100) * 100, de = n => n.toLocaleString('de-DE');
   // Erfahrung gutschreiben. Besseres Outfit bringt bis zu 20 % mehr.
   function gain(c, w, n) {
     const a = level(c.xp).level, add = Math.round(n * (1 + M.style(w).step * .05)); c.xp += add; const b = level(c.xp).level, news = []; c.top = Math.max(c.top || 0, a);
@@ -82,25 +82,25 @@
     const free = R.free !== week, joker = gap === 2 && free && R.n > 0, on = gap === 1 || joker; return { today: false, n: on ? R.n + 1 : 1, best: R.best, joker, free: free && !joker, lost: !on && R.n > 1 };
   }
   function alive(c, w, day) { // erste Aktion des Tages: Serie weiterzählen und Tagesbelohnung geben
-    const s = series(c, day); if (s.today) return []; const [chips, boxes, chests] = RUN[(s.n - 1) % RUN.length], n = pay(c, chips);
+    const s = series(c, day); if (s.today) return []; const [chips, boxes, chests] = RUN[(s.n - 1) % RUN.length], n = dayPay(c, chips);
     if (s.joker) c.run.free = monday(day); c.run.n = s.n; c.run.best = Math.max(c.run.best, s.n); c.run.last = day; w.chips += n; c.boxes += boxes; c.chests += chests;
     return [`Tag ${s.n} deiner Serie: +${de(n)} Chips${boxes ? (boxes > 1 ? `, ${boxes} Tagesboxen` : ' und eine Tagesbox') : chests ? ' und eine Level-Truhe' : ''}`];
   }
   function weekly(c, w, ev) {
-    const news = []; for (const t of c.goals) { const T = weekById[t.id], k = T && ev[T.ev] || 0; if (!k || t.done) continue; t.n = Math.min(T.goal, t.n + k); if (t.n >= T.goal) { t.done = true; const n = pay(c, REWARD.week); w.chips += n; c.chests++; news.push(`Wochenziel geschafft: +${de(n)} Chips und eine Level-Truhe`, ...gain(c, w, REWARD.weekXp).news); } }
+    const news = []; for (const t of c.goals) { const T = weekById[t.id], k = T && ev[T.ev] || 0; if (!k || t.done) continue; t.n = Math.min(T.goal, t.n + k); if (t.n >= T.goal) { t.done = true; const n = dayPay(c, REWARD.week); w.chips += n; c.chests++; news.push(`Wochenziel geschafft: +${de(n)} Chips und eine Level-Truhe`, ...gain(c, w, REWARD.weekXp).news); } }
     return news;
   }
   function track(c, w, day, ev) { // ev: {play: 1, win: 1, ...}
     today(c, day); const first = !ev.box || Object.keys(ev).length > 1, news = first ? alive(c, w, day) : [], got = Object.assign({}, ev, { task: 0, days: news.length ? 1 : 0 }); // nur Boxen öffnen zählt nicht als Spieltag
-    for (const t of c.tasks) { const T = taskById[t.id], k = ev[T.ev] || 0; if (!k || t.done) continue; t.n = Math.min(T.goal, t.n + k); if (t.n >= T.goal) { t.done = true; got.task++; const n = pay(c, REWARD.task[T.hard]); w.chips += n; c.boxes++; news.push(`Aufgabe geschafft: +${de(n)} Chips und eine Box`); news.push(...gain(c, w, REWARD.taskXp[T.hard]).news); } }
+    for (const t of c.tasks) { const T = taskById[t.id], k = ev[T.ev] || 0; if (!k || t.done) continue; t.n = Math.min(T.goal, t.n + k); if (t.n >= T.goal) { t.done = true; got.task++; const n = dayPay(c, REWARD.task[T.hard]); w.chips += n; c.boxes++; news.push(`Aufgabe geschafft: +${de(n)} Chips und eine Box`); news.push(...gain(c, w, REWARD.taskXp[T.hard]).news); } }
     const done = c.tasks.filter(t => t.done).length;
-    if (!c.bonus && done >= 3) { c.bonus = true; c.chests++; const n = pay(c, REWARD.all); w.chips += n; news.push(`3 Aufgaben geschafft: +${de(n)} Chips und eine Level-Truhe`); }
-    if (!c.five && done >= MIX.length) { c.five = true; c.boxes += 2; const n = pay(c, REWARD.five); w.chips += n; news.push(`Alle 5 Aufgaben geschafft: +${de(n)} Chips und 2 Tagesboxen`); }
+    if (!c.bonus && done >= 3) { c.bonus = true; c.chests++; const n = dayPay(c, REWARD.all); w.chips += n; news.push(`3 Aufgaben geschafft: +${de(n)} Chips und eine Level-Truhe`); }
+    if (!c.five && done >= MIX.length) { c.five = true; c.boxes += 2; const n = dayPay(c, REWARD.five); w.chips += n; news.push(`Alle 5 Aufgaben geschafft: +${de(n)} Chips und 2 Tagesboxen`); }
     return news.concat(weekly(c, w, got));
   }
   // Hand des Tages fertig: r = {bb, ok, of, tr, moves}. Belohnung nur beim ersten Mal am Tag.
   function dayHand(c, w, day, r, now) { // now: heutiges Datum, falls die Hand über Mitternacht lief
-    if (c.hdt && c.hdt.d === day && c.hdt.done) return []; c.hdt = Object.assign({ d: day, done: true }, r); const n = pay(c, REWARD.hdt), extra = r.of > 0 && !r.bad; w.chips += n; c.boxes += extra ? 2 : 1;
+    if (c.hdt && c.hdt.d === day && c.hdt.done) return []; c.hdt = Object.assign({ d: day, done: true }, r); const n = dayPay(c, REWARD.hdt), extra = r.of > 0 && !r.bad; w.chips += n; c.boxes += extra ? 2 : 1;
     return [`Hand des Tages: +${de(n)} Chips und ${extra ? '2 Tagesboxen' : 'eine Tagesbox'}`, ...gain(c, w, REWARD.hdtXp).news, ...track(c, w, now || day, { hdt: 1 })];
   }
   /* Nach einer Hand im echten Spiel. verdicts: Liste {v, type, street, pair} der eigenen Entscheidungen */
@@ -165,6 +165,6 @@
   function since(c, m) { const a = level(m.xp).level, b = level(c.xp).level, more = k => Math.max(0, c[k] - m[k]); let chips = 0; for (let l = a + 1; l <= b; l++) chips += REWARD.level * l; return { from: a, to: b, up: b - a, chips, boxes: more('boxes'), chests: more('chests'), stickers: Math.max(0, Object.keys(c.stickers).length - m.stickers) }; }
   // Mittlerer Inhalt einer Box im Verhältnis zum Preis
   const value = kind => BOXES[kind].rows.reduce((a, [, o, x, y]) => a + o / 100 * (x ? (x + y) / 2 : BOXES[kind].rows[0][2]), 0) / SHOP[kind].price;
-  const api = { payBox: (c, kind, n) => payBox(c, kind, n), mark, since, pay, value, MAX, TITLES, BACKS, FELTS, BOSS, TASKS, taskById, WEEKS, weekById, RUN, MIX, REWARD, swap, series, monday, dayHand, CHESTS, INSTEAD, fresh, load, step, level, title, gain, today, track, hand, album, beat, learned, open, openBox, buyBox, price, left, combo, refill, bonusFactor, SHOP, BOXES, PER_DAY, STASH, SURE, LUCK_SURE, oddsNow };
+  const api = { payBox: (c, kind, n) => payBox(c, kind, n), mark, since, pay, dayPay, dayFactor, value, MAX, TITLES, BACKS, FELTS, BOSS, TASKS, taskById, WEEKS, weekById, RUN, MIX, REWARD, swap, series, monday, dayHand, CHESTS, INSTEAD, fresh, load, step, level, title, gain, today, track, hand, album, beat, learned, open, openBox, buyBox, price, left, combo, refill, bonusFactor, SHOP, BOXES, PER_DAY, STASH, SURE, LUCK_SURE, oddsNow };
   if (node) module.exports = api; else root.Career = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
