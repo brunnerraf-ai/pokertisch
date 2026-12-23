@@ -29,6 +29,7 @@ svg{display:block}[hidden]{display:none!important}
 <symbol id="s1" viewBox="0 0 32 32"><path d="M16 29C10 23 2.5 17.5 2.5 10.5 2.5 6 6 3 9.7 3c2.7 0 5 1.5 6.3 4 1.3-2.5 3.6-4 6.3-4C26 3 29.5 6 29.5 10.5 29.5 17.5 22 23 16 29z"/></symbol>
 <symbol id="s2" viewBox="0 0 32 32"><path d="M16 2c2.8 5 6.2 9.5 10 14-3.8 4.5-7.2 9-10 14-2.8-5-6.2-9.5-10-14 3.8-4.5 7.2-9 10-14z"/></symbol>
 <symbol id="s3" viewBox="0 0 32 32"><path d="M16 2a6.6 6.6 0 0 0-5.3 10.5A6.6 6.6 0 1 0 14.7 22c-.2 3.4-1.2 6-3.2 8h9c-2-2-3-4.6-3.2-8a6.6 6.6 0 1 0 4-9.5A6.6 6.6 0 0 0 16 2z"/></symbol>
+<linearGradient id="cEdge" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient><linearGradient id="cTop" x1=".1" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
 </defs></svg>
 
 <style>
@@ -186,7 +187,7 @@ input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;ba
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 2px 5px #000}
 </style>
 <main id="stage">
-  <canvas id="roomc"></canvas><canvas id="tablec"></canvas>
+  <canvas id="roomc"></canvas><canvas id="air"></canvas><canvas id="tablec"></canvas><div id="spot"></div><div id="shade"></div>
   <div id="pot" hidden></div><div id="board"><div></div><div></div><div></div><div></div><div></div></div>
   <div id="seats" style="inset:0"></div><div id="dealer" hidden>D</div>
   <div id="banner" role="status" hidden></div>
@@ -307,13 +308,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <div id="sheet" class="box" role="dialog" hidden></div>
   <div id="guide" hidden></div>
   <div id="party" hidden></div><div id="toast" role="status" hidden></div>
+<div id="flash"></div>
 <style>
 /* ===== Optik: Räume, 3D-Tisch, Glas und Metall ===== */
 #stage{background:#08090a}
 #roomc,#tablec{inset:0;width:100%;height:100%;display:block}
 /* Menüs und Gespräche liegen direkt im Raum, der Tisch ist dann verdeckt */
-#stage:has(#setup:not([hidden]))>:not(#setup,#roomc,#talk,#lesson,#maker,#sheet,#party,#toast,#guide,.fx),
-#stage:has(:is(#talk,#lesson,#maker):not([hidden]))>:not(#roomc,#talk,#lesson,#maker,#sheet,#party,#toast,#guide,.fx){visibility:hidden}
+#stage:has(#setup:not([hidden]))>:not(#setup,#roomc,#air,#talk,#lesson,#maker,#sheet,#party,#toast,#guide,.fx),
+#stage:has(:is(#talk,#lesson,#maker):not([hidden]))>:not(#roomc,#air,#talk,#lesson,#maker,#sheet,#party,#toast,#guide,.fx){visibility:hidden}
 #setup{background:linear-gradient(#05070b66,#05070ba6 30%,#05070bc4)}
 #lesson{background:linear-gradient(#04141bd6,#04141be8)}#talk{background:radial-gradient(ellipse at 22% 55%,#0000 0,#0006 45%,#000c 100%)}#maker{background:linear-gradient(90deg,#0003 0,#0a0508c9 42%,#0a0508ea 100%)}
 /* Knöpfe */
@@ -477,6 +479,128 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 @media (prefers-reduced-motion:reduce){.ring .draw,.radar .grow{animation:none}}
 #sheet #tour{white-space:normal;line-height:1.15}
 #guide .skip.away{right:auto!important;left:calc(var(--u)*1)!important}#learn.chk .btn2 .gold,#learn.chk .btn2 .gold *{text-shadow:none}
+
+/* Lebendige Figuren. Jede Figur besteht aus Ebenen, die der Grafikchip bewegt. --q ist ein Vierundsechzigstel der Breite */
+.fg{display:block;position:relative;width:100%;height:100%;container-type:inline-size}.fg>*,.fg .lv,.lv-fig,.lv-h{position:absolute;inset:0;width:100%;height:100%;display:block;--q:1.5625cqw}.fg .lv{overflow:visible}.lv-cl{clip-path:polygon(-70% -140%,170% -140%,170% 50%,100.0% 50.0%,99.7% 55.6%,98.7% 61.1%,97.2% 66.5%,95.0% 71.7%,92.3% 76.6%,89.1% 81.2%,85.4% 85.4%,81.2% 89.1%,76.6% 92.3%,71.7% 95.0%,66.5% 97.2%,61.1% 98.7%,55.6% 99.7%,50.0% 100.0%,44.4% 99.7%,38.9% 98.7%,33.5% 97.2%,28.3% 95.0%,23.4% 92.3%,18.8% 89.1%,14.6% 85.4%,10.9% 81.2%,7.7% 76.6%,5.0% 71.7%,2.8% 66.5%,1.3% 61.1%,0.3% 55.6%,0.0% 50.0%,-70% 50%)}.lv-fig{transform-origin:50% 100%;transform:scale(1.13);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+/* Lebendige Figuren: Grundbewegung. --amp Temperament (wild 1.8, ruhig .5), --t Tempo */
+.lv-iris,.lv-brow,.lv-open,.lv-eye,.lv-sh,.lt,.ls,.lp{transform-box:view-box}
+.lv-body{transform-origin:50% 103%;animation:lvBreath calc(3.8s*var(--t,1)) ease-in-out var(--d) infinite}
+.lv-head{transform-origin:50% 78%;animation:lvHead calc(6.4s*var(--t,1)) ease-in-out var(--d) infinite}
+.lv-iris{transform:translate(var(--gx,0px),var(--gy,0px));transition:transform .28s cubic-bezier(.3,1.4,.5,1)}
+.lv-lid{opacity:0}.bl .lv-lid{opacity:1}.lv-half{opacity:0}
+.lv-brow{transition:transform .22s}.lv-brow.l{transform-origin:26px 27px}.lv-brow.r{transform-origin:38px 27px}.lv-eye{transform-origin:32px 32.4px;transition:transform .2s}.lv-sh{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.lv-m,.ev,.lx{display:none}.lv-m.rest,.ev.open{display:inline}
+@keyframes lvBreath{50%{transform:scaleY(calc(1 + .035*var(--amp,1)))}}
+@keyframes lvHead{0%,100%{transform:none}25%{transform:translateY(calc(-.5*var(--q)*var(--amp,1))) rotate(calc(1.1deg*var(--amp,1)))}60%{transform:translateY(calc(.4*var(--q)*var(--amp,1))) rotate(calc(-1.3deg*var(--amp,1)))}}
+
+/* Mund */
+[class*=" m-"] .lv-m{display:none}.m-laugh .lv-m.laugh,.m-grin .lv-m.grin,.m-smile .lv-m.smile,.m-smirk .lv-m.smirk,.m-sad .lv-m.sad,.m-wob .lv-m.wob,.m-grit .lv-m.grit,.m-flat .lv-m.flat,.m-think .lv-m.think,.m-talk .lv-m.talk,.m-wow .lv-m.wow,.m-tongue .lv-m.tongue,.m-kiss .lv-m.kiss,.m-rest .lv-m.rest{display:inline}
+/* Augen */
+.e-arc .ev.open,.e-line .ev.open,.e-cross .ev.open,.e-heart .ev.open,.e-star .ev.open,.e-wink .re .ev.open{display:none}.e-arc .ev.arc,.e-line .ev.line,.e-cross .ev.cross,.e-heart .ev.heart,.e-star .ev.star,.e-wink .re .ev.arc{display:inline}
+.e-heart .lv-eye,.e-star .lv-eye{animation:lvPulse .5s ease-in-out infinite alternate}@keyframes lvPulse{to{transform:scale(1.12)}}
+.e-wide .lv-eye{transform:scale(1.16)}.e-wide .lv-iris{transform:scale(.8);transform-origin:32px 32.3px}.e-half .lv-half,.e-angry .lv-half{opacity:1}.e-half .lv-top,.e-angry .lv-top{opacity:0}.e-half .lv-half{transform:translateY(-.5px)}.e-angry .lv-half{transform:translateY(-1.3px)}.e-roll .lv-iris{transform:translate(1px,-1.3px)}.e-side .lv-iris{transform:translate(1.4px,.1px)}.e-up .lv-iris{transform:translate(0,-1.4px)}.e-down .lv-iris{transform:translate(0,1.2px)}
+.e-wide .lv-sh,.e-heart .lv-sh,.e-cross .lv-sh{transform:translateY(6.5px) rotate(4deg)}.e-arc .lv-sh{transform:translateY(-.8px)}
+/* Brauen */
+.b-up .lv-brow{transform:translateY(-1.900px)}.b-one .lv-brow.r{transform:translateY(-2.300px) rotate(-4deg)}.b-one .lv-brow.l{transform:translateY(.7px)}.b-sad .lv-brow.l{transform:translateY(-.6px) rotate(-16deg)}.b-sad .lv-brow.r{transform:translateY(-.6px) rotate(16deg)}.b-angry .lv-brow.l{transform:translateY(1.500px) rotate(17deg)}.b-angry .lv-brow.r{transform:translateY(1.500px) rotate(-17deg)}.b-flat .lv-brow{transform:translateY(1.100px)}
+/* Extras */
+.x-blush .blush,.x-tears .tears,.x-sweat .sweat,.x-vein .vein,.x-steam .steam,.x-vein .red{display:inline}
+.x-tears .lt{animation:lvTear 1.1s ease-in infinite}.x-tears .lt.b{animation-delay:.5s}@keyframes lvTear{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(13px);opacity:0}}.x-sweat .ls{animation:lvSweat 1.5s ease-in infinite}@keyframes lvSweat{0%{transform:translateY(-2px);opacity:0}25%{opacity:1}100%{transform:translateY(11px);opacity:0}}.x-vein .vein{animation:lvPulse .4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.x-steam .lp{animation:lvPuff .8s ease-out infinite}.x-steam .lp.b{animation-name:lvPuffB}@keyframes lvPuff{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translate(-11px,-2px);opacity:0}}@keyframes lvPuffB{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translate(11px,-2px);opacity:0}}
+.lv-open{transform-origin:32px 42.5px}.m-talk .lv-open{animation:lvTalk .28s ease-in-out infinite alternate}@keyframes lvTalk{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+/* Bewegung */
+.a-jump .lv-head{animation:aJump .6s cubic-bezier(.3,0,.3,1) infinite}.a-jump .lv-body{animation:aBob .6s ease-in-out infinite}@keyframes aJump{0%,100%{transform:translateY(calc(1*var(--q))) scale(1.02,.98)}50%{transform:translateY(calc(-3.2*var(--q))) rotate(3deg)}}@keyframes aBob{50%{transform:scaleY(1.08)}}
+.a-dance .lv-head{animation:aDance .9s ease-in-out infinite}.a-dance .lv-body{animation:aDanceB .9s ease-in-out infinite}@keyframes aDance{0%,100%{transform:translate(calc(-2.4*var(--q)),0) rotate(-8deg)}25%,75%{transform:translate(0,calc(-2*var(--q)))}50%{transform:translate(calc(2.4*var(--q)),0) rotate(8deg)}}@keyframes aDanceB{0%,100%{transform:skewX(3deg)}50%{transform:skewX(-3deg)}}
+.a-nod .lv-head{animation:aNod 1s ease-in-out infinite}@keyframes aNod{0%,60%,100%{transform:none}20%{transform:translateY(calc(2.6*var(--q)))}40%{transform:translateY(calc(-.8*var(--q)))}}
+.a-shake .lv-head{animation:aShake .55s ease-in-out infinite}@keyframes aShake{0%,100%{transform:translateX(calc(-2*var(--q))) rotate(-2.5deg)}50%{transform:translateX(calc(2*var(--q))) rotate(2.5deg)}}
+.a-tremble .lv-head{animation:aTremble .13s linear infinite}@keyframes aTremble{0%,100%{transform:translate(calc(-.7*var(--q)),calc(.2*var(--q)))}50%{transform:translate(calc(.7*var(--q)),calc(-.3*var(--q)))}}
+.a-slump .lv-head{animation:aSlump 2.800s ease-in-out infinite}@keyframes aSlump{0%,100%{transform:translateY(calc(2.8*var(--q))) rotate(-5deg)}50%{transform:translateY(calc(3.600*var(--q))) rotate(-6deg)}}
+.a-lean .lv-head{animation:aLean 2.400s ease-in-out infinite}@keyframes aLean{0%,100%{transform:translate(calc(1*var(--q)),calc(.5*var(--q))) rotate(3deg)}50%{transform:translate(calc(2.2*var(--q)),calc(1.200*var(--q))) rotate(5deg) scale(1.03)}}
+.a-tilt .lv-head{animation:aTilt 1.800s ease-in-out infinite}@keyframes aTilt{0%,100%{transform:rotate(7deg)}50%{transform:rotate(10deg) translateY(calc(-.7*var(--q)))}}
+.a-sway .lv-head{animation:aSway 2.600s ease-in-out infinite}@keyframes aSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.a-still .lv-head,.a-still .lv-body{animation:none}
+
+/* Hände: liegen unten bereit und kommen je nach Haltung hoch */
+
+.lv-h{transform-origin:0 0;transition:transform .42s cubic-bezier(.3,1.25,.5,1),opacity .12s .1s;opacity:0}.lv-h.r{transform:translate(calc(48*var(--q)),calc(86*var(--q))) rotate(-10deg)}.lv-h.l{transform:translate(calc(16*var(--q)),calc(86*var(--q))) rotate(10deg) scaleX(-1)}.lv-x,.hs,.pr{display:none}.hs.open{display:inline}.hw{transform-origin:0 calc(12*var(--q))}
+.h-up .lv-h{opacity:1;transition-delay:0s}.h-up .r{transform:translate(calc(55*var(--q)),calc(17*var(--q))) rotate(8deg)}.h-up .l{transform:translate(calc(9*var(--q)),calc(17*var(--q))) rotate(-8deg) scaleX(-1)}
+.h-cheeks .lv-h{opacity:1;transition-delay:0s}.h-cheeks .r{transform:translate(calc(48.5*var(--q)),calc(43*var(--q))) rotate(-6deg)}.h-cheeks .l{transform:translate(calc(15.5*var(--q)),calc(43*var(--q))) rotate(6deg) scaleX(-1)}
+.h-eyes .lv-h{opacity:1;transition-delay:0s}.h-eyes .r{transform:translate(calc(41*var(--q)),calc(37.5*var(--q))) rotate(-32deg)}.h-eyes .l{transform:translate(calc(23*var(--q)),calc(37.5*var(--q))) rotate(32deg) scaleX(-1)}
+.h-chest .lv-h{opacity:1;transition-delay:0s}.h-chest .r{transform:translate(calc(41*var(--q)),calc(57*var(--q))) rotate(-58deg)}.h-chest .l{transform:translate(calc(23*var(--q)),calc(57*var(--q))) rotate(58deg) scaleX(-1)}
+.h-clap .lv-h{opacity:1;transition-delay:0s}.h-clap .r{transform:translate(calc(37*var(--q)),calc(55*var(--q))) rotate(-10deg)}.h-clap .l{transform:translate(calc(27*var(--q)),calc(55*var(--q))) rotate(10deg) scaleX(-1)}
+.h-push .lv-h{opacity:1;transition-delay:0s}.h-push .r{transform:translate(calc(45*var(--q)),calc(64*var(--q))) rotate(-8deg)}.h-push .l{transform:translate(calc(19*var(--q)),calc(64*var(--q))) rotate(8deg) scaleX(-1)}
+.h-fists .lv-h{opacity:1;transition-delay:0s}.h-fists .r{transform:translate(calc(53*var(--q)),calc(46*var(--q))) rotate(8deg)}.h-fists .l{transform:translate(calc(11*var(--q)),calc(46*var(--q))) rotate(-8deg) scaleX(-1)}.h-fists  .hs.open{display:none}.h-fists  .hs.fist{display:inline}
+.h-head .lv-h{opacity:1;transition-delay:0s}.h-head .r{transform:translate(calc(46*var(--q)),calc(18*var(--q))) rotate(-10deg)}.h-head .l{transform:translate(calc(18*var(--q)),calc(18*var(--q))) rotate(10deg) scaleX(-1)}
+.h-ears .lv-h{opacity:1;transition-delay:0s}.h-ears .r{transform:translate(calc(49.5*var(--q)),calc(37*var(--q))) rotate(-8deg)}.h-ears .l{transform:translate(calc(14.5*var(--q)),calc(37*var(--q))) rotate(8deg) scaleX(-1)}.h-ears  .hs.open{display:none}.h-ears  .hs.fist{display:inline}
+.h-shrug .lv-h{opacity:1;transition-delay:0s}.h-shrug .r{transform:translate(calc(59*var(--q)),calc(47*var(--q))) rotate(48deg)}.h-shrug .l{transform:translate(calc(5*var(--q)),calc(47*var(--q))) rotate(-48deg) scaleX(-1)}
+.h-pray .lv-h{opacity:1;transition-delay:0s}.h-pray .r{transform:translate(calc(36.6*var(--q)),calc(56*var(--q))) rotate(-6deg)}.h-pray .l{transform:translate(calc(27.4*var(--q)),calc(56*var(--q))) rotate(6deg) scaleX(-1)}
+.h-wave .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(58*var(--q)),calc(24*var(--q))) rotate(10deg)}
+.h-mouth .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(37*var(--q)),calc(45*var(--q))) rotate(-62deg)}
+.h-chin .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(43*var(--q)),calc(54*var(--q))) rotate(-8deg)}.h-chin .r .hs.open{display:none}.h-chin .r .hs.point{display:inline}
+.h-shh .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(35.2*var(--q)),calc(51.5*var(--q))) rotate(0deg)}.h-shh .r .hs.open{display:none}.h-shh .r .hs.point{display:inline}
+.h-one .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(56*var(--q)),calc(36*var(--q))) rotate(6deg)}.h-one .r .hs.open{display:none}.h-one .r .hs.point{display:inline}
+.h-thumb .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(52*var(--q)),calc(48*var(--q))) rotate(4deg)}.h-thumb .r .hs.open{display:none}.h-thumb .r .hs.thumb{display:inline}
+.h-fist .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(54*var(--q)),calc(42*var(--q))) rotate(8deg)}.h-fist .r .hs.open{display:none}.h-fist .r .hs.fist{display:inline}
+.h-flex .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(56*var(--q)),calc(29*var(--q))) rotate(-16deg)}.h-flex .r .hs.open{display:none}.h-flex .r .hs.fist{display:inline}
+.h-palm .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(38*var(--q)),calc(31*var(--q))) rotate(-34deg)}
+.h-knock .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(45*var(--q)),calc(56*var(--q))) rotate(-8deg)}.h-knock .r .hs.open{display:none}.h-knock .r .hs.fist{display:inline}
+.h-drum .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(49*var(--q)),calc(60*var(--q))) rotate(-38deg)}
+.h-hold .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(51*var(--q)),calc(50*var(--q))) rotate(6deg)}.h-hold .r .hs.open{display:none}.h-hold .r .hs.fist{display:inline}
+.h-read .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(32*var(--q)),calc(60*var(--q))) rotate(0deg)}.h-read .r .hs.open{display:none}.h-read .r .hs.fist{display:inline}
+.h-kiss .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(43*var(--q)),calc(46*var(--q))) rotate(-30deg)}
+.h-nose .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(36*var(--q)),calc(46*var(--q))) rotate(-8deg)}.h-nose .r .hs.open{display:none}.h-nose .r .hs.point{display:inline}
+.h-hat .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(46*var(--q)),calc(17*var(--q))) rotate(-10deg)}
+.h-tie .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(33*var(--q)),calc(56*var(--q))) rotate(-30deg)}.h-tie .r .hs.open{display:none}.h-tie .r .hs.fist{display:inline}
+.h-read .lv-h.l{opacity:1;transition-delay:0s;transform:translate(calc(24*var(--q)),calc(61*var(--q))) rotate(20deg) scaleX(-1)}
+.h-cross .lv-x{display:inline}
+.p-cup .pr.cup,.p-cake .pr.cake,.p-book .pr.book,.p-pen .pr.pen,.p-lens .pr.lens,.p-pawn .pr.pawn,.p-die .pr.die,.p-gem .pr.gem,.p-chart .pr.chart,.p-rose .pr.rose,.p-glass .pr.glass,.p-chip .pr.chip,.p-hanky .pr.hanky,.p-beer .pr.beer,.p-cup2 .pr.cup2{display:inline}
+.pst{animation:hSteam 1.6s ease-in-out infinite alternate}@keyframes hSteam{from{opacity:.3}to{opacity:1}}
+.h-up .hw{animation:hUp .5s ease-in-out infinite alternate}@keyframes hUp{from{transform:rotate(-9deg)}to{transform:rotate(11deg) translateY(calc(-1.5*var(--q)))}}
+.h-wave .r .hw{animation:hWave .32s ease-in-out infinite alternate}@keyframes hWave{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}
+.h-clap .hw{animation:hClap .19s ease-in-out infinite alternate}@keyframes hClap{from{transform:translateX(calc(6*var(--q)))}to{transform:translateX(calc(-.6*var(--q)))}}
+.h-fist .r .hw,.h-fists .hw{animation:hFist .24s ease-in-out infinite alternate}@keyframes hFist{from{transform:translateY(calc(-2*var(--q))) rotate(-6deg)}to{transform:translateY(calc(2*var(--q))) rotate(6deg)}}
+.h-flex .r .hw{animation:hFlex .8s ease-in-out infinite alternate}@keyframes hFlex{from{transform:translateY(calc(1*var(--q)))}to{transform:translateY(calc(-3*var(--q))) rotate(-8deg)}}
+.h-knock .r .hw{animation:hKnock .3s ease-in-out 3 both}@keyframes hKnock{0%,100%{transform:translateY(calc(-3*var(--q)))}50%{transform:translateY(calc(3.5*var(--q)))}}
+.h-drum .r .hw{animation:hDrum .26s ease-in-out infinite alternate}@keyframes hDrum{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(calc(-1*var(--q)))}}
+.h-push .hw{animation:hPush .9s cubic-bezier(.3,1.3,.5,1) both}@keyframes hPush{0%{transform:translateY(calc(7*var(--q))) scale(.9)}100%{transform:translateY(calc(-5*var(--q))) scale(1.28)}}
+.h-one .r .hw{animation:hOne .7s ease-in-out infinite alternate}@keyframes hOne{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.h-hold .r .hw,.h-thumb .r .hw{animation:hHold 1.5s ease-in-out infinite alternate}@keyframes hHold{from{transform:translateY(calc(1*var(--q))) rotate(-2deg)}to{transform:translateY(calc(-1.5*var(--q))) rotate(4deg)}}
+.h-shrug .hw{animation:hShrug 1.3s ease-in-out infinite alternate}@keyframes hShrug{from{transform:translateY(calc(2*var(--q)))}to{transform:translateY(calc(-2*var(--q))) rotate(6deg)}}
+.h-kiss .r .hw{animation:hKiss 1.4s ease-in-out infinite}@keyframes hKiss{0%,30%{transform:none}60%,100%{transform:translate(calc(10*var(--q)),calc(-3*var(--q))) rotate(46deg)}}
+.g-tall .lv-fig{transform:scale(1.13,1.25)}.g-bow .lv-fig{transform:translateY(calc(5*var(--q))) scale(1.13,1.02)}.g-low .lv-fig{transform:translateY(calc(5*var(--q))) scale(1.12)}
+/* ---------- Am Tisch ---------- */
+.fg .lv{position:absolute!important;border-radius:0!important}
+.seat .ava{overflow:visible;background:none;width:calc(var(--u)*var(--av,7));height:calc(var(--u)*var(--av,7));transition:transform .35s cubic-bezier(.3,1.3,.5,1),box-shadow .25s}.seat .ava:not(.aura)::after,#talk .ava::after,#guide .ava::after{display:none}
+#talk .ava,#guide .bub>.ava{overflow:visible;background:none}
+.seat:not(.hero){transform:translate(-50%,calc(-50% - var(--u)*(var(--av,7) - 5.8)*.5))}
+.hero .ava{width:calc(var(--u)*9);height:calc(var(--u)*9);left:calc(var(--u)*-5.2)}
+.hand{top:calc(var(--u)*(var(--av,7) - 4.6));left:calc(50% + var(--u)*(var(--av,7)*.5 - 1.3))}.hand.open{bottom:calc(100% - var(--u)*(var(--av,7) - .85))}
+.pill{z-index:2}.seat .hand{z-index:1}
+/* wer dran ist: Ring und Lichtkegel */
+.tring{position:absolute;inset:calc(var(--u)*-.75);border-radius:50%;opacity:0;pointer-events:none;background:conic-gradient(var(--gold) var(--p,100%),#0009 0);-webkit-mask:radial-gradient(closest-side,#0000 87%,#000 89%);mask:radial-gradient(closest-side,#0000 87%,#000 89%)}
+.seat.turn .ava{box-shadow:0 0 0 2px #14171a,0 0 calc(var(--u)*2.6) calc(var(--u)*.3) #f2c14eb0;transform:scale(1.07)}.seat.turn .tring{opacity:1;animation:tringIn .3s cubic-bezier(.2,1.6,.4,1)}@keyframes tringIn{from{transform:scale(1.35);opacity:0}}
+#spot{left:0;top:0;width:calc(var(--u)*32);height:calc(var(--u)*27);pointer-events:none;opacity:0;transition:opacity .4s,transform .45s cubic-bezier(.4,0,.2,1);background:radial-gradient(closest-side,#fff6d842 0,#fff0b822 50%,#fff0b800)}#spot.on{opacity:1}
+/* Raum */
+#air,#shade,#flash{inset:0;width:100%;height:100%;pointer-events:none}#stage.dark #air{opacity:.45}#flash{opacity:0;z-index:20;background:radial-gradient(circle at 50% 47%,#fffbe6,#ffe9a000 65%)}
+#roomc{transition:transform 1.2s cubic-bezier(.4,0,.2,1)}#stage.drama #roomc,#stage.drama #air{transform:scale(1.06)}#air{transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+#shade{opacity:0;transition:opacity .8s;background:radial-gradient(ellipse 42% 54% at 50% 50%,#0000 25%,#05030ae0 100%)}#stage.drama #shade{opacity:1}#stage.beat #shade{animation:beat .74s ease-in-out infinite}@keyframes beat{0%,100%{opacity:1}18%{opacity:.6}34%{opacity:1}48%{opacity:.74}}
+/* Ausgestiegen: still und dunkel. Bei All-in schauen alle zu */
+.seat.gone .ava,.seat.gone .hand{filter:grayscale(.6) brightness(.48)}.seat.gone .fg *{animation-play-state:paused!important}
+#stage.drama .seat.gone .ava{filter:brightness(.62)}#stage.drama .seat.gone .fg *{animation-play-state:running!important}
+/* Offene Karten: Figur daneben oder dahinter */
+.seat.up:not(.hero).seen .ava{visibility:visible;transform:translate(var(--ax),var(--ay)) scale(.95)}.seat.up:not(.hero):not(.seen) .ava *{animation:none!important}
+.seat.up.seen[data-at]:not(.hero) .emo{left:calc(50% + var(--ax) - var(--u)*(var(--av)*.5 + .7));right:auto;top:calc(var(--ay) - var(--u)*1);bottom:auto;font-size:calc(var(--u)*2.8)}.seat.up.seen[data-at=r]:not(.hero) .emo{left:calc(50% + var(--ax) + var(--u)*(var(--av)*.5 - 2.8));right:auto}.seat.up.seen[data-at=o]:not(.hero) .emo{left:calc(50% + var(--ax) + var(--u)*(var(--av)*.5 - 1.6));right:auto;top:calc(var(--ay) - var(--u)*.4)}
+.tag.pct{font-size:calc(var(--u)*2.5);padding:calc(var(--u)*.4) calc(var(--u)*.9);background:linear-gradient(#3ccf7c,#136b3b);color:#fff;font-variant-numeric:tabular-nums;z-index:6}.seat.up:not(.hero) .tag.pct{top:auto;bottom:calc(var(--u)*.3);left:calc(50% + var(--pw)/2 + var(--u)*.3)}.seat.up[data-side=r]:not(.hero) .tag.pct{left:auto;right:calc(50% + var(--pw)/2 + var(--u)*.3)}.tag.pct.lo{background:linear-gradient(#ff6a76,#a31526)}
+.seat:not(.up):not(.win):not(.hero) .tag{top:calc(var(--u)*-1.8)}.seat.hero .tag,.seat.hero.win .tag,.seat.hero .tag.pct{left:calc(var(--u)*-.7);right:auto;top:auto;bottom:calc(var(--u)*-.5);transform:translateX(-50%)}
+/* fliegende Teile */
+#stage>.one{pointer-events:none;z-index:9;width:calc(var(--u)*2.7);transform:translate(-50%,-50%)}.one>svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 calc(var(--u)*.4) calc(var(--u)*.3) #0009)}#stage>.card.one{--w:calc(var(--u)*2.9);width:var(--w);margin:calc(var(--w)*-.7) 0 0 calc(var(--w)*-.5);transform:none}
+.heap svg+svg{margin-left:calc(var(--u)*-1)}#pot .heap{zoom:.9}.heap svg:nth-child(2){transform:translateY(calc(var(--u)*.25))}#pot .pile{margin:calc(var(--u)*-1.2) 0 calc(var(--u)*-.1) calc(var(--u)*-.8);align-self:flex-end}
+#stage>.rip{width:calc(var(--u)*3);height:calc(var(--u)*1.7);border-radius:50%;box-shadow:0 0 0 calc(var(--u)*.25) #ffffffc0;animation:rip .6s ease-out both;z-index:1}@keyframes rip{to{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+#stage>.wave{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;box-shadow:0 0 0 calc(var(--u)*.5) #ffe9a0;animation:wave .75s ease-out both;z-index:8}@keyframes wave{to{transform:translate(-50%,-50%) scale(9,5);opacity:0}}
+#stage>.spark{width:calc(var(--u)*.7);height:calc(var(--u)*.7);border-radius:50%;background:radial-gradient(#fff,#ffd24d 45%,#ffd24d00 72%)}
+.shine::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,#fff0 38%,#fff 50%,#fff0 62%);animation:shine .6s ease-out both;pointer-events:none}.card.shine{overflow:hidden}@keyframes shine{from{transform:translateX(-90%)}to{transform:translateX(90%)}}
+#stage>.word{left:50%;top:60.5%;width:auto;z-index:12;white-space:nowrap;font-weight:700;font-size:calc(var(--u)*6);line-height:1;filter:drop-shadow(0 3px 0 #5a3305) drop-shadow(0 6px 14px #000)}.word b{display:inline-block;background:linear-gradient(#fff6cf,#ffd24d 45%,#c07f10 55%,#ffe58f);-webkit-background-clip:text;background-clip:text;color:transparent;animation:word .5s cubic-bezier(.2,1.7,.4,1) both}@keyframes word{from{transform:translateY(-60%) scale(2.2);opacity:0}}
+/* Einstellung „Bewegungen: Aus“ */
+.calm .fg *,.calm .tring,.calm .seat .ava,.calm #spot{animation:none!important;transition:none!important}
+@supports not (width:1cqw){.lv-h{display:none!important}} /* ältere iPhones: Figur ohne Hände */
 </style>
 </main>
 
@@ -486,6 +610,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 <script src="music.js"></script>
 <script src="bots.js"></script>
 <script src="faces.js"></script>
+<script src="mimik.js"></script>
+<script src="leben.js"></script>
 <script src="coach.js"></script>
 <script src="lessons.js"></script>
 <script src="glossar.js"></script>
@@ -528,7 +654,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const today = () => new Date().toLocaleDateString('sv');
 const told = news => { news.forEach(toast); if (news.length) { const t = news.join(); setTimeout(() => sfx(t.includes('Level ') ? 'level' : 'bonus'), 1500); } keepLife(); bank(); };
 const buyIn = () => S.duel ? Money.DUEL.loan : S.buy || START;
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let calm = matchMedia('(prefers-reduced-motion:reduce)').matches; // keine Bewegungen: vom Handy verlangt oder in den Einstellungen gewählt
 
 const { BOTS, LEVELS, byId } = Bots, face = Faces.face, ME = { id: 'du', name: 'Du' };
 const MIX = ['lisa', 'karl', 'willi', 'emma', 'nina', 'vera', 'otto', 'jonas', 'sophia'];
@@ -536,10 +662,10 @@ const MIX = ['lisa', 'karl', 'willi', 'emma', 'nina', 'vera', 'otto', 'jonas', '
 /* ---------- Plätze auf dem Tisch (in % der Fläche), im Uhrzeigersinn ab links unten ---------- */
 const SLOT = { 1: [13, 71.7], 2: [8.3, 42.4], 3: [20.8, 25], 4: [35, 18], 5: [50, 16.5], 6: [65, 18], 7: [79.2, 25], 8: [91.7, 42.4], 9: [87, 70.5] };
 const USE = { 1: [5], 2: [3, 7], 3: [2, 5, 8], 4: [2, 4, 6, 8], 5: [2, 3, 5, 7, 8], 6: [1, 3, 4, 6, 7, 9], 7: [1, 2, 4, 5, 6, 8, 9], 8: [1, 2, 3, 4, 6, 7, 8, 9], 9: [1, 2, 3, 4, 5, 6, 7, 8, 9] };
-const HERO = [50, 83.5], BET = { 1: [25, 66], 2: [22.5, 50], 3: [29, 36], 4: [36.5, 33.5], 5: [62.5, 31.5], 6: [70.5, 36], 7: [75, 38], 8: [78, 51], 9: [74, 65], 0: [50, 64.5] };
+const HERO = [50, 83.5], BET = { 1: [25, 66], 2: [22.5, 50], 3: [29, 36], 4: [36.5, 33.5], 5: [63.8, 31.2], 6: [70.5, 36], 7: [75, 38], 8: [78, 51], 9: [74, 65], 0: [50, 64.5] };
 const DEAL = { 1: [20.5, 72], 2: [17.5, 41], 3: [26.5, 28.5], 4: [42, 25], 5: [43, 23.5], 6: [58.5, 24.5], 7: [73.5, 28.5], 8: [82.5, 41], 9: [79, 72], 0: [35.5, 72] };
 const DEPTH = { 1: 1, 2: .97, 3: .93, 4: .9, 5: .9, 6: .9, 7: .93, 8: .97, 9: 1, 0: 1 }; // hinten etwas kleiner
-let W = 800, H = 360, S = null, opts = { picks: ['lisa', 'karl', 'willi', 'emma', 'vera'], clock: 0, pace: 1, mode: 'play', vol: 70, four: false, stake: 0, lot: 100, sub: 'story' }, run = 0, skip = null;
+let W = 800, H = 360, S = null, opts = { picks: ['lisa', 'karl', 'willi', 'emma', 'vera'], clock: 0, pace: 1, mode: 'play', vol: 70, four: false, stake: 0, lot: 100, sub: 'story', still: calm }, run = 0, skip = null;
 const games = { play: null, train: null, story: null, day: null }; let tour = null, lvNow = 0; // tour: laufendes Story-Level
 const num = l => l.dark ? l.id - 30 : l.id; // Nummer, wie sie der Spieler sieht
 const saga = () => S && S.story ? Story.LEVELS[S.story - 1] : null; // laufende Tische: echtes Spiel und Übung
@@ -572,9 +698,11 @@ const LEVELROOM = ['pub', 'hall', 'casino', 'penthouse', 'final']; // Tisch je E
 const taleRoom = l => l.chapter > 4 ? Rooms.place(4, 1) : Rooms.place(l.chapter, (l.id - 1) % 5), gradeOf = ids => Math.round(ids.reduce((a, id) => a + byId[id].level, 0) / ids.length) - 1, nextRoom = () => Rooms.place(gradeOf(opts.picks), opts.trip || 0);
 function paint() {
   if (!view.room) return; stage.dataset.room = [view.room, view.look || view.room, view.label].join(' / '); const a = [view.room, W, H].join(), b = [a, view.table, view.felt, view.desk, view.label, view.look].join();
-  if (a !== drawn) { drawn = a; Rooms.room($('roomc'), view.room, W, H, DPR); }
+  if (a !== drawn) { drawn = a; Rooms.room($('roomc'), view.room, W, H, DPR); air(); }
   if (view.table && b !== drawnT) { drawnT = b; Rooms.table($('tablec'), view.look || view.room, W, H, DPR, view.felt, view.label, view.desk); }
 }
+let airOff = null; const air = () => { if (airOff) airOff(); airOff = null; const c = $('air'); c.getContext('2d').clearRect(0, 0, c.width, c.height); if (!calm && view.room) airOff = Leben.start(c, view.room, 360, Math.round(360 * H / W)); }; // Licht und Bewegung im Raum
+const setCalm = () => { calm = !!opts.still; stage.classList.toggle('calm', calm); air(); };
 /* Aussehen: gewählt und wirklich freigeschaltet? Sonst gilt der Standard */
 const secret = (kind, id) => { const x = Story.SECRETS.find(x => x.kind === kind && x.id === id); return !!x && Story.has(tale, x); };
 const deskNow = () => secret('table', life.desk) ? life.desk : 'room', deckNow = () => secret('deck', life.deck) ? life.deck : 'classic', backNow = () => Career.BACKS.some(b => b.id === life.back) || secret('back', life.back) ? life.back : 'red';
@@ -596,23 +724,27 @@ const refit = () => [60, 250, 600].forEach(t => setTimeout(() => { fit(); paint(
 const html = (el, s) => { if (el._h !== s) { el.innerHTML = s; el._h = s; return true; } return false; };
 const card = (c, cls = '') => c < 0 ? `<div class="card back"></div>` : `<div class="card ${P.suit(c) === 1 || P.suit(c) === 2 ? 'r' : ''} c${P.suit(c)} ${cls}" role="img" aria-label="${['Pik', 'Herz', 'Karo', 'Kreuz'][P.suit(c)]} ${P.rankText(P.rank(c))}"><b>${P.rankText(P.rank(c))}</b><svg viewBox="0 0 32 32"><use href="#s${P.suit(c)}"/></svg><svg viewBox="0 0 32 32"><use href="#s${P.suit(c)}"/></svg></div>`;
 const chipColor = v => { const n = v / ((S && S.bb || 100) / 100); return n >= 5000 ? '#1b1b1f' : n >= 1000 ? '#7a2fa0' : n >= 500 ? '#1f6fb5' : n >= 100 ? '#1d8a4a' : '#c8202f'; };
-const disc = (c, y) => `<g transform="translate(0 ${y})"><path d="M1 8v4.500c0 4 7 7 15 7s15-3 15-7V8z" fill="${c}"/><path d="M1 8v4.500c0 4 7 7 15 7s15-3 15-7V8z" fill="#0004"/><path d="M4 13.500v4l3.500 1.300v-4zM13.500 15.800v4.100h5v-4.100zM24.500 14.800v4l3.500-1.300v-4z" fill="#fff"/><ellipse cx="16" cy="8" rx="15" ry="7" fill="${c}"/><ellipse cx="16" cy="8" rx="12.500" ry="5.700" fill="none" stroke="#fff" stroke-width="2.600" stroke-dasharray="5.500 4.200"/><ellipse cx="16" cy="8" rx="9" ry="4" fill="${c}" stroke="#fff9" stroke-width=".8"/><ellipse cx="13" cy="6.500" rx="7" ry="2.500" fill="#fff3"/></g>`;
-const tower = (c, k) => `<svg viewBox="0 ${-(k - 1) * 5.500} 32 ${20 + (k - 1) * 5.500}" style="--n:${(1.700 + (k - 1) * .5).toFixed(2)}">${Array.from({ length: k }, (_, i) => disc(c, -i * 5.500)).join('')}</svg>`;
+const disc2 = c => `<path d="M1 8.500v4.800c0 4 6.700 7.200 15 7.200s15-3.200 15-7.200V8.500z" fill="${c}"/><path d="M1 8.500v4.800c0 4 6.700 7.200 15 7.200s15-3.200 15-7.200V8.500z" fill="url(#cEdge)"/><path d="M3.300 12.200v4.900l3.600 1.900v-4.900zM13.300 15.400v5h5.400v-5zM25.100 14.100v4.900l3.600-1.900v-4.900z" fill="#fffdf4"/><ellipse cx="16" cy="8.500" rx="15" ry="7.200" fill="${c}"/><ellipse cx="16" cy="8.500" rx="13" ry="6.100" fill="none" stroke="#fffdf4" stroke-width="3" stroke-dasharray="5.300 5.050"/><ellipse cx="16" cy="8.500" rx="9.800" ry="4.500" fill="${c}"/><ellipse cx="16" cy="8.500" rx="9.800" ry="4.500" fill="#0003" stroke="#ffffffb0" stroke-width=".7"/><ellipse cx="16" cy="8.700" rx="7.700" ry="3.400" fill="${c}"/><ellipse cx="16" cy="8.500" rx="15" ry="7.200" fill="url(#cTop)"/>`, disc = (c, y) => `<g transform="translate(0 ${y})">${disc2(c)}</g>`;
+const tower = (c, k) => `<svg viewBox="0 ${-(k - 1) * 5.500} 32 ${21 + (k - 1) * 5.500}" style="--n:${(1.700 + (k - 1) * .5).toFixed(2)}">${Array.from({ length: k }, (_, i) => disc(c, -i * 5.500)).join('')}</svg>`;
 // Je größer der Einsatz, desto höher der Turm
 const chip = n => { const q = n / (S && S.bb || 100), c = chipColor(n); return `<span class="pile">${q >= 20 ? tower('#d9a02b', Math.min(5, 2 + Math.floor(q / 30))) : ''}${tower(c, Math.max(1, Math.min(5, Math.round(Math.log2(q * 2 + 1)))))}</span>`; };
+// Pot: ein Haufen, der mit dem Betrag wächst
+const heap = n => { const q = n / (S && S.bb || 100), k = q < 3 ? 1 : q < 25 ? 2 : 3, col = ['#d9a02b', '#7a2fa0', '#c8202f', '#1f6fb5']; return `<span class="pile heap">${[1, 0, 2, 3].slice(0, k).map((j, i) => tower(i ? col[j] : chipColor(n), Math.max(1, Math.min(5, Math.round(Math.log2(q / (i * 1.500 + 1) + 1)))))).join('')}</span>`; };
 const auraClass = w => w.aura ? 'aura ' + w.aura : '';
 let seatEls = [], betEls = []; const folk = i => S && S.people && S.people[i] && S.people[i].name ? S.people[i] : null; // echter Mitspieler auf Platz i
 function build() {
   tableScene();
-  $('seats').innerHTML = S.players.map((p, i) => { const [x, y] = seatXY(i), [a, b] = betXY(i); return `<div class="seat ${i ? '' : 'hero'}" data-s="${slot(i)}" data-side="${x < 51 ? 'l' : 'r'}" style="position:absolute;left:${x}%;top:${y}%;--d:${DEPTH[slot(i)]}"><span class="tag" hidden></span><div class="hand"></div><div class="ava ${auraClass(i ? (folk(i) || {}).wear || {} : purse.wear)}">${i ? (folk(i) ? Faces.me(folk(i).wear, folk(i).look) : face(p.id)) : Faces.me(purse.wear, purse.look)}</div><div class="pill">${i ? (folk(i) ? `<span class="me">${p.name}</span>` : p.name) : `<span class="me">${purse.name || 'Du'}</span> <em>Lv ${Career.level(life.xp).level}</em>`}<i></i></div></div><div class="bet" style="position:absolute;left:${a}%;top:${b}%" hidden></div>`; }).join('');
-  $('seats').classList.toggle('eng', S.players.length > 7); $('seats').style.setProperty('--oc', S.players.length > 7 ? 4.8 : 5.8); // viele Gegner: Karten etwas kleiner, damit sie sich nicht berühren
-  seatEls = [...document.querySelectorAll('.seat')]; betEls = [...document.querySelectorAll('.bet')];
+  $('seats').innerHTML = S.players.map((p, i) => { const [x, y] = seatXY(i), [a, b] = betXY(i); return `<div class="seat ${i ? '' : 'hero'}" data-s="${slot(i)}" data-side="${x < 51 ? 'l' : 'r'}" style="position:absolute;left:${x}%;top:${y}%;--d:${DEPTH[slot(i)]}"><span class="tag" hidden></span><div class="hand"></div><div class="ava ${auraClass(i ? (folk(i) || {}).wear || {} : purse.wear)}" style="${Mimik.temper(i && !folk(i) ? p.id : 'du')}">${i ? (folk(i) ? Faces.meLive(folk(i).wear, folk(i).look) : Faces.lively(p.id)) : Faces.meLive(purse.wear, purse.look)}<i class="tring"></i></div><div class="pill">${i ? (folk(i) ? `<span class="me">${p.name}</span>` : p.name) : `<span class="me">${purse.name || 'Du'}</span> <em>Lv ${Career.level(life.xp).level}</em>`}<i></i></div></div><div class="bet" style="position:absolute;left:${a}%;top:${b}%" hidden></div>`; }).join('');
+  $('seats').classList.toggle('eng', S.players.length > 7); $('seats').style.setProperty('--av', S.players.length > 7 ? 6.200 : 7); endDrama(); gaze = ''; $('seats').style.setProperty('--oc', S.players.length > 7 ? 4.8 : 5.8); // viele Gegner: Karten etwas kleiner, damit sie sich nicht berühren
+  seatEls = [...document.querySelectorAll('.seat')]; betEls = [...document.querySelectorAll('.bet')]; seatEls.forEach(e => { const a = e.querySelector('.ava'); a.dataset.b = a.className; });
   [...$('board').children].forEach(e => { e._h = null; e.innerHTML = ''; });
   seatEls.forEach((e, i) => e.onclick = () => { if (!S || !S.players[i]) return; if (i && folk(i)) { const f = folk(i); showPerson({ name: f.name, look: f.look, wear: f.wear, lvl: f.lvl, card: f.look && f.look.stats }); } else if (i) sheet(profile(byId[S.players[i].id]) + (S.players[i].tilt && byId[S.players[i].id].quirk.includes('tilt') ? '<p><b>Gerade gereizt: spielt wilder als sonst.</b></p>' : '')); else if (train() && S.players[0].hole.length) versus(S.players[0].hole, S.board); });
   $('tip').hidden = !train() || (saga() && saga().help !== 'tipp');
   stage.dataset.felt = life.felt; stage.dataset.back = backNow(); stage.dataset.deck = deckNow();
 }
 const shortHand = t => t.startsWith('Höchste Karte') ? t.slice(14) + ' hoch' : /^(Zwei|Full|Straight)/.test(t) ? t.split(/,| bis/)[0] : t; // passt ins Schild
+let veil = null; // so viele Tischkarten sind schon umgedreht (sonst verrät die Zeile unten links die verdeckte Karte)
+const info = () => { const me = S.players[0]; html($('info'), me.hole.length ? `<b>${me.folded ? 'Du bist ausgestiegen' : P.describe(me.hole, veil === null ? S.board : S.board.slice(0, veil))}</b>${hud()}` : ''); };
 function draw() {
   stage.classList.toggle('over', S.phase === 'done');
   const r = S.phase === 'done' ? S.result : null, hit = new Set(r && r.shown ? r.winners.flatMap(w => w.five) : []);
@@ -627,15 +759,14 @@ function draw() {
     const name = i && open && r && r.shown && !p.folded && v.board.length === 5; el.querySelector('.pill').classList.toggle('hn', !!name);
     html(el.querySelector('.pill i'), name ? shortHand(P.handName(P.evaluate(p.hole.concat(v.board)))) : p.allIn && !p.stack && S.phase !== 'done' ? 'All-in' : fmt(p.stack));
     if (open && i) el.style.setProperty('--pw', el.querySelector('.pill').offsetWidth + 'px'); // Emoji steht neben dem Schild
-    const tag = el.querySelector('.tag'), t = won ? '+' + fmt(won.amount) : p.last;
-    tag.hidden = !t || (S.phase === 'done' && !won); tag.className = 'tag ' + (won ? 'Raise' : p.last); html(tag, t);
+    const tag = el.querySelector('.tag'), o = odds && S.phase !== 'done' ? odds[i] : undefined, t = won ? '+' + fmt(won.amount) : o !== undefined ? o + ' %' : p.last;
+    tag.hidden = !t || (S.phase === 'done' && !won); tag.className = 'tag ' + (won ? 'Raise' : o !== undefined ? 'pct' + (o < 50 ? ' lo' : '') : p.last); html(tag, t);
     betEls[i].hidden = !p.bet; html(betEls[i], chip(p.bet) + fmt(p.bet));
   });
   [...$('board').children].forEach((e, i) => html(e, v.board[i] === undefined ? '' : card(v.board[i], mark(v.board[i]))));
-  const pot = P.potTotal(S); $('pot').hidden = !pot; html($('pot'), 'Pot ' + fmt(pot));
+  const pot = P.potTotal(S); $('pot').hidden = !pot; html($('pot'), heap(pot) + 'Pot ' + fmt(pot));
   const d = $('dealer'); d.hidden = S.button < 0; if (S.button >= 0) { const [x, y] = DEAL[slot(S.button)]; d.style.left = x + '%'; d.style.top = y + '%'; }
-  const me = S.players[0];
-  html($('info'), me.hole.length ? `<b>${me.folded ? 'Du bist ausgestiegen' : P.describe(me.hole, S.board)}</b>${hud()}` : '');
+  info();
   $('banner').hidden = !r;
   if (r) {
     
@@ -645,7 +776,7 @@ function draw() {
     html($('banner'), one ? `${wl.length > 3 ? wl.length + ' Spieler' : wl.slice(0, -1).map(nm).join(', ') + ' und ' + nm(wl[wl.length - 1])} teilen ${fmt(wl.reduce((a, w) => a + w.amount, 0))}: ${wl[0].name}${small}` // geteilter Pot in einer Zeile
       : wl.slice(0, 3).map(w => `${nm(w)} gewinn${w.seat ? 't' : 'st'} ${fmt(w.amount)}${w.name ? ': ' + w.name : ''}`).join('<br>') + (wl.length < 3 ? small : ''));
   }
-  document.querySelectorAll('.quip').forEach(placeQuip); // gerade aufgedeckte Karten freihalten
+  posture(); document.querySelectorAll('.quip').forEach(placeQuip); // gerade aufgedeckte Karten freihalten
 }
 
 /* ---------- Töne: siehe sound.js ---------- */
@@ -686,7 +817,7 @@ $('mood').onclick = () => {
   [...el.children].forEach(b => b.onclick = () => { el.hidden = true; emote(b.dataset.id); });
 };
 function emote(id) {
-  const [m, fx] = Money.byId[id].x.split(' '), e = document.createElement('span'); e.className = 'emo me'; e.textContent = m; seatEls[0].append(e); setTimeout(() => e.remove(), 3000);
+  const [m, fx] = Money.byId[id].x.split(' '); emoji(0, m, 3000, 'emo me');
   if (S.online) Net.call('mood', { room: S.online, e: m }).catch(() => {});
   if (fx) { effect(fx === 'king' ? 'confetti' : fx); sfx(fx === 'king' ? 'big' : 'win'); } else sfx('turn');
   if (real()) { Memory.mood(mem, botSeats().map(i => S.players[i].id), Talk.mood(m), today()); keepMem(); }
@@ -705,24 +836,167 @@ function slide(el, from, to, ms, o = {}) {
   const [a, b] = px(from), [c, d] = px(to);
   return el.animate([{ translate: `${a - c}px ${b - d}px`, opacity: o.fade ? 0 : 1, rotate: o.spin ? '-120deg' : '0deg' }, { translate: '0 0', opacity: 1, rotate: '0deg' }], { duration: ms, delay: o.delay || 0, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }).finished.catch(() => {});
 }
-// Gemeinschaftskarte aufdecken
-function flip(el, delay) {
+// Flug im Bogen, mit etwas Größe in der Mitte
+function arc(el, from, to, ms, o = {}) {
   if (calm || !el) return Promise.resolve();
-  return el.animate([{ transform: 'perspective(500px) translateY(-60%) rotateY(90deg)', opacity: 0 }, { transform: 'perspective(500px) translateY(-12%) rotateY(50deg)', opacity: 1, offset: .5 }, { transform: 'none', opacity: 1 }], { duration: 420, delay, easing: 'ease-out', fill: 'backwards' }).finished.catch(() => {});
+  const [a, b] = px(from), [c, d] = px(to), x = a - c, y = b - d, h = (o.high ?? .22) * Math.hypot(x, y) + (o.lift ?? 8), K = [];
+  for (let i = 0; i <= 10; i++) { const t = i / 10, e = 1 - (1 - t) ** 2.2; K.push({ translate: `${x * (1 - e)}px ${y * (1 - e) - Math.sin(Math.PI * e) * h}px`, rotate: `${(o.spin || 0) * (1 - e)}deg`, scale: (o.from ?? 1) + (1 - (o.from ?? 1)) * e + Math.sin(Math.PI * e) * (o.grow ?? .18), offset: t }); }
+  return el.animate(K, { duration: ms, delay: o.delay || 0, fill: 'backwards', easing: 'linear' }).finished.catch(() => {});
 }
-async function fly(amount, from, to, ms) {
-  if (calm) return;
-  const e = document.createElement('div'); e.className = 'fly bet'; e.style.cssText = `position:absolute;left:${to[0]}%;top:${to[1]}%`; e.innerHTML = chip(amount) + fmt(amount); stage.append(e);
-  await slide(e, from, to, ms); e.remove();
+const land = el => { if (el && !calm) el.animate([{ scale: '1.12 .86' }, { scale: '.97 1.05' }, { scale: '1 1' }], { duration: 210, easing: 'ease-out' }); };
+const middle = el => { const r = onStage(el); return [(r.x + r.w / 2) / W * 100, (r.y + r.h / 2) / H * 100]; };
+const DECK = [50, 36], POT = [50, 32], done1 = a => a.finished.catch(() => {});
+/* Karte erst verdeckt an ihren Platz, danach umdrehen. c ist die offene Karte, die schon im Dokument steht */
+function cover(c, from, ms, o = {}) {
+  if (calm || !c || !c.isConnected) return Promise.resolve(null);
+  const b = document.createElement('div'); b.className = 'card back'; b.style.cssText = `position:absolute;left:${c.offsetLeft}px;top:${c.offsetTop}px;margin:0;z-index:2`; c.style.visibility = 'hidden'; const to = middle(c); c.parentNode.append(b);
+  return arc(b, from, to, ms, o).then(() => { land(b); return b; });
+}
+async function turnUp(c, b, ms) {
+  if (!b) { if (c) c.style.visibility = ''; return; }
+  if (b.isConnected) await done1(b.animate([{ transform: 'rotateY(0)' }, { transform: 'translateY(-12%) rotateY(90deg) scale(1.08)' }], { duration: ms, easing: 'ease-in' })); b.remove(); if (!c.isConnected) return;
+  c.style.visibility = ''; shine(c); await done1(c.animate([{ transform: 'translateY(-12%) rotateY(-90deg) scale(1.08)' }, { transform: 'translateY(-5%) rotateY(8deg) scale(1.05)', offset: .65 }, { transform: 'none' }], { duration: ms * 2.1, easing: 'ease-out' }));
+}
+const shine = c => { if (calm) return; c.classList.remove('shine'); void c.offsetWidth; c.classList.add('shine'); setTimeout(() => c.classList.remove('shine'), 700); };
+// Letzte Karte bei All-in: langsam, mit Herzklopfen
+async function squeeze(c, on) {
+  const q = opts.pace, b = await cover(c, DECK, 420 * q, { spin: -90, from: .6, high: .05 }); if (!b || !on()) return turnUp(c, b, 100);
+  stage.classList.add('beat'); hold(); await wait(600 * q); if (!on() || !b.isConnected) return turnUp(c, b, 100);
+  await done1(b.animate([{ transform: 'none' }, { transform: 'translateY(-8%) rotateY(38deg) scale(1.12)', offset: .45 }, { transform: 'translateY(-8%) rotateY(30deg) scale(1.12)', offset: .7 }, { transform: 'translateY(-14%) rotateY(90deg) scale(1.2)' }], { duration: 1500 * q, easing: 'ease-in-out' })); b.remove(); stage.classList.remove('beat'); c.style.visibility = ''; if (!c.isConnected || !on()) return;
+  await done1(c.animate([{ transform: 'translateY(-14%) rotateY(-90deg) scale(1.2)' }, { transform: 'translateY(-14%) rotateY(-62deg) scale(1.2)' }], { duration: 560 * q, easing: 'ease-out' })); if (!on()) return;
+  $('flash').animate([{ opacity: .8 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' }); const w = document.createElement('div'); w.className = 'wave one'; const [x, y] = middle(c.parentNode); w.style.left = x + '%'; w.style.top = y + '%'; stage.append(w); setTimeout(() => w.remove(), 800);
+  shine(c); sfx('card'); await done1(c.animate([{ transform: 'translateY(-14%) rotateY(-62deg) scale(1.2)' }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.3,1.5,.5,1)' }));
+}
+/* Gemeinschaftskarten: fliegen verdeckt auf den Tisch und drehen sich nacheinander um */
+async function openBoard(had, slow, on = () => true) { try { await turnBoard(had, slow, on); } finally { veil = null; if (S && S.players[0]) info(); } }
+async function turnBoard(had, slow, on) {
+  const l = [...$('board').children].slice(had, S.board.length).map(e => e.firstChild).filter(Boolean); if (!l.length) return; lookAll([50, 47]);
+  if (calm) return sfx('card'); if (slow) return squeeze(l[0], on);
+  const q = Math.max(.32, speed()); l.forEach(c => { c.style.visibility = 'hidden'; });
+  const b = await Promise.all(l.map((c, k) => { setTimeout(() => sfx('card'), k * 110 * q); return cover(c, DECK, 330 * q, { delay: k * 60 * q, spin: -90, from: .6, high: .05 }); }));
+  await Promise.all(l.map((c, k) => wait(k * 130 * q).then(() => turnUp(c, b[k], 130 * q))));
 }
 async function dealHands() {
-  sfx('deal');
-  const order = []; for (let k = 1; k <= S.players.length; k++) { const i = (S.button + k) % S.players.length; if (!S.players[i].folded) order.push(i); }
-  const all = []; const gap = Math.min(90, 900 / order.length) * opts.pace;
-  order.forEach((i, k) => [...seatEls[i].querySelectorAll('.card')].forEach((c, j) => all.push(slide(c, [50, 40], seatXY(i), 380, { delay: (k + j * order.length) * gap, spin: true, fade: true }))));
-  await Promise.all(all);
+  sfx('deal'); const order = [], all = [], gap = Math.min(90, 900 / S.players.length) * opts.pace; for (let k = 1; k <= S.players.length; k++) { const i = (S.button + k) % S.players.length; if (!S.players[i].folded) order.push(i); }
+  if (calm) return; lookAll(DECK); let own = [];
+  order.forEach((i, k) => [...seatEls[i].querySelectorAll('.card')].forEach((c, j) => { const o = { delay: (k + j * order.length) * gap, spin: i % 2 ? -300 : 300, from: .55, high: .2 }; all.push(i ? arc(c, DECK, middle(c), 430 * Math.max(.6, opts.pace), o) : cover(c, DECK, 430 * Math.max(.6, opts.pace), o).then(b => own.push([c, b]))); }));
+  await Promise.all(all); own.sort((a, b) => a[0].offsetLeft - b[0].offsetLeft); for (const [c, b] of own) await turnUp(c, b, 110 * opts.pace); look(0, [50, 47]);
 }
+/* Chips fliegen einzeln */
+const chipList = (n, max = 8) => { const q = n / (S && S.bb || 100), k = Math.max(1, Math.min(max, Math.round(Math.log2(q * 2 + 1)) + (q >= 20 ? 2 : 0))); return Array.from({ length: k }, (_, j) => q >= 20 && j % 3 === 1 ? '#d9a02b' : j % 4 === 3 ? '#1f6fb5' : chipColor(n)); };
+function chipsFly(list, from, to, o = {}) {
+  if (calm) return Promise.resolve();
+  return Promise.all(list.map((c, i) => { const e = document.createElement('div'); e.className = 'one'; e.style.left = to[0] + '%'; e.style.top = to[1] + '%'; e.innerHTML = `<svg viewBox="0 0 32 21">${disc2(c)}</svg>`; stage.append(e); const j = () => (Math.random() - .5) * (o.mess ?? 2);
+    return arc(e, [from[0] + j(), from[1] + j()], to, o.ms || 340, { delay: i * (o.gap || 28), spin: (i % 2 ? 1 : -1) * (120 + i * 20), high: o.high ?? .28, grow: .25 }).then(() => { e.remove(); if (o.each) o.each(i); }); }));
+}
+const seatPot = i => { const [x, y] = seatXY(i); return [x + (50 - x) * .12, y + (47 - y) * .12]; };
+// Zug zeigen: klopfen, wegwerfen, setzen oder alles reinschieben
+async function acted(i, before) {
+  const p = S.players[i], el = betEls[i], q = speed(); if (!p) return;
+  if (p.bet > before) {
+    const all = p.allIn; if (all) feel(i, 'allin', 1700); else if (i && p.last === 'Raise') feel(i, 'raise', 1300); if (calm) return wait(160 * q);
+    if (!before) el.style.opacity = 0; const show = () => { el.style.opacity = ''; }; await chipsFly(chipList(p.bet - before, all ? 14 : 7), seatPot(i), betXY(i), { ms: 300 * Math.max(.4, q), gap: 22 * q, mess: all ? 7 : 2, each: k => { show(); if (k % 2 === 0) land(el.firstElementChild); } }); return show();
+  }
+  if (p.last === 'Check') { feel(i, 'check', 1000); knock(i); return wait(260 * q); }
+  if (p.last === 'Fold') { feel(i, 'fold', 1500); muck(i); return wait(220 * q); }
+  await wait(160 * q);
+}
+function knock(i) { if (calm) return; const [x, y] = seatPot(i); for (let j = 0; j < 2; j++) setTimeout(() => { const e = document.createElement('div'); e.className = 'rip one'; e.style.left = x + '%'; e.style.top = y + '%'; stage.append(e); setTimeout(() => e.remove(), 650); }, 120 + j * 230); }
+function muck(i) { if (calm || !i) return; const from = seatPot(i); for (let j = 0; j < 2; j++) { const e = document.createElement('div'); e.className = 'card back one'; e.style.cssText = `left:${from[0]}%;top:${from[1]}%`; stage.append(e); const [a, b] = px([DECK[0] - from[0], DECK[1] - from[1]]); done1(e.animate([{ translate: '0 0', opacity: 1 }, { translate: `${a}px ${b}px`, rotate: 200 + j * 60 + 'deg', opacity: 0, scale: .6 }], { duration: 420, delay: j * 50, easing: 'ease-in', fill: 'both' })).then(() => e.remove()); } }
+// Einsätze in die Mitte
+async function sweep(bets) {
+  betEls.forEach(e => { e.hidden = true; }); sfx('chip'); lookAll(POT); if (calm) return; const q = Math.max(.4, speed());
+  await Promise.all(bets.map(([n, i]) => chipsFly(chipList(n, 6), betXY(i), POT, { ms: 360 * q, gap: 24 * q, high: .14, each: () => land($('pot')) })));
+}
+// Gewinnkarten heben sich nacheinander
+function lift() { if (calm) return; [...document.querySelectorAll('#board .card.hit,.seat.win .card.hit')].forEach((c, k) => { c.animate([{ transform: 'none', boxShadow: '0 0 0 0 #0000' }, {}], { duration: 340, delay: 150 + k * 120, fill: 'backwards', easing: 'cubic-bezier(.3,1.7,.5,1)' }); setTimeout(() => shine(c), 150 + k * 120); }); }
+// Chips strömen zum Gewinner, dein Stand zählt hoch
+async function payWin() {
+  const w = S.result.winners; w.forEach(x => { if (!x.seat) return; }); lookAll(seatXY(w[0].seat)); if (calm) return; const q = Math.max(.45, opts.pace);
+  await Promise.all(w.map(x => {
+    const i = x.seat, to = i ? seatXY(i) : [HERO[0] - 6, HERO[1] + 2], pill = seatEls[i].querySelector('.pill'), num = i ? null : pill.querySelector('i'), end = S.players[i].stack, l = chipList(x.amount, i ? 8 : 16); if (num) num.textContent = fmt(end - x.amount);
+    return chipsFly(l, POT, to, { ms: 540 * q, gap: (i ? 30 : 42) * q, high: -.05, mess: 5, each: k => { if (num) num.textContent = fmt(end - x.amount * (1 - (k + 1) / l.length)); land(pill); } }).then(() => { if (num) { num.textContent = fmt(end); sparks([HERO[0] - 12, HERO[1]]); } });
+  }));
+}
+function sparks([x, y]) { for (let i = 0; i < 14; i++) { const e = document.createElement('div'); e.className = 'spark one'; e.style.left = x + '%'; e.style.top = y + '%'; stage.append(e); const a = i / 14 * 6.283, r = W * (.06 + Math.random() * .05); done1(e.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r * .8 - 10}px) scale(1.2)`, opacity: 1, offset: .6 }, { transform: `translate(${Math.cos(a) * r * 1.1}px,${Math.sin(a) * r}px) scale(.2)`, opacity: 0 }], { duration: 900 + Math.random() * 400, easing: 'ease-out' })).then(() => e.remove()); } }
 
+/* ---------- Figuren am Tisch: Mimik, Blicke, Körpersprache, All-in ---------- */
+// what: Emoji, Zustand aus mimik.js (think, talk, wow, check …) oder '' für die Ruhehaltung
+let gaze = '', odds = null, tellRoll = {};
+function feel(i, what, ms) {
+  const a = seatEls[i] && seatEls[i].querySelector('.ava'), p = S && S.players[i]; if (!a || !p) return; clearTimeout(a._t);
+  const id = i && !folk(i) ? p.id : 'du', cls = !what ? tellNow(i) : /^[a-z]/.test(what) ? Mimik.state(id, what) : Mimik.face(what); a._w = what; if (a._c !== cls) { a._c = cls; a.className = a.dataset.b + ' ' + cls; }
+  const pr = / p-(\w+)/.exec(' ' + cls), g = pr && a.querySelector('.prs'); if (g && g._p !== pr[1]) { g._p = pr[1]; g.innerHTML = `<g class="pr ${pr[1]}">${Faces.PROP[pr[1]] || ''}</g>`; } // Gegenstand erst jetzt in die Hand legen
+  if (what && ms) a._t = setTimeout(() => feel(i, ''), ms);
+}
+function emoji(i, m, ms, cls = 'emo') { const s = seatEls[i]; if (!s) return; s.querySelectorAll('.emo').forEach(x => x.remove()); const e = document.createElement('span'); e.className = cls; e.textContent = m; s.append(e); setTimeout(() => e.remove(), ms); if (Mimik.face(m)) feel(i, m, ms); }
+const speakFace = (i, t) => { const a = seatEls[i] && seatEls[i].querySelector('.ava'); if (a && !(a._w && !/^[a-z]/.test(a._w))) feel(i, 'talk', Math.min(2600, 700 + t.length * 32)); };
+// Blick: x und y in Prozent der Bühne
+function look(i, [x, y]) {
+  const a = seatEls[i] && seatEls[i].querySelector('.ava'); if (!a || !S) return; if (S.players[i] && S.players[i].id === 'aylin' && !folk(i)) [x, y] = HERO; // Aylin schaut immer dich an
+  const [sx, sy] = seatXY(i), dx = (x - sx) * W / H, dy = y - sy, l = Math.hypot(dx, dy) || 1; a.style.setProperty('--gx', (dx / l * 1.3).toFixed(2) + 'px'); a.style.setProperty('--gy', (dy / l * .9).toFixed(2) + 'px');
+}
+const lookAll = to => { if (S) S.players.forEach((p, i) => look(i, to)); };
+/* Körpersprache aus dem Steckbrief. Nur gegen Bots, deren Karten dieses Handy ohnehin kennt */
+function goodHand(p) {
+  const r = p.hole.map(P.rank), b = S.board.map(P.rank), hi = Math.max(...r), lo = Math.min(...r); if (!b.length) return hi === lo ? hi > 8 : lo > 11 || (hi === 14 && lo > 10);
+  const c = P.category(P.evaluate(p.hole.concat(S.board))); if (c > 1) return !(b.length === 5 && P.category(P.evaluate(S.board)) >= c); return c === 1 && (b.includes(hi) && hi === Math.max(...b) || b.includes(lo) && lo === Math.max(...b) || hi === lo && hi > Math.max(...b));
+}
+const TELLIF = { otto: goodHand, fatima: goodHand, hans: goodHand, emma: p => P.suit(p.hole[0]) === P.suit(p.hole[1]), paul: p => { const r = p.hole.map(P.rank); return r[0] === r[1] || S.board.some(c => r.includes(P.rank(c))); }, gerda: () => S.board.some(c => P.rank(c) > 10 && P.rank(c) < 14), heidi: () => S.board.some(c => P.rank(c) === 14), bruno: p => p.tilt, igor: p => S.currentBet - p.bet >= S.bb * 6, jonas: () => true, sophia: () => true };
+function tellNow(i) {
+  const p = i && S && S.players[i], f = p && TELLIF[p.id]; if (!f || folk(i) || p.folded || bare || S.guide || S.phase === 'done' || S.reveal || !p.hole || p.hole.length < 2 || p.hole[0] < 0) return '';
+  const k = [S.handNo, S.street, p.id].join(); if (tellRoll.k !== S.handNo) tellRoll = { k: S.handNo }; if (tellRoll[k] === undefined) tellRoll[k] = Math.random() < .8; return tellRoll[k] && f(p) ? Mimik.tell(p.id) : ''; // nicht jedes Mal
+}
+// nach jedem Zeichnen: Ruhehaltung, Blick zum Spieler am Zug, Lichtkegel, Platz neben offenen Karten
+function posture() {
+  const t = S.phase === 'bet' ? S.toAct : -1, k = [S.handNo, S.street, t, S.phase, S.reveal].join(), sp = $('spot'); sp.classList.toggle('on', t >= 0);
+  if (t >= 0) { const [x, y] = px(seatXY(t)); sp.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`; }
+  if (k !== gaze) { gaze = k; if (t >= 0) S.players.forEach((p, i) => look(i, i === t ? [50, 45] : seatXY(t))); S.players.forEach((p, i) => { const a = seatEls[i].querySelector('.ava'); if (!a._w) feel(i, ''); }); }
+  seatEls.forEach(e => { if (!e.classList.contains('turn')) e.style.removeProperty('--p'); }); stands();
+}
+/* Aufgedeckte Karten: Die Figur rückt daneben oder schaut darüber hinweg, wenn dort Platz ist */
+function stands() {
+  const up = seatEls.filter((e, i) => i && e.classList.contains('up')); seatEls.forEach(e => { if (!up.includes(e)) e.classList.remove('seen'); }); if (!up.length) return;
+  const u = Math.min(W / 100, H / 46), over = S.phase === 'done', by = H * (over ? .435 : .47), no = [{ x: W / 2 - 16 * u, y: by - 4.6 * u, w: 32 * u, h: 9 * u }], q = (e, s) => { const x = e.querySelector(s); return x && x.offsetWidth ? onStage(x) : null; };
+  seatEls.forEach((e, i) => { [...e.querySelectorAll('.hand .card')].forEach(c => { if (e.classList.contains('up') || !i) no.push(Object.assign(onStage(c), { of: e })); }); const a = q(e, '.pill'), t = q(e, '.tag'); if (a) no.push(Object.assign(a, { of: e, pill: 1 })); if (t) no.push(t); if (!e.classList.contains('up')) { const [x, y] = seatXY(i), r = (i ? 3.6 : 4.5) * u; if (i) no.push({ x: x / 100 * W - r, y: y / 100 * H - 1.8 * r, w: 2 * r, h: 2 * r }); else { const v = q(e, '.ava'); if (v) no.push(v); } } });
+  ['banner', 'menu', 'mood', 'tip'].forEach(id => { const e = $(id); if (!e.hidden && e.offsetWidth) no.push(onStage(e)); });
+  up.forEach(e => {
+    const i = seatEls.indexOf(e), a = e.querySelector('.ava'), c = e.querySelector('.hand'), d = DEPTH[slot(i)], z = parseFloat($('seats').style.getPropertyValue('--av')) * u * d * .95, h = onStage(c), [sx] = seatXY(i), cx = sx / 100 * W; let best = null;
+    const home = () => { const r = onStage(e); return [r.x + r.w / 2, r.y + z / .95 / 2]; }, spots = [[h.x - z * .42, h.y + h.h - z * .5, 'l'], [h.x + h.w + z * .42, h.y + h.h - z * .5, 'r'], [cx, h.y - z * .26, 'o']]; if (sx > 51) spots.splice(0, 2, spots[1], spots[0]);
+    for (const [x, y, s] of spots) { const b = { x: x - z / 2, y: y - z * .55, w: z, h: z * 1.05 }; if (b.x < .8 * u || b.x + b.w > W - .9 * u || b.y < 0) continue; if (no.some(n => n.of !== e && touch(b, n))) continue; best = [x, y, s]; no.push(b); break; }
+    e.classList.toggle('seen', !!best); if (best) { const [x0, y0] = home(); e.dataset.at = best[2]; e.style.setProperty('--ax', (best[0] - x0) / d + 'px'); e.style.setProperty('--ay', (best[1] - y0) / d + 'px'); }
+  });
+}
+// Kleine Regungen, wenn gerade nichts passiert
+setInterval(() => { if (calm || document.hidden || !S || !$('setup').hidden || S.phase !== 'bet' || bare) return; const l = S.players.map((p, i) => i && !p.folded && i !== S.toAct && !seatEls[i].querySelector('.ava')._w && !tellNow(i) ? i : 0).filter(Boolean); if (l.length && Math.random() < .6) feel(l[Math.floor(Math.random() * l.length)], 'wait', 2600); }, 2300);
+// Ring um deine Figur läuft mit der Bedenkzeit ab
+function ringClock(sec) { const e = seatEls[0], t0 = performance.now(); (function step() { if (!e.isConnected || !e.classList.contains('turn')) return; e.style.setProperty('--p', Math.max(0, 100 - (performance.now() - t0) / sec / 10) + '%'); setTimeout(step, 90); })(); }
+/* All-in: Der Raum wird dunkel, die Chancen laufen mit */
+function chances(board) { // Anteil am Pot in % je Spieler, der noch dabei ist
+  const l = S.players.map((p, i) => !p.folded && p.hole && p.hole.length === 2 && p.hole[0] >= 0 ? i : -1).filter(i => i >= 0); if (l.length < 2 || S.players.some((p, i) => !p.folded && !p.out && (p.hole || []).length === 2 && !l.includes(i))) return null;
+  const used = new Set(board.concat(...l.map(i => S.players[i].hole))), deck = [], win = l.map(() => 0), need = 5 - board.length; for (let c = 0; c < 52; c++) if (!used.has(c)) deck.push(c); let n = 0;
+  const count = b => { const s = l.map(i => P.evaluate(S.players[i].hole.concat(b))), m = Math.max(...s), k = s.filter(x => x === m).length; s.forEach((x, j) => { if (x === m) win[j] += 1 / k; }); n++; };
+  if (!need) count(board); else if (need === 1) deck.forEach(c => count([...board, c])); else if (need === 2) { for (let a = 0; a < deck.length; a++) for (let b = a + 1; b < deck.length; b++) count([...board, deck[a], deck[b]]); }
+  else for (let t = 0; t < 2500; t++) { for (let j = 0; j < need; j++) { const r = j + Math.floor(Math.random() * (deck.length - j)); [deck[j], deck[r]] = [deck[r], deck[j]]; } count([...board, ...deck.slice(0, need)]); }
+  const o = {}; l.forEach((i, j) => { const v = win[j] / n * 100; o[i] = v > 0 && v < 1 ? 1 : v < 100 && v > 99 ? 99 : Math.round(v); }); return o;
+}
+function react() { // Beteiligte zeigen, wie es steht
+  if (!odds) return; const best = Math.max(...Object.values(odds));
+  Object.entries(odds).forEach(([k, v]) => { const i = +k, b = byId[S.players[i].id], top = v === best && v >= 50; if (b && !folk(i)) feel(i, top ? b.mood[2] : v < 35 ? b.mood[1] : 'think'); else feel(i, top ? 'glad' : v < 35 ? 'hope' : 'think'); });
+}
+const watchers = () => S.players.map((p, i) => i && p.folded && !p.out ? i : 0).filter(Boolean), hold = () => watchers().forEach(i => feel(i, ['🙈', '😱', '😬', 'wow'][Math.floor(Math.random() * 4)]));
+function endDrama() { odds = veil = null; if (stage.classList.contains('drama')) { stage.classList.remove('drama', 'beat'); seatEls.forEach((e, i) => { const a = e.querySelector('.ava'); if (a && a._w) feel(i, ''); }); } }
+async function drama(had, was, on) {
+  const cards = [...$('board').children].slice(had, S.board.length).map(e => e.firstChild).filter(Boolean), mine = !S.players[0].folded, q = opts.pace * (mine ? 1 : .6), last = S.board.length === 5; if (!calm) cards.forEach(c => { c.style.visibility = 'hidden'; });
+  if (!was) { stage.classList.add('drama'); odds = chances(S.board.slice(0, had)); draw(); lookAll([50, 47]); watchers().forEach(i => feel(i, 'wow', 1800)); react(); await wait((mine ? 1300 : 700) * q); if (!on()) return; }
+  await openBoard(had, last && mine, on); if (!on()) return; odds = chances(S.board); draw(); document.querySelectorAll('.tag.pct').forEach(land); react(); await wait((last ? 450 : mine ? 1100 : 650) * q);
+}
+// Großes Wort für Straße, Flush und Full House. Ab dem Vierling kommt die große Feier
+async function bigWord() {
+  const r = S.result, w = r && r.shown && r.winners[0], t = w && { 4: 'Straße!', 5: 'Flush!', 6: 'Full House!' }[w.category], pot = S.players.reduce((a, p) => a + p.total, 0), me = r && r.winners.some(x => !x.seat);
+  if (me && !calm && (r.shown && w.category > 4 || pot >= S.bb * 40)) effect('confetti'); if (!t || calm || (!me && pot < S.bb * 12)) return;
+  const e = document.createElement('div'); e.className = 'word one'; e.innerHTML = [...t.toUpperCase()].map((c, i) => `<b style="animation-delay:${i * 45}ms">${c === ' ' ? '&nbsp;' : c}</b>`).join(''); stage.append(e); sfx('bonus'); const bn = $('banner'); bn.style.visibility = 'hidden'; setTimeout(() => { bn.style.visibility = ''; if (!bn.hidden) land(bn); }, 1350); setTimeout(() => done1(e.animate([{ opacity: 1 }, { opacity: 0, translate: '0 -12px' }], { duration: 260, fill: 'forwards' })).then(() => e.remove()), 1200); await wait(650 * opts.pace);
+}
 /* ---------- Spielschleife ---------- */
 function save() { if (S && S.day && !S.day.again && S.phase !== 'done') { life.hdt = { d: S.day.d, S }; keepLife(); } try { localStorage.setItem(KEY, JSON.stringify({ v: 1, S: games.play, opts })); } catch (e) {} }
 async function play() {
@@ -734,7 +1008,7 @@ async function play() {
     save(); draw();
     if (S.phase === 'bet') {
       const i = S.toAct; let a;
-      if (i === 0) { sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a && on()) { seenAct(a.type); if (real()) Memory.seen(mem, botSeats().map(j => S.players[j].id), { toCall: P.legal(S).toCall, type: a.type }); if (S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } } else { const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } await wait((420 + Math.random() * 520) * speed()); if (!on()) return; a = S.day ? Daily.decide(S) : Bots.decide(S); }
+      if (i === 0) { sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a && on()) { seenAct(a.type); if (real()) Memory.seen(mem, botSeats().map(j => S.players[j].id), { toCall: P.legal(S).toCall, type: a.type }); if (S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } } else { const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } if (due >= S.bb * 2 || Math.random() < .3) feel(i, 'think'); await wait((420 + Math.random() * 520) * speed()); if (!on()) return; feel(i, ''); a = S.day ? Daily.decide(S) : Bots.decide(S); }
       if (!on()) return;
       const before = S.players[i].bet, seen = i === 0 ? (S.day ? Daily.seeded(S, () => Coach.analyse(S, a)) : Coach.analyse(S, a)) : null; if (seen && S.day) S.day.moves.push({ st: S.street, did: seen.did, best: seen.best, same: seen.same, v: seen.v }); if (seen && real()) Memory.own(mem, { toCall: seen.toCall, type: a.type, street: seen.street, pair: seen.pair }); if (seen && !S.guide) judge(seen, real(), tipAt === S.handNo + S.street); const verdict = train() ? seen : null;
       if (seen && !train()) (S.mine = S.mine || []).push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
@@ -744,18 +1018,17 @@ async function play() {
       if (verdict && verdict.v === 'good') { verdict.coins = Money.practice(purse, today(), factor()); told(Career.track(life, purse, today(), { train: 1 })); }
       if (i) chatAct(i); if (S.players[i].last === 'All-in') reactAllin(i);
       const pl = S.players[i]; note(`${pl.name}: ${pl.last}${pl.bet > before ? ' ' + fmt(pl.bet) : ''}`, verdict);
-      if (S.players[i].bet > before) await slide(betEls[i], seatXY(i), betXY(i), 260); else await wait(160 * speed());
+      await acted(i, before);
       if (verdict && on() && !(saga() && saga().help === 'end')) await explain(verdict);
     } else if (S.phase === 'advance') {
       await wait(350 * speed()); if (!on()) return;
       const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]), had = S.board.length;
       const was = S.reveal; P.advance(S); allIn0(had, was); let news = null; if (S.phase === 'done') { if (!S.guide) handOver(real()); remember(); news = S.day && S.day.again ? [] : Career.combo(life, S, purse); if (S.day) news.push(...dayDone()); if (!train() && !(S.day && S.day.again)) { news.push(...Career.hand(life, purse, today(), S, S.mine || []).news); S.mine = []; payout(); } keepLife(); bank(); } save(); /* Gewinne vor den Animationen sichern */ if (S.phase !== 'done') note({ flop: 'Der Flop', turn: 'Der Turn', river: 'Der River' }[S.street]);
-      if (bets.length) { betEls.forEach(e => e.hidden = true); sfx('chip'); await Promise.all(bets.map(([n, i]) => fly(n, betXY(i), [50, 32], 320))); if (!on()) return; }
-      draw();
-      await Promise.all([...$('board').children].slice(had, S.board.length).map((e, k) => { setTimeout(() => sfx('card'), k * 150); return flip(e.firstChild, k * 150); }));
+      if (bets.length) { betEls.forEach(e => e.hidden = true); await sweep(bets); if (!on()) return; }
+      if (S.phase === 'done') endDrama(); else veil = had; draw(); if (S.phase === 'done') lift();
+      if (S.reveal && S.phase === 'advance') await drama(had, was, on); else await openBoard(had); if (!on()) return;
       if (!had && S.board.length === 3 && S.phase === 'bet' && !S.reveal) flopTalk();
-      if (S.reveal && S.phase === 'advance') await wait(900 * opts.pace);
-      if (S.phase === 'done') { note('Ergebnis'); told(news); await party(S.result); if (!on()) return; moods(); const mine = S.result.winners.some(w => !w.seat); sfx(mine ? winSound(S.result.winners.find(w => !w.seat).amount / S.bb) : S.players[0].folded ? 'chip' : 'lose'); await Promise.all(S.result.winners.map(w => fly(w.amount, [50, 32], seatXY(w.seat), 650))); }
+      if (S.phase === 'done') { note('Ergebnis'); told(news); await bigWord(); if (!on()) return; await party(S.result); if (!on()) return; moods(); const mine = S.result.winners.some(w => !w.seat); sfx(mine ? winSound(S.result.winners.find(w => !w.seat).amount / S.bb) : S.players[0].folded ? 'chip' : 'lose'); await payWin(); }
     } else {
       await next(on); if (!on()) return;
       const tl = saga(); S.players.forEach((p, i) => { if (tl ? !tl.goal.duel : train() || (i && p.stack <= 0)) p.stack = buyIn(); });
@@ -804,7 +1077,7 @@ function explain(c) {
 }
 function review() {
   return new Promise(done => {
-    const keep = S; let i = 0; const el = $('review'); document.querySelectorAll('.emo').forEach(e => e.remove());
+    const keep = S; let i = 0; const el = $('review'); document.querySelectorAll('.emo').forEach(e => e.remove()); seatEls.forEach((e, i) => feel(i, ''));
     const end = () => { S = keep; bare = false; el.hidden = true; $('coach').hidden = true; skip = null; draw(); done(); };
     const go = d => {
       i = Math.max(0, Math.min(log.length - 1, i + d)); const e = log[i]; S = JSON.parse(e.s); bare = train(); draw(); $('banner').hidden = true;
@@ -842,7 +1115,7 @@ function chat(i, kind, force, text) {
   document.querySelectorAll('.quip[data-i="' + i + '"]').forEach(x => x.remove()); const e = document.createElement('span');
   e.className = 'quip'; e.dataset.i = i; e.textContent = t; stage.append(e); if (!placeQuip(e)) return;
   const spot = x => ({ x: parseFloat(x.style.left), y: parseFloat(x.style.top), w: x.offsetWidth, h: x.offsetHeight }); document.querySelectorAll('.quip').forEach(x => { if (x !== e && touch(spot(e), spot(x))) x.remove(); });
-  setTimeout(() => e.remove(), 1900 + t.length * 45);
+  setTimeout(() => e.remove(), 1900 + t.length * 45); speakFace(i, t);
 }
 function chatAct(i) { const l = S.players[i] && S.players[i].last, k = { Fold: 'fold', Call: 'call', 'All-in': 'allin', Bet: 'raise', Raise: 'raise' }[l], odds = { allin: .85, raise: .35, call: .14, fold: .18 }[k]; if (k && Math.random() < odds) chat(i, k); }
 /* Tisch-Leben: Bots begrüßen, plaudern, sticheln, reagieren aufeinander und schicken selbst Sticker */
@@ -874,7 +1147,7 @@ async function showPerson(p, friend) { // sofort zeigen, was bekannt ist; bei Fr
 const nameOf = i => { const p = S.players[i]; return !p ? '' : p.name === 'Du' ? (purse.name || 'du') : p.name; };
 const botSeats = () => S.players.map((p, i) => i && byId[p.id] && !p.out ? i : -1).filter(i => i > 0);
 const later = (ms, f) => setTimeout(() => { if (S && opts.chat !== false) f(); }, ms * Math.max(.9, opts.pace || 1));
-function emoAt(i, m) { if (!m || !seatEls[i] || opts.chat === false) return; const e = document.createElement('span'); e.className = 'emo'; e.textContent = m; seatEls[i].append(e); setTimeout(() => e.remove(), 3200); }
+function emoAt(i, m) { if (!m || !seatEls[i] || opts.chat === false) return; emoji(i, m, 3200); }
 function say(i, kind, other) { const b = byId[S.players[i] && S.players[i].id]; if (b) chat(i, kind, true, Talk.social(b.id, kind, other == null ? '' : nameOf(other))); }
 let handsSeen = 0, seatedIds = [], foldRun = {}, streak = {}, coldRun = {};
 const MEMKEY = 'pokertisch.gedaechtnis.v1', oldRivals = (() => { try { return JSON.parse(localStorage.getItem('pokertisch.rivalen') || '{}'); } catch (e) { return {}; } })();
@@ -960,10 +1233,11 @@ function socialEnd() { // nach dem Showdown: Sticheleien, Komplimente, Sticker
   else if (!wb || w.seat === 0) { const fans = botSeats().filter(i => i !== w.seat && !losers.includes(i)); if (fans.length && r < .8) later(2600, () => say(fans[Math.floor(Math.random() * fans.length)], 'praise', w.seat)); }
 }
 function moods() {
+  { const me = S.players[0], w = S.result.winners.find(x => !x.seat); if (w) feel(0, w.amount >= S.bb * 10 ? 'cheer' : 'glad', 4200); else if (!me.folded && me.total >= S.bb * 5) feel(0, 'down', 4200); }
   S.players.forEach((p, i) => {
     const b = byId[p.id], w = S.result.winners.find(x => x.seat === i); if (!b) return;
     const m = w ? (S.result.shown ? b.mood[0] : b.mood[2]) : !p.folded && p.total >= S.bb * 5 ? b.mood[1] : ''; if (!m) return;
-    const e = document.createElement('span'); e.className = 'emo'; e.textContent = m; seatEls[i].append(e); setTimeout(() => e.remove(), 4200);
+    emoji(i, m, 4200);
   });
   const won = S.result.winners.find(x => x.seat), lost = S.players.findIndex((p, i) => i && !S.result.winners.some(x => x.seat === i) && !p.folded && p.total >= S.bb * 8);
   if (won && Math.random() < .7) chat(won.seat, 'win', true); else if (lost > 0 && Math.random() < .6) chat(lost, 'lose', true);
@@ -1005,7 +1279,7 @@ function ask(on) {
     const clock = S.online ? Math.max(3, Math.min(30, (cur.deadline - serverNow()) / 1000)) : opts.clock;
     if (clock) {
       bar = document.createElement('span'); bar.id = 'time'; seatEls[0].querySelector('.pill').append(bar);
-      bar.animate([{ transform: 'scaleX(1)', background: '#f2c14e' }, { transform: 'scaleX(0)', background: '#e0283a' }], { duration: clock * 1000, fill: 'forwards' });
+      ringClock(clock); bar.animate([{ transform: 'scaleX(1)', background: '#f2c14e' }, { transform: 'scaleX(0)', background: '#e0283a' }], { duration: clock * 1000, fill: 'forwards' });
       timer = setTimeout(() => end(S.online ? 'late' : L.canCheck ? { type: 'check' } : { type: 'fold' }), clock * 1000);
     }
   });
@@ -1027,7 +1301,7 @@ let homeT = 0;
 function setup(open) {
   if (open && life.away) { if (!life.away.got) life.away.got = Career.since(life, life.away); clearTimeout(homeT); homeT = setTimeout(homecoming, 450); }
   $('setup').hidden = !open; if (!open) return;
-  document.querySelectorAll('.fx,.fly,.quip').forEach(e => e.remove());
+  document.querySelectorAll('.fx,.fly,.quip,.one').forEach(e => e.remove()); endDrama();
   run++; $('coach').hidden = $('sheet').hidden = true; if (skip) skip();
   const net = opts.mode === 'online', learn = opts.mode === 'learn', shop = opts.mode === 'shop', tell = train() && opts.sub === 'story', kar = opts.mode === 'career', st = STAKES[opts.stake];
   $('getapp').hidden = isApp(); $('getapp').classList.toggle('new', !opts.appSeen); $('getapp').onclick = appSheet; $('party').hidden = $('emotes').hidden = true; $('cash').innerHTML = tower('#d9a02b', 2).replace('<svg', '<svg class="coin"') + (purse.chips >= 1e7 ? fmt(purse.chips) : full(purse.chips)); stage.classList.toggle('four', opts.four); $('gear').onclick = options; Career.refill(life, today()); keepLife(); $('gift').hidden = false; $('gift').classList.toggle('rest', !life.boxes); $('gift').innerHTML = chest('daily') + (life.boxes ? `<b>${life.boxes}</b>` : ''); $('gift').onclick = () => { if (life.boxes) return unbox('daily'); slotNow = 'boxes'; opts.mode = 'shop'; save(); setup(true); }; $('self').className = 'ava ' + auraClass(purse.wear); { const lv = Career.level(life.xp); $('self').innerHTML = Faces.me(purse.wear, purse.look) + `<b class="lvtag"><small>LV</small>${lv.level}</b>`; $('self').style.setProperty('--xp', (lv.need ? lv.have / lv.need * 100 : 100) + '%'); $('self').title = `Level ${lv.level}`; } stage.dataset.felt = life.felt; stage.dataset.back = life.back; $('talk').hidden = true; $('self').onclick = () => maker();
@@ -1061,10 +1335,10 @@ addEventListener('pointerdown', e => { const b = e.target.closest && e.target.cl
 let loudBefore = 70;
 function options() {
   const row = (t, id, list) => `<p>${t}</p><div class="seg" data-k="${id}">${list.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(opts[id]) === String(v)}">${l}</button>`).join('')}</div>`;
-  sheet(row('Bedenkzeit für dich', 'clock', [[0, 'Ohne'], [20, '20 s'], [40, '40 s']]) + row('Tempo der Gegner', 'pace', [[1, 'Normal'], [.45, 'Schnell']]) + `<p>Lautstärke der Spielgeräusche <b id="volp"></b></p><div class="volume"><button id="mute" aria-label="Ton aus oder an"></button><button data-step="-10" aria-label="Leiser">−</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Lautstärke"><button data-step="10" aria-label="Lauter">+</button></div>` + row('Kartenfarben', 'four', [[false, 'Rot und Schwarz'], [true, 'Vier Farben']]) + `<div class="duo" style="margin-top:calc(var(--u)*1)"><button class="set" id="tomusic">🎵 Musik: ${MUSIC[opts.music][0]}</button><button class="set" id="appset">Als App aufs Handy</button><button class="set" id="tour">Einführung ansehen</button><button class="set" id="move">Spielstand übertragen</button><button class="set" id="talkon">${opts.chat === false ? 'Sprüche der Bots: aus' : 'Sprüche der Bots: an'}</button></div>`); $('move').hidden = !window.Net; $('talkon').onclick = e => { opts.chat = opts.chat === false; save(); e.currentTarget.textContent = 'Sprüche der Bots: ' + (opts.chat === false ? 'aus' : 'an'); sfx('tap'); }; $('move').onclick = moveSheet; $('tour').onclick = () => guide(); $('appset').hidden = isApp(); $('appset').onclick = appSheet; $('tomusic').onclick = () => { sfx('turn'); musicMenu(); }; tips('einst', [['#tomusic', 'Tipp hier auf <b>Musik</b>. Dort kannst du aussuchen: <b>Vocals</b> sind Lieder mit Gesang, <b>Entspannt</b> ist Jazz ohne Gesang, oder <b>Beides</b> gemischt.']]);
+  sheet(row('Bedenkzeit für dich', 'clock', [[0, 'Ohne'], [20, '20 s'], [40, '40 s']]) + `<div class="duo"><div style="flex:1">${row('Tempo der Gegner', 'pace', [[1, 'Normal'], [.45, 'Schnell']])}</div><div style="flex:1">${row('Bewegungen', 'still', [[false, 'An'], [true, 'Aus']])}</div></div>` + `<p>Lautstärke der Spielgeräusche <b id="volp"></b></p><div class="volume"><button id="mute" aria-label="Ton aus oder an"></button><button data-step="-10" aria-label="Leiser">−</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Lautstärke"><button data-step="10" aria-label="Lauter">+</button></div>` + row('Kartenfarben', 'four', [[false, 'Rot und Schwarz'], [true, 'Vier Farben']]) + `<div class="duo" style="margin-top:calc(var(--u)*1)"><button class="set" id="tomusic">🎵 Musik: ${MUSIC[opts.music][0]}</button><button class="set" id="appset">Als App aufs Handy</button><button class="set" id="tour">Einführung ansehen</button><button class="set" id="move">Spielstand übertragen</button><button class="set" id="talkon">${opts.chat === false ? 'Sprüche der Bots: aus' : 'Sprüche der Bots: an'}</button></div>`); $('move').hidden = !window.Net; $('talkon').onclick = e => { opts.chat = opts.chat === false; save(); e.currentTarget.textContent = 'Sprüche der Bots: ' + (opts.chat === false ? 'aus' : 'an'); sfx('tap'); }; $('move').onclick = moveSheet; $('tour').onclick = () => guide(); $('appset').hidden = isApp(); $('appset').onclick = appSheet; $('tomusic').onclick = () => { sfx('turn'); musicMenu(); }; tips('einst', [['#tomusic', 'Tipp hier auf <b>Musik</b>. Dort kannst du aussuchen: <b>Vocals</b> sind Lieder mit Gesang, <b>Entspannt</b> ist Jazz ohne Gesang, oder <b>Beides</b> gemischt.']]);
   const vol = $('vol'), set = (v, sample) => { opts.vol = Math.max(0, Math.min(100, v)); if (opts.vol) loudBefore = opts.vol; vol.value = opts.vol; vol.style.setProperty('--v', opts.vol + '%'); $('volp').textContent = opts.vol ? opts.vol + ' %' : 'aus'; $('mute').textContent = opts.vol ? (opts.vol < 40 ? '🔉' : '🔊') : '🔇'; Sound.volume(opts.vol); save(); if (sample) { wake(); sfx('win'); } };
   set(opts.vol); vol.oninput = () => set(+vol.value); vol.onchange = () => set(+vol.value, true); $('mute').onclick = () => set(opts.vol ? 0 : loudBefore, true); $('sheet').querySelectorAll('[data-step]').forEach(b => b.onclick = () => set(opts.vol + +b.dataset.step, true));
-  $('sheet').querySelectorAll('[data-k] button').forEach(b => b.onclick = () => { opts[b.parentNode.dataset.k] = JSON.parse(b.dataset.v); wake(); save(); stage.classList.toggle('four', opts.four); sfx('turn'); options(); });
+  $('sheet').querySelectorAll('[data-k] button').forEach(b => b.onclick = () => { opts[b.parentNode.dataset.k] = JSON.parse(b.dataset.v); wake(); save(); stage.classList.toggle('four', opts.four); setCalm(); sfx('turn'); options(); });
 }
 
 /* ---------- Einkauf wählen und Käufe bestätigen ---------- */
@@ -1154,7 +1428,7 @@ function tips(key, steps, again) {
   const end = () => { hush2(); opts.seen[key] = 1; save(); tipBusy = false; guidePlace = null; el.hidden = true; el.innerHTML = ''; };
   const show = () => {
     if (i >= steps.length || $('setup').hidden) return end(); const [sel, text] = steps[i], last = i === steps.length - 1; { const q = sel && document.querySelector(sel); if (q) q.scrollIntoView({ block: 'nearest' }); } el.hidden = false; sfx('turn'); speak(text);
-    el.innerHTML = `<div class="spot2"></div><div class="bub"><i class="tail"></i>${voiceBtn()}<span class="ava">${face('lisa')}</span><p>${text}</p><div class="row2"><span class="step">${i + 1} von ${steps.length}</span><button class="act go">${last ? 'Alles klar' : 'Weiter'}</button></div></div><button class="skip">Überspringen</button>`;
+    el.innerHTML = `<div class="spot2"></div><div class="bub"><i class="tail"></i>${voiceBtn()}<span class="ava ${Mimik.state('lisa', 'talk')}">${Faces.lively('lisa')}</span><p>${text}</p><div class="row2"><span class="step">${i + 1} von ${steps.length}</span><button class="act go">${last ? 'Alles klar' : 'Weiter'}</button></div></div><button class="skip">Überspringen</button>`;
     const bub = el.querySelector('.bub'), spot = el.querySelector('.spot2'), tail = el.querySelector('.tail'); voiceWire(el, text);
     (guidePlace = () => {
       const u = Math.min(W / 100, H / 46), q = sel && boxOf(sel), w = bub.offsetWidth, h = bub.offsetHeight; spot.classList.toggle('none', !q);
@@ -1183,7 +1457,7 @@ async function guide() {
   // Sprechblase an einem Element; list = Knöpfe, ohne Knöpfe wartet sie auf act()
   const say = (sel, text, list = [['go', 'Weiter']], pad = .8) => new Promise((ok, no) => {
     live(); step++; el.hidden = false; sfx('turn'); speak(text);
-    el.innerHTML = `<div class="spot2"></div><div class="bub"><i class="tail"></i>${voiceBtn()}<span class="ava">${face(host.id)}</span><p>${text}</p>${list.length ? `<div class="row2">${total ? `<span class="step">${step} von ${total}</span>` : ''}${list.map(([c, t], i) => `<button class="act ${c}" data-i="${i}">${t}</button>`).join('')}</div>` : ''}</div><button class="skip">Überspringen</button>`;
+    el.innerHTML = `<div class="spot2"></div><div class="bub"><i class="tail"></i>${voiceBtn()}<span class="ava ${Mimik.state(host.id, 'talk')}">${Faces.lively(host.id)}</span><p>${text}</p>${list.length ? `<div class="row2">${total ? `<span class="step">${step} von ${total}</span>` : ''}${list.map(([c, t], i) => `<button class="act ${c}" data-i="${i}">${t}</button>`).join('')}</div>` : ''}</div><button class="skip">Überspringen</button>`;
     const bub = el.querySelector('.bub'), spot = el.querySelector('.spot2'), tail = el.querySelector('.tail'); voiceWire(el, text);
     (guidePlace = () => {
       const u = Math.min(W / 100, H / 46), q = sel && boxOf(sel), w = (bub.style.width = '', bub.offsetWidth), h = bub.offsetHeight; spot.classList.toggle('none', !q);
@@ -1199,14 +1473,14 @@ async function guide() {
     el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { guideStop = null; ok(+b.dataset.i); }); say.done = () => { guideStop = null; ok(); };
   });
   const hush = () => { el.innerHTML = '<button class="skip">Überspringen</button>'; guidePlace = null; el.querySelector('.skip').onclick = close; };
-  const put = async (i, a) => { const p = S.players[i], old = p.bet; P.act(S, a); draw(); sfx(p.bet > old ? (p.allIn ? 'allin' : 'chip') : p.last); if (p.bet > old) await slide(betEls[i], seatXY(i), betXY(i), 260); await wait(380); live(); };
+  const put = async (i, a) => { const p = S.players[i], old = p.bet; P.act(S, a); draw(); sfx(p.bet > old ? (p.allIn ? 'allin' : 'chip') : p.last); await acted(i, old); await wait(380); live(); };
   const mine = async (text, list, pick, a) => { // der Spieler tippt selbst, nur der richtige Knopf geht
     stage.classList.add('lift'); buttons(list.map(([c, t, sub]) => [c, t, sub, () => say.done()])); [...$('acts').children].forEach((b, i) => { b.disabled = i !== pick; }); await say('#acts', text, []); $('acts').innerHTML = ''; stage.classList.remove('lift'); hush(); await put(0, a);
   };
   const street = async () => {
     hush(); await wait(250); live(); const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]), had = S.board.length; P.advance(S);
-    if (bets.length) { betEls.forEach(e => { e.hidden = true; }); sfx('chip'); await Promise.all(bets.map(([n, i]) => fly(n, betXY(i), [50, 32], 320))); live(); }
-    draw(); await Promise.all([...$('board').children].slice(had, S.board.length).map((e, k) => { setTimeout(() => sfx('card'), k * 150); return flip(e.firstChild, k * 150); })); await wait(250); live();
+    if (bets.length) { betEls.forEach(e => { e.hidden = true; }); await sweep(bets); live(); }
+    veil = had; draw(); await openBoard(had); await wait(250); live();
   };
   try {
     const go = await say(null, `${me ? `Hi ${me}, ` : 'Hi, '}ich bin ${host.name}! Wir spielen eine Runde zusammen und du siehst dabei, wie alles geht. Dauert etwa eine Minute.`, [['go', 'Los geht’s'], ['call', 'Poker kann ich schon']]); wide(); wake();
@@ -1231,7 +1505,7 @@ async function guide() {
       await put(1, { type: 'check' }); await street();
       await mine('Wow, ein <b>Full House</b>! Das schlägt fast alles. Setz alles, was du hast: <b>All-in!</b>', [['call', 'Check'], ['raise', 'All-in', full(S.players[0].stack)]], 1, { type: 'raise', amount: S.players[0].stack });
       await put(1, { type: 'call' }); await street(); sfx('win3'); const cv = document.createElement('canvas'); cv.className = 'fx'; cv.style.cssText = 'inset:0;width:100%;height:100%;pointer-events:none;z-index:33'; stage.append(cv); confetti(cv, 'confetti', 4500); setTimeout(() => cv.remove(), 4700);
-      await Promise.all(S.result.winners.map(w => fly(w.amount, [50, 32], seatXY(w.seat), 650))); live();
+      await payWin(); live();
       await say('#banner', '<b>Gewonnen!</b> Hier steht, wer warum gewinnt. Es zählen die <b>besten fünf</b> aus deinen zwei und den fünf Karten in der Mitte.');
       const k = (t, red) => `<i class="mc${red ? ' r' : ''}">${t}</i>`, H = (n, c) => `<span><b>${n}</b><em>${c}</em></span>`;
       await say(null, `<b>Welche Hand gewinnt?</b> Oben die stärkste:<span class="ranks">${[['Royal Flush', 'A♥ K♥ Q♥ J♥ 10♥', 1], ['Straight Flush', '9♠ 8♠ 7♠ 6♠ 5♠'], ['Vierling', 'K♣ K♦ K♥ K♠', 0], ['Full House', 'Q♠ Q♥ Q♦ 4♣ 4♠'], ['Flush', 'A♦ J♦ 8♦ 6♦ 2♦', 1], ['Straße', '10♣ 9♥ 8♠ 7♦ 6♣'], ['Drilling', '7♠ 7♥ 7♦'], ['Zwei Paare', 'J♣ J♥ 3♠ 3♦'], ['Ein Paar', 'A♠ A♥'], ['Höchste Karte', 'A♣']].map(([n, c]) => H(n, c.split(' ').map(x => k(x, /[♥♦]/.test(x))).join(''))).join('')}</span>`, [['go', 'Verstanden']]);
@@ -1284,7 +1558,7 @@ function heard(v) {
 }
 function moodsNet() {
   if (!S || !S.people || cur.people.length !== S.players.length) return;
-  cur.people.forEach((p, i) => { if (!seatEls[i]) return; seatEls[i].classList.toggle('away', !!p.away); if (!p.mood || !i) return; const k = p.name + i, old = moodN[k]; moodN[k] = p.mood.n; if (old === p.mood.n || old === undefined && p.mood.n !== 1) return; const e = document.createElement('span'); e.className = 'emo'; e.textContent = p.mood.e; seatEls[i].append(e); setTimeout(() => e.remove(), 4000); sfx('turn'); });
+  cur.people.forEach((p, i) => { if (!seatEls[i]) return; seatEls[i].classList.toggle('away', !!p.away); if (!p.mood || !i) return; const k = p.name + i, old = moodN[k]; moodN[k] = p.mood.n; if (old === p.mood.n || old === undefined && p.mood.n !== 1) return; emoji(i, p.mood.e, 4000); sfx('turn'); });
 }
 function enter() { if (!cur || cur.state !== 'table') return; sitDown(); wide(); wake(); netN = 0; S = null; moodN = {}; run++; playNet(); }
 const put2 = s => { S = JSON.parse(JSON.stringify(s)); Object.assign(S, { online: cur.code, stake: cur.stake, room: cur.place, people: cur.people, buy: cur.lot || STAKES[cur.stake].buy }); };
@@ -1301,16 +1575,16 @@ async function playNet() {
       const f = todo[0]; netN = f.n;
       if (f.k === 'deal' || f.k === 'wait') { put2(f.s); mine = []; played = false; log = []; $('setup').hidden = true; $('acts').innerHTML = ''; build(); draw(); moodsNet(); if (f.k === 'deal') { note('Karten gegeben'); tableLife(); await dealHands(); } }
       else if (f.k === 'act') {
-        if (f.i) { await wait(380 * speed()); if (!on()) return; } const before = S.players[f.i].bet; P.act(S, f.a); draw(); moodsNet(); if (f.i) chatAct(f.i); if (S.players[f.i] && S.players[f.i].last === 'All-in') reactAllin(f.i);
-        const p = S.players[f.i]; sfx(p.bet > before ? (p.allIn ? 'allin' : 'chip') : p.last); note(`${p.name}: ${p.last}${p.bet > before ? ' ' + fmt(p.bet) : ''}`); if (p.bet > before) await slide(betEls[f.i], seatXY(f.i), betXY(f.i), 260); else await wait(150 * speed());
+        if (f.i) { if (Math.random() < .35) feel(f.i, 'think'); await wait(380 * speed()); if (!on()) return; feel(f.i, ''); } const before = S.players[f.i].bet; P.act(S, f.a); draw(); moodsNet(); if (f.i) chatAct(f.i); if (S.players[f.i] && S.players[f.i].last === 'All-in') reactAllin(f.i);
+        const p = S.players[f.i]; sfx(p.bet > before ? (p.allIn ? 'allin' : 'chip') : p.last); note(`${p.name}: ${p.last}${p.bet > before ? ' ' + fmt(p.bet) : ''}`); await acted(f.i, before);
       } else {
         await wait(350 * speed()); if (!on()) return; const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]), had = S.board.length, people = S.people, was = S.reveal; put2(f.s); S.people = people; allIn0(had, was);
         if (S.phase !== 'done') note({ flop: 'Der Flop', turn: 'Der Turn', river: 'Der River' }[S.street]);
-        if (bets.length) { betEls.forEach(e => { e.hidden = true; }); sfx('chip'); await Promise.all(bets.map(([n, i]) => fly(n, betXY(i), [50, 32], 320))); if (!on()) return; }
-        draw(); moodsNet(); await Promise.all([...$('board').children].slice(had, S.board.length).map((e, k) => { setTimeout(() => sfx('card'), k * 150); return flip(e.firstChild, k * 150); })); if (S.reveal && S.phase === 'advance') await wait(900);
+        if (bets.length) { betEls.forEach(e => { e.hidden = true; }); await sweep(bets); if (!on()) return; }
+        if (S.phase === 'done') endDrama(); else veil = had; draw(); moodsNet(); if (S.phase === 'done') lift(); if (S.reveal && S.phase === 'advance') await drama(had, was, on); else await openBoard(had); if (!on()) return;
         if (S.phase === 'done' && S.result) {
-          note('Ergebnis'); handOver(true); mateHand(); told(Career.combo(life, S, purse)); told(Career.hand(life, purse, today(), S, mine).news); mine = []; await party(S.result); if (!on()) return; moods();
-          const won = S.result.winners.find(w => !w.seat); sfx(won ? winSound(won.amount / S.bb) : S.players[0].folded ? 'chip' : 'lose'); await Promise.all(S.result.winners.map(w => fly(w.amount, [50, 32], seatXY(w.seat), 650)));
+          note('Ergebnis'); handOver(true); mateHand(); told(Career.combo(life, S, purse)); told(Career.hand(life, purse, today(), S, mine).news); mine = []; await bigWord(); if (!on()) return; await party(S.result); if (!on()) return; moods();
+          const won = S.result.winners.find(w => !w.seat); sfx(won ? winSound(won.amount / S.bb) : S.players[0].folded ? 'chip' : 'lose'); await payWin();
         }
       }
       continue;
@@ -1645,7 +1919,7 @@ function storyMap() {
 }
 // Gespräch: Zeile für Zeile antippen
 function talk(lines, last, done) {
-  const el = $('talk'); let i = 0; const show = () => { const [w, t] = lines[i], b = byId[w]; el.innerHTML = `<div class="line"><div><span class="ava" style="display:block;margin:auto">${face(w)}</span><div class="who">${b.name}</div></div><div class="say">${t}</div></div><footer><button class="set" id="skipit" style="flex:none;padding:0 1em">Überspringen</button><button class="act go">${i === lines.length - 1 ? last : 'Weiter'}</button></footer>`; el.hidden = false; $('skipit').onclick = e => { e.stopPropagation(); end(); }; sfx('card'); };
+  const el = $('talk'); let i = 0; const show = () => { const [w, t] = lines[i], b = byId[w]; el.innerHTML = `<div class="line"><div><span class="ava ${Mimik.state(w, 'talk')}" style="display:block;margin:auto;${Mimik.temper(w)}">${Faces.lively(w)}</span><div class="who">${b.name}</div></div><div class="say">${t}</div></div><footer><button class="set" id="skipit" style="flex:none;padding:0 1em">Überspringen</button><button class="act go">${i === lines.length - 1 ? last : 'Weiter'}</button></footer>`; el.hidden = false; $('skipit').onclick = e => { e.stopPropagation(); end(); }; sfx('card'); };
   const end = () => { el.hidden = true; el.onclick = null; done(); }; const t0 = performance.now(); el.onclick = e => { if (e.timeStamp < t0) return; /* der Klick, der das Gespräch öffnet, zählt nicht */ if (++i >= lines.length) end(); else show(); }; show();
 }
 function startLevel(l) {
@@ -1678,7 +1952,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798022934';
+const BUILD = '1798037092';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -1942,8 +2216,9 @@ $('start').onclick = () => {
 $('resume').onclick = () => { wide(); wake(); S = games[opts.mode]; if (!train()) log = []; build(); setup(false); play(); };
 $('menu').onclick = () => setup(true);
 
+document.body.insertAdjacentHTML('afterbegin', Faces.LIGHT);
 try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) { opts = Object.assign(opts, d.opts); if (opts.sound === false && d.opts.vol === undefined) opts.vol = 0; delete opts.sound; opts.vol = Number.isFinite(opts.vol) ? opts.vol : 70; opts.picks = opts.picks.filter(id => byId[id]); if (!opts.picks.length) opts.picks = ['lisa', 'karl', 'willi']; if (!STAKES[opts.stake]) opts.stake = 0; if (!Money.LOTS.includes(opts.lot)) opts.lot = 100; if (d.S && d.S.v === 1 && d.S.players.every(p => who(p.id))) games.play = d.S; } } catch (e) {}
-if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; Sound.volume(opts.vol); Music.like(opts.likes); Music.set(opts.music, opts.mvol); wake(); Music.start(Sound.ctx); /* Musik gleich beim Öffnen, wenn der Browser es erlaubt, sonst bei der ersten Berührung */ if (window.Net) netStart(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (opts.guided && purse.look) { let n = 0; const t = setInterval(() => { if (++n > 30 || (opts.seen && opts.seen.musik0)) return clearInterval(t); if (opts.mode === 'play' && $('sheet').hidden) tips('musik0', [['#gear', 'Kleiner Tipp: Tipp hier auf die <b>Einstellungen</b> und dann auf <b>Musik</b>. Dort wählst du zwischen Liedern mit Gesang (<b>Vocals</b>) und ohne Gesang (<b>Entspannt</b>), machst sie leiser oder magst Lieder, die dann öfter laufen.']]); }, 2500); } if (!purse.look && isApp() && window.Net && !Net.me && !opts.pasteSeen) pasteSave(() => maker()); else if (!purse.look) maker(); else if (opts.guided === false) guide(); else setTimeout(hello, 900); // beim ersten Start zuerst die eigene Figur
+if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; setCalm(); Sound.volume(opts.vol); Music.like(opts.likes); Music.set(opts.music, opts.mvol); wake(); Music.start(Sound.ctx); /* Musik gleich beim Öffnen, wenn der Browser es erlaubt, sonst bei der ersten Berührung */ if (window.Net) netStart(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (opts.guided && purse.look) { let n = 0; const t = setInterval(() => { if (++n > 30 || (opts.seen && opts.seen.musik0)) return clearInterval(t); if (opts.mode === 'play' && $('sheet').hidden) tips('musik0', [['#gear', 'Kleiner Tipp: Tipp hier auf die <b>Einstellungen</b> und dann auf <b>Musik</b>. Dort wählst du zwischen Liedern mit Gesang (<b>Vocals</b>) und ohne Gesang (<b>Entspannt</b>), machst sie leiser oder magst Lieder, die dann öfter laufen.']]); }, 2500); } if (!purse.look && isApp() && window.Net && !Net.me && !opts.pasteSeen) pasteSave(() => maker()); else if (!purse.look) maker(); else if (opts.guided === false) guide(); else setTimeout(hello, 900); // beim ersten Start zuerst die eigene Figur
 }
 </script>
 <div id="gloss" role="dialog" hidden></div>

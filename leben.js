@@ -1,0 +1,41 @@
+/* Leben im Raum: kleine Lichter und Bewegungen zwischen Raum und Tisch. Läuft mit 16 Bildern je Sekunde in kleiner Auflösung */
+(function (root) {
+  'use strict';
+  const R = (a, b) => a + Math.random() * (b - a), many = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  // Jeder Lichtfleck wird je Farbe einmal gemalt und dann nur noch kopiert
+  const SPOT = {}, spot = col => { if (SPOT[col]) return SPOT[col]; const v = document.createElement('canvas'); v.width = v.height = 64; const g = v.getContext('2d'), k = g.createRadialGradient(32, 32, 0, 32, 32, 32); k.addColorStop(0, col); k.addColorStop(1, '#0000'); g.fillStyle = k; g.fillRect(0, 0, 64, 64); return SPOT[col] = v; };
+  const glow = (c, x, y, r, col, a) => { if (a <= .02) return; c.globalAlpha = Math.min(1, a); c.drawImage(spot(col), x - r, y - r, 2 * r, 2 * r); c.globalAlpha = 1; };
+  const beam = (c, W, H, x, a, col, al) => { c.save(); c.translate(x * W, -4); c.rotate(a); const g = c.createLinearGradient(0, 0, 0, H * .8); g.addColorStop(0, col); g.addColorStop(1, '#0000'); c.globalAlpha = al; c.fillStyle = g; c.beginPath(); c.moveTo(-3, 0); c.lineTo(3, 0); c.lineTo(W * .09, H * .8); c.lineTo(-W * .09, H * .8); c.fill(); c.restore(); };
+  const star = (c, x, y, r, a) => { if (a <= 0) return; c.globalAlpha = a; c.strokeStyle = '#fff'; c.lineWidth = Math.max(.6, r * .18); c.beginPath(); c.moveTo(x - r, y); c.lineTo(x + r, y); c.moveTo(x, y - r); c.lineTo(x, y + r); c.stroke(); glow(c, x, y, r, '#fff8d8', a * .8); };
+  const twinkle = (n, area, col, r = 5) => { const P = many(n, () => [R(area[0], area[1]), R(area[2], area[3]), R(0, 6.3), R(.8, 2.4), col[Math.floor(R(0, col.length))]]); return (c, W, H, t) => P.forEach(([x, y, p, v, k]) => glow(c, x * W, y * H, r * W / 450, k, Math.max(0, Math.sin(t * v + p)) * .9)); };
+  const flash = (n, area, r = 7) => { const P = many(n, () => ({ t: R(0, 6) })); return (c, W, H, t) => P.forEach(p => { const d = t - p.t; if (d > .5 || p.x === undefined) { if (d > .5) p.t = t + R(.3, 4); p.x = R(area[0], area[1]); p.y = R(area[2], area[3]); return; } if (d > 0) star(c, p.x * W, p.y * H, r * W / 450, Math.sin(d / .5 * 3.14)); }); };
+  const dust = (n, col, up = -.012) => { const P = many(n, () => [R(0, 1), R(0, 1), R(.5, 1.4), R(0, 6.3)]); return (c, W, H, t) => { c.fillStyle = col; P.forEach(([x, y, s, p]) => { c.globalAlpha = .28 + .25 * Math.sin(t * s + p); c.beginPath(); c.arc(((x + Math.sin(t * .13 * s + p) * .03 + 1) % 1) * W, (((y + t * up * s) % 1 + 1) % 1) * H, s * W / 620, 0, 7); c.fill(); }); c.globalAlpha = 1; }; };
+  const haze = col => (c, W, H, t) => many(3, i => glow(c, ((t * .012 * (i + 1) + i * .37) % 1.4 - .2) * W, (.16 + .12 * i) * H, W * .2, col, .16));
+  const neon = (x, y, col, seed) => { let off = 0; return (c, W, H, t) => { if (Math.random() < .006) off = t + R(.05, .22); glow(c, x * W, y * H, W * .11, col, t < off ? .05 : .5 + .08 * Math.sin(t * 9 + seed)); }; };
+  const fall = (n, cols, v, size = 1) => { const P = many(n, () => [R(0, 1), R(0, 1), R(.6, 1.3), R(0, 6.3), cols[Math.floor(R(0, cols.length))]]); return (c, W, H, t) => P.forEach(([x, y, s, p, k]) => { c.fillStyle = k; c.globalAlpha = .75; const X = ((x + Math.sin(t * .5 * s + p) * .02 + 1) % 1) * W, Y = ((y + t * v * s) % 1) * H, r = size * s * W / 420; if (size > 1.4) { c.save(); c.translate(X, Y); c.rotate(t * s + p); c.fillRect(-r, -r * .5 * Math.cos(t * 3 * s + p), 2 * r, r * Math.cos(t * 3 * s + p)); c.restore(); } else { c.beginPath(); c.arc(X, Y, r, 0, 7); c.fill(); } c.globalAlpha = 1; }); };
+  const inside = (areas, f) => (c, W, H, t) => { c.save(); c.beginPath(); areas.forEach(([a, b, x, y]) => c.rect(a * W, x * H, (b - a) * W, (y - x) * H)); c.clip(); f(c, W, H, t); c.restore(); };
+  const flies = n => { const P = many(n, () => [R(0, 1), R(.35, .95), R(0, 6.3), R(.4, 1)]); return (c, W, H, t) => P.forEach(([x, y, p, v]) => glow(c, (x + Math.sin(t * .4 * v + p) * .05) * W, (y + Math.sin(t * .7 * v + p * 2) * .06) * H, W / 70, '#e9ff7a', Math.max(0, Math.sin(t * 1.3 * v + p)))); };
+  const gulls = () => (c, W, H, t) => { c.strokeStyle = '#3b1c3a'; c.lineWidth = W / 420; many(3, i => { const x = ((t * .022 + i * .04) % 1.3 - .15) * W, y = (.12 + .03 * i + .01 * Math.sin(t + i)) * H, w = W * .011, f = Math.sin(t * 5 + i) * w * .5; c.beginPath(); c.moveTo(x - w, y - f); c.quadraticCurveTo(x - w * .4, y - w * .3, x, y); c.quadraticCurveTo(x + w * .4, y - w * .3, x + w, y - f); c.stroke(); }); };
+  const waves = () => { const P = many(46, () => [R(0, 1), R(.31, .42), R(.7, 2), R(0, 6.3)]); return (c, W, H, t) => { c.fillStyle = '#ffe3b0'; P.forEach(([x, y, v, p]) => { c.globalAlpha = Math.max(0, Math.sin(t * v + p)) * .75; c.fillRect((x + Math.sin(t * .2 + p) * .01) * W, y * H, W * .016 * v, Math.max(1, H / 260)); }); c.globalAlpha = 1; }; };
+  const passing = () => (c, W, H, t) => { many(4, i => { const v = [1.1, .7, 1.6, .5][i], x = (1.2 - (t * v * .55 + i * .31) % 1.5) * W, y = (.17 + .03 * i) * H; const g = c.createLinearGradient(x, 0, x + W * .13, 0); g.addColorStop(0, '#ffe6a0'); g.addColorStop(1, '#ffe6a000'); c.globalAlpha = .55; c.fillStyle = g; c.fillRect(x, y, W * .13, H * .007); }); c.globalAlpha = 1; };
+  const shooting = () => { let at = 1.5, a = [.2, .1]; return (c, W, H, t) => { const d = t - at; if (d > .8) { at = t + R(2, 5); a = [R(.05, .7), R(.02, .16)]; return; } if (d < 0) return; const x = (a[0] + d * .3) * W, y = (a[1] + d * .12) * H, g = c.createLinearGradient(x, y, x - W * .09, y - H * .07); g.addColorStop(0, '#fff'); g.addColorStop(1, '#fff0'); c.strokeStyle = g; c.lineWidth = W / 300; c.globalAlpha = 1 - d / .8; c.beginPath(); c.moveTo(x, y); c.lineTo(x - W * .09, y - H * .07); c.stroke(); c.globalAlpha = 1; }; };
+  const sway = (list, col, al) => (c, W, H, t) => list.forEach(([x, s, p]) => beam(c, W, H, x, Math.sin(t * s + p) * .5, col, al));
+  const WIN = [[.02, .13, .07, .24], [.17, .37, .07, .24], [.41, .6, .07, .24], [.64, .82, .07, .24], [.86, .99, .07, .24]];
+  const LIFE = {
+    kitchen: () => [(c, W, H, t) => glow(c, (.5 + Math.sin(t * .9) * .012) * W, .1 * H, W * .24, '#ffd98a', .34 + .05 * Math.sin(t * 1.7)), dust(26, '#ffeec4')],
+    garden: () => [twinkle(26, [.04, .96, .02, .15], ['#ffd37a', '#ff9ec7', '#9fd8ff', '#fff'], 9), flies(18)],
+    pub: () => [neon(.105, .15, '#ff2f62', 1), neon(.895, .15, '#39e6ff', 4), haze('#ffd9a0'), flash(5, [.24, .76, .05, .22], 5), dust(18, '#ffe2ae')],
+    train: () => [inside(WIN, passing()), twinkle(6, [.0, 1, .13, .17], ['#ffd98a'], 14)],
+    hall: () => [sway([[.1, .5, 0], [.34, .37, 2], [.66, .43, 4], [.9, .55, 1]], '#7fc8ff', .34), flash(9, [.02, .98, .24, .4], 8)],
+    beach: () => [waves(), gulls(), (c, W, H, t) => glow(c, .33 * W, .27 * H, W * .2, '#ffd27a', .3 + .06 * Math.sin(t * .8)), dust(12, '#fff0cf')],
+    casino: () => [flash(12, [.12, .88, .0, .09], 9), twinkle(16, [.0, 1, .26, .32], ['#ff4fd8', '#5dff9b', '#ffe14d', '#5fd0ff'], 13), dust(16, '#ffe9a8')],
+    penthouse: () => [inside([[0, 1, 0, .4]], fall(70, ['#fff', '#dce8ff'], .055, 1.1)), twinkle(34, [.03, .97, .2, .4], ['#ffe9a6', '#ffd27a'], 3), (c, W, H, t) => { const x = (t * .02 % 1.2 - .1) * W; if (Math.sin(t * 6) > 0) glow(c, x, .08 * H, W / 90, '#ff5a5a', 1); }],
+    final: () => [sway([[.25, .45, 0], [.5, .33, 2], [.75, .5, 4]], '#d9a6ff', .4), flash(9, [.32, .68, .0, .13], 9), fall(34, ['#ffd24d', '#c79bff', '#fff'], .05, 1.7)],
+    space: () => [twinkle(40, [0, 1, 0, .4], ['#fff', '#bfe0ff'], 4), shooting()] };
+  function start(cv, room, W, H) { // liefert eine Funktion zum Beenden
+    const c = cv.getContext('2d'), parts = (LIFE[room] || (() => []))(); cv.width = W; cv.height = H; let stop = false, last = 0, t = 0, seen = true; const io = root.IntersectionObserver && new IntersectionObserver(l => seen = l[0].isIntersecting); io && io.observe(cv);
+    (function step() { if (stop) return; setTimeout(step, 62); if (!seen || document.hidden) return; const now = performance.now(); t += Math.min(.1, (now - last) / 1000); last = now; c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; for (const p of parts) p(c, W, H, t); c.globalCompositeOperation = 'source-over'; })();
+    return () => { stop = true; io && io.disconnect(); };
+  }
+  root.Leben = { start, LIFE };
+})(globalThis);
