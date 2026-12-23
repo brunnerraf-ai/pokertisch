@@ -6,7 +6,7 @@
   // min: ab dieser Stärke spielen die Bots dort mit
   const STAKES = [['Bronze', 100, 1, '#cd7f32'], ['Silber', 1000, 1, '#c8ccd4'], ['Gold', 10000, 2, '#f2c14e'], ['Platin', 100000, 3, '#9fdcf5'], ['Diamant', 1000000, 4, '#c79bff']].map(([name, bb, min, color], id) => ({ id, name, bb, sb: bb / 2, buy: bb * 100, min, color }));
   const TIERS = ['Günstig', 'Mittel', 'Luxus', 'Legendär'];
-  const SLOTS = { hat: 'Kopf', glasses: 'Brille', chain: 'Kette', suit: 'Outfit', aura: 'Aura', back: 'Karten', win: 'Siege', emote: 'Emotes' }, DECO = ['back', 'win']; // DECO: Kartenrücken und Siegeffekte. Nur kaufbar, nie in Truhen, zählen nicht zum Stil
+  const SLOTS = { hat: 'Kopf', glasses: 'Brille', chain: 'Kette', suit: 'Outfit', aura: 'Aura', back: 'Karten', win: 'Siege', emote: 'Emotes' }, DECO = ['back', 'win']; // DECO: Kartenrücken und Siegeffekte. Zählen nicht zum Stil, in Truhen selten (DECO_ODDS in career.js)
   const I = (id, slot, tier, price, name, x) => ({ id, slot, tier, price, name, x });
   const ITEMS = [
     I('bk_wave', 'back', 0, 25000, 'Seegang'), I('bk_race', 'back', 0, 40000, 'Zielflagge'), I('bk_pizza', 'back', 0, 60000, 'Pizza'), I('bk_paw', 'back', 1, 150000, 'Katzenpfoten'), I('bk_circuit', 'back', 1, 300000, 'Platine'), I('bk_rose', 'back', 1, 500000, 'Rosen'), I('bk_me', 'back', 2, 1000000, 'Dein Porträt'),

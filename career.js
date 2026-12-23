@@ -44,6 +44,9 @@
   // Nachkaufen mit Spielchips: lohnt sich im Schnitt, darum je Tag begrenzt. Der Preis wächst mit dem Level wie der Inhalt.
   const SHOP = { daily: { price: 5000, max: 5 }, level: { price: 8000, max: 2 } }; // Level-Truhe: Inhalt und Preis mal Level (Level 2: 16.000, Level 10: 80.000)
   const CHESTS = { wood: { name: 'Holztruhe', price: 50000, odds: [62, 33, 5, 0] }, gold: { name: 'Goldtruhe', price: 2000000, odds: [0, 58, 38, 4] } };
+  /* Kartenrücken und Siegeffekte als seltener Fund: So viel Prozent der Teile aus Holz- und Goldtruhe sind so etwas statt Kleidung, in derselben Preisklasse.
+     In der Level-Truhe steckt es im seltenen Teil, dort nur aus den Klassen Günstig und Mittel. Die Tagesbox hat keine. */
+  const DECO_ODDS = 5, DECO_LEVEL = 50, deco = i => M.DECO.includes(i.slot);
   const INSTEAD = [3000, 25000, 200000, 2000000];
 
   const fresh = () => ({ v: 1, xp: 0, stickers: {}, boss: {}, day: '', tasks: [], bonus: false, five: false, swap: '', week: '', goals: [], run: { n: 0, best: 0, last: '', free: '' }, hdt: null, chests: 0, boxes: 0, boxDay: '', bought: {}, dry: 0, cold: { box: 0, wood: 0, gold: 0 }, back: 'red', felt: 'green', deck: 'classic', desk: 'room', learned: {} });
@@ -140,12 +143,12 @@
     const key = kind === 'daily' ? 'boxes' : 'chests'; if (!c[key]) return null; c[key]--;
     const rows = BOXES[kind].rows, n = c.cold.box++, odds = oddsNow(kind, n); let r = P.rnd() * 100, rank = 0; while (rank < 5 && r >= odds[rank]) r -= odds[rank++];
     if (n + 1 >= LUCK_SURE && rank !== 3) rank = 5;
-    const mine = i => w.own.includes(i.id), rest = f => M.ITEMS.filter(i => f(i) && !mine(i)), rare = rest(i => i.x === 'rare'), sure = ++c.dry >= SURE;
+    const mine = i => w.own.includes(i.id), rest = f => M.ITEMS.filter(i => f(i) && !mine(i)), gem = kind === 'level' ? rest(i => deco(i) && i.tier < 2) : [], cloth = rest(i => i.x === 'rare'), rare = gem.length && (!cloth.length || P.rnd() * 100 < DECO_LEVEL) ? gem : cloth, sure = ++c.dry >= SURE;
     if (rank === 5 && !rare.length) rank = 3; // alle seltenen Teile da: Jackpot
     if (rank === 3 || rank === 5) c.cold.box = 0;
     if (sure && rank < 3) rank = 4;
     if (rank >= 4) {
-      c.dry = 0; const pool = rank === 5 ? rare : [rest(i => i.x === 'junk'), rest(i => i.tier === 0 && i.price), rare].find(x => x.length);
+      c.dry = 0; const pool = rank === 5 ? rare : [rest(i => i.x === 'junk'), rest(i => i.tier === 0 && i.price && !deco(i)), rare].find(x => x.length);
       if (pool) { const item = pool[Math.floor(P.rnd() * pool.length)]; w.own.push(item.id); const chips = payBox(c, kind, rows[0][2]); w.chips += chips; return { rank, item: item.id, chips }; }
       rank = 2; // wirklich alles da: viele Chips
     }
@@ -155,7 +158,7 @@
     const K = CHESTS[kind]; if (w.chips < K.price) return null; w.chips -= K.price;
     const n = c.cold[kind]++, odds = oddsNow(kind, n); let r = P.rnd() * 100, tier = 0; while (tier < 3 && r >= odds[tier]) r -= odds[tier++];
     if (n + 1 >= LUCK_SURE && tier < GOOD[kind]) tier = GOOD[kind]; if (tier >= GOOD[kind]) c.cold[kind] = 0;
-    const left = M.ITEMS.filter(i => i.tier === tier && i.price && !M.DECO.includes(i.slot) && !w.own.includes(i.id));
+    const free = M.ITEMS.filter(i => i.tier === tier && i.price && !w.own.includes(i.id)), gems = free.filter(deco), left = gems.length && P.rnd() * 100 < DECO_ODDS ? gems : free.filter(i => !deco(i));
     const floor = K.price * .8; // Ist das Teil weniger wert als 80 % des Preises, kommt der Rest in Chips dazu
     if (!left.length) { const chips = Math.max(floor, INSTEAD[tier]); w.chips += chips; return { tier, chips }; }
     const item = left[Math.floor(P.rnd() * left.length)], chips = Math.max(0, floor - item.price); w.own.push(item.id); w.chips += chips; return { tier, item: item.id, chips };
@@ -165,6 +168,6 @@
   function since(c, m) { const a = level(m.xp).level, b = level(c.xp).level, more = k => Math.max(0, c[k] - m[k]); let chips = 0; for (let l = a + 1; l <= b; l++) chips += REWARD.level * l; return { from: a, to: b, up: b - a, chips, boxes: more('boxes'), chests: more('chests'), stickers: Math.max(0, Object.keys(c.stickers).length - m.stickers) }; }
   // Mittlerer Inhalt einer Box im Verhältnis zum Preis
   const value = kind => BOXES[kind].rows.reduce((a, [, o, x, y]) => a + o / 100 * (x ? (x + y) / 2 : BOXES[kind].rows[0][2]), 0) / SHOP[kind].price;
-  const api = { payBox: (c, kind, n) => payBox(c, kind, n), mark, since, pay, dayPay, dayFactor, value, MAX, TITLES, BACKS, FELTS, BOSS, TASKS, taskById, WEEKS, weekById, RUN, MIX, REWARD, swap, series, monday, dayHand, CHESTS, INSTEAD, fresh, load, step, level, title, gain, today, track, hand, album, beat, learned, open, openBox, buyBox, price, left, combo, refill, bonusFactor, SHOP, BOXES, PER_DAY, STASH, SURE, LUCK_SURE, oddsNow };
+  const api = { payBox: (c, kind, n) => payBox(c, kind, n), mark, since, pay, dayPay, dayFactor, value, MAX, TITLES, BACKS, FELTS, BOSS, TASKS, taskById, WEEKS, weekById, RUN, MIX, REWARD, swap, series, monday, dayHand, CHESTS, DECO_ODDS, DECO_LEVEL, INSTEAD, fresh, load, step, level, title, gain, today, track, hand, album, beat, learned, open, openBox, buyBox, price, left, combo, refill, bonusFactor, SHOP, BOXES, PER_DAY, STASH, SURE, LUCK_SURE, oddsNow };
   if (node) module.exports = api; else root.Career = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
