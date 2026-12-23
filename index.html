@@ -358,7 +358,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 /* Aufdecken: Handname statt Chips im Schild, Emoji daneben, Brett rückt hoch, damit deine Karten frei bleiben */
 .seat.up:not(.hero) .ava{visibility:hidden}.seat.up.win:not(.hero) .tag{bottom:calc(var(--u)*-2.1)}.eng .seat.up[data-s="2"] .tag,.eng .seat.up[data-s="8"] .tag{bottom:auto;top:calc(var(--u)*-4.3)}.pill.hn i{color:#fff;font-size:.95em}.seat.win .pill.hn i{color:#ffe28a}
 .seat.up:not(.hero) .emo{top:auto;bottom:calc(var(--u)*.2);font-size:calc(var(--u)*3.4);left:calc(50% + var(--pw)/2 - var(--u)*.2)}.seat.up[data-side=r]:not(.hero) .emo{left:auto;right:calc(50% + var(--pw)/2 - var(--u)*.2)}
-#board{transition:top .3s}#stage.over #board{top:43.5%}#stage.over #banner{top:60.5%}#stage.over #banner.many{top:60%}
+#board{transition:top .3s}#stage.over #dealer{opacity:0}#stage.over #board{top:43.5%}#stage.over #banner{top:60.5%}#stage.over #banner.many{top:60%}
 /* Pot, Banner, Dealer */
 #pot{background:linear-gradient(#000000b5,#0000007a);box-shadow:inset 0 1px 0 #ffffff2e,0 0 0 1px #f2c14e66,0 3px 10px #0009;text-shadow:0 1px 3px #000}
 #banner{background:linear-gradient(#2b2411f5,#0d0b06f7);box-shadow:inset 0 1px 0 #ffe9a866,0 0 0 2px #c9962f,0 0 calc(var(--u)*3) #f2c14e77,0 6px 22px #000c;border-radius:calc(var(--u)*1.4)}
@@ -1604,7 +1604,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1797983952';
+const BUILD = '1797984044';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
