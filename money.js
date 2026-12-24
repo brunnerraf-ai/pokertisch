@@ -53,13 +53,14 @@
     w.own = [...new Set([...BASE, ...(d.own || []).filter(id => byId[id])])];
     w.emo = [...new Set((d.emo || []).filter(id => byId[id] && byId[id].slot === 'emote' && w.own.includes(id)))].slice(0, MAXEMO);
     const neu = BASE.filter(id => !(d.own || []).includes(id)); if (neu.length) { w.emo = bar(w).filter(id => !neu.includes(id)); for (const id of neu) if (w.emo.length < MAXEMO) w.emo.push(id); } // neue Start-Emotes gleich in die Leiste
+    if (!d.e8 && w.emo.length === 6) for (const id of mine(w)) if (w.emo.length < MAXEMO && !w.emo.includes(id)) w.emo.push(id); w.e8 = 1; // früher waren es 6: volle Leisten einmal auffüllen
     for (const k in d.wear || {}) if (byId[d.wear[k]] && w.own.includes(d.wear[k])) w.wear[k] = d.wear[k];
     w.paid = d.paid || {}; w.day = d.day || ''; w.got = d.got || 0; w.look = d.look || null; w.name = nick(d.name);
     if (d.sat) for (const k of Object.keys(d.sat).slice(-20)) w.sat[k] = +d.sat[k] || 0; w.cred = (d.cred || []).slice(-60).map(String); return w;
   }
   const owns = (w, id) => w.own.includes(id);
-  /* Emote-Leiste: höchstens 6, selbst gewählt; ohne Wahl die ersten eigenen */
-  const MAXEMO = 6, mine = w => ITEMS.filter(i => i.slot === 'emote' && w.own.includes(i.id)).map(i => i.id);
+  /* Emote-Leiste: höchstens 8 (oben 4, unten 4), selbst gewählt; ohne Wahl die ersten eigenen */
+  const MAXEMO = 8, mine = w => ITEMS.filter(i => i.slot === 'emote' && w.own.includes(i.id)).map(i => i.id);
   const bar = w => (w.emo && w.emo.length ? w.emo.filter(id => w.own.includes(id)) : mine(w)).slice(0, MAXEMO);
   function pick(w, id) { // im Kleiderschrank an- oder abwählen
     const i = byId[id]; if (!i || i.slot !== 'emote' || !owns(w, id)) return false; const b = bar(w);
