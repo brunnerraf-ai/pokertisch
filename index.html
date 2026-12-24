@@ -295,6 +295,16 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #sheet .ranks{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:calc(var(--u)*.5) calc(var(--u)*2);margin:calc(var(--u)*1) 0}#sheet .ranks>span{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*.8);font-size:calc(var(--u)*1.7);white-space:nowrap}#sheet .ranks em{display:flex;gap:calc(var(--u)*.25);font-style:normal}#sheet .ranks .mc{font-style:normal;background:#fffdf6;color:#15181d;border-radius:calc(var(--u)*.35);padding:0 calc(var(--u)*.35);font-weight:700;font-size:calc(var(--u)*1.5);line-height:1.45}#sheet .ranks .mc.r{color:#c8202f}#sheet:has(#spseg){width:calc(var(--u)*76)}
 .spick{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*.7) calc(var(--u)*1.4);margin:calc(var(--u)*1) 0;font-size:calc(var(--u)*1.8);line-height:1.3}.spick dt{font-weight:700;color:var(--gold);white-space:nowrap}.spick dd{margin:0}.spick .dx{display:inline-grid;place-items:center;width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);border-radius:50%;background:#f6ecc8;color:#3a2c08}
 .why{margin:calc(var(--u)*.6) 0;padding-left:calc(var(--u)*2.2);list-style:disc;line-height:1.4}#badge{cursor:pointer}
+
+/* Konto gleich am Anfang */
+#gate{position:absolute;inset:0;z-index:26;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*46);gap:calc(var(--u)*3);align-items:center;padding:calc(var(--u)*1.4) calc(var(--u)*4);background:linear-gradient(90deg,#0a0508b8 0,#0a0508d2 50%,#0a0508ea 100%)}#gate[hidden]{display:none}
+#gate .gl{text-align:center;display:grid;gap:calc(var(--u)*1.4);justify-items:center}#gate h1{margin:0;font-size:calc(var(--u)*5);line-height:1.05;background:linear-gradient(#fffbe8,#f6d27a 60%,#d79a2e);-webkit-background-clip:text;background-clip:text;color:transparent}#gate p{margin:0;font-size:calc(var(--u)*2.1);line-height:1.35;color:#eadfd0}#gate p.q{font-size:calc(var(--u)*1.7);color:#c9bba6}#gate p.ok{color:#8fe3a4;font-weight:700}#gate .err{color:#ff9c9c;font-weight:600}
+#gate .gf{display:flex;align-items:flex-end;justify-content:center}#gate .gf .ava{width:calc(var(--u)*9);height:calc(var(--u)*9)}#gate .gf .ava:nth-child(2){width:calc(var(--u)*12);height:calc(var(--u)*12);margin:0 calc(var(--u)*-1.2);z-index:1}
+#gate .gr{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);padding:calc(var(--u)*1.8);transition:transform .2s}#gate .act{width:100%;height:calc(var(--u)*5.8);margin:0}#gate .act:disabled{opacity:.5}#gate .gp{position:relative}#gate .gp .field{padding-right:calc(var(--u)*11)}#geye{position:absolute;right:0;top:0;height:100%;padding:0 calc(var(--u)*1.4);font-size:calc(var(--u)*1.8);font-weight:600;color:var(--gold)}#gate .gx{font-size:calc(var(--u)*1.9);font-weight:600;color:var(--gold);text-decoration:underline;padding:calc(var(--u)*.5)}
+#sheet .field{margin:calc(var(--u)*.8) 0}
+
+/* Vorschau neuer Siegeffekte (?probe=siege) */
+#probe{position:absolute;right:calc(var(--u)*1);bottom:calc(var(--u)*1);z-index:8;width:calc(var(--u)*35);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7)}#probe p{grid-column:1/-1;margin:0;text-align:center;font-size:calc(var(--u)*1.6);color:#fff;text-shadow:0 1px 3px #000}#probe{transition:opacity .25s}#probe.zu{opacity:0;pointer-events:none}#probe .set{background:linear-gradient(#3a434c,#1a1f24);box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #0b0e11;width:100%;height:calc(var(--u)*4.6);font-size:calc(var(--u)*1.9);font-weight:700;position:static}#probe .set[aria-pressed=true]{background:linear-gradient(#ffe28a,#d99a2b);color:#241603}
 </style>
   <section id="setup">
     <header id="top"><button id="heim" aria-label="Zurück in den Clubraum" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 11.500L12 4l8.500 7.500M6 10v9.500h12V10M10 19.500v-5h4v5"/></svg></button><div class="seg" id="mode"><button data-v="play">Spielen</button><button data-v="online" id="onmode" hidden>Online</button><button data-v="train">Lernen</button><button data-v="shop">Shop</button><button data-v="career">Karriere</button></div><button id="gift" aria-label="Gratis-Boxen öffnen" hidden></button><span id="cash"></span><button class="ava" id="self" aria-label="Avatar bearbeiten"></button><button class="set" id="getapp" aria-label="Als App aufs Handy holen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 7v7M9 11.500l3 3 3-3M10.500 18.500h3"/></svg></button><button class="set" id="gear" aria-label="Optionen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button></header>
@@ -323,6 +333,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <section id="lesson" hidden></section>
   <section id="talk" hidden></section>
   <section id="maker" hidden></section>
+  <section id="gate" hidden></section>
   <div id="sheet" class="box" role="dialog" hidden></div>
   <div id="guide" hidden></div>
   <div id="party" hidden></div><div id="toast" role="status" hidden></div>
@@ -332,8 +343,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #stage{background:#08090a}
 #roomc,#tablec{inset:0;width:100%;height:100%;display:block}
 /* Menüs und Gespräche liegen direkt im Raum, der Tisch ist dann verdeckt */
-#stage:has(#setup:not([hidden]))>:not(#setup,#club,#roomc,#air,#talk,#lesson,#maker,#sheet,#party,#toast,#guide,#auftritt,.fx),
-#stage:has(:is(#talk,#lesson,#maker):not([hidden]))>:not(#roomc,#air,#talk,#lesson,#maker,#sheet,#party,#toast,#guide,.fx){visibility:hidden}
+#stage:has(#setup:not([hidden]))>:not(#setup,#club,#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#toast,#guide,#auftritt,.fx),
+#stage:has(:is(#talk,#lesson,#maker,#gate):not([hidden]))>:not(#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#toast,#guide,.fx){visibility:hidden}
+#stage:has(#gate:not([hidden]))>#club{visibility:visible}#stage:has(#gate:not([hidden]))>#club :is(.oben,.los,.schild,.tafel,.ich,.namen,.kegel){visibility:hidden}
 #setup{background:linear-gradient(#05070b66,#05070ba6 30%,#05070bc4)}
 #lesson{background:linear-gradient(#04141bd6,#04141be8)}#talk{background:radial-gradient(ellipse at 22% 55%,#0000 0,#0006 45%,#000c 100%)}#maker{background:linear-gradient(90deg,#0003 0,#0a0508c9 42%,#0a0508ea 100%)}
 /* Knöpfe */
@@ -658,6 +670,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .wn .dot{display:inline-block;margin-left:calc(var(--u)*.7);vertical-align:middle}.wrow.nul{opacity:.72}.wc .dot{display:inline-block;margin:0 calc(var(--u)*.5);vertical-align:middle}#wkmore{width:100%}
 #seats.eng .bet{font-size:calc(var(--u)*1.75)}#seats.eng .bet .pile svg:nth-last-child(2){display:none}
 
+.wrow{cursor:pointer}.wrow.wf{grid-template-columns:calc(var(--u)*3) calc(var(--u)*4.6) 1fr auto calc(var(--u)*10.4)}.wrow .mini{width:100%;min-height:calc(var(--u)*4.4);padding:0;white-space:nowrap}.wst{font-size:calc(var(--u)*1.6);font-weight:600;color:#a9b8b4;text-align:center}
+
 /* Startseite als Szene. Drei Ebenen (fern, mitte, nah) schieben sich leicht gegeneinander, das gibt Tiefe */
 #club{inset:0;z-index:21;overflow:hidden;background:#0a0503;--px:0;--py:0}
 #club .ly{position:absolute;inset:0;pointer-events:none;will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.3,1)}#club .ly>*{pointer-events:auto}
@@ -709,7 +723,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #club .reihe{display:flex;gap:calc(var(--u)*1)}#club .reihe #clubset{padding-left:calc(var(--u)*.4)}#club .raus span{color:#ffe9c7}
 
 /* Siegeffekte liegen über dem Filz, aber unter Spielern, Tischkarten und Sieg-Banner: Karten bleiben immer lesbar */
-.fxw{inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .28s}.fxw.oben{z-index:60}.fxw.aus{opacity:0}
+.fxw{inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .28s}.fxw.oben{z-index:60}#stage.fxhoch .fxw{z-index:3}#stage.fxhoch :is(#board,#banner,.seat.hero){z-index:4}.fxw.aus{opacity:0}
 #stage.fxon #board,#stage.fxon #pot{z-index:2}
 /* Kartenrücken */
 .card.back{overflow:hidden}.card .por{position:absolute;display:block;left:14%;top:23%;width:72%;height:auto;aspect-ratio:1;border-radius:50%;overflow:hidden;border:calc(var(--w)*.035) solid #f2c14e;box-shadow:0 0 0 1px #8a5d10}.card .por svg{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;display:block}
@@ -760,38 +774,38 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 </style>
 </main>
 
-<script src="engine.js?v=1798117424"></script>
-<script src="rooms.js?v=1798117424"></script>
-<script src="sound.js?v=1798117424"></script>
-<script src="music.js?v=1798117424"></script>
-<script src="bots.js?v=1798117424"></script>
-<script src="doppel.js?v=1798117424"></script>
-<script src="figuren.js?v=1798117424"></script>
-<script src="faces.js?v=1798117424"></script>
-<script src="mimik.js?v=1798117424"></script>
-<script src="leben.js?v=1798117424"></script>
-<script src="foyer.js?v=1798117424"></script>
-<script src="backs.js?v=1798117424"></script>
-<script src="effekte.js?v=1798117424"></script>
-<script src="auftritt.js?v=1798117424"></script>
-<script src="festraeume.js?v=1798117424"></script>
-<script src="feste.js?v=1798117424"></script>
-<script src="coach.js?v=1798117424"></script>
-<script src="lessons.js?v=1798117424"></script>
-<script src="glossar.js?v=1798117424"></script>
-<script src="sprueche.js?v=1798117424"></script>
-<script src="sprueche2.js?v=1798117424"></script>
-<script src="persona.js?v=1798117424"></script>
-<script src="talk.js?v=1798117424"></script>
-<script src="memory.js?v=1798117424"></script>
-<script src="stats.js?v=1798117424"></script>
-<script src="check.js?v=1798117424"></script>
-<script src="money.js?v=1798117424"></script>
-<script src="career.js?v=1798117424"></script>
-<script src="daily.js?v=1798117424"></script>
-<script src="story.js?v=1798117424"></script>
-<script src="supabase.js?v=1798117424"></script>
-<script src="net.js?v=1798117424"></script>
+<script src="engine.js?v=1798118543"></script>
+<script src="rooms.js?v=1798118543"></script>
+<script src="sound.js?v=1798118543"></script>
+<script src="music.js?v=1798118543"></script>
+<script src="bots.js?v=1798118543"></script>
+<script src="doppel.js?v=1798118543"></script>
+<script src="figuren.js?v=1798118543"></script>
+<script src="faces.js?v=1798118543"></script>
+<script src="mimik.js?v=1798118543"></script>
+<script src="leben.js?v=1798118543"></script>
+<script src="foyer.js?v=1798118543"></script>
+<script src="backs.js?v=1798118543"></script>
+<script src="effekte.js?v=1798118543"></script>
+<script src="auftritt.js?v=1798118543"></script>
+<script src="festraeume.js?v=1798118543"></script>
+<script src="feste.js?v=1798118543"></script>
+<script src="coach.js?v=1798118543"></script>
+<script src="lessons.js?v=1798118543"></script>
+<script src="glossar.js?v=1798118543"></script>
+<script src="sprueche.js?v=1798118543"></script>
+<script src="sprueche2.js?v=1798118543"></script>
+<script src="persona.js?v=1798118543"></script>
+<script src="talk.js?v=1798118543"></script>
+<script src="memory.js?v=1798118543"></script>
+<script src="stats.js?v=1798118543"></script>
+<script src="check.js?v=1798118543"></script>
+<script src="money.js?v=1798118543"></script>
+<script src="career.js?v=1798118543"></script>
+<script src="daily.js?v=1798118543"></script>
+<script src="story.js?v=1798118543"></script>
+<script src="supabase.js?v=1798118543"></script>
+<script src="net.js?v=1798118543"></script>
 <script>
 {
 const $ = id => document.getElementById(id), stage = $('stage'), P = window.Poker;
@@ -867,7 +881,7 @@ const dgList = () => [byId[myDg()]].concat(dgPals().map(f => byId[Doppel.idOf(f.
 async function loadBoard(force) {
   if (!window.Net || !Net.me || boardBusy || (!force && (Date.now() - board.at < 12e4 || Date.now() - boardTry < 2e4))) return false; boardBusy = true; boardTry = Date.now(); boardErr = ''; // boardTry: ohne Netz nicht endlos neu fragen, sonst hängt die Seite
   try {
-    const [l, w] = await Promise.all([Net.rpc('pals_board'), Net.rpc('world_board')]); if (Array.isArray(l) && Array.isArray(w)) { board = { at: Date.now(), list: tidy(l), all: tidy(w) }; try { localStorage.setItem(BOARDKEY, JSON.stringify(board)); } catch (e) {} dgLoad(); dgNews(); weekPrize(); }
+    const [l, w, fl] = await Promise.all([Net.rpc('pals_board'), Net.rpc('world_board'), Net.rpc('friends_list').catch(() => null)]); notePals(fl); if (Array.isArray(l) && Array.isArray(w)) { board = { at: Date.now(), list: tidy(l), all: tidy(w) }; try { localStorage.setItem(BOARDKEY, JSON.stringify(board)); } catch (e) {} dgLoad(); dgNews(); weekPrize(); }
   } catch (e) { boardErr = e.message; }
   boardBusy = false; return true;
 }
@@ -890,21 +904,25 @@ function weekPrize() { // einmal je Woche, sobald der Stand aller Spieler da ist
   const show = () => { if (['sheet', 'party', 'talk', 'maker', 'guide', 'lesson'].some(id => !$(id).hidden) || $('setup').hidden) return setTimeout(show, 1500); setup(true); sheet(`<div class="home"><h2>${['🥇 Du hast die Woche gewonnen!', '🥈 Zweiter Platz der Woche', '🥉 Dritter Platz der Woche'][i]}</h2><p>${full(l[i].p)} Punkte in der letzten Woche.${i ? ` Vorn lag ${esc(l[0].f.name)} mit ${full(l[0].p)}.` : ' Bis Sonntag trägst du die Krone in der Rangliste.'}</p><div class="haul"><div>${tower('#d9a02b', 4)}<b>+${full(n)} Chips</b></div></div></div>`); sfx(i ? 'bonus' : 'level'); }; setTimeout(show, 1800);
 }
 const weekLeft = () => { const n = new Date(), e = new Date(n); e.setHours(24, 0, 0, 0); e.setDate(e.getDate() + (7 - (n.getDay() + 6) % 7 - 1)); const h = Math.max(1, Math.round((e - n) / 36e5)); return h >= 48 ? `noch ${Math.floor(h / 24)} Tage` : h > 1 ? `noch ${h} Stunden` : 'endet gleich'; };
+// Letzte Spalte der Rangliste: Freundschaftsanfrage direkt aus der Zeile
+function weekFriend(f) { if (f.self) return '<span></span>'; const s = f.fr ? 'freund' : palState[f.name]; return s === 'freund' ? '<span class="wst">✓ Freund</span>' : s === 'gesendet' ? '<span class="wst">Angefragt</span>' : `<button class="mini go" data-add="${esc(f.name)}" aria-label="${s ? 'Freundschaftsanfrage annehmen' : 'Freundschaftsanfrage schicken'}">${s ? 'Annehmen' : '+ Freund'}</button>`; }
+const boardShown = x => { if (x && page === 5 && opts.mode === 'career' && !$('setup').hidden) { const e = $('career'), y = e.scrollTop, w = e.querySelector('.wl'), z = w ? w.scrollTop : 0; careerPage(); e.scrollTop = y; const n = e.querySelector('.wl'); if (n) n.scrollTop = z; } };
 function weekPage() {
   const mode = ['', true, 'all'][weekTab] || false, last = weekTab === 1, total = weekTab === 2, l = ranking(mode), c = champ(), top = Math.max(1, l[0].p), on = window.Net && Net.me, mine = l.findIndex(x => x.f.self), now = l.filter(x => x.f.on).length;
-  const row = (x, i) => { const lv = Career.level(Math.max(0, +x.f.xp || 0)).level; return `<button class="wrow ${x.f.self ? 'me' : ''} ${x.p ? '' : 'nul'}" ${x.f.self ? '' : `data-pal="${esc(x.f.name)}"`}><em class="r${x.p ? i + 1 : 0}">${x.p ? i + 1 : '–'}</em><span class="ava">${Faces.me(x.f.wear || {}, x.f.look || {})}</span><span class="wn"><b>${esc(x.f.name)}${c && c === x.f.name ? ' 👑' : ''}${x.f.on && !x.f.self ? '<i class="dot on"></i>' : ''}</b><small>Level ${lv}${total ? `, ${Career.title(lv)}` : x.h ? `, ${full(x.h)} ${x.h === 1 ? 'Hand' : 'Hände'}${x.t ? `, größter Pot ${fmt(x.t)}` : ''}` : x.p ? '' : last ? ', nicht dabei' : ', diese Woche noch nicht dabei'}</small><i class="wb" style="width:${Math.round(x.p / top * 100)}%"></i></span><strong>${full(x.p)}</strong></button>`; };
+  const row = (x, i) => { const lv = Career.level(Math.max(0, +x.f.xp || 0)).level; return `<div role="button" tabindex="0" class="wrow ${on ? 'wf' : ''} ${x.f.self ? 'me' : ''} ${x.p ? '' : 'nul'}" ${x.f.self ? '' : `data-pal="${esc(x.f.name)}"`}><em class="r${x.p ? i + 1 : 0}">${x.p ? i + 1 : '–'}</em><span class="ava">${Faces.me(x.f.wear || {}, x.f.look || {})}</span><span class="wn"><b>${esc(x.f.name)}${c && c === x.f.name ? ' 👑' : ''}${x.f.on && !x.f.self ? '<i class="dot on"></i>' : ''}</b><small>Level ${lv}${total ? `, ${Career.title(lv)}` : x.h ? `, ${full(x.h)} ${x.h === 1 ? 'Hand' : 'Hände'}${x.t ? `, größter Pot ${fmt(x.t)}` : ''}` : x.p ? '' : last ? ', nicht dabei' : ', diese Woche noch nicht dabei'}</small><i class="wb" style="width:${Math.round(x.p / top * 100)}%"></i></span><strong>${full(x.p)}</strong>${on ? weekFriend(x.f) : ''}</div>`; };
   const rows = l.slice(0, weekMore).map(row).join('') + (mine >= weekMore ? row(l[mine], mine) : '');
-  return `<div class="week"><div class="wl"><div class="seg" id="wkseg">${['Diese Woche', 'Letzte Woche', 'Insgesamt'].map((t, i) => `<button aria-pressed="${i === weekTab}">${t}</button>`).join('')}</div>${rows}${l.length > weekMore ? '<button class="act call" id="wkmore">Mehr anzeigen</button>' : ''}</div><div class="wr"><div class="pan">${on ? `<p class="wc"><b>${full(l.length)}</b> Spieler${now > 1 ? `, <i class="dot on"></i><b>${now}</b> gerade online` : ''}</p>` : ''}<h3>${total ? 'Seit Beginn' : last ? 'Vorbei' : weekLeft()}</h3><p>${total ? 'Alle Punkte (EP), die jemand je gesammelt hat. Daraus entsteht auch das Level.' : 'Es zählen alle Punkte (EP) seit Montag: gute Entscheidungen, gewonnene Hände, Aufgaben, Lernen und Boxen. Wer viel <b>und</b> gut spielt, liegt vorn.'}</p>${total ? '' : `<p>🥇 ${full(pay(PRIZES[0]))} Chips und die Krone 👑<br>🥈 ${full(pay(PRIZES[1]))} Chips<br>🥉 ${full(pay(PRIZES[2]))} Chips</p><p class="q">Preise gibt es am Montag, wenn mindestens zwei Leute Punkte haben.</p>`}${on ? '<p class="q">Hier stehen alle, die ein Konto haben und schon gespielt haben. Tipp auf jemanden, um mehr zu sehen.</p>' : '<p><b>Melde dich unter Online an</b>, dann siehst du hier alle Spieler.</p>'}${boardErr ? `<p class="err">${esc(boardErr)}</p>` : ''}${on ? '' : '<button class="act go" id="wkon">Zu Online</button>'}</div></div></div>`;
+  return `<div class="week"><div class="wl"><div class="seg" id="wkseg">${['Diese Woche', 'Letzte Woche', 'Insgesamt'].map((t, i) => `<button aria-pressed="${i === weekTab}">${t}</button>`).join('')}</div>${rows}${l.length > weekMore ? '<button class="act call" id="wkmore">Mehr anzeigen</button>' : ''}</div><div class="wr"><div class="pan">${on ? `<p class="wc"><b>${full(l.length)}</b> Spieler${now > 1 ? `, <i class="dot on"></i><b>${now}</b> gerade online` : ''}</p>` : ''}<h3>${total ? 'Seit Beginn' : last ? 'Vorbei' : weekLeft()}</h3><p>${total ? 'Alle Punkte (EP), die jemand je gesammelt hat. Daraus entsteht auch das Level.' : 'Es zählen alle Punkte (EP) seit Montag: gute Entscheidungen, gewonnene Hände, Aufgaben, Lernen und Boxen. Wer viel <b>und</b> gut spielt, liegt vorn.'}</p>${total ? '' : `<p>🥇 ${full(pay(PRIZES[0]))} Chips und die Krone 👑<br>🥈 ${full(pay(PRIZES[1]))} Chips<br>🥉 ${full(pay(PRIZES[2]))} Chips</p><p class="q">Preise gibt es am Montag, wenn mindestens zwei Leute Punkte haben.</p>`}${on ? '<p class="q">Hier stehen alle, die ein Konto haben und schon gespielt haben. Mit <b>+ Freund</b> schickst du eine Anfrage. Tipp auf jemanden, um mehr zu sehen.</p>' : '<p><b>Melde dich unter Online an</b>, dann siehst du hier alle Spieler.</p>'}${boardErr ? `<p class="err">${esc(boardErr)}</p>` : ''}${on ? '' : '<button class="act go" id="wkon">Zu Online</button>'}</div></div></div>`;
 }
 function weekWire(el) {
   if ($('wkseg')) [...$('wkseg').children].forEach((b, i) => b.onclick = () => { weekTab = i; weekMore = 30; careerPage(); }); if ($('wkon')) $('wkon').onclick = () => { opts.mode = 'online'; save(); setup(true); }; if ($('wkmore')) $('wkmore').onclick = () => { weekMore += 30; careerPage(); };
+  el.querySelectorAll('[data-add]').forEach(b => b.onclick = async e => { e.stopPropagation(); b.disabled = true; b.textContent = '…'; await befriend(b.dataset.add); boardShown(true); });
   el.querySelectorAll('[data-pal]').forEach(b => b.onclick = () => { const f = board.all.find(x => x.name === b.dataset.pal); if (f) weekPerson(f); });
-  loadBoard().then(x => { if (x && page === 5 && opts.mode === 'career' && !$('setup').hidden) careerPage(); });
+  loadBoard().then(boardShown);
 }
 function weekPerson(f) { // Freund: volle Werte. Sonst nur das Öffentliche und eine Freundschaftsanfrage
   const lv = Career.level(Math.max(0, +f.xp || 0)).level, p = { name: f.name, look: f.look, wear: f.wear, lvl: lv }; if (f.fr) return showPerson(p, true);
   const w = weekOf(f, monday()); sheet(`<div class="prof"><span class="ava ${auraClass(f.wear)}">${Faces.me(f.wear, f.look)}</span><div><h3>${esc(f.name)}</h3><span>${Career.title(lv)}</span><br><em>Level ${lv}</em>${f.on ? '<br><small class="there"><i class="dot on"></i>gerade online</small>' : ''}</div></div><p>${full(Math.floor(+f.xp || 0))} Punkte insgesamt, ${full(w.p)} diese Woche${w.h ? ` in ${full(w.h)} ${w.h === 1 ? 'Hand' : 'Händen'}` : ''}.</p><p class="q">Spielweise und Doppelgänger siehst du, sobald ihr Freunde seid.</p><button class="act call" id="wadd">Als Freund hinzufügen</button>`);
-  $('wadd').onclick = async () => { const b = $('wadd'); b.disabled = true; try { const r = await Net.rpc('friend_add', { who: f.name }); toast(r === 'freunde' ? `Du und ${f.name} seid jetzt Freunde` : r === 'schon' ? `${f.name} ist schon dein Freund` : `Anfrage an ${f.name} gesendet`); $('sheet').hidden = true; palAt = 0; if (r !== 'gesendet') loadBoard(true); } catch (e) { b.disabled = false; toast(e.message); } };
+  { const s = palState[f.name], b = $('wadd'); if (s === 'gesendet') { b.disabled = true; b.textContent = 'Anfrage ist gesendet'; } else if (s === 'anfrage') b.textContent = 'Freundschaftsanfrage annehmen'; b.onclick = async () => { b.disabled = true; if (await befriend(f.name)) { $('sheet').hidden = true; boardShown(true); } else b.disabled = false; }; }
 }
 // Im Fenster eines Freundes: gegen seinen Doppelgänger spielen
 function dgOffer(name) { const b = byId[Doppel.idOf(name)]; if (!b || cur) return; $('sheet').lastChild.insertAdjacentHTML('beforebegin', '<button class="act call" id="dgplay">Gegen den Doppelgänger spielen</button>'); $('dgplay').onclick = () => dgPlay(name); }
@@ -1104,7 +1122,7 @@ function emote(id) {
   const i = 1 + Math.floor(Math.random() * (S.players.length - 1)), b = byId[S.players[i].id]; setTimeout(() => { if (!seatEls[i] || !b) return; chat(i, Talk.mood(m), true); }, 900);
 }
 
-const hud = () => { if (S.guide) return 'Einführung'; if (S.team && S.online) return teamHud(); if (S.online) return `Tisch ${S.online}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`; const l = saga(); if (!l || !tour) return `Hand ${S.handNo}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`; const g = l.goal; return `${l.dark ? 'Geheim' : 'Level'} ${num(l)}: ${g.duel ? `Hand ${Math.min(g.duel, tour.hands + 1)} von ${g.duel}` : g.pots ? `${tour.pots} von ${g.pots} Pots` : `${Math.min(tour.n, g.count)} von ${g.count}`}${tour.n ? `, ${pc(Story.accuracy(tour))} richtig` : ''}`; };
+const hud = () => { if (S.guide) return 'Einführung'; if (S.probe !== undefined) return 'Vorschau, es zählt nichts'; if (S.team && S.online) return teamHud(); if (S.online) return `Tisch ${S.online}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`; const l = saga(); if (!l || !tour) return `Hand ${S.handNo}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`; const g = l.goal; return `${l.dark ? 'Geheim' : 'Level'} ${num(l)}: ${g.duel ? `Hand ${Math.min(g.duel, tour.hands + 1)} von ${g.duel}` : g.pots ? `${tour.pots} von ${g.pots} Pots` : `${Math.min(tour.n, g.count)} von ${g.count}`}${tour.n ? `, ${pc(Story.accuracy(tour))} richtig` : ''}`; };
 
 /* ---------- Bewegung ---------- */
 /* Tempo. Bist du ausgestiegen, schaust du zu: WATCH ist so gewählt, dass ein Zug im Schnitt etwa 1,5 Sekunden dauert (sicht/tempo.py) */
@@ -1206,12 +1224,12 @@ function lift() { if (calm) return; [...document.querySelectorAll('#board .card.
 /* Siegeffekt, für alle am Tisch zu sehen. Dein eigener läuft bei JEDEM Pot, den du gewinnst: ab 10 Big Blinds in voller Länge, darunter in einer schnellen Fassung.
    Bei den anderen erst ab 10 Big Blinds. Die nächste Hand wartet, bis er fertig ist (fxLeft) */
 const FXMIN = 10, FXFAST = 1.700; let fxOff = null, fxTill = 0; const fxLeft = () => Math.max(0, fxTill - Date.now());
-function endFx() { fxTill = 0; if (fxOff) fxOff(); fxOff = null; stage.classList.remove('fxon'); document.querySelectorAll('.fxw').forEach(e => { e.classList.add('aus'); setTimeout(() => e.remove(), 300); }); }
+function endFx() { fxTill = 0; if (fxOff) fxOff(); fxOff = null; stage.classList.remove('fxon', 'fxhoch'); document.querySelectorAll('.fxw').forEach(e => { e.classList.add('aus'); setTimeout(() => e.remove(), 300); }); }
 function playFx(id, at, pot, top, rate = 1) { // at und pot: Prozent der Bühne, rate: Tempo
   endFx(); if (calm || !Effekte.FX[id]) return; const c = document.createElement('canvas'); c.className = 'fx fxw' + (top ? ' oben' : ''); stage.append(c); stage.classList.add('fxon'); fxTill = Date.now() + Effekte.FX[id].ms / rate; fxOff = Effekte.play(c, id, { rate, W, H, dpr: Math.min(1.500, DPR), x: at[0] / 100 * W, y: at[1] / 100 * H, px: pot[0] / 100 * W, py: pot[1] / 100 * H, end: () => { if (c.isConnected) endFx(); } }); sfx(id, undefined, rate);
 }
 function winFx() {
-  if (!S.result || S.guide) return; const sum = {}; S.result.winners.forEach(w => { sum[w.seat] = (sum[w.seat] || 0) + w.amount; });
+  if (!S.result || S.guide) return; if (S.probe) return probeFx(S.probe); const sum = {}; S.result.winners.forEach(w => { sum[w.seat] = (sum[w.seat] || 0) + w.amount; });
   const i = sum[0] && ownDeco(0, 'win') ? 0 : +Object.keys(sum).sort((a, b) => sum[b] - sum[a])[0], big = sum[i] >= FXMIN * S.bb, id = ownDeco(i, 'win'); // gewinnst du mit, zählt dein Effekt
   if (id && (big || !i)) playFx(id, i ? seatXY(i) : [HERO[0] - 8.500, HERO[1] + 1], POT, false, big ? 1 : FXFAST);
 }
@@ -1763,7 +1781,7 @@ function leaveClub(el, go) { // Kamera fährt zum Ort, dann erscheint die Seite
 }
 function clubMood(e, id, what, ms) { const m = /^[a-z]/.test(what) ? Mimik.state(id, what) : Mimik.face(what); clearTimeout(e._m); e.className = e.dataset.b + ' ' + m; const pr = / p-(\w+)/.exec(' ' + m), g = pr && e.querySelector('.prs'); if (g) g.innerHTML = `<g class="pr ${pr[1]}">${Faces.PROP[pr[1]] || ''}</g>`; if (ms) e._m = setTimeout(() => { e.className = e.dataset.b; }, ms); }
 function clubSpeak(i, text) { // ein Gast sagt etwas
-  const C = $('club'), s = C.querySelectorAll('.sitz')[i], id = opts.picks[i]; if (!s || !text || C.hidden) return; C.querySelectorAll('.sagt').forEach(x => x.remove()); const r = onStage(s), e = document.createElement('span'); e.className = 'sagt'; e.textContent = text; const u = Math.min(W / 100, H / 46); e.style.left = clamp2(r.x + r.w / 2, 14 * u, W - 14 * u) + 'px'; e.style.top = Math.max(7.500 * u, r.y + r.h * .02) + 'px'; C.querySelector('.kam').append(e); clubMood(s, id, 'talk', Math.min(2600, 700 + text.length * 32)); clubFree = Date.now() + readMs(text) + 700; setTimeout(() => e.remove(), readMs(text) + 700);
+  const C = $('club'), s = C.querySelectorAll('.sitz')[i], id = opts.picks[i]; if (!s || !text || C.hidden || !$('gate').hidden) return; C.querySelectorAll('.sagt').forEach(x => x.remove()); const r = onStage(s), e = document.createElement('span'); e.className = 'sagt'; e.textContent = text; const u = Math.min(W / 100, H / 46); e.style.left = clamp2(r.x + r.w / 2, 14 * u, W - 14 * u) + 'px'; e.style.top = Math.max(7.500 * u, r.y + r.h * .02) + 'px'; C.querySelector('.kam').append(e); clubMood(s, id, 'talk', Math.min(2600, 700 + text.length * 32)); clubFree = Date.now() + readMs(text) + 700; setTimeout(() => e.remove(), readMs(text) + 700);
 }
 /* Freunde, die gerade online sind, stehen in der Tür. Höchstens einmal je Minute nachgefragt */
 let clubPals = { at: 0, list: [] };
@@ -1892,7 +1910,7 @@ const skipAway = el => { const s = el.querySelector('.skip'), b = el.querySelect
 /* Kurze Erklärung beim ersten Besuch eines Bereichs: Lisa zeigt der Reihe nach auf Teile der Seite, nur einmal je Bereich */
 let tipBusy = false;
 function tips(key, steps, again, atTable0) {
-  opts.seen = opts.seen || {}; if (tipBusy || document.getElementById('install') || !$('guide').hidden || !!$('setup').hidden !== !!atTable0 || (!again && (localStorage.getItem('pokertisch.test') || opts.seen[key] || opts.guided === false))) return; steps = steps.filter(s => !s[0] || document.querySelector(s[0])); if (!steps.length) return;
+  opts.seen = opts.seen || {}; if (tipBusy || !$('gate').hidden || (!$('maker').hidden && key !== 'figur') || document.getElementById('install') || !$('guide').hidden || !!$('setup').hidden !== !!atTable0 || (!again && (localStorage.getItem('pokertisch.test') || opts.seen[key] || opts.guided === false))) return; steps = steps.filter(s => !s[0] || document.querySelector(s[0])); if (!steps.length) return;
   tipBusy = true; const el = $('guide'); let i = 0;
   const end = () => { hush2(); opts.seen[key] = 1; save(); tipBusy = false; guidePlace = null; el.hidden = true; el.innerHTML = ''; };
   const show = () => {
@@ -1913,6 +1931,7 @@ function tips(key, steps, again, atTable0) {
   setTimeout(show, 350);
 }
 const tipOnline = () => {
+  if (!purse.look || gateNeeded()) return; // erst Konto und Figur
   if (!Net.me) return tips('online0', HELP.online0());
   if (cur) return tips('room', HELP.room());
   tips('online', HELP.online());
@@ -2018,7 +2037,7 @@ const HELP = {
   look: () => [['#lookseg', 'Hier änderst du, <b>wie dein Tisch aussieht</b>: Kartenrücken, Kartendeck, Tischfarbe und Tischdesign.'], ['#career .look6', 'Tipp auf ein Bild, dann gilt es sofort. Manche gehen erst mit einem höheren <b>Level</b> auf, die Fragezeichen sind geheim.']],
   pokale: () => [['#career .shelf', '<b>Pokale</b> gibt es in Bronze, Silber und Gold. Sie kommen beim Spielen von selbst. Darunter steht, wie weit du schon bist.'], ['#career .shelf.boss', 'Hier stehen die <b>Preise der Bosse</b>, die du besiegt hast.']],
   haende: () => [['#trseg', 'Deine <b>acht stärksten Hände</b>. Es zählt nur, was du mit deinen eigenen Karten gebaut hast, nicht was schon auf dem Tisch lag.']],
-  rang: () => [['#wkseg', 'Die <b>Rangliste</b> zeigt alle, die schon gespielt haben. Schalte um zwischen dieser Woche, letzter Woche und insgesamt.'], ['.wrow.me', 'Das bist <b>du</b>. Punkte bekommst du für gute Entscheidungen, gewonnene Hände, Aufgaben, Lernen und Boxen.'], ['.wr .pan', 'Jeden <b>Montag</b> fängt die Woche neu an. Die ersten drei bekommen Chips, und Platz 1 trägt eine Woche lang die <b>Krone</b>.']],
+  rang: () => [['#wkseg', 'Die <b>Rangliste</b> zeigt alle, die schon gespielt haben. Schalte um zwischen dieser Woche, letzter Woche und insgesamt.'], ['.wrow.me', 'Das bist <b>du</b>. Punkte bekommst du für gute Entscheidungen, gewonnene Hände, Aufgaben, Lernen und Boxen.'], ['.wrow .mini', 'Mit <b>+ Freund</b> schickst du jemandem direkt eine Freundschaftsanfrage.'], ['.wr .pan', 'Jeden <b>Montag</b> fängt die Woche neu an. Die ersten drei bekommen Chips, und Platz 1 trägt eine Woche lang die <b>Krone</b>.']],
   team: () => [['.tmode', '<b>Team gegen Bosse:</b> Du und ein Freund spielt zusammen gegen zwei bis fünf Bosse.'], ['.tst', 'Such aus, gegen wen. Mehr Bosse sind schwerer, dafür ist der <b>Gewinn</b> größer.'], ['.trule', 'Ihr seht gegenseitig eure <b>Karten</b>. Ist einer pleite, kann ihn der andere einmal zurückholen. Verliert ihr beide alles, ist der Einsatz weg.'], ['#omake', 'Hier tippen und den <b>Code</b> an deinen Partner schicken. Ist er online, kannst du ihn auch bei den Freunden einladen.']],
   teamneu: () => [['.tmode', '<b>Neu:</b> Schalte hier um auf <b>Team gegen Bosse</b>. Dann spielst du mit einem Freund zusammen gegen die Bosse.']],
   teamraum: () => [['.bigcode', 'Diesen <b>Code</b> braucht dein Partner. Er gibt ihn unter „Bei Freunden mitspielen“ ein.'], [$('ogo') ? '#ogo' : null, 'Sobald ihr zu zweit seid, startet der Gastgeber das Spiel.']],
@@ -2048,7 +2067,7 @@ function help() { const k = helpKey(); if (k === 'analyse') return anTips(true);
 let helpT = 0;
 function helpAuto() {
   clearTimeout(helpT); helpT = setTimeout(() => { const k = helpKey(); if (['', 'club', 'analyse', 'online0', 'room', 'online', 'shop', 'heute', 'bosse', 'antro', 'figur'].includes(k)) { if (k === 'online' && (opts.seen || {}).online && (opts.seen || {}).freunde) tips('teamneu', HELP.teamneu()); return; } // die haben ihren eigenen Auslöser
-    if ($('setup').hidden || !purse.look || (opts.seen || {})[k]) return; if (['sheet', 'party', 'talk', 'lesson', 'maker', 'guide'].some(id => !$(id).hidden)) return helpAuto(); tips(k, helpSteps(k)); }, 700); // ist noch etwas offen: warten, bis es zu ist
+    if ($('setup').hidden || !purse.look || (opts.seen || {})[k]) return; if (['sheet', 'party', 'talk', 'lesson', 'maker', 'gate', 'guide'].some(id => !$(id).hidden)) return helpAuto(); tips(k, helpSteps(k)); }, 700); // ist noch etwas offen: warten, bis es zu ist
 }
 /* ---------- Spickzettel am Tisch ---------- */
 const RANKS = [['Royal Flush', 'A♥ K♥ Q♥ J♥ 10♥'], ['Straight Flush', '9♠ 8♠ 7♠ 6♠ 5♠'], ['Vierling', 'K♣ K♦ K♥ K♠'], ['Full House', 'Q♠ Q♥ Q♦ 4♣ 4♠'], ['Flush', 'A♦ J♦ 8♦ 6♦ 2♦'], ['Straße', '10♣ 9♥ 8♠ 7♦ 6♣'], ['Drilling', '7♠ 7♥ 7♦'], ['Zwei Paare', 'J♣ J♥ 3♠ 3♦'], ['Ein Paar', 'A♠ A♥'], ['Höchste Karte', 'A♣']];
@@ -2084,7 +2103,7 @@ async function collect() { // Chips vom Tisch zurück ins Konto, jede Gutschrift
 }
 function netStart() {
   $('onmode').hidden = false;
-  const q = new URLSearchParams(location.search).get('tisch'); if (q) { joinCode = q.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5); opts.mode = 'online'; history.replaceState(null, '', location.pathname); }
+  const ps = new URLSearchParams(location.search), inv = cleanInv(ps.get('e')); let q = ps.get('tisch'); if (inv) putKey(INVKEY, inv); if (q || inv) history.replaceState(null, '', location.pathname); try { if (!q && Net.me) q = sessionStorage.getItem('pokertisch.tisch'); if (Net.me) sessionStorage.removeItem('pokertisch.tisch'); } catch (e) {} if (q) { joinCode = q.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5); opts.mode = 'online'; }
   if (!Net.me) return; setTimeout(() => loadBoard(true), 2500); Net.sync().catch(() => {}); Net.watch(heard); Net.look().then(v => { if (v) Net.call('view', { room: v.code }).catch(() => {}); collect(); });
   setInterval(() => { // Uhr: läuft eine Frist ab, klopft ein Handy beim Server an
     if (!cur || !cur.frames.length || document.hidden) return; const t = serverNow() - (cur.host ? 0 : 900 + (cur.me.key.charCodeAt(0) % 8) * 350), due = cur.deadline ? t > cur.deadline + 6200 : cur.nextAt ? t > nextDue() : cur.queue.length; if (!due) return;
@@ -2151,8 +2170,7 @@ function idle() { // Knöpfe, wenn gerade niemand auf mich wartet
 }
 async function quit() { if (!cur) return; run++; const team = cur.team && cur.state !== 'lobby', r = await ask4('leave'); if (!r) return; const room = cur.code; cur = null; S = null; Net.forget(); if (!(await collect()) && !team) { toast('Deine Chips kommen, sobald die Hand vorbei ist'); let k = 0; const z = setInterval(async () => { if (++k > 40 || await collect()) clearInterval(z); else if (k % 3 === 0) Net.call('tick', { room }).catch(() => {}); }, 4000); } setup(true); }
 async function share() {
-  const url = location.origin + location.pathname + '?tisch=' + cur.code, text = `Spiel mit mir Poker! Tisch-Code: ${cur.code}`;
-  try { if (navigator.share) await navigator.share({ title: 'Pokertisch', text, url }); else { await navigator.clipboard.writeText(text + ' ' + url); toast('Einladung kopiert'); } } catch (e) { if (e.name !== 'AbortError') sheet(`<b>Tisch-Code: ${cur.code}</b><p style="user-select:text;-webkit-user-select:text">${url}</p>`); }
+  const c = inviteCode(); await sendLink(`Spiel mit mir Poker! Tisch-Code: ${cur.code}${c ? `. Neu dabei? Einladungscode: ${c}` : ''}`, invLink(c, cur.code), `<b>Tisch-Code: ${cur.code}</b>`);
 }
 async function joinRoom(code) {
   joinCode = code; wake(); const q = await ask4('peek', { room: code }); if (!q) return; const t = q.table, x = STAKES[t.stake];
@@ -2161,7 +2179,7 @@ async function joinRoom(code) {
 }
 /* Freundesliste: wer ist online, einladen, dazusetzen */
 let pals = [], palErr = '', palAt = 0, invited = {};
-const palBox = () => Net.me ? `<div class="box" id="palbox"><h3>Freunde</h3><p class="hint">Füge Freunde mit ihrem Spielernamen hinzu. Ein grüner Punkt heißt: gerade online. Sonst steht da, wann dein Freund zuletzt da war. Das sehen deine Freunde auch von dir. Mit „Einladen“ holst du sie an deinen Tisch, ohne Code. Spielt ein Freund gerade, kommst du mit „Dazusetzen“ direkt zu ihm.</p><button class="act call" id="toweek">🏆 Rangliste</button><div id="palist"></div><div class="paladd"><input class="field" id="padd" maxlength="12" placeholder="Spielername" aria-label="Freund hinzufügen" autocomplete="off" spellcheck="false"><button class="act call" id="paddgo">Hinzufügen</button></div><p class="err" id="palerr"></p></div>` : '';
+const palBox = () => Net.me ? `<div class="box" id="palbox"><h3>Freunde</h3><p class="hint">Füge Freunde mit ihrem Spielernamen hinzu. Ein grüner Punkt heißt: gerade online. Sonst steht da, wann dein Freund zuletzt da war. Das sehen deine Freunde auch von dir. Mit „Einladen“ holst du sie an deinen Tisch, ohne Code. Spielt ein Freund gerade, kommst du mit „Dazusetzen“ direkt zu ihm.</p><button class="act call" id="toweek">🏆 Rangliste</button><div id="palist"></div><div class="paladd"><input class="field" id="padd" maxlength="12" placeholder="Spielername" aria-label="Freund hinzufügen" autocomplete="off" spellcheck="false"><button class="act call" id="paddgo">Hinzufügen</button></div><p class="err" id="palerr"></p><button class="act" id="palinv">Neue Leute einladen</button></div>` : '';
 /* „zuletzt heute um 16:38“: Uhrzeit immer in der Zeit des eigenen Handys */
 function wasHere(t, now = new Date()) {
   const d = new Date(t); if (!t || isNaN(d)) return 'offline';
@@ -2169,7 +2187,7 @@ function wasHere(t, now = new Date()) {
   return 'zuletzt ' + (n <= 0 ? 'heute' : n === 1 ? 'gestern' : n < 7 ? 'am ' + ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][d.getDay()] : `am ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear() === now.getFullYear() ? '' : d.getFullYear()}`) + at;
 }
 function renderPals() {
-  const el = $('palist'); if (!el) return; if ($('toweek')) $('toweek').onclick = toWeek; const at = cur && cur.code;
+  const el = $('palist'); if (!el) return; if ($('toweek')) $('toweek').onclick = toWeek; if ($('palinv')) $('palinv').onclick = inviteNew; const at = cur && cur.code;
   const row = f => {
     const dot = `<i class="dot ${f.online ? 'on' : ''}"></i>`, where = f.state === 'freund' ? (f.online ? (f.room ? (f.room === at ? 'sitzt bei dir' : 'spielt gerade') : 'online') : wasHere(f.seen)) : f.state === 'anfrage' ? 'möchte dein Freund sein' : 'Anfrage gesendet';
     let btn = '';
@@ -2202,14 +2220,14 @@ function renderPals() {
   const pe = $('palerr'); if (pe) pe.textContent = palErr;
   const add = $('paddgo'); if (add && !add.dataset.w) { add.dataset.w = 1; const send = async () => { const n = $('padd').value.trim(); if (!n) return; palErr = ''; try { const r = await Net.rpc('friend_add', { who: n }); $('padd').value = ''; toast(r === 'freunde' ? `Du und ${n} seid jetzt Freunde` : r === 'schon' ? `${n} ist schon dein Freund` : `Anfrage an ${n} gesendet`); } catch (e) { palErr = e.message; } loadPals(true); }; add.onclick = send; $('padd').onkeydown = e => { if (e.key === 'Enter') send(); }; }
 }
-async function loadPals(now) { if ($('palbox')) setTimeout(() => tips('freunde', HELP.freunde()), 800); if (!Net.me || (!now && Date.now() - palAt < 8000)) return renderPals(); palAt = Date.now(); try { pals = (await Net.rpc('friends_list')) || []; palErr = palErr || ''; } catch (e) { palErr = e.message; } renderPals(); }
+async function loadPals(now) { if ($('palbox')) setTimeout(() => tips('freunde', HELP.freunde()), 800); if (!Net.me || (!now && Date.now() - palAt < 8000)) return renderPals(); palAt = Date.now(); try { pals = (await Net.rpc('friends_list')) || []; palErr = palErr || ''; palState = Object.fromEntries(pals.map(f => [f.name, f.state])); } catch (e) { palErr = e.message; } renderPals(); }
 /* Lebenszeichen und Einladungen, solange das Spiel offen ist */
 let invSeen = new Set();
 async function beat() {
   if (!window.Net || !Net.me || document.hidden) return;
   try { await Net.rpc('presence_ping', { here: cur ? cur.code : null }); } catch (e) {}
   try { const l = (await Net.rpc('invites_mine')) || []; const i = l.find(x => !invSeen.has(x.id) && !(cur && cur.code === x.room)); if (i) { invSeen.add(i.id); invite(i); } } catch (e) {}
-  if (opts.mode === 'online' && $('palist')) loadPals(true);
+  if (opts.mode === 'online' && $('palist')) loadPals(true); else if (askN++ % 3 === 0) try { notePals(await Net.rpc('friends_list')); } catch (e) {} // einmal je Minute: neue Freundschaftsanfragen
 }
 function invite(i) {
   let el = $('invbar'); if (!el) { el = document.createElement('div'); el.id = 'invbar'; document.body.append(el); }
@@ -2241,7 +2259,7 @@ function lounge() { setTimeout(loadOnc, 300);
     el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; netErr = ''; lounge(); }); el.querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') { i.blur(); $('lgo').click(); } });
     $('lgo').onclick = async () => {
       const name = val('lname'), pass = val('lpass'), code = val('lcode'); if (netBusy) return; if (document.activeElement) document.activeElement.blur(); netBusy = true; netErr = ''; lounge();
-      try { if (isNew) { const r = await Net.signup(name, pass, code); purse.name = r.name; bank(); } const how = await Net.login(name, pass); if (how === 'wahl') { netBusy = false; return pickSave(); } if (how === 'geladen') { save(); return location.reload(); } purse.name = Net.me.name; bank(); await Net.upload(); save(); location.reload(); } catch (e) { netErr = e.message; netBusy = false; lounge(); }
+      try { if (await enterKonto(isNew, name, pass, code) === 'wahl') { netBusy = false; return pickSave(); } } catch (e) { netErr = e.message; netBusy = false; lounge(); }
     };
     return;
   }
@@ -2260,7 +2278,7 @@ function lounge() { setTimeout(loadOnc, 300);
   el.querySelectorAll('[data-lot]').forEach(b => b.onclick = () => { wishLot(form.stake, +b.dataset.lot); lounge(); });
   $('omake').onclick = async () => { wake(); await ask4('create', { table: Object.assign({ buy: lot }, form) }); };
   $('ojoin').onclick = () => joinRoom(joinCode);
-  $('oout').onclick = () => { sheet('<b>Wirklich abmelden?</b><p>Dein Spielstand bleibt im Konto. Auf diesem Handy beginnt das Spiel dann von vorn, bis du dich wieder anmeldest.</p><button class="act raise" id="yes">Abmelden</button>'); $('yes').onclick = async () => { await Net.logout(); location.reload(); }; };
+  $('oout').onclick = () => { sheet('<b>Wirklich abmelden?</b><p>Dein Spielstand bleibt im Konto. Zum Weiterspielen meldest du dich mit deinem Namen wieder an.</p><button class="act raise" id="yes">Abmelden</button>'); $('yes').onclick = async () => { await Net.logout(); location.reload(); }; };
 }
 
 /* ---------- Team gegen die Bosse ----------
@@ -2566,7 +2584,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798117424';
+const BUILD = '1798118543';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -2592,7 +2610,7 @@ function appSheet() {
   opts.appSeen = 1; save(); $('getapp').classList.remove('new'); const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const share = '<svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>', dots = '<svg viewBox="0 0 24 24" class="ic" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
   const how = installEvt ? '<p>Ein Tipp genügt:</p><button class="act go" id="doinstall">Jetzt installieren</button>' : ios ? `<ol class="howto"><li>Öffne die Seite in <b>Safari</b>.</li><li>Unten auf ${share} <b>Teilen</b> tippen.</li><li>Wähle <b>„Zum Home-Bildschirm“</b> und dann <b>Hinzufügen</b>.</li></ol>` : `<ol class="howto"><li>Öffne die Seite in <b>Chrome</b>.</li><li>Tippe oben rechts auf ${dots}.</li><li>Wähle <b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b>.</li></ol>`;
-  const carry = !window.Net || installEvt || !ios ? '' : Net.me ? `<p class="carry">Danach in der App unter <b>Online</b> mit deinem Namen anmelden. Dein Spielstand kommt mit.</p>` : Net.played() ? `<div class="carry"><p><b>Zuerst:</b> Spielstand mitnehmen. Beim ersten Öffnen der App fügst du ihn ein.</p><button class="act" id="copysave">Code kopieren</button></div>` : '';
+  const carry = !window.Net || installEvt || !ios ? '' : Net.me ? `<p class="carry">Danach in der App mit deinem Namen anmelden. Dein Spielstand kommt mit.</p>` : Net.played() ? `<div class="carry"><p><b>Zuerst:</b> Spielstand mitnehmen. Beim ersten Öffnen der App fügst du ihn ein.</p><button class="act" id="copysave">Code kopieren</button></div>` : '';
   sheet(`<b style="font-size:1.3em">Pokertisch als App</b><p>Eigenes Symbol, Vollbild, ohne Adresszeile.</p>${carry}${how}<div class="trust"><span><b>Kein Download</b>Das Handy legt nur die Seite als App ab.</span><span><b>Keine Berechtigungen</b>Kein Zugriff auf Kontakte, Fotos oder Standort.</span><span><b>Kostenlos</b>Keine Werbung, nur Spielchips.</span><span><b>Jederzeit weg</b>Symbol gedrückt halten und entfernen.</span></div>`);
   if ($('copysave')) $('copysave').onclick = e => copySave(e.currentTarget);
   if ($('doinstall')) $('doinstall').onclick = async () => { const e = installEvt; installEvt = null; e.prompt(); const r = await e.userChoice; if (r && r.outcome === 'accepted') $('sheet').hidden = true; };
@@ -2603,7 +2621,7 @@ function pickSave() {
   const a = info(c.konto), b = info(c.hier), best = a.lv >= b.lv ? 'konto' : 'hier', el = $('sheet');
   const btn = (k, t, x) => `<button class="act pick ${k === best ? "go" : ""}" data-k="${k}">${t}<small>Level ${x.lv} · ${full(x.ch)} Chips</small></button>`;
   el.innerHTML = `<b style="font-size:1.2em">Welchen Spielstand behalten?</b><p>Du hast auf diesem Gerät schon gespielt, und dein Konto hat auch einen Spielstand. Wähle einen aus. Der andere wird ersetzt.</p><div class="duo">${btn('konto', 'Aus dem Konto', a)}${btn('hier', 'Von diesem Gerät', b)}</div>`; el.hidden = false;
-  el.querySelectorAll('[data-k]').forEach(x => x.onclick = async () => { el.querySelectorAll('button').forEach(y => y.disabled = true); try { await Net.choose(x.dataset.k); if (x.dataset.k === 'hier') { purse.name = Net.me.name; bank(); await Net.upload(); } save(); } catch (e) {} location.reload(); });
+  el.querySelectorAll('[data-k]').forEach(x => x.onclick = async () => { el.querySelectorAll('button').forEach(y => y.disabled = true); try { await Net.choose(x.dataset.k); if (x.dataset.k === 'hier') { purse.name = Net.me.name; bank(); save(); await Net.upload(); } } catch (e) {} location.reload(); });
 }
 /* Spielstand ohne Konto mitnehmen: Code kopieren und in der App einfügen */
 async function copySave(btn) { const t = Net.code(); try { await navigator.clipboard.writeText(t); btn.textContent = 'Kopiert ✓ Jetzt die App einrichten'; } catch (e) { btn.outerHTML = `<p>Kopiere diesen Code (lange drücken, alles auswählen):</p><textarea class="code" readonly>${t}</textarea>`; } }
@@ -2618,8 +2636,8 @@ function pasteSave(next) {
   if (!next) $('hasacc').parentNode.innerHTML = '<button class="act" id="fresh">Abbrechen</button>';
   const use = t => { try { Net.read(t); location.reload(); } catch (e) { $('pasterr').textContent = e.message; $('pastebox').hidden = false; } };
   $('paste').onclick = async () => { const box = $('pastebox'); if (!box.hidden && box.value) return use(box.value); try { use(await navigator.clipboard.readText()); } catch (e) { box.hidden = false; box.focus(); $('paste').textContent = 'Übernehmen'; } };
-  $('fresh').onclick = () => { opts.pasteSeen = 1; save(); el.hidden = true; if (next) next(); };
-  if ($('hasacc')) $('hasacc').onclick = () => { opts.pasteSeen = 1; opts.mode = 'online'; save(); el.hidden = true; setup(true); };
+  $('fresh').onclick = () => { el.hidden = true; if (next) next(); };
+  if ($('hasacc')) $('hasacc').onclick = () => { el.hidden = true; gateTab = 'login'; gate(); };
 }
 /* Kleiderschrank: alles Gekaufte und Gefundene je Bereich, antippen zieht an oder aus */
 function closet(look) {
@@ -2638,12 +2656,13 @@ function maker(draft) {
     <div class="seg">${MAKER.map(([n], i) => `<button data-t="${i}" aria-pressed="${i === makerTab}">${n}</button>`).join('')}</div>
     <div class="pool">${MAKER[makerTab][1].map(([k, t]) => `<div><p>${t}</p><div class="sw" data-k="${k}">${Faces.CHOICE[k].map((v, i) => `<button data-i="${i}" aria-label="${t} ${i + 1}" aria-pressed="${l[k] === v}" ${color(k) ? `style="background:${v || 'repeating-linear-gradient(45deg,#ccc 0 4px,#888 4px 8px)'}"` : ''}>${color(k) ? '' : zoom(k, v)}</button>`).join('')}</div></div>`).join('')}${makerTab === 2 && purse.wear.suit ? '<p>Du trägst gerade ein Outfit darüber. Im Kleiderschrank kannst du ihn ausziehen.</p>' : ''}${makerTab === 3 ? closet(l) : ''}</div>
     <div class="duo">${first ? '' : '<button class="act fold" id="quitmk">Beenden<small>ohne Speichern</small></button>'}<button class="act fold" id="mix">Zufällig</button><button class="act go" id="done">${first ? 'Los geht’s' : 'Speichern'}</button></div></div>`;
-  const name = $('name'); if (!draft) nameDraft = purse.name; name.value = nameDraft; name.oninput = () => { nameDraft = name.value; }; name.onkeydown = e => { if (e.key === 'Enter') name.blur(); }; name.onblur = () => { nameDraft = name.value = Money.nick(name.value); };
+  const name = $('name'); if (first && window.Net && Net.me) name.readOnly = true; /* heißt wie das Konto */ if (!draft) nameDraft = purse.name; name.value = nameDraft; name.oninput = () => { nameDraft = name.value; }; name.onkeydown = e => { if (e.key === 'Enter') name.blur(); }; name.onblur = () => { nameDraft = name.value = Money.nick(name.value); };
   el.hidden = false; el.querySelector('.pool').scrollTop = y;
   el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { makerTab = +b.dataset.t; maker(l); el.querySelector('.pool').scrollTop = 0; });
   el.querySelectorAll('.sw button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.k; l[k] = Faces.CHOICE[k][+b.dataset.i]; maker(l); });
   el.querySelectorAll('.closet [data-id]').forEach(b => b.onclick = () => { Money.wear(purse, b.dataset.id); bank(); sfx('tap'); maker(l); });
   el.querySelectorAll('.closet [data-emo]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') === 'true'; if (Money.pick(purse, b.dataset.emo)) { bank(); sfx('tap'); maker(l); } else $('emofull').textContent = on ? 'Ein Emote muss mindestens bleiben.' : `Höchstens ${Money.MAXEMO} Emotes. Wähl erst eins ab.`; });
+  if (!first && !draft) setTimeout(() => { if (!el.hidden) tips('figur', HELP.figur()); }, 500);
   $('mix').onclick = () => maker(Faces.randomLook());
   if ($('quitmk')) $('quitmk').onclick = () => { el.hidden = true; nameDraft = purse.name; bank(); setup(true); };
   $('done').onclick = () => { purse.look = l; purse.name = Money.nick(nameDraft); bank(); el.hidden = true; wake(); sfx('buy'); setup(true); if (first && !opts.guided) guide(); };
@@ -2800,6 +2819,97 @@ function lesson(l, quiz) {
   };
   show();
 }
+/* ---------- Konto gleich am Anfang ----------
+   Wer neu ist, legt zuerst ein Konto an (oder meldet sich an), erst danach kommen Figur und Einführung. Wer schon ohne Konto spielt, wird nicht aufgehalten.
+   Ein Einladungslink (?e=CODE) füllt den Einladungscode selbst aus. Ist der Server nicht erreichbar, geht es ausnahmsweise ohne Konto (opts.gast), beim nächsten Öffnen kommt die Seite wieder. */
+const INVKEY = 'pokertisch.einladung', WARKEY = 'pokertisch.konto.war', peekKey = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, putKey = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const cleanInv = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12), inviteCode = () => cleanInv(peekKey(INVKEY));
+let gateTab = '', gateErr = '', gateBusy = false;
+const gateNeeded = () => !!window.Net && !Net.me && (!purse.look || !!opts.gast) && !peekKey('pokertisch.test');
+/* Anmelden oder Konto anlegen. 'wahl' = der Spieler muss erst zwischen zwei Spielständen wählen, sonst lädt die Seite neu */
+async function enterKonto(isNew, name, pass, code) {
+  if (isNew) { const r = await Net.signup(name, pass, code); purse.name = r.name; bank(); putKey(WARKEY, r.name); if (cleanInv(code)) putKey(INVKEY, cleanInv(code)); }
+  try { if (joinCode) sessionStorage.setItem('pokertisch.tisch', joinCode); } catch (e) {} // nach dem Neuladen zum Tisch des Freundes
+  const how = await Net.login(name, pass); putKey(WARKEY, Net.me ? Net.me.name : name); if (how === 'wahl') return how;
+  if (how !== 'geladen') { purse.name = Net.me.name; bank(); save(); await Net.upload(); } // geladen: nichts speichern, sonst überschreibt dieses Gerät den laufenden Tisch aus dem Konto
+  location.reload(); return how;
+}
+function gate() {
+  const el = $('gate'), was = peekKey(WARKEY), val = id => $(id) ? $(id).value : null; if (!gateTab) gateTab = was || isApp() ? 'login' : 'new'; const isNew = gateTab === 'new', known = inviteCode(), off = gateBusy ? 'disabled' : '', n = val('gname'), p = val('gpass'), c = val('gcode'), fresh = el.hidden;
+  const field = (id, max, ph, x) => `<input class="field" id="${id}" maxlength="${max}" placeholder="${ph}" aria-label="${ph}" spellcheck="false" ${x}>`, noNet = /Verbindung/.test(gateErr), group = ['karl', 'lisa', 'willi'];
+  el.innerHTML = `<div class="gl"><h1>${isNew ? 'Willkommen!' : 'Willkommen zurück!'}</h1><div class="gf">${group.map((id, i) => `<span class="ava ${Mimik.state(id, i === 1 ? 'talk' : 'idle')}">${Faces.lively(id)}</span>`).join('')}</div>
+      <p>${isNew ? 'Leg dir ein Konto an, dann geht es los. Deine <b>Chips, Level und Kleidung</b> sind damit gesichert, auch auf einem neuen Handy.' : 'Melde dich mit deinem Namen an. Dein Spielstand kommt mit.'}</p><p class="q">Kostenlos. Nur Spielchips, nie echtes Geld.</p></div>
+    <div class="box gr"><div class="seg"><button data-g="new" aria-pressed="${isNew}">Neues Konto</button><button data-g="login" aria-pressed="${!isNew}">Ich habe schon eins</button></div>
+      ${field('gname', 12, 'Spielername', 'autocomplete="username" autocapitalize="words" enterkeyhint="next"')}
+      <div class="gp">${field('gpass', 72, isNew ? 'Passwort (min. 6 Zeichen)' : 'Passwort', `type="password" autocomplete="${isNew ? 'new-password' : 'current-password'}" autocapitalize="none" enterkeyhint="${isNew && !known ? 'next' : 'go'}"`)}<button id="geye" type="button">zeigen</button></div>
+      ${isNew ? known ? `<p class="ok">✓ Einladung erkannt</p>` : field('gcode', 12, 'Einladungscode', 'autocomplete="off" autocapitalize="characters" enterkeyhint="go"').replace('class="field"', 'class="field code"') : ''}
+      ${gateErr ? `<p class="err">${esc(gateErr)}</p>` : ''}<button class="act go" id="ggo" ${off}>${gateBusy ? 'Moment …' : isNew ? 'Konto anlegen' : 'Anmelden'}</button>
+      ${isNew && !gateErr ? `<p class="q">${known ? '' : 'Den Code bekommst du von dem, der dich eingeladen hat. '}Merk dir dein Passwort gut und nimm eins, das du sonst nirgends benutzt.</p>` : ''}
+      ${noNet ? '<button class="gx" id="gskip">Erst mal ohne Konto spielen</button>' : isApp() ? '<button class="gx" id="gpaste">Spielstand ohne Konto aus dem Browser holen</button>' : ''}</div>`;
+  $('gname').value = n !== null ? n : was || purse.name || ''; $('gpass').value = p || ''; if ($('gcode')) $('gcode').value = c || ''; el.hidden = false; if (fresh && $('club').hidden) scene('boutique');
+  el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { if (gateBusy) return; gateTab = b.dataset.g; gateErr = ''; gate(); });
+  $('geye').onclick = () => { const f = $('gpass'), on = f.type === 'password'; f.type = on ? 'text' : 'password'; $('geye').textContent = on ? 'verbergen' : 'zeigen'; };
+  // Die Tastatur verdeckt im Querformat die untere Hälfte: das Feld, in dem man tippt, rutscht nach oben
+  const list = [...el.querySelectorAll('input')], box = el.querySelector('.gr'), lift = f => { box.style.transform = f && matchMedia('(pointer:coarse)').matches ? `translateY(${-Math.max(0, box.offsetTop + (f.closest('.gp') || f).offsetTop - H * .06)}px)` : ''; };
+  list.forEach((f, i) => { f.onfocus = () => lift(f); f.onblur = () => setTimeout(() => { if (!list.includes(document.activeElement)) lift(null); }, 60); f.onkeydown = e => { if (e.key !== 'Enter') return; e.preventDefault(); if (list[i + 1]) list[i + 1].focus(); else { f.blur(); $('ggo').click(); } }; });
+  $('ggo').onclick = async () => {
+    if (gateBusy) return; if (document.activeElement) document.activeElement.blur(); wake(); const name = Money.nick($('gname').value), pass = $('gpass').value, code = known || cleanInv(val('gcode'));
+    const miss = name.length < 2 ? 'Der Name braucht 2 bis 12 Zeichen' : isNew && pass.length < 6 ? 'Das Passwort braucht mindestens 6 Zeichen' : !pass ? 'Gib dein Passwort ein' : isNew && !code ? 'Gib den Einladungscode ein' : ''; if (miss) { gateErr = miss; return gate(); }
+    gateBusy = true; gateErr = ''; gate();
+    try { if (await enterKonto(isNew, name, pass, code) === 'wahl') { gateBusy = false; gate(); pickSave(); } }
+    catch (e) { gateBusy = false; gateErr = e.message; if (isNew && /Einladungscode/.test(e.message) && known) { try { localStorage.removeItem(INVKEY); } catch (x) {} } if (isNew && peekKey(WARKEY).toLowerCase() === name.toLowerCase()) { gateTab = 'login'; gateErr = 'Dein Konto ist angelegt. Melde dich jetzt an.'; } gate(); }
+  };
+  if ($('gskip')) $('gskip').onclick = () => { opts.gast = 1; save(); el.hidden = true; afterGate(); };
+  if ($('gpaste')) $('gpaste').onclick = () => pasteSave(() => {});
+}
+/* ---------- Neue Leute einladen: Link, in dem der Einladungscode schon steckt ---------- */
+const invLink = (c, room) => location.origin + location.pathname + '?' + [room ? 'tisch=' + room : '', c ? 'e=' + c : ''].filter(Boolean).join('&');
+async function sendLink(text, url, shown) { try { if (navigator.share) await navigator.share({ title: 'Pokertisch', text, url }); else { await navigator.clipboard.writeText(text + ' ' + url); toast('Einladung kopiert'); } } catch (e) { if (e.name !== 'AbortError') sheet(`${shown}<p style="user-select:text;-webkit-user-select:text;word-break:break-all">${url}</p>`); } }
+function inviteNew() {
+  const c = inviteCode(), go = k => sendLink(`Spiel mit mir Poker! Link öffnen, Konto anlegen, fertig. Einladungscode: ${k}`, invLink(k), `<b>Einladungscode: ${k}</b>`); if (c) return go(c);
+  sheet('<b>Neue Leute einladen</b><p>Wer neu ist, braucht den Einladungscode. Gib ihn hier einmal ein, dann steckt er in jedem Link, den du verschickst.</p><input class="field code" id="invc" maxlength="12" placeholder="Einladungscode" aria-label="Einladungscode" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="act go" id="invs">Link verschicken</button>');
+  $('invs').onclick = () => { const k = cleanInv($('invc').value); if (k.length < 4) return; putKey(INVKEY, k); $('sheet').hidden = true; go(k); };
+}
+/* ---------- Freundschaftsanfragen: wer hat wen gefragt ---------- */
+let palState = {}, askedNow = new Set(), askN = 0; // palState: Name -> 'freund' | 'gesendet' | 'anfrage'
+function notePals(l) { if (!Array.isArray(l)) return; palState = Object.fromEntries(l.map(f => [f.name, f.state])); const a = l.find(f => f.state === 'anfrage' && !askedNow.has(f.id) && ((opts.asked || {})[f.id] || 0) < 3); if (a) askBar(a); }
+function askBar(f) { // „X möchte dein Freund sein“, nur in den Menüs, nie mitten in einer Hand
+  if ($('setup').hidden || ['sheet', 'party', 'talk', 'maker', 'guide', 'lesson', 'gate'].some(id => !$(id).hidden) || ($('invbar') && !$('invbar').hidden)) return; askedNow.add(f.id); opts.asked = Object.assign(opts.asked || {}, { [f.id]: ((opts.asked || {})[f.id] || 0) + 1 }); save();
+  let el = $('invbar'); if (!el) { el = document.createElement('div'); el.id = 'invbar'; document.body.append(el); }
+  el.innerHTML = `<span><b>${esc(f.name)}</b> möchte dein Freund sein</span><button class="mini go" id="askok">Annehmen</button><button class="mini" id="askno">Später</button>`; el.hidden = false; sfx('win');
+  $('askno').onclick = () => { el.hidden = true; }; $('askok').onclick = async () => { el.hidden = true; await befriend(f.name); };
+  setTimeout(() => { if ($('askok')) el.hidden = true; }, 30000);
+}
+async function befriend(name) { // Anfrage schicken oder annehmen
+  try { const r = await Net.rpc('friend_add', { who: name }); palState[name] = r === 'gesendet' ? 'gesendet' : 'freund'; toast(r === 'freunde' ? `Du und ${name} seid jetzt Freunde` : r === 'schon' ? `${name} ist schon dein Freund` : `Anfrage an ${name} gesendet`); sfx('tap'); palAt = 0; if (r !== 'gesendet') loadBoard(true).then(boardShown); return true; } catch (e) { toast(e.message); return false; }
+}
+/* ---------- Vorschau am echten Tisch: Seite mit ?probe=siege öffnen ----------
+   Neue Siegeffekte ansehen, bevor sie in den Shop kommen: echter Raum, echte Karten, echte Auszahlung. Der Tisch ist nur gestellt:
+   nichts wird gespeichert, keine Chips bewegt, nichts gezählt. Die Effekte liegen in probe_siege.js und werden nur hier geladen. */
+const PROBE = new URLSearchParams(location.search).get('probe');
+function probe() {
+  const s = document.createElement('script'); s.src = 'probe_siege.js?v=' + Date.now(); s.onload = () => { Object.assign(Effekte.FX, PokerFX.FX); probeTable(PokerFX.LIST); }; s.onerror = () => { toast('Die Vorschau ist gerade nicht da.'); afterGate(); }; document.body.append(s);
+}
+function probeTable(list) {
+  const C = t => t.split(' ').map(x => ('23456789TJQKA'.indexOf(x[0]) << 2) | 'shdc'.indexOf(x[1])), foes = ['lisa', 'karl', 'willi', 'vera', 'emma'].filter(id => byId[id]), full0 = 362000;
+  S = P.createGame([{ id: 'du', name: purse.name || 'Du', stack: full0 }, ...foes.map(id => ({ id, name: byId[id].name, stack: full0 }))], { sb: 500, bb: 1000 }); Object.assign(S, { probe: '', room: 'final', stake: 3, buy: full0, put: full0 }); P.startHand(S);
+  C('As Kh Qs Qd 9c 4d Jh 3s 8s 2h Td 6c').forEach((c, i) => { S.players[i >> 1].hole[i & 1] = c; }); S.deck = C('Ks 4h Ac 5h 7d Kd Ah 6h'); // von hinten: verdeckt, Flop, verdeckt, Turn, verdeckt, River
+  while (S.board.length < 4) { if (S.phase === 'advance') P.advance(S); else { const i = S.toAct, p = S.players[i]; P.act(S, i > 1 ? { type: 'fold' } : S.currentBet >= full0 ? { type: 'call' } : { type: 'raise', amount: p.stack + p.bet }); } }
+  const snap = JSON.stringify(S), still = () => { endFx(); S = JSON.parse(snap); log = []; $('banner').hidden = true; build(); draw(); }; let busy = 0, all = false;
+  clubHide(); build(); setup(false); still(); wide();
+  const el = document.createElement('div'); el.id = 'probe'; el.innerHTML = `<p>Vorschau: Tipp auf einen Effekt, dann gewinnst du den Pot.</p>${list.map(([k, n]) => `<button class="set" data-k="${k}">${n}</button>`).join('')}<button class="set" data-k="">Alle nacheinander</button>`; stage.append(el);
+  $('menu').onclick = () => { location.href = location.pathname; }; if (calm) toast('Animationen sind in deinen Einstellungen ausgeschaltet.');
+  const show = async k => { // während der Effekt läuft, sind die Knöpfe weg wie im echten Spiel. Ein Tipp auf den Tisch holt sie sofort zurück
+    const my = ++busy, on = () => my === busy; wake(); still(); el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); el.classList.add('zu'); await wait(500); if (!on()) return;
+    let had = S.board.length; P.advance(S); veil = had; draw(); await openBoard(had); await wait(500); if (!on()) return; // River
+    while (S.phase !== 'done') P.advance(S); S.probe = k; draw(); moods(); sfx('win3'); await payWin(); if (!on()) return;
+    await wait(Math.max(0, fxLeft()) + 700); if (on() && all) { const i = list.findIndex(x => x[0] === k) + 1; if (i < list.length) return show(list[i][0]); all = false; }
+    if (on()) { el.classList.remove('zu'); el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', false)); }
+  };
+  stage.addEventListener('pointerdown', e => { if (el.classList.contains('zu') && !e.target.closest('button')) el.classList.remove('zu'); }, true);
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { all = !b.dataset.k; show(b.dataset.k || list[0][0]); });
+}
+function probeFx(k) { playFx(k, [HERO[0] - 8.500, HERO[1] + 1], POT, false, 1); stage.classList.add('fxhoch'); if (!Sound.ctx || !opts.vol || calm) return; const g = Sound.ctx.createGain(); g.gain.value = Math.pow(opts.vol / 100, 1.700) * 1.150; g.connect(Sound.ctx.destination); PokerFX.sound(Sound.ctx, g, k); }
 /* ---------- Tisch verlassen: Chips zurück aufs Konto ----------
    Ausgezahlt wird immer der Stand im Moment des Antippens, nie der angezeigte alte Wert.
    Chips, die schon im Pot liegen, bleiben dort. Deshalb gibt es auch "Nach dieser Hand". */
@@ -2870,11 +2980,12 @@ $('exit').onclick = askLeave;
 document.body.insertAdjacentHTML('afterbegin', Faces.LIGHT); { const s = document.createElement('style'); s.textContent = Backs.css(); $('stage').append(s); } // gezeichnete Kartenrücken
 dgLoad(); weekRoll();
 try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) { dgBack(d.S); opts = Object.assign(opts, d.opts); if (opts.sound === false && d.opts.vol === undefined) opts.vol = 0; delete opts.sound; opts.vol = Number.isFinite(opts.vol) ? opts.vol : 70; opts.picks = opts.picks.filter(id => byId[id]); if (!opts.picks.length) opts.picks = ['lisa', 'karl', 'willi']; if (!STAKES[opts.stake]) opts.stake = 0; if (!Money.LOTS.includes(opts.lot)) opts.lot = 100; if (d.S && d.S.v === 1 && d.S.players.every(p => who(p.id))) { games.play = d.S; d.S.players.forEach(p => { if (byId[p.id]) p.name = byId[p.id].name; }); } /* Figuren können seit dem Speichern neu besetzt sein */ } } catch (e) {}
-if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; setCalm(); Sound.volume(opts.vol); Music.like(opts.likes); Music.set(opts.music, opts.mvol); wake(); Music.start(Sound.ctx); /* Musik gleich beim Öffnen, wenn der Browser es erlaubt, sonst bei der ersten Berührung */ if (window.Net) netStart(); /* frisch geöffnet: immer in den Club. Beim Neuladen (Anmelden, neue Version) bleibt die Seite, außer am Start */ { let again = null; try { again = sessionStorage.getItem('pokertisch.da'); sessionStorage.setItem('pokertisch.da', 1); } catch (e) {} if (CLUB && !joinCode && !again) opts.mode = 'play'; } if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (opts.guided && purse.look) { let n = 0; const t = setInterval(() => { if (++n > 30 || (opts.seen && opts.seen.musik0)) return clearInterval(t); if (opts.mode === 'play' && $('sheet').hidden && (!CLUB || opts.seen && opts.seen.club)) tips('musik0', [[$('club').hidden ? '#gear' : '#clubopt', 'Kleiner Tipp: Tipp hier auf die <b>Einstellungen</b> und dann auf <b>Musik</b>. Dort wählst du zwischen Liedern mit Gesang (<b>Vocals</b>) und ohne Gesang (<b>Entspannt</b>), machst sie leiser oder magst Lieder, die dann öfter laufen.']]); }, 2500); } if (!purse.look && isApp() && window.Net && !Net.me && !opts.pasteSeen) pasteSave(() => maker()); else if (!purse.look) maker(); else if (opts.guided === false) guide(); else setTimeout(hello, 900); // beim ersten Start zuerst die eigene Figur
+if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; setCalm(); Sound.volume(opts.vol); Music.like(opts.likes); Music.set(opts.music, opts.mvol); wake(); Music.start(Sound.ctx); /* Musik gleich beim Öffnen, wenn der Browser es erlaubt, sonst bei der ersten Berührung */ if (window.Net) netStart(); /* frisch geöffnet: immer in den Club. Beim Neuladen (Anmelden, neue Version) bleibt die Seite, außer am Start */ { let again = null; try { again = sessionStorage.getItem('pokertisch.da'); sessionStorage.setItem('pokertisch.da', 1); } catch (e) {} if (CLUB && !joinCode && !again) opts.mode = 'play'; } if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (opts.guided && purse.look) { let n = 0; const t = setInterval(() => { if (++n > 30 || (opts.seen && opts.seen.musik0)) return clearInterval(t); if (opts.mode === 'play' && $('sheet').hidden && (!CLUB || opts.seen && opts.seen.club)) tips('musik0', [[$('club').hidden ? '#gear' : '#clubopt', 'Kleiner Tipp: Tipp hier auf die <b>Einstellungen</b> und dann auf <b>Musik</b>. Dort wählst du zwischen Liedern mit Gesang (<b>Vocals</b>) und ohne Gesang (<b>Entspannt</b>), machst sie leiser oder magst Lieder, die dann öfter laufen.']]); }, 2500); } if (PROBE === 'siege') probe(); else if (gateNeeded()) gate(); else afterGate();
+function afterGate() { if (!purse.look) maker(); else if (opts.guided === false) guide(); else setTimeout(hello, 900); } // beim ersten Start: Konto, dann die eigene Figur, dann die Einführung
 }
 </script>
 <div id="gloss" role="dialog" hidden></div>
-<script src="install.js?v=1798117424"></script>
+<script src="install.js?v=1798118543"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
