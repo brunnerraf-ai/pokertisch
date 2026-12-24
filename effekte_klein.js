@@ -43,6 +43,7 @@
       blitz,
       rufer
     } = root.Effekte.T,
+    BY = root.Effekte.Bayern, // die Sachen der Watten-Fassung (E.watt)
     FX = {};
 
   /* ---------- Konfettikanone: zwei Goldkanonen rollen an, dann platzt eine Goldkugel über dem Tisch ---------- */
@@ -65,6 +66,7 @@
           [2.42, 1]
         ],
         AUF = 2.1,
+        FARB = E.watt ? BY.WB : BUNT,
         los = {},
         BAL = many(9, i => ({
           x: W * (0.08 + i * 0.105) + R(-2, 2) * u,
@@ -116,7 +118,7 @@
         c.translate(180, 65);
         c.scale(1.5, 1.5);
         c.fillStyle = '#6e3f06';
-        c.fill(SPADE);
+        c.fill(SUIT[0]);
         c.restore();
       });
       const rolle = pic('rolle', 120, 120, c => {
@@ -160,7 +162,7 @@
             w: R(-7, 7),
             f: R(4, 10),
             p: R(0, 6),
-            c: any(BUNT),
+            c: any(FARB),
             k: i < str ? 3 : i % 7 === 0 ? 2 : i % 3 ? 0 : 1
           });
         }
@@ -199,6 +201,10 @@
           const x = b.x + Math.sin(q * 2 + b.p) * 1.5 * u,
             y = H + 5 * u - q * b.v,
             a = clamp((4.5 - t) * 2.5);
+          if (E.watt) {
+            put(c, BY.lebherz('', Math.floor(b.p * 3) % 3), x, y, b.s * 2.7, Math.sin(q * 2.4 + b.p) * 0.2, 1, 1, a);
+            continue;
+          }
           c.save();
           c.globalAlpha = a * 0.95;
           c.strokeStyle = '#ffffff70';
@@ -250,7 +256,8 @@
               [0.5, '#e02a3c'],
               [1, '#8f0f1f']
             ]);
-            c.fillRect(-2.4 * u, r, 4.8 * u, h);
+            if (E.watt) BY.rauten(c, -2.4 * u, r, 4.8 * u, h, 3.2 * u);
+            else c.fillRect(-2.4 * u, r, 4.8 * u, h);
             c.fillStyle = '#ffd86a';
             c.fillRect(-2.4 * u, r + h - 0.5 * u, 4.8 * u, 0.5 * u);
             SUIT.forEach((p, i) => {
@@ -258,7 +265,13 @@
               c.save();
               c.translate(0, r + (i + 0.55) * 4.1 * u);
               c.scale(0.16 * u, 0.16 * u);
-              c.fillStyle = '#ffe9a8';
+              if (E.watt) {
+                c.fillStyle = '#fffaf0';
+                c.beginPath();
+                c.arc(0, 0, 12.5, 0, TAU);
+                c.fill();
+              }
+              c.fillStyle = E.watt ? ['#8a5a20', '#c1121f', '#2f7d32', '#b9820c'][i] : '#ffe9a8';
               c.fill(p);
               c.restore();
             });
@@ -267,6 +280,13 @@
             c.save();
             c.rotate(-s * o * 1.25);
             c.beginPath();
+            if (E.watt) {
+              c.rect(s < 0 ? -9 * u : 0, -3 * u, 9 * u, 20 * u);
+              c.clip();
+              BY.brezn(c, 0, r * 0.95, r * 1.35);
+              c.restore();
+              continue;
+            } // beim Watten hängt eine Riesenbreze und bricht entzwei
             c.arc(0, r, r, -Math.PI / 2, Math.PI / 2, s < 0);
             c.closePath();
             c.fillStyle = rad(c, -r * 0.4, r * 0.55, 0, r * 1.7, [
@@ -310,7 +330,7 @@
               w: R(-7, 7),
               f: R(4, 10),
               p: R(0, 6),
-              c: i % 3 ? any(BUNT) : '#ffd24d',
+              c: i % 3 ? any(FARB) : '#ffd24d',
               k: i < 8 ? 3 : i % 6 === 0 ? 2 : i % 2
             });
           }
@@ -398,7 +418,15 @@
               c.fill();
             } else if (p.k === 2) {
               c.scale(p.s * 0.1, p.s * 0.1);
-              c.fill(SPADE);
+              c.fill(SUIT[E.watt ? Math.floor(p.p * 4) % 4 : 0]);
+            } else if (E.watt) {
+              poly(c, [
+                [0, -p.s * 0.85],
+                [p.s * 0.52, 0],
+                [0, p.s * 0.85],
+                [-p.s * 0.52, 0]
+              ]);
+              c.fill();
             } else c.fillRect(-p.s * 0.7, -p.s * 0.45, p.s * 1.4, p.s * 0.9);
           }
           c.restore();
@@ -439,6 +467,7 @@
           };
         });
       let los = 0;
+      const leb = (c, x, y, s, f, a = 1, rot = 0) => put(c, BY.lebherz('', FARB.indexOf(f)), x, y, s * 3, rot, 1, 1, a);
       const FARB = [
           ['#ff9db5', '#e3123f'],
           ['#ffd0e4', '#ff5fa2'],
@@ -453,7 +482,7 @@
           }
           return s;
         };
-      const gross = pic('grossherz', 400, 400, c => {
+      const riesig = pic('grossherz', 400, 400, c => {
         c.translate(200, 205);
         c.scale(17, 17);
         c.fillStyle = rad(c, -4, -5, 0, 19, [
@@ -482,6 +511,7 @@
         c.stroke();
         c.restore();
       });
+      const gross = E.watt ? BY.lebherz('Gwonna!') : riesig; // Lebkuchen statt Rubin
       const pfeil = (c, x, y, w, a) => {
         c.save();
         c.globalAlpha = a;
@@ -598,7 +628,7 @@
           add(c, () => {
             glow(c, X, Y, r * 1.5, '#ff2f66', 0.55 + s * 2);
           });
-          put(c, gross, X, Y, r, t > TREFF ? R(-0.03, 0.03) : 0);
+          put(c, gross, X, Y, E.watt ? r * 1.12 : r, t > TREFF ? R(-0.03, 0.03) : 0);
         }
         // Der Pfeil
         const q = clamp((t - 1.95) / (TREFF - 1.95)),
@@ -651,14 +681,14 @@
             c.globalAlpha = clamp((1 - k) * 2);
             c.translate(p.x, p.y);
             c.rotate(p.r);
-            c.fillStyle = '#d0143f';
+            c.fillStyle = E.watt ? '#8a4a1c' : '#d0143f';
             poly(c, [
               [-p.s * 0.5, -p.s * 0.3],
               [p.s * 0.5, -p.s * 0.1],
               [0, p.s * 0.5]
             ]);
             c.fill();
-            c.fillStyle = '#ff7d9a';
+            c.fillStyle = E.watt ? '#fff6e6' : '#ff7d9a';
             poly(c, [
               [-p.s * 0.5, -p.s * 0.3],
               [p.s * 0.5, -p.s * 0.1],
@@ -678,7 +708,7 @@
               zy = Y - 3 * u + h.zy * 0.98 * u * puls,
               sx = mix(x0, zx, k),
               sy = mix(y0, zy, k);
-            herz(
+            (E.watt ? leb : herz)(
               c,
               mix(sx, E.x + (h.p - 3) * 1.6 * u, heim),
               mix(sy, E.y, heim) - Math.sin(heim * Math.PI) * 6 * u,
@@ -695,7 +725,14 @@
               for (let i = 0; i < 3; i++) {
                 const b = k - i * 0.35;
                 if (b > 0 && b < 1.3)
-                  herz(c, o.x + Math.sin(b * 5 + i) * 1.5 * u, o.y - 6 * u - b * 9 * u, 1.5 * u * ease(b * 4), FARB[i], clamp((1.3 - b) * 2));
+                  (E.watt ? leb : herz)(
+                    c,
+                    o.x + Math.sin(b * 5 + i) * 1.5 * u,
+                    o.y - 6 * u - b * 9 * u,
+                    1.5 * u * ease(b * 4),
+                    FARB[i],
+                    clamp((1.3 - b) * 2)
+                  );
               }
           }
           schein(c, E, 0.9 * fenster(t, 4.1, 5.15, 0.3, 0.4), '#ff7da0', 26);
@@ -781,6 +818,12 @@
         c.roundRect(90, 294, 240, 44, 10);
         c.fill();
       });
+      const walze = (c, r, n, x, y) => {
+        // echte Karten auf den Walzen, am Ende Spitz, Belli und Maxi
+        c.fillStyle = '#f4ead2';
+        c.fillRect(x, y - 4, 100, 108);
+        c.drawImage(BY.blatt(n === 0 ? BY.KRITISCH[r] : [12, 5, 29, 13, 20, 7, 31][(((n * 3 + r * 2) % 7) + 7) % 7]), x + 17, y - 3, 66, 105.6);
+      };
       const symb = i =>
         pic('symb' + i, 100, 100, c => {
           c.fillStyle = lin(c, 0, 0, 0, 100, [
@@ -816,7 +859,7 @@
             c.fill();
             c.fillStyle = '#8a560a';
             c.scale(2, 2);
-            c.fill(SPADE);
+            c.fill(SUIT[0]);
           }
         });
       return (c, t, dt) => {
@@ -887,14 +930,14 @@
         c.translate(-B / 2, -Hh);
         c.scale(z, z);
         // Schrift und Lampen
-        c.font = '900 50px "Barlow Condensed","Arial Black",sans-serif';
+        c.font = E.watt ? '700 48px "Gotisch","Wirtshaus",serif' : '900 50px "Barlow Condensed","Arial Black",sans-serif';
         c.textAlign = 'center';
         c.fillStyle = jp ? (blink % 2 ? '#fff6c0' : '#ffd24d') : '#d9a23a';
         if (jp) {
           c.shadowColor = '#ffb03a';
           c.shadowBlur = 26;
         }
-        c.fillText('JACKPOT', 210, 88);
+        c.fillText(E.watt ? 'Maschine' : 'JACKPOT', 210, 88);
         c.shadowBlur = 0;
         for (const i of LEUCHT) {
           const a = Math.PI + ((i + 0.5) / 28) * Math.PI,
@@ -925,7 +968,8 @@
           for (let j = -1; j < 2; j++) {
             const n = i0 - j,
               id = n === 0 ? 4 : BILD[(((n * 3 + r * 2) % 8) + 8) % 8];
-            c.drawImage(symb(id === 4 && n !== 0 ? 5 : id), x - 4, 190 - 50 + (j + fr) * 108, 100, 100);
+            if (E.watt) walze(c, r, n, x - 4, 190 - 50 + (j + fr) * 108);
+            else c.drawImage(symb(id === 4 && n !== 0 ? 5 : id), x - 4, 190 - 50 + (j + fr) * 108, 100, 100);
           }
           if (rest > 0.3 && dreht) {
             c.fillStyle = '#ffffff55';
@@ -1049,6 +1093,7 @@
         RING = many(120, i => ({ h: (i / 120) ** 0.8, p: R(0, TAU), k: i % 4, o: R(-0.12, 0.12), w: R(0, 6), v: R(0.85, 1.2) })),
         ZIEL = 2.5,
         FL = ['10', 'J', 'Q', 'K', 'A'],
+        BL = [13, 5, BY.SPITZ, BY.BELLI, BY.MAX], // beim Watten: zwei Ober und die drei Kritischen, der Maxi zuletzt
         AT = [2.72, 2.9, 3.08, 3.26, 3.56],
         WIND = many(26, () => ({ y: R(0.05, 0.95) * H, x: R(0, 1), v: R(1.3, 2.4), l: R(8, 22) * u })),
         S = teile();
@@ -1103,7 +1148,7 @@
           for (const { k, x, y, z, a, h } of L) {
             put(
               c,
-              k.k % 3 ? karte(FL[k.k + (k.w > 3 ? 1 : 0)], k.k) : rueck(),
+              k.k % 3 ? (E.watt ? BY.blatt(BY.WIRBEL[Math.floor(k.w * 2.1) % BY.WIRBEL.length]) : karte(FL[k.k + (k.w > 3 ? 1 : 0)], k.k)) : rueck(),
               x,
               y,
               (2.2 + 1.5 * h) * u * (0.8 + 0.25 * z),
@@ -1140,7 +1185,7 @@
           c.save();
           c.shadowColor = '#000a';
           c.shadowBlur = 2 * u;
-          put(c, karte(r, 0, 1), x, y, w, dreh, 1, 1, clamp(q * 3) * clamp((5.55 - t) * 5));
+          put(c, E.watt ? BY.blatt(BL[i], 1) : karte(r, 0, 1), x, y, E.watt ? w * 0.93 : w, dreh, 1, 1, clamp(q * 3) * clamp((5.55 - t) * 5));
           c.restore();
           const k = t - AT[i] - 0.16;
           if (k > 0 && k < 0.35) {
@@ -1199,6 +1244,7 @@
         Y = E.py + 5 * u,
         ruf = rufer(E),
         GR = 2.85,
+        OB = E.watt ? Y - 21 * u : Y, // beim Watten schlägt der Blitz in den Maibaum ein
         n = E.seats.length,
         ZIEL = (
           n
@@ -1300,6 +1346,35 @@
             RA.neu({ x: z.x + R(-2, 2) * u, y: z.y - 4 * u, vx: R(-1, 1) * u, vy: -R(5, 9) * u, l: R(0.8, 1.3), s: R(1, 1.8) * u, r: R(0, 6) });
         });
         RA.step(dt, (p, q) => rauch(c, p.x, p.y, p.s * (1 + q * 1.8), '#4a4a58', 0.65 * (1 - q), p.r));
+        if (E.watt) {
+          const h = back((t - 0.35) / 0.5) * (1 - rein((t - 4.75) / 0.45)),
+            q = t - GR,
+            wack = q > 0 ? Math.sin(q * 26) * 0.09 * Math.exp(-q * 3.2) : Math.sin(t * 2) * 0.008;
+          if (h > 0.01) {
+            c.save();
+            c.translate(X, Y + 1.5 * u);
+            c.rotate(wack);
+            c.fillStyle = '#0007';
+            c.beginPath();
+            c.ellipse(0, 0, 4.5 * u, 1.1 * u, 0, 0, TAU);
+            c.fill();
+            c.drawImage(BY.maibaum(), -4.7 * u, -25.3 * u * h, 9.4 * u, 25.3 * u * h);
+            if (q > 0)
+              add(c, () => {
+                const a = clamp((2.1 - q) / 1.4) * clamp(q * 9);
+                for (let i = 0; i < 6; i++)
+                  glow(
+                    c,
+                    Math.sin(i * 9 + t * 14) * 0.6 * u,
+                    (-23 + i * 4.2) * u,
+                    (3.6 + Math.sin(t * 21 + i) * 0.8) * u,
+                    i % 2 ? '#8fc4ff' : '#ffffff',
+                    0.75 * a
+                  );
+              });
+            c.restore();
+          }
+        }
         // Aufladen in den Wolken
         const la = clamp((t - 2.15) / (GR - 2.15));
         if (t > 2.15 && t < GR)
@@ -1316,8 +1391,8 @@
         if (q > 0) {
           if (!gross) {
             gross = [
-              zack(X + 3 * u, -2 * u, X, Y, 7 * u, 6),
-              zack(X - 3 * u, -2 * u, X, Y, 9 * u, 6),
+              zack(X + 3 * u, -2 * u, X, OB, E.watt ? 3 * u : 7 * u, 6),
+              zack(X - 3 * u, -2 * u, X, OB, E.watt ? 4 * u : 9 * u, 6),
               ...many(7, () => zack(X, Y, X + R(-34, 34) * u, Y + R(-9, 13) * u, 5 * u, 5))
             ];
             for (let i = 0; i < 46; i++) {
@@ -1338,7 +1413,7 @@
           if (q < 0.1) dunkel(c, E, '200,220,255', 0.55 * (1 - q / 0.1));
           if (a > 0)
             add(c, () => {
-              glow(c, X, Y, 60 * u, '#8fbcff', a);
+              glow(c, X, OB, 60 * u, '#8fbcff', a);
               blitz(c, gross[0], 2.3 * u, '#5f9cff', a);
               blitz(c, gross[1], 1.2 * u, '#8f7dff', a * 0.8);
               gross.slice(2).forEach(P => blitz(c, P, 0.5 * u, '#7fb4ff', a));
@@ -1435,14 +1510,23 @@
         F = teile(),
         G = teile(),
         ST = many(46, () => [R(0, W), R(0, H * 0.6), R(0.1, 0.28) * u, R(0, 6)]),
-        FARB = [
-          ['#ff5d6c', '#ffd0a0'],
-          ['#5fd3ff', '#ffffff'],
-          ['#ffd24d', '#fff6c0'],
-          ['#8fff9d', '#ffffa0'],
-          ['#d08bff', '#ffc0f0'],
-          ['#ff9a3a', '#fff0b0']
-        ],
+        FARB = E.watt
+          ? [
+              ['#6fb8ff', '#ffffff'],
+              ['#ffffff', '#9fd0ff'],
+              ['#ffd24d', '#fff6c0'],
+              ['#3f9bff', '#ffffff'],
+              ['#ffffff', '#5fb0ff'],
+              ['#9fd0ff', '#ffe9a8']
+            ]
+          : [
+              ['#ff5d6c', '#ffd0a0'],
+              ['#5fd3ff', '#ffffff'],
+              ['#ffd24d', '#fff6c0'],
+              ['#8fff9d', '#ffffa0'],
+              ['#d08bff', '#ffc0f0'],
+              ['#ff9a3a', '#fff0b0']
+            ],
         start = () => {
           const s = E.seats.length && Math.random() < 0.7 ? any(E.seats) : null;
           return s ? [s.x, s.y - 3 * u] : [R(0.1, 0.9) * W, H];
@@ -1471,9 +1555,9 @@
           v.width = v.height = 60;
           const c = v.getContext('2d');
           c.translate(30, 31);
-          c.scale(1.9, 1.9);
-          c.lineWidth = 1.3;
-          c.stroke(SPADE);
+          c.scale(E.watt ? 2.15 : 1.9, E.watt ? 2.15 : 1.9);
+          c.lineWidth = E.watt ? 1.1 : 1.3;
+          c.stroke(E.watt ? root.Effekte.Bayern.BREZN : SUIT[0]);
           const d = c.getImageData(0, 0, 60, 60).data,
             P = [];
           for (let y = 0; y < 60; y++) for (let x = 0; x < 60; x++) if (d[(y * 60 + x) * 4 + 3] > 120) P.push([(x - 30) / 30, (y - 30) / 30]);
@@ -1686,7 +1770,7 @@
         c.save();
         c.translate(80, 56);
         c.fillStyle = '#8a560a';
-        c.fill(SPADE);
+        c.fill(SUIT[0]);
         c.restore();
       });
       const krone = pic('krone', 300, 220, c => {
@@ -1745,6 +1829,10 @@
           c.fill();
         }
       });
+      const schatz = E.watt ? BY.krug() : barren,
+        haupt = E.watt ? BY.hut() : krone,
+        SCHAUM = many(74, i => ({ a: (i / 74) * TAU + R(-0.03, 0.03), r: R(1.1, 2.6) * u, d: R(-0.6, 0.9) * u })),
+        PERLEN = many(46, () => ({ x: R(-0.95, 0.95), y: R(-0.9, 0.9), s: R(0.25, 0.75) * u, v: R(0.35, 0.8), p: R(0, 1) }));
       return (c, t, dt) => {
         dunkel(c, E, '26,12,2', 0.5 * fenster(t, 0, 5.8, 0.5, 0.6));
         ruf('b', t, 0.15, 'blick', { x: X, y: 4 * u });
@@ -1757,7 +1845,15 @@
           f: 'grayscale(1) sepia(1) saturate(4.500) hue-rotate(-8deg) brightness(1.150) contrast(1.150)',
           ms: (ZUR - WELLE) * 1000
         });
-        ruf('kr', t, KRONE, 'bild', { img: krone, x: E.x, y: E.y - 4.9 * u, b: 10.5 * u, fall: 26 * u, land: 700, ms: 2800 });
+        ruf('kr', t, KRONE, 'bild', {
+          img: haupt,
+          x: E.x,
+          y: E.y - (E.watt ? 5.4 : 4.9) * u,
+          b: (E.watt ? 12.5 : 10.5) * u,
+          fall: 26 * u,
+          land: 700,
+          ms: 2800
+        });
         ruf('k', t, KRONE + 0.7, 'beben', { s: 0.7 * u, ms: 260 });
         for (const [i, z] of [2.1, 2.5, 2.9, 3.3, 3.7].entries()) ruf('t' + i, t, z, 'beben', { s: 0.22 * u, ms: 130 });
         // Flüssiges Gold breitet sich über den Tisch aus und fließt am Ende zum Gewinner zurück
@@ -1799,6 +1895,19 @@
               const q = (t * 0.5 + i / 7) % 1;
               ring(c, mx, my, rr * q * 1.1, 1.5 * u * (1 - q), '#fff3c0', 0.4 * (1 - q), 0.52);
             }
+            if (E.watt)
+              for (const k of PERLEN) {
+                const q = (t * k.v + k.p) % 1;
+                ring(
+                  c,
+                  mx + k.x * rr * 0.9,
+                  my + (k.y * 0.5 - q * 0.16) * rr,
+                  k.s * (0.6 + q * 0.6),
+                  0.16 * u,
+                  '#fff6d8',
+                  Math.sin(q * Math.PI) * 0.9
+                );
+              } // Kohlensäure
           });
           c.restore();
           c.strokeStyle = '#fff3c0';
@@ -1815,6 +1924,20 @@
           c.closePath();
           c.stroke();
           c.globalAlpha = 1;
+          if (E.watt)
+            for (const [f, o] of [
+              ['#e3cf9d', 0.45 * u],
+              ['#fffdf4', 0]
+            ]) {
+              c.fillStyle = f;
+              for (const k of SCHAUM) {
+                const r = rr * kante(k.a, t) + k.d,
+                  s = k.r * (1 - z) * clamp(rr / (14 * u));
+                c.beginPath();
+                c.arc(mx + Math.cos(k.a) * r, my + Math.sin(k.a) * r * 0.52 + o, Math.max(0, s), 0, TAU);
+                c.fill();
+              }
+            } // Schaumrand
         }
         // Der Tropfen und seine Krone aus Spritzern
         if (t < FALL) {
@@ -1898,7 +2021,8 @@
             p.y = p.bo;
             if (p.h > 2) p.t = p.l;
           }
-          if (p.b) put(c, barren, p.x, p.y, p.s, p.r, 1, 1, 1);
+          if (p.b) put(c, schatz, p.x, p.y, E.watt ? p.s * 0.85 : p.s, p.r, 1, 1, 1);
+          else if (E.watt && p.p > 3) BY.brezn(c, p.x, p.y, p.s * 1.35, t * p.f * 0.4 + p.p);
           else muenze(c, p.x, p.y, p.s, t * p.f + p.p, Math.sin(p.p) * 0.7);
         });
         const hh = ease((t - 1.9) / 2.3) * (1 - rein((t - 5.25) / 0.6));
@@ -1907,7 +2031,8 @@
             const rand = Math.abs(m.x / W - 0.5) * 2,
               hoch = (1.5 + 8.5 * rand ** 1.6) * u,
               y = H + 2.5 * u - m.h * hoch * hh - 1.5 * u * hh;
-            if (m.k) put(c, barren, m.x, y - 0.6 * u, 6.2 * u, m.r * 0.6);
+            if (m.k) put(c, schatz, m.x, y - (E.watt ? 1.6 : 0.6) * u, (E.watt ? 5.4 : 6.2) * u, m.r * (E.watt ? 0.35 : 0.6));
+            else if (E.watt && m.f > 0) BY.brezn(c, m.x, y, m.s * 1.3, m.r * 2);
             else muenze(c, m.x, y, m.s, 0.9 + m.f * 0.5, m.r);
           }
         add(c, () => F.step(dt, (p, q) => glow(c, p.x, p.y, p.s * 1.7, '#ffd86a', 1 - q)));
@@ -1922,7 +2047,7 @@
             strahlen(c, E.x, zy, 16, 34 * u, 0.08, '#ffe08a', 0.6 * ka, t * 0.7);
             glow(c, E.x, zy, 15 * u, '#ffcf5a', 0.7 * ka);
           });
-          if (!E.echt) put(c, krone, E.x, y, 11 * u, s, 1, 1, ka);
+          if (!E.echt) put(c, haupt, E.x, y, 11 * u, s, 1, 1, ka);
           const g = t - KRONE - 0.75;
           add(c, () => {
             stern(c, E.x + 4 * u, y - 3 * u, 5 * u * Math.sin(clamp(g / 0.5) * Math.PI), Math.sin(clamp(g / 0.5) * Math.PI));

@@ -39,6 +39,7 @@
       schein,
       rufer
     } = root.Effekte.T,
+    BY = root.Effekte.Bayern, // die Sachen der Watten-Fassung (E.watt)
     FX = {};
 
   /* ---------- Goldexpress: kommt aus dem Tunnel genau auf den Zuschauer zu, bremst im Dampf am Gewinner und kippt die Wagen aus ---------- */
@@ -191,9 +192,9 @@
         c.stroke();
         c.fillStyle = '#ffe9a8';
         for (const [x, s] of [
-          [250, SPADE],
-          [300, HEART],
-          [350, DIA]
+          [250, SUIT[0]],
+          [300, SUIT[1]],
+          [350, SUIT[3]]
         ]) {
           c.save();
           c.translate(x, 443);
@@ -901,6 +902,7 @@
             c.lineTo(4 + w + Math.sin(a) * 1.3, -6.2);
             c.stroke();
           }
+          if (E.watt) c.drawImage(BY.hut(), -2.9, -7.7, 5.8, 4.45);
         }
         c.fillStyle = lin(c, 0, -2, 0, 2.5, [
           [0, '#f2f6fa'],
@@ -1225,6 +1227,14 @@
         });
       const planet = (c, x, y, s, k, a) => {
         if (a <= 0) return;
+        if (E.watt) {
+          const i = PL.indexOf(k) % 4;
+          c.globalAlpha = a;
+          if (i === 1) BY.brezn(c, x, y, s * 1.35, Math.sin(x * 0.02) * 0.4);
+          else c.drawImage(...[[BY.deckel('#d9a02b')], 0, [BY.lebherz('', 1)], [BY.krug()]][i], x - s * 1.3, y - s * 1.3, s * 2.6, s * 2.6);
+          c.globalAlpha = 1;
+          return;
+        }
         c.save();
         c.globalAlpha = a;
         if (k.ring) {
@@ -1854,6 +1864,21 @@
         c.lineWidth = 0.1;
         weg(c, [-3.15, -8.85, -1.4, -9.7, 0, -11.15]);
         c.stroke();
+        if (E.watt) {
+          c.lineWidth = 0.09;
+          for (let i = 0; i < 26; i++) {
+            const a = -1.1 - (i / 25) * 0.95;
+            c.strokeStyle = i % 3 ? '#e9d6a8' : '#8a6232';
+            c.beginPath();
+            c.moveTo(-1.1, -9.9);
+            c.lineTo(-1.1 + Math.cos(a) * (1.9 + (i % 4) * 0.12) - 0.35, -9.9 + Math.sin(a) * (2.5 + (i % 5) * 0.1));
+            c.stroke();
+          }
+          c.strokeStyle = '#d9b24a';
+          c.lineWidth = 0.2;
+          weg(c, [-2.2, -9.28, 0, -8.95, 2.2, -9.28]);
+          c.stroke();
+        } // Gamsbart und Kordel am Strohhut
         c.fillStyle = '#ff4a3a';
         for (const a of [0.05, 0.75]) {
           c.beginPath();
@@ -2205,7 +2230,8 @@
               }
               c.closePath();
               c.clip();
-              c.drawImage(kart(k.k), -z / 2, -z * 0.7, z, z * 1.4);
+              if (E.watt) c.drawImage(BY.blatt(BY.WIRBEL[(k.k * 3 + (Math.abs(k.o || 0) | 0)) % 13]), -z * 0.45, -z * 0.72, z * 0.9, z * 1.44);
+              else c.drawImage(kart(k.k), -z / 2, -z * 0.7, z, z * 1.4);
               c.restore();
             }
           }
@@ -3170,11 +3196,23 @@
         ruf('sh', t, SCHLAG, 'huepf', { x: X, y: Y, h: 5 * u, ms: 620 });
         ruf('t', t, SCHLAG + 0.3, 'gefuehl', { k: '😵', ms: 1700 });
         ruf('tf', t, SCHLAG + 0.3, 'farbe', { f: 'brightness(.55) hue-rotate(40deg) saturate(1.300)', ms: 1900 });
-        wasser(c, t * 0.8 + 2, L - 1.6 * u, 0.5 * da, [
-          [0, '#2f8fc8'],
-          [0.5, '#0f4a86'],
-          [1, '#04163a']
-        ]);
+        wasser(
+          c,
+          t * 0.8 + 2,
+          L - 1.6 * u,
+          (E.watt ? 0.62 : 0.5) * da,
+          E.watt
+            ? [
+                [0, '#ffc23a'],
+                [0.5, '#d98a14'],
+                [1, '#8a4a06']
+              ]
+            : [
+                [0, '#2f8fc8'],
+                [0.5, '#0f4a86'],
+                [1, '#04163a']
+              ]
+        );
         // Strudel und Augen unter Wasser, bevor er auftaucht
         const vor = fenster(t, 0.55, AUF + 0.1, 0.25, 0.15);
         if (vor > 0) {
@@ -3219,6 +3257,7 @@
           c.rotate(Math.sin(t * 1.7) * 0.04);
           c.scale(z * (1 + 0.02 * Math.sin(t * 5)), z * (1 - 0.02 * Math.sin(t * 5)));
           c.drawImage(kopf, -260, -290);
+          if (E.watt) c.drawImage(BY.hut(), -172, -418, 344, 264);
           const lx = clamp((E.x - X) / (30 * u), -1, 1) * (t > SCHLAG + 0.3 ? 1 : Math.sin(t * 2.6)) * 13,
             bl = t % 1.9 > 1.78 ? 0.12 : 1;
           for (const s of [-1, 1]) {
@@ -3270,7 +3309,22 @@
           c.restore();
         }
         LL.forEach(([A, P]) => {
-          if (P && A.z.frei) male(c, P, A);
+          if (P && A.z.frei) {
+            male(c, P, A);
+            const [x, y] = P.reduce((a, b) => (b[2] >= 0.05 ? b : a));
+            if (E.watt)
+              put(
+                c,
+                BY.krug(),
+                x + A.s * 0.6 * u,
+                y - 2.4 * u,
+                7.4 * u,
+                A.s * 0.12 + Math.sin(t * 3 + A.p) * 0.1,
+                A.s < 0 ? -1 : 1,
+                1,
+                hq > 0.3 ? 1 : 0
+              );
+          }
         });
         // Chips, die er den Mitspielern abnimmt, und alles, was beim Schlag hochfliegt
         for (const A of ARM)
@@ -3329,11 +3383,42 @@
           c.globalAlpha = 1;
         });
         // Wasser vorn mit Schaumkante
-        wasser(c, t, L + 9 * u * hq, 0.5 * da, [
-          [0, '#4fb6e6'],
-          [0.25, '#1b6fae'],
-          [1, '#05214e']
-        ]);
+        wasser(
+          c,
+          t,
+          L + 9 * u * hq,
+          (E.watt ? 0.6 : 0.5) * da,
+          E.watt
+            ? [
+                [0, '#ffe07a'],
+                [0.25, '#f5a81c'],
+                [1, '#a85c08']
+              ]
+            : [
+                [0, '#4fb6e6'],
+                [0.25, '#1b6fae'],
+                [1, '#05214e']
+              ]
+        );
+        if (E.watt && nass > 0) {
+          const F = L + 9 * u * hq;
+          for (const [f, o] of [
+            ['#e6d3a4', 0.5 * u],
+            ['#fffdf6', 0]
+          ]) {
+            c.fillStyle = f;
+            c.globalAlpha = da * nass;
+            c.beginPath();
+            for (let i = 0; i * 1.7 * u < W + 3 * u; i++) {
+              const x = i * 1.7 * u,
+                r = (1 + 0.55 * Math.sin(i * 2.4) + 0.3 * Math.sin(i * 5.1)) * 1.15 * u;
+              c.moveTo(x + r, wy(x, t, F) + o);
+              c.arc(x, wy(x, t, F) - 0.2 * u + o, r, 0, TAU);
+            }
+            c.fill();
+          }
+          c.globalAlpha = 1;
+        } // Schaumkrone
         c.lineCap = 'round';
         for (const [o, w, a] of [
           [0, 0.55, 0.9],

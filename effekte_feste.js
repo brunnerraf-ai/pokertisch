@@ -732,7 +732,7 @@
         c.translate(60, 282);
         c.scale(2.6, 2.6);
         c.fillStyle = '#15181d';
-        c.fill(SPADE);
+        c.fill(SUIT[0]);
         c.restore();
       });
       const glas = pic('sektglas', 90, 230, c => {
@@ -2066,7 +2066,7 @@
           c.save();
           c.translate(0, -s * 0.72 * u);
           c.scale(0.16 * u, 0.16 * u);
-          c.fill(SPADE);
+          c.fill(SUIT[0]);
           c.restore();
           c.restore();
         }

@@ -1,7 +1,9 @@
 /* Siegeffekte: Werkzeug und Motor. Malt auf eine durchsichtige Fläche über dem Tisch, kennt weder Spiel noch Shop.
    play(canvas, art, { W, H, dpr, x, y, px, py, seats, do }) – x, y: Gewinner, px, py: Pot, seats: Plätze der Mitspieler, alles in Bühnenpunkten.
    do(was, wie) bittet die Bühne um Hilfe (wackeln, schweben, einsaugen …, siehe fxHilfe in 04_bewegung.js). Liefert eine Funktion zum Beenden.
-   Die Effekte selbst: effekte_klein.js, effekte_gross.js, effekte_feste.js. Jeder: { ms, hoch, make(E) => step(c, t, dt) }, t in Sekunden, u = Bühneneinheit */
+   Die Effekte selbst: effekte_klein.js, effekte_gross.js, effekte_feste.js. Jeder: { ms, hoch, make(E) => step(c, t, dt) }, t in Sekunden, u = Bühneneinheit
+   Zwei Welten: Mit o.watt laufen dieselben Effekte bayerisch (E.watt). Karten, Chips, Münzen und Farbzeichen tauscht der Werkzeugkasten von selbst,
+   die Sachen dafür (Bierdeckel, Karten, Lebkuchen, Hut …) und die Farbtöne je Effekt stehen in effekte_watt.js */
 (function (root) {
   'use strict';
   const TAU = Math.PI * 2,
@@ -29,16 +31,35 @@
           : 1 - 0.04 * Math.sin(((t - 0.82) / 0.18) * Math.PI);
     }; // prall: fallen und zweimal nachfedern
   const fenster = (t, a, b, ein = 0.2, aus = 0.3) => clamp((t - a) / ein) * clamp((b - t) / aus); // weich an ab a, weich aus bis b
-  /* einmal gemalte Bilder, danach nur noch kopiert */
+  const WELT = { an: false, farbe: null }, // an: gerade wird die Watten-Fassung gemalt; farbe: ihr Farbtausch für den laufenden Effekt
+    B = () => root.Effekte.Bayern;
+  /* Farbtausch: Alle Farben, die auf c gesetzt werden, laufen durch F */
+  const STIL = ['fillStyle', 'strokeStyle', 'shadowColor'].map(k => [k, Object.getOwnPropertyDescriptor(root.CanvasRenderingContext2D.prototype, k)]),
+    bunt = (c, F) => {
+      if (F && !c._bunt) {
+        c._bunt = 1;
+        for (const [k, d] of STIL)
+          Object.defineProperty(c, k, { get: () => d.get.call(c), set: v => d.set.call(c, c._F && typeof v === 'string' ? c._F(v) : v) });
+      }
+      c._F = F;
+    },
+    farb = (c, col) => (c._F ? c._F(col) : col);
+  /* einmal gemalte Bilder, danach nur noch kopiert, je Welt eigene */
   const C = {},
     pic = (k, w, h, f) => {
+      if (WELT.an) k = 'w:' + k;
       if (C[k]) return C[k];
       const v = document.createElement('canvas');
       v.width = w;
       v.height = h;
       f(v.getContext('2d'), w, h);
       return (C[k] = v);
-    };
+    },
+    picE = (k, w, h, f) =>
+      pic(k, w, h, (c, a, b) => {
+        if (WELT.farbe) bunt(c, WELT.farbe);
+        f(c, a, b);
+      }); // für die Effekte: mit Farbtausch
   const glowPic = col =>
     pic('g' + col, 64, 64, c => {
       const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -51,7 +72,7 @@
   const glow = (c, x, y, r, col, a = 1) => {
     if (a <= 0.01 || r <= 0) return;
     c.globalAlpha = Math.min(1, a);
-    c.drawImage(glowPic(col), x - r, y - r, 2 * r, 2 * r);
+    c.drawImage(glowPic(farb(c, col)), x - r, y - r, 2 * r, 2 * r);
     c.globalAlpha = 1;
   };
   const rauchPic = col =>
@@ -74,7 +95,7 @@
     c.globalAlpha = Math.min(1, a);
     c.translate(x, y);
     if (rot) c.rotate(rot);
-    c.drawImage(rauchPic(col), -r, -r, 2 * r, 2 * r);
+    c.drawImage(rauchPic(farb(c, col)), -r, -r, 2 * r, 2 * r);
     c.restore();
   };
   const put = (c, img, x, y, w, rot = 0, sx = 1, sy = 1, a = 1) => {
@@ -106,12 +127,12 @@
   }; // Startpunkt, dann je Stützpunkt und Ziel
   const lin = (c, x0, y0, x1, y1, l) => {
       const g = c.createLinearGradient(x0, y0, x1, y1);
-      l.forEach(([k, col]) => g.addColorStop(k, col));
+      l.forEach(([k, col]) => g.addColorStop(k, farb(c, col)));
       return g;
     },
     rad = (c, x, y, r0, r1, l) => {
       const g = c.createRadialGradient(x, y, r0, x, y, r1);
-      l.forEach(([k, col]) => g.addColorStop(k, col));
+      l.forEach(([k, col]) => g.addColorStop(k, farb(c, col)));
       return g;
     };
   /* Zeichen und Dinge vom Pokertisch */
@@ -131,7 +152,16 @@
       p.addPath(new Path2D('M-1 1h2c.2 5 1 7.5 3.5 9h-9c2.500-1.500 3.300-4 3.500-9z'));
       return p;
     })(),
-    SUIT = [SPADE, HEART, CLUB, DIA];
+    SUIT = [SPADE, HEART, CLUB, DIA],
+    POKER = SUIT.slice(); // SUIT[0] ist das Wappen (Pik oder Eichel). welt() tauscht den Inhalt
+  function welt(an, kind) {
+    an = !!an && !!B();
+    WELT.farbe = an ? B().TON[kind] || null : null;
+    if (an !== WELT.an) {
+      WELT.an = an;
+      SUIT.splice(0, 4, ...(an ? B().ZEICHEN : POKER));
+    }
+  }
   const BUNT = ['#f2c14e', '#ff5d5d', '#5fd38a', '#6fd0ff', '#ffffff', '#c79bff', '#ff8fc7'],
     CH = ['#c8202f', '#1d8a4a', '#1f6fb5', '#7a2fa0', '#d9a02b'];
   const coinPic = () =>
@@ -165,11 +195,11 @@
       }
       c.scale(2.1, 2.1);
       c.fillStyle = '#8a560a';
-      c.fill(SPADE);
+      c.fill(SUIT[0]);
       c.translate(-0.7, -0.8);
       c.fillStyle = '#fff0b0';
       c.globalAlpha = 0.55;
-      c.fill(SPADE);
+      c.fill(SUIT[0]);
     });
   /* Münze mit Rand: phi dreht sie um die eigene Achse, rot legt die Achse schräg */
   const muenze = (c, x, y, r, phi, rot = 0, a = 1) => {
@@ -210,7 +240,8 @@
       c.fill(SUIT[i]);
     });
   const karte = (rang, s, gold) =>
-    pic('k' + rang + s + (gold ? 'g' : ''), 180, 252, (c, w, h) => {
+    (WELT.an && B().karte(rang, s, gold))
+    || pic('k' + rang + s + (gold ? 'g' : ''), 180, 252, (c, w, h) => {
       c.fillStyle = gold
         ? lin(c, 0, 0, w, h, [
             [0, '#fffbe8'],
@@ -257,10 +288,22 @@
       c.beginPath();
       c.roundRect(2, 2, w - 4, h - 4, 13);
       c.fill();
-      c.fillStyle = lin(c, 0, 0, w, h, [
-        [0, '#c8202f'],
-        [1, '#7d0f1c']
-      ]);
+      c.fillStyle = lin(
+        c,
+        0,
+        0,
+        w,
+        h,
+        WELT.an
+          ? [
+              [0, '#4aa3ea'],
+              [1, '#1d5fae']
+            ]
+          : [
+              [0, '#c8202f'],
+              [1, '#7d0f1c']
+            ]
+      );
       c.beginPath();
       c.roundRect(9, 9, w - 18, h - 18, 8);
       c.fill();
@@ -296,8 +339,8 @@
       c.arc(0, 0, 21, 0, TAU);
       c.fill();
       c.scale(1.5, 1.5);
-      c.fillStyle = '#a01526';
-      c.fill(SPADE);
+      c.fillStyle = WELT.an ? '#1d5fae' : '#a01526';
+      c.fill(SUIT[0]);
       c.restore();
     });
   const herz = (c, x, y, r, col = ['#ff9db5', '#e3123f'], a = 1, rot = 0) => {
@@ -333,7 +376,8 @@
       )
     );
   const chipPic = col =>
-    pic('chip' + col, 72, 72, c => {
+    (WELT.an && B().deckel(col))
+    || pic('chip' + col, 72, 72, c => {
       c.translate(36, 36);
       c.fillStyle = col;
       c.beginPath();
@@ -447,6 +491,7 @@
   }; // Druckwelle, q läuft 0 … 1
   const strahlen = (c, x, y, n, r, w, col, a, rot = 0) => {
     if (a <= 0.01) return;
+    col = farb(c, col);
     const g = c.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, col);
     g.addColorStop(1, col.slice(0, 7) + '00');
@@ -550,7 +595,9 @@
     let on = true,
       last = 0,
       t = 0;
-    const step = f.make(E);
+    welt(E.watt, kind);
+    const ton = WELT.farbe && !WELT.farbe.nurBild ? WELT.farbe : null,
+      step = f.make(E);
     /* Der Zeitstempel des ersten Bildes liegt auf manchen Handys VOR dem Start: nie rückwärts laufen (daran scheiterte das Ufo) */
     (function run(now) {
       if (!on || !cv.isConnected) return;
@@ -582,6 +629,8 @@
         return;
       }
       try {
+        welt(E.watt, kind);
+        if (ton) bunt(c, ton);
         step(c, t, dt);
       } catch (e) {
         if (!play.told) {
@@ -598,11 +647,12 @@
     };
   }
   // Standbild für den Shop: Effekt ein Stück vorspulen und das Bild behalten
-  function still(cv, kind, w, h) {
+  function still(cv, kind, w, h, watt) {
+    welt(watt, kind);
     cv.width = w;
     cv.height = h;
     const c = cv.getContext('2d'),
-      E = { u: w / 50, W: w, H: h, x: w / 2, y: h * 0.74, px: w / 2, py: h * 0.5, seats: [], bild: 1 },
+      E = { u: w / 50, W: w, H: h, x: w / 2, y: h * 0.74, px: w / 2, py: h * 0.5, seats: [], bild: 1, watt },
       st = FX[kind].make(E),
       end = (FX[kind].ms * (AT[kind] || 0.5)) / 1000;
     for (let t = 0; t < end;) {
@@ -611,14 +661,18 @@
       c.globalAlpha = 1;
       c.globalCompositeOperation = 'source-over';
       c.clearRect(0, 0, w, h);
+      if (WELT.farbe && !WELT.farbe.nurBild) bunt(c, WELT.farbe);
       st(c, t, 1 / 30);
     }
+    welt(false);
   }
   root.Effekte = {
     FX,
     AT,
     still,
     play,
+    welt,
+    bunt,
     coinPic,
     heartPic,
     cardPic,
@@ -635,7 +689,8 @@
       back,
       prall,
       fenster,
-      pic,
+      pic: picE,
+      bild: pic,
       glow,
       rauch,
       put,

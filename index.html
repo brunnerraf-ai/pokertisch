@@ -1810,6 +1810,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #party .fan.gross .card{--w:calc(var(--u)*13);transform:rotate(-7deg)}
 .fan.gross .card+.card{margin-left:calc(var(--u)*-5);transform:rotate(8deg)}
 .fxbild{display:block;width:calc(var(--u)*28);height:calc(var(--u)*19);margin:auto;border-radius:calc(var(--u)*1.2);background:#0b3a28 center/cover;box-shadow:0 0 0 calc(var(--u)*.3) var(--gold)}
+/* Shop: Effekt beim Pokern oder beim Watten ansehen */
+#look .probe.holz{background:repeating-linear-gradient(178deg,#0000 0 11%,#0003 11.400% 11.800%),linear-gradient(#a06a35,#6b3f1a)}
+#goods .fxp.holz,.tile .fxp.holz{background-color:#5e3817}
+#look .welt{position:absolute;left:50%;top:calc(var(--u)*.6);translate:-50% 0;display:flex;padding:calc(var(--u)*.25);border-radius:99px;background:#000a}
+#look .welt button{min-height:0;padding:calc(var(--u)*.45) calc(var(--u)*1.300);border:0;border-radius:99px;background:none;box-shadow:none;color:#f4eddc;font-size:calc(var(--u)*1.700);font-weight:700;line-height:1.200}
+#look .welt button[aria-pressed=true]{background:#f2c14e;color:#2a1a04}
 
 /* Boss-Auftritt: volle Bühne vor dem Duell. Maße der Figur kommen aus auftritt.js (STAGE), --e = eine von 360 Einheiten */
 #auftritt{position:absolute;inset:0;z-index:300;overflow:hidden;background:#000;--e:calc(var(--H)*1px/360);animation:lichtaus .62s linear both;cursor:pointer}
@@ -2459,49 +2465,50 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <div id="gloss" role="dialog" hidden></div>
 </main>
 
-<script src="engine.js?v=1798146494"></script>
-<script src="rooms.js?v=1798146494"></script>
-<script src="sound.js?v=1798146494"></script>
-<script src="music.js?v=1798146494"></script>
-<script src="bots.js?v=1798146494"></script>
-<script src="doppel.js?v=1798146494"></script>
-<script src="figuren.js?v=1798146494"></script>
-<script src="faces.js?v=1798146494"></script>
-<script src="mimik.js?v=1798146494"></script>
-<script src="leben.js?v=1798146494"></script>
-<script src="foyer.js?v=1798146494"></script>
-<script src="backs.js?v=1798146494"></script>
-<script src="effekte.js?v=1798146494"></script>
-<script src="effekte_klein.js?v=1798146494"></script>
-<script src="effekte_gross.js?v=1798146494"></script>
-<script src="effekte_feste.js?v=1798146494"></script>
-<script src="auftritt.js?v=1798146494"></script>
-<script src="festraeume.js?v=1798146494"></script>
-<script src="feste.js?v=1798146494"></script>
-<script src="coach.js?v=1798146494"></script>
-<script src="lessons.js?v=1798146494"></script>
-<script src="glossar.js?v=1798146494"></script>
-<script src="sprueche.js?v=1798146494"></script>
-<script src="sprueche2.js?v=1798146494"></script>
-<script src="persona.js?v=1798146494"></script>
-<script src="talk.js?v=1798146494"></script>
-<script src="memory.js?v=1798146494"></script>
-<script src="stats.js?v=1798146494"></script>
-<script src="check.js?v=1798146494"></script>
-<script src="money.js?v=1798146494"></script>
-<script src="career.js?v=1798146494"></script>
-<script src="daily.js?v=1798146494"></script>
-<script src="watten.js?v=1798146494"></script>
-<script src="wattbots.js?v=1798146494"></script>
-<script src="wattblatt.js?v=1798146494"></script>
-<script src="wattraum.js?v=1798146494"></script>
-<script src="wattmenu.js?v=1798146494"></script>
-<script src="wattwort.js?v=1798146494"></script>
-<script src="wattspiel.js?v=1798146494"></script>
-<script src="watttalk.js?v=1798146494"></script>
-<script src="story.js?v=1798146494"></script>
-<script src="supabase.js?v=1798146494"></script>
-<script src="net.js?v=1798146494"></script>
+<script src="engine.js?v=1798147145"></script>
+<script src="rooms.js?v=1798147145"></script>
+<script src="sound.js?v=1798147145"></script>
+<script src="music.js?v=1798147145"></script>
+<script src="bots.js?v=1798147145"></script>
+<script src="doppel.js?v=1798147145"></script>
+<script src="figuren.js?v=1798147145"></script>
+<script src="faces.js?v=1798147145"></script>
+<script src="mimik.js?v=1798147145"></script>
+<script src="leben.js?v=1798147145"></script>
+<script src="foyer.js?v=1798147145"></script>
+<script src="backs.js?v=1798147145"></script>
+<script src="effekte.js?v=1798147145"></script>
+<script src="effekte_watt.js?v=1798147145"></script>
+<script src="effekte_klein.js?v=1798147145"></script>
+<script src="effekte_gross.js?v=1798147145"></script>
+<script src="effekte_feste.js?v=1798147145"></script>
+<script src="auftritt.js?v=1798147145"></script>
+<script src="festraeume.js?v=1798147145"></script>
+<script src="feste.js?v=1798147145"></script>
+<script src="coach.js?v=1798147145"></script>
+<script src="lessons.js?v=1798147145"></script>
+<script src="glossar.js?v=1798147145"></script>
+<script src="sprueche.js?v=1798147145"></script>
+<script src="sprueche2.js?v=1798147145"></script>
+<script src="persona.js?v=1798147145"></script>
+<script src="talk.js?v=1798147145"></script>
+<script src="memory.js?v=1798147145"></script>
+<script src="stats.js?v=1798147145"></script>
+<script src="check.js?v=1798147145"></script>
+<script src="money.js?v=1798147145"></script>
+<script src="career.js?v=1798147145"></script>
+<script src="daily.js?v=1798147145"></script>
+<script src="watten.js?v=1798147145"></script>
+<script src="wattbots.js?v=1798147145"></script>
+<script src="wattblatt.js?v=1798147145"></script>
+<script src="wattraum.js?v=1798147145"></script>
+<script src="wattmenu.js?v=1798147145"></script>
+<script src="wattwort.js?v=1798147145"></script>
+<script src="wattspiel.js?v=1798147145"></script>
+<script src="watttalk.js?v=1798147145"></script>
+<script src="story.js?v=1798147145"></script>
+<script src="supabase.js?v=1798147145"></script>
+<script src="net.js?v=1798147145"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -4440,6 +4447,7 @@ function playFx(id, at, pot, top, rate = 1) {
     W,
     H,
     dpr: Math.min(1.5, DPR),
+    watt: top ? fxW() : !!(S && S.watt),
     x: (at[0] / 100) * W,
     y: (at[1] / 100) * H,
     px: (pot[0] / 100) * W,
@@ -4449,7 +4457,12 @@ function playFx(id, at, pot, top, rate = 1) {
     }
   });
   sfx(id, undefined, rate);
+  if (!top && S && S.watt) setTimeout(() => S && S.watt && sfx('krug'), 420 / rate); // im Wirtshaus wird dazu angestoßen
 }
+/* Jeder Effekt hat zwei Fassungen: eine fürs Pokern, eine bayerische fürs Watten (effekte_watt.js). fxWelt: im Shop gewählt, sonst gilt der Modus */
+let fxWelt = null;
+const fxW = () => (fxWelt === null ? isWatt() : fxWelt),
+  fxName = (id, w) => (w && Effekte.Bayern.NAME[id]) || Money.byId[id].name;
 /* Tempo: dein eigener großer Gewinn in voller Länge, kleine schnell. Effekte von Freunden siehst du bei jedem Gewinn, aber kurz (höchstens gut 4 s), sonst wartet der ganze Tisch */
 const fxRate = (id, i, big) => {
   const ms = Effekte.FX[id].ms;
@@ -4459,7 +4472,7 @@ function fxWer(i, id) {
   document.querySelectorAll('.fxwer').forEach(e => e.remove());
   const e = document.createElement('div');
   e.className = 'fxwer';
-  e.innerHTML = `<b>${esc(folk(i).name)}</b> gewinnt mit <b>${Money.byId[id].name}</b>`;
+  e.innerHTML = `<b>${esc(folk(i).name)}</b> gewinnt mit <b>${fxName(id, S && S.watt)}</b>`;
   stage.append(e);
   setTimeout(() => e.remove(), 2600);
 }
@@ -7456,13 +7469,14 @@ let slotNow = 'boxes',
   item = 'cap_black';
 const TC = ['#78c878', '#50a0ff', '#be6eff', '#ffc43c'];
 const fxPic = {},
-  fxStill = id => {
-    if (!fxPic[id]) {
+  fxStill = (id, w) => {
+    const k = (w ? 'w' : '') + id;
+    if (!fxPic[k]) {
       const c = document.createElement('canvas');
-      Effekte.still(c, id, 132, 92);
-      fxPic[id] = c.toDataURL();
+      Effekte.still(c, id, 132, 92, w);
+      fxPic[k] = c.toDataURL();
     }
-    return fxPic[id];
+    return fxPic[k];
   };
 const backPic = id =>
   `<span class="card back b_${id}">${id === 'bk_me' ? `<i class="por">${Faces.me(Object.assign({}, purse.wear, { back: '', win: '' }), purse.look)}</i>` : ''}</span>`;
@@ -7470,7 +7484,7 @@ const dress = i =>
   i.slot === 'back'
     ? `<span class="bk">${backPic(i.id)}</span>`
     : i.slot === 'win'
-      ? `<span class="fxp" style="background-image:url(${fxStill(i.id)})"></span>`
+      ? `<span class="fxp ${fxW() ? 'holz' : ''}" style="background-image:url(${fxStill(i.id, fxW())})"></span>`
       : i.slot === 'emote'
         ? `<span class="em">${i.x.split(' ')[0]}</span>`
         : `<span class="ava ${auraClass({ aura: i.slot === 'aura' ? i.id : '' })}">${Faces.me({ [i.slot]: i.id }, purse.look)}</span>`;
@@ -7551,11 +7565,11 @@ function store() {
     (i.slot === 'back'
       ? `<span class="fan">${backPic(i.id).repeat(2)}</span>`
       : i.slot === 'win'
-        ? `<span class="probe"><canvas id="probe"></canvas><span class="ava">${Faces.me(purse.wear, purse.look)}</span></span>`
+        ? `<span class="probe ${fxW() ? 'holz' : ''}"><canvas id="probe"></canvas><span class="ava">${Faces.me(purse.wear, purse.look)}</span><span class="welt"><button aria-pressed="${!fxW()}">Poker</button><button aria-pressed="${fxW()}">Watten</button></span></span>`
         : i.slot === 'emote'
           ? `<span class="em">${i.x.split(' ')[0]}</span>`
           : `<span class="fig ${auraClass(look).split(' ')[1] || ''}">${Faces.figure(look, purse.look)}</span>`)
-    + `<h3>${i.name}</h3><span style="color:${TC[i.tier]};font-weight:600">${Money.TIERS[i.tier]}<span style="color:#f4f1ea;font-weight:500"> · ${own ? (i.slot === 'emote' ? 'Gehört dir. Am Tisch unter 🙂' : 'Gehört dir') : srcOf(i) ? HOW[i.id] || srcOf(i)[1] : full(i.price) + ' Chips'}</span></span>${label && (own || !srcOf(i)) ? `<button class="act ${own ? 'call' : poor ? 'fold' : 'go'}">${label}${!own && poor ? `<small>Dir fehlen ${fmt(i.price - purse.chips)}</small>` : ''}</button>` : ''}`;
+    + `<h3>${i.slot === 'win' ? fxName(i.id, fxW()) : i.name}</h3><span style="color:${TC[i.tier]};font-weight:600">${Money.TIERS[i.tier]}<span style="color:#f4f1ea;font-weight:500"> · ${own ? (i.slot === 'emote' ? 'Gehört dir. Am Tisch unter 🙂' : 'Gehört dir') : srcOf(i) ? HOW[i.id] || srcOf(i)[1] : full(i.price) + ' Chips'}</span></span>${label && (own || !srcOf(i)) ? `<button class="act ${own ? 'call' : poor ? 'fold' : 'go'}">${label}${!own && poor ? `<small>Dir fehlen ${fmt(i.price - purse.chips)}</small>` : ''}</button>` : ''}`;
   if (finds && !own)
     $('look').innerHTML =
       `<span class="em">?</span><h3>Noch nicht gefunden</h3><span>${i.x === 'rare' ? 'Seltenes Teil' : 'Trash-Teil'}, nur in Tagesboxen und Level-Truhen</span>`;
@@ -7565,7 +7579,18 @@ function store() {
       m = c.offsetHeight,
       go = () => {
         if (c.isConnected && $('look').offsetParent)
-          Effekte.play(c, i.id, { W: n, H: m, dpr: 2, x: n / 2, y: m * 0.8, px: n / 2, py: m * 0.32, u: n / 46, end: () => setTimeout(go, 500) });
+          Effekte.play(c, i.id, {
+            watt: fxW(),
+            W: n,
+            H: m,
+            dpr: 2,
+            x: n / 2,
+            y: m * 0.8,
+            px: n / 2,
+            py: m * 0.32,
+            u: n / 46,
+            end: () => setTimeout(go, 500)
+          });
       };
     if (!calm) go();
     const b = document.createElement('button');
@@ -7574,6 +7599,16 @@ function store() {
     b.textContent = 'Am Tisch ansehen';
     b.onclick = () => schauFx(i.id);
     $('look').append(b);
+    $('look')
+      .querySelectorAll('.welt button')
+      .forEach(
+        (e, k) =>
+          (e.onclick = () => {
+            fxWelt = !!k;
+            sfx('tap');
+            k ? Effekte.Bayern.laden().then(store) : store();
+          })
+      );
   }
   $('look').classList.remove('fein');
   if (fest) festShop(fest, i, own);
@@ -7584,7 +7619,9 @@ function store() {
     $('rankline').innerHTML =
       i.slot === 'back'
         ? 'Alle am Tisch sehen deinen Kartenrücken, auch online. Ohne eigenen gilt der aus <b>Karriere, Tisch-Look</b>. Selten auch in Truhen.'
-        : `Läuft bei <b>jedem Pot</b>, den du gewinnst. Ab ${FXMIN} Big Blinds in voller Länge, und dann sehen ihn auch alle anderen. Selten auch in Truhen.`;
+        : fxW()
+          ? `Beim Watten läuft <b>${i.name}</b> in der bayerischen Fassung, bei jedem Spiel, das du gewinnst.`
+          : `Läuft bei <b>jedem Pot</b>, den du gewinnst. Ab ${FXMIN} Big Blinds in voller Länge, und dann sehen ihn auch alle anderen. Selten auch in Truhen.`;
   else {
     const s = Money.style(purse);
     $('rankline').innerHTML =
@@ -11014,7 +11051,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798146494';
+const BUILD = '1798147145';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -12375,7 +12412,51 @@ const probe = () => {
 function schauFx(id) {
   wake();
   if (cur || calm) return playFx(id, [50, 78], POT, 1);
+  if (fxW()) return schauWatt(id);
   schauTisch([id], () => setup(true), true);
+}
+/* Dasselbe am Wirtshaustisch: eine gestellte Partie, die nirgends gespeichert wird. Eine echte, unterbrochene Partie bleibt unberührt */
+async function schauWatt(id) {
+  await Effekte.Bayern.laden();
+  const m = WattSpiel.begin(WattSpiel.load(null), {
+      mode: 'frei',
+      name: purse.name || 'Du',
+      players: wGuests().length === 3 ? wGuests() : ['lisa', 'willi', 'karl'],
+      lot: 0,
+      stake: 0,
+      place: wRoom(),
+      target: 11,
+      rules: {}
+    }),
+    menu = $('menu').onclick;
+  m.serie = [0, 0];
+  sitDown();
+  wm = m;
+  wg = m.g;
+  S = null;
+  const my = ++run;
+  Wa.start(wg);
+  wBuild();
+  setup(false);
+  $('setup').hidden = $('tip').hidden = true;
+  $('banner').className = '';
+  $('banner').innerHTML = 'Ihr gewinnt 3 Punkte<small>Vorschau</small>';
+  const weg = () => {
+    if (run !== my) return;
+    run++;
+    endFx();
+    $('menu').onclick = menu;
+    wGone();
+    setup(true);
+  };
+  $('menu').onclick = weg;
+  await wait(700);
+  if (run !== my) return;
+  $('banner').hidden = false;
+  sfx('win3');
+  playFx(id, WXY[wg.n][0], [50, 45], false, 1);
+  await wait(fxLeft() + 700);
+  weg();
 }
 /* ---------- Tisch verlassen: Chips zurück aufs Konto ----------
    Ausgezahlt wird immer der Stand im Moment des Antippens, nie der angezeigte alte Wert.
@@ -12650,6 +12731,7 @@ function wBuild() {
   e.textContent = wm.online || wm.mode !== 'frei' ? 'Verlassen' : 'Zurück';
   e.classList.remove('last');
   $('tip').hidden = !wTrain();
+  Effekte.Bayern.laden(); // Karten für die Siegeffekte
   stage.dataset.back = backNow();
   $('wstich').innerHTML = '';
   $('wruf').hidden = $('wresi').hidden = $('wfrage').hidden = true;
@@ -16276,7 +16358,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798146494"></script>
+<script src="install.js?v=1798147145"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
