@@ -609,7 +609,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .fg .snk,.fg .ant,.fg .par{transform-box:view-box}.fg .snk{animation:fSnake 2.900s steps(22,jump-none) var(--d) infinite alternate}@keyframes fSnake{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
 .fg .ant{transform-origin:23px 16px;animation:fSnake 2.200s steps(16,jump-none) var(--d) infinite alternate}.fg .ant.b{transform-origin:41px 16px}.fg .par{transform-origin:11px 62px;animation:fPar 1.700s steps(12,jump-none) var(--d) infinite alternate}@keyframes fPar{0%,60%{transform:none}100%{transform:rotate(-7deg) translateY(-1px)}}
 .fg .led{animation:fLed 1.600s steps(2,jump-none) infinite}.fg .led.b{animation-delay:-.8s}@keyframes fLed{from{opacity:1}to{opacity:.35}}.fg .zap{opacity:0;animation:fZap 3.700s step-end var(--d,0s) infinite}@keyframes fZap{0%,6%,12%{opacity:0}2%,9%{opacity:1}}
-.fg .scan{animation:fScan 1.900s steps(9,jump-none) infinite alternate}@keyframes fScan{from{transform:translateY(-3px)}to{transform:translateY(3px)}}.fg .bulb{opacity:.6}.fg.t-karl .bulb,.t-karl .fg .bulb{opacity:1;animation:fLed .5s steps(2,jump-none) infinite alternate}
+.fg .scan{animation:fScan 1.900s steps(9,jump-none) infinite alternate}@keyframes fScan{from{transform:translateY(-3px)}to{transform:translateY(3px)}}.fg .bulb{opacity:.5;transition:opacity .4s}.t-karl .fg .bulb{opacity:1;animation:fBulb 1.100s steps(5,jump-none) infinite alternate}@keyframes fBulb{from{opacity:1}to{opacity:.8}}
 .a-shake .snk,.a-jump .snk,.a-dance .snk,.e-angry .snk{animation-duration:.45s}.a-jump .zap,.a-dance .zap,.a-shake .zap,.e-angry .zap{animation-duration:.6s}.a-jump .bulb,.a-dance .bulb{opacity:1}.a-dance .par,.a-jump .par{animation-duration:.3s}
 
 /* Startseite als Szene. Drei Ebenen (fern, mitte, nah) schieben sich leicht gegeneinander, das gibt Tiefe */
@@ -2229,7 +2229,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798079916';
+const BUILD = '1798080514';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
