@@ -904,7 +904,16 @@ function emote(id) {
 const hud = () => { if (S.guide) return 'Einführung'; if (S.online) return `Tisch ${S.online}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`; const l = saga(); if (!l || !tour) return `Hand ${S.handNo}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`; const g = l.goal; return `${l.dark ? 'Geheim' : 'Level'} ${num(l)}: ${g.duel ? `Hand ${Math.min(g.duel, tour.hands + 1)} von ${g.duel}` : g.pots ? `${tour.pots} von ${g.pots} Pots` : `${Math.min(tour.n, g.count)} von ${g.count}`}${tour.n ? `, ${pc(Story.accuracy(tour))} richtig` : ''}`; };
 
 /* ---------- Bewegung ---------- */
-const speed = () => opts.pace * (S && S.players[0].folded && S.phase !== 'done' ? 0.5 : 1);
+/* Tempo. Bist du ausgestiegen, läuft die Hand nur wenig schneller weiter, damit man den anderen folgen kann.
+   Zu zweit oder bei einem großen Pot läuft sie im normalen Tempo: Da ist es spannend. */
+const watching = () => S && S.players[0].folded && S.phase !== 'done';
+const tense = () => S.players.filter(p => !p.folded).length < 3 || S.players.reduce((a, p) => a + p.total, 0) >= S.bb * 20;
+const speed = () => !watching() ? opts.pace : opts.pace * Math.min(tense() ? 1 : .7, S.online ? netPace() : 9);
+// Online wartet der Server nur eine bestimmte Zeit bis zur nächsten Hand. So viel Zeit ist je Schritt höchstens da
+const showMs = () => cur.frames.filter(f => f.n > netN).reduce((a, f) => a + (f.k === 'act' ? 1000 : 2300), 0); // so lange dauern die offenen Schritte ungefähr
+// Springen nur, wenn die Zeit selbst im doppelten Tempo nicht mehr reicht (zum Beispiel war das Handy aus)
+const tooLate = () => { const t = serverNow(), have = cur.nextAt ? cur.nextAt - t - 3500 : cur.deadline ? cur.deadline - t - 12000 : 1e9; return showMs() * .5 > Math.max(0, have); };
+function netPace() { if (!cur || !cur.nextAt) return 1; const need = showMs(); return need ? Math.max(.5, Math.min(1, (cur.nextAt - serverNow() - 6000) / need)) : 1; }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const px = ([x, y]) => [x / 100 * W, y / 100 * H];
 function slide(el, from, to, ms, o = {}) {
@@ -1014,7 +1023,7 @@ function feel(i, what, ms) {
   if (what && ms) a._t = setTimeout(() => feel(i, ''), ms);
 }
 function emoji(i, m, ms, cls = 'emo') { const s = seatEls[i]; if (!s) return; s.querySelectorAll('.emo').forEach(x => x.remove()); const e = document.createElement('span'); e.className = cls; e.textContent = m; s.append(e); setTimeout(() => e.remove(), ms); if (Mimik.face(m)) feel(i, m, ms); }
-const speakFace = (i, t) => { const a = seatEls[i] && seatEls[i].querySelector('.ava'); if (a && !(a._w && !/^[a-z]/.test(a._w))) feel(i, 'talk', Math.min(2600, 700 + t.length * 32)); };
+const speakFace = (i, t) => { const a = seatEls[i] && seatEls[i].querySelector('.ava'); if (a && !(a._w && !/^[a-z]/.test(a._w))) feel(i, 'talk', Math.min(3400, 700 + t.length * 45)); };
 // Blick: x und y in Prozent der Bühne
 function look(i, [x, y]) {
   const a = seatEls[i] && seatEls[i].querySelector('.ava'); if (!a || !S) return; if (S.players[i] && S.players[i].id === 'aylin' && !folk(i)) [x, y] = HERO; // Aylin schaut immer dich an
@@ -1092,7 +1101,7 @@ async function play() {
     save(); draw();
     if (S.phase === 'bet') {
       const i = S.toAct; let a;
-      if (i === 0) { sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a && on()) { seenAct(a.type); if (real()) Memory.seen(mem, botSeats().map(j => S.players[j].id), { toCall: P.legal(S).toCall, type: a.type }); if (S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } } else { const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } if (due >= S.bb * 2 || Math.random() < .3) feel(i, 'think'); await wait((420 + Math.random() * 520) * speed()); if (!on()) return; feel(i, ''); a = S.day ? Daily.decide(S) : Bots.decide(S); }
+      if (i === 0) { sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a && on()) { seenAct(a.type); if (real()) Memory.seen(mem, botSeats().map(j => S.players[j].id), { toCall: P.legal(S).toCall, type: a.type }); if (S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } } else { await readFirst(); if (!on()) return; const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } if (due >= S.bb * 2 || Math.random() < .3) feel(i, 'think'); await wait((420 + Math.random() * 520) * speed()); if (!on()) return; feel(i, ''); a = S.day ? Daily.decide(S) : Bots.decide(S); }
       if (!on()) return;
       const before = S.players[i].bet, seen = i === 0 ? (S.day ? Daily.seeded(S, () => Coach.analyse(S, a)) : Coach.analyse(S, a)) : null; if (seen && S.day) S.day.moves.push({ st: S.street, did: seen.did, best: seen.best, same: seen.same, v: seen.v }); if (seen && real()) Memory.own(mem, { toCall: seen.toCall, type: a.type, street: seen.street, pair: seen.pair }); if (seen && !S.guide) judge(seen, real(), tipAt === S.handNo + S.street); const verdict = train() ? seen : null;
       if (seen && !train()) (S.mine = S.mine || []).push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
@@ -1173,7 +1182,9 @@ function review() {
   });
 }
 /* Sprüche der Bots: passend zu Charakter und Spielzug, nicht zu oft */
-let talkAt = 0;
+/* Sprüche: immer nur einer zur Zeit. Jeder bleibt so lange stehen, wie man zum Lesen braucht, und erst danach antwortet der Nächste.
+   talkFree: ab dann darf wieder jemand reden. readMs: Lesezeit eines Spruchs, etwa 13 Zeichen je Sekunde und etwas Zeit zum Hinschauen */
+let talkFree = 0, talkAt = 0; const readMs = t => Math.min(8500, 1500 + t.length * 76), QUEUE = 7000;
 // Lage eines Elements auf der Bühne, auch wenn sie im Hochformat gedreht ist
 const onStage = el => { const r = el.getBoundingClientRect(), o = stage.getBoundingClientRect(), t = getComputedStyle(document.documentElement).getPropertyValue('--rot').trim() === '90deg'; return t ? { x: r.top - o.top, y: o.right - r.right, w: r.height, h: r.width } : { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; };
 const touch = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
@@ -1195,12 +1206,16 @@ function placeQuip(e) {
 }
 function chat(i, kind, force, text) {
   const p = S && S.players[i], b = p && byId[p.id], el = seatEls[i]; if (!b || !el || !i || opts.chat === false || !$('talk').hidden || !$('setup').hidden) return;
-  if (!force && Date.now() - talkAt < 2600) return; const t = text || Talk.line(b.id, kind); if (!t) return; talkAt = Date.now();
+  const t = text || Talk.line(b.id, kind), now = Date.now(); if (!t) return;
+  if (now < talkFree) { if (!force) return; /* einreihen; zu lange her oder neue Hand: dann lieber gar nicht */ const hand = S.handNo, since = force === true ? now : force; if (talkFree - since < QUEUE) setTimeout(() => { if (S && S.handNo === hand) chat(i, kind, since, t); }, talkFree - now + 30 + Math.random() * 60); return; }
+  talkAt = now; talkFree = now + readMs(t) * .85 + 350;
   document.querySelectorAll('.quip[data-i="' + i + '"]').forEach(x => x.remove()); const e = document.createElement('span');
   e.className = 'quip'; e.dataset.i = i; e.textContent = t; stage.append(e); if (!placeQuip(e)) return;
   const spot = x => ({ x: parseFloat(x.style.left), y: parseFloat(x.style.top), w: x.offsetWidth, h: x.offsetHeight }); document.querySelectorAll('.quip').forEach(x => { if (x !== e && touch(spot(e), spot(x))) x.remove(); });
-  setTimeout(() => e.remove(), 1900 + t.length * 45); speakFace(i, t);
+  setTimeout(() => e.remove(), readMs(t) + 700); speakFace(i, t);
 }
+// Bots warten mit ihrem Zug kurz, wenn gerade jemand etwas gesagt hat
+const readFirst = () => { const r = talkAt + 1900 - Date.now(); return opts.chat !== false && r > 0 && document.querySelector('.quip') ? wait(r * Math.min(1, opts.pace)) : null; };
 function chatAct(i) { const l = S.players[i] && S.players[i].last, k = { Fold: 'fold', Call: 'call', 'All-in': 'allin', Bet: 'raise', Raise: 'raise' }[l], odds = { allin: .85, raise: .35, call: .14, fold: .18 }[k]; if (k && Math.random() < odds) chat(i, k); }
 /* Tisch-Leben: Bots begrüßen, plaudern, sticheln, reagieren aufeinander und schicken selbst Sticker */
 /* Steckbrief echter Mitspieler, aufgebaut wie bei den Bots */
@@ -1288,7 +1303,7 @@ function tableLife() { // vor jeder neuen Hand
 }
 function talkPair(bots) { // zwei Bots unterhalten sich
   const d = Talk.dialog(bots.map(i => S.players[i].id)); if (!d) return; const seat = id => S.players.findIndex(p => p.id === id), sa = seat(d.a), sb = seat(d.b); if (sa < 1 || sb < 1) return;
-  d.lines.forEach((l, k) => later(900 + k * 2300, () => chat(seat(l.who), 'talk', true, l.text.replace(/\{a\}/g, nameOf(sa)).replace(/\{b\}/g, nameOf(sb)))));
+  const hand = S.handNo, one = k => { const l = d.lines[k]; if (!l || !S || S.handNo !== hand) return; const t = l.text.replace(/\{a\}/g, nameOf(sa)).replace(/\{b\}/g, nameOf(sb)); chat(seat(l.who), 'talk', true, t); setTimeout(() => one(k + 1), Math.max(0, talkFree - Date.now()) + 60); }; later(900, () => one(0)); // jede Antwort wartet, bis man den Satz davor lesen konnte
 }
 function reactAllin(i) { // jemand anderes geht All-in
   const bots = botSeats().filter(j => j !== i && !S.players[j].folded); if (!bots.length) return; const j = bots[Math.floor(Math.random() * bots.length)];
@@ -1426,7 +1441,7 @@ function options() {
 }
 
 /* ---------- Startseite als Szene (Clubraum). window.CLUB = false schaltet sie für Tests der alten Kopfzeile aus ---------- */
-const CLUB = window.CLUB !== false; let clubOn = CLUB, clubFirst = true, clubStop = null, clubT = [], clubSay = 0; const clubWhen = () => Object.assign({ zeit: Foyer.zeit(new Date()), fest: Foyer.fest(new Date()) }, window.CLUBZEIT || {});
+const CLUB = window.CLUB !== false; let clubOn = CLUB, clubFirst = true, clubStop = null, clubT = [], clubSay = 0, clubFree = 0; const clubWhen = () => Object.assign({ zeit: Foyer.zeit(new Date()), fest: Foyer.fest(new Date()) }, window.CLUBZEIT || {});
 function clubHide() { clubStop && clubStop(); clubStop = null; clubT.forEach(clearInterval); clubT = []; $('club').hidden = true; $('club').classList.remove('weg', 'auf'); }
 function leaveClub(el, go) { // Kamera fährt zum Ort, dann erscheint die Seite
   const C = $('club'), k = C.querySelector('.kam'), done = () => { clubOn = false; clubHide(); go(); }; sfx('turn'); if (calm || !el) return done(); if (C.classList.contains('weg')) return;
@@ -1434,7 +1449,7 @@ function leaveClub(el, go) { // Kamera fährt zum Ort, dann erscheint die Seite
 }
 function clubMood(e, id, what, ms) { const m = /^[a-z]/.test(what) ? Mimik.state(id, what) : Mimik.face(what); clearTimeout(e._m); e.className = e.dataset.b + ' ' + m; const pr = / p-(\w+)/.exec(' ' + m), g = pr && e.querySelector('.prs'); if (g) g.innerHTML = `<g class="pr ${pr[1]}">${Faces.PROP[pr[1]] || ''}</g>`; if (ms) e._m = setTimeout(() => { e.className = e.dataset.b; }, ms); }
 function clubSpeak(i, text) { // ein Gast sagt etwas
-  const C = $('club'), s = C.querySelectorAll('.sitz')[i], id = opts.picks[i]; if (!s || !text || C.hidden) return; C.querySelectorAll('.sagt').forEach(x => x.remove()); const r = onStage(s), e = document.createElement('span'); e.className = 'sagt'; e.textContent = text; const u = Math.min(W / 100, H / 46); e.style.left = clamp2(r.x + r.w / 2, 14 * u, W - 14 * u) + 'px'; e.style.top = Math.max(7.500 * u, r.y + r.h * .02) + 'px'; C.querySelector('.kam').append(e); clubMood(s, id, 'talk', Math.min(2600, 700 + text.length * 32)); setTimeout(() => e.remove(), 1700 + text.length * 45);
+  const C = $('club'), s = C.querySelectorAll('.sitz')[i], id = opts.picks[i]; if (!s || !text || C.hidden) return; C.querySelectorAll('.sagt').forEach(x => x.remove()); const r = onStage(s), e = document.createElement('span'); e.className = 'sagt'; e.textContent = text; const u = Math.min(W / 100, H / 46); e.style.left = clamp2(r.x + r.w / 2, 14 * u, W - 14 * u) + 'px'; e.style.top = Math.max(7.500 * u, r.y + r.h * .02) + 'px'; C.querySelector('.kam').append(e); clubMood(s, id, 'talk', Math.min(2600, 700 + text.length * 32)); clubFree = Date.now() + readMs(text) + 700; setTimeout(() => e.remove(), readMs(text) + 700);
 }
 /* Freunde, die gerade online sind, stehen in der Tür. Höchstens einmal je Minute nachgefragt */
 let clubPals = { at: 0, list: [] };
@@ -1468,8 +1483,8 @@ function club() {
   $('clubgo').onclick = () => { opts.mode = 'play'; leaveClub($('clubgo'), () => run ? $('resume').onclick() : $('start').onclick()); };
   const seats = [...C.querySelectorAll('.sitz')], me = $('clubme'), any = l => l[Math.floor(Math.random() * l.length)], gx = (e, x, y) => { e.style.setProperty('--gx', x + 'px'); e.style.setProperty('--gy', y + 'px'); };
   seats.forEach((s, i) => s.onclick = () => { const id = opts.picks[i]; if (C.querySelector('.sagt') && s._last) { s._last = 0; return sheet(profile(byId[id])); } seats.forEach(x => x._last = 0); s._last = 1; sfx('tap'); clubSpeak(i, Talk.social(id, any(['greet', 'idle']), purse.name || 'du')); });
-  if (calm) return; seats.forEach(s => gx(s, 0, .5)); const say = () => { if (C.hidden || C.classList.contains('weg') || !$('sheet').hidden || !$('guide').hidden || !$('party').hidden || document.hidden) return; const i = Math.floor(Math.random() * n), hi = !clubSay++, d = !hi && n > 1 && Math.random() < .45 && Talk.dialog(opts.picks); if (d) return d.lines.forEach((l, k) => setTimeout(() => { if (!C.hidden && !C.classList.contains('weg')) clubSpeak(opts.picks.indexOf(l.who), l.text.replace(/\{a\}/g, byId[d.a].name).replace(/\{b\}/g, byId[d.b].name)); }, k * 2700)); clubSpeak(i, Talk.social(opts.picks[i], hi ? (when.zeit === 'nacht' ? 'night' : when.zeit === 'morgen' ? 'morning' : 'greet') : 'idle', purse.name || 'du')); seats.forEach((s, j) => { if (j !== i) { const d = Math.sign(i - j); gx(s, d * 1.300, 0); setTimeout(() => gx(s, 0, .5), 2300); } }); };
-  clubT = [setInterval(say, 7500), setInterval(() => { const s = any(seats), i = seats.indexOf(s); if (s && !C.querySelector('.sagt')) clubMood(s, opts.picks[i], any(['think', '😊', '😎', '😃', '☕', '😏', '🤔']), 2300); }, 3300), setInterval(() => { for (const e of [...seats, me, ...C.querySelectorAll('.gast')]) if (Math.random() < .3) { e.classList.add('bl'); setTimeout(() => e.classList.remove('bl'), 130); } }, 1100)];
+  if (calm) return; seats.forEach(s => gx(s, 0, .5)); const say = () => { if (C.hidden || C.classList.contains('weg') || !$('sheet').hidden || !$('guide').hidden || !$('party').hidden || document.hidden || Date.now() < clubFree + 3200) return; const i = Math.floor(Math.random() * n), hi = !clubSay++, d = !hi && n > 1 && Math.random() < .45 && Talk.dialog(opts.picks); if (d) { const one = k => { const l = d.lines[k]; if (!l || C.hidden || C.classList.contains('weg') || !$('sheet').hidden) return; const t = l.text.replace(/\{a\}/g, byId[d.a].name).replace(/\{b\}/g, byId[d.b].name); clubSpeak(opts.picks.indexOf(l.who), t); clubFree += 1500; setTimeout(() => one(k + 1), readMs(t) * .9 + 300); }; return one(0); } clubSpeak(i, Talk.social(opts.picks[i], hi ? (when.zeit === 'nacht' ? 'night' : when.zeit === 'morgen' ? 'morning' : 'greet') : 'idle', purse.name || 'du')); seats.forEach((s, j) => { if (j !== i) { const d = Math.sign(i - j); gx(s, d * 1.300, 0); setTimeout(() => gx(s, 0, .5), 2300); } }); };
+  clubT = [setInterval(say, 1500), setInterval(() => { const s = any(seats), i = seats.indexOf(s); if (s && !C.querySelector('.sagt')) clubMood(s, opts.picks[i], any(['think', '😊', '😎', '😃', '☕', '😏', '🤔']), 2300); }, 3300), setInterval(() => { for (const e of [...seats, me, ...C.querySelectorAll('.gast')]) if (Math.random() < .3) { e.classList.add('bl'); setTimeout(() => e.classList.remove('bl'), 130); } }, 1100)];
   if (clubFirst) { clubFirst = false; setTimeout(() => { if (!C.hidden) { clubMood(me, 'du', '👋', 2200); say(); } }, 1500); }
   setTimeout(() => { if (!C.hidden && opts.guided && purse.look && $('sheet').hidden && $('maker').hidden) tips('club', [['#clubgo', 'Das ist dein neuer <b>Pokerclub</b>. Hier geht es direkt an den Tisch. Mit <b>Ändern</b> wählst du Gegner und Einsatz.'], [null, 'Alles im Raum kannst du antippen: die <b>Tür</b> für Online, das <b>Schaufenster</b> für den Shop, die <b>Tafel</b> zum Lernen und den <b>Pokalschrank</b> für deine Karriere.'], [null, 'Auf jeder Seite bringt dich das <b>Haus</b> oben links wieder hierher zurück.']]); }, 5200);
   C.onpointermove = e => { const r = C.getBoundingClientRect(), turn = r.height > r.width, x = turn ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width, y = turn ? 1 - (e.clientX - r.left) / r.width : (e.clientY - r.top) / r.height; C.style.setProperty('--px', ((.5 - x) * 2).toFixed(2)); C.style.setProperty('--py', ((.5 - y) * 2).toFixed(2)); }; C.onpointerup = C.onpointerleave = () => { C.style.setProperty('--px', 0); C.style.setProperty('--py', 0); };
@@ -1706,7 +1721,7 @@ async function playNet() {
   while (on()) {
     if (!cur) return setup(true); if (cur.state !== 'table') { await new Promise(r => { bell = r; }); continue; }
     let todo = cur.frames.filter(f => f.n > netN);
-    if (todo.length && (todo.length > 14 || (!S && todo.length > 1) || (netN && cur.frames[0].n > netN + 1 && todo.length > 1))) { // später dazugekommen oder lange weg: direkt zum aktuellen Stand
+    if (todo.length && ((todo.length > 3 && tooLate()) || (!S && todo.length > 1) || (netN && cur.frames[0].n > netN + 1 && todo.length > 1))) { // später dazugekommen oder lange weg: direkt zum aktuellen Stand
       if (cur.frames[0].n > netN) todo = cur.frames; todo.forEach(still); mine = []; log = []; $('setup').hidden = true; build(); draw(); moodsNet(); continue;
     }
     if (todo.length) {
@@ -2093,7 +2108,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798069580';
+const BUILD = '1798070908';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
