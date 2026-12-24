@@ -200,7 +200,6 @@
     const p = s.players[L.seat];
     p.moves++;
     if (action.type === 'fold') {
-      if (!L.canFold) throw new Error('Check ist möglich');
       p.folded = true; p.last = 'Fold';
     } else if (action.type === 'check') {
       if (!L.canCheck) throw new Error('Check nicht möglich');

@@ -60,7 +60,7 @@
   };
   // Empfehlung vor dem Flop: welcher Anteil der Hände ist hier spielbar?
   // Echter Verlust geteilt durch geschätzten, gemessen je Fehlerart: [Flop, Turn, River]
-  const CAL = { 'raise-check': [2.1, 1, .55], 'raise-fold': [2.4, 2.1, 1.6], 'raise-call': [1.2, 1, 1], 'raise-raise': [1, 1, 1], 'call-fold': [1, 1.1, 1.8], 'call-raise': [1.1, 1.1, 1.7], 'call-call': [1, 1, 1], 'fold-call': [1.3, 1.2, 1.4], 'fold-raise': [1.2, 1.2, 1.3], 'fold-fold': [1, 1, 1], 'check-raise': [.65, .9, 1.15], 'check-check': [1, 1, 1] };
+  const CAL = { 'raise-check': [2.1, 1, .55], 'raise-fold': [2.4, 2.1, 1.6], 'raise-call': [1.2, 1, 1], 'raise-raise': [1, 1, 1], 'call-fold': [1, 1.1, 1.8], 'call-raise': [1.1, 1.1, 1.7], 'call-call': [1, 1, 1], 'fold-call': [1.3, 1.2, 1.4], 'fold-raise': [1.2, 1.2, 1.3], 'fold-fold': [1, 1, 1], 'check-raise': [.65, .9, 1.15], 'check-check': [1, 1, 1], 'check-fold': [1, 1, 1] };
   const openWidth = (dealt, position) => Math.min(.92, .27 * B.WIDTH[clamp(dealt, 2, 10)] * (1 + (position - .5) * .8));
 
   function study(s) {
@@ -142,6 +142,7 @@
       else if (t === 'call') why = best === 'raise' ? 'Mitgehen ist in Ordnung, aber die Hand ist stark genug für eine Erhöhung.' : eq > need ? 'Deine Chance ist höher als der Preis, also lohnt sich der Call auf Dauer.' : 'Deine Chance ist niedriger als der Preis. Auf Dauer verlierst du damit Chips.';
       else why = best === 'fold' ? 'Deine Chance deckt den Preis nicht. Aussteigen spart Chips.' : 'Deine Chance war höher als der Preis. Aussteigen verschenkt hier Chips.';
     }
+    if (t === 'fold' && !L.toCall) { v = Math.max(ev.passive, k.r ? k.r.ev : 0) > s.bb * .5 ? 'bad' : 'close'; why = 'Checken war hier kostenlos. ' + (v === 'bad' ? 'Deine Hand war dafür zu gut.' : 'Wegwerfen musst du erst, wenn jemand setzt.'); } // vorher gewählter Fold, obwohl niemand gesetzt hat
     // Was kostet der Fehler ungefähr, in Big Blinds? Vor dem Flop geschätzt, danach aus dem Vergleich mit der besten Wahl
     let loss = 0; if (v !== 'good') {
       const bb = s.bb, gap = Math.max(0, p - width), pass = ev.passive / bb;

@@ -44,6 +44,8 @@
   const X = typeof module !== 'undefined' && module.exports ? require('./sprueche2.js') : root.Sprueche || { NEW: {}, MORE: {} };
   const INFO = {}, OWN = {};
   for (const id in WHO) { const w = WHO[id]; INFO[id] = { bio: w[0], hand: w[1], tell: w[2], motto: w[3], friend: w[4], rival: w[5] }; OWN[id] = {}; if (w[6]) { const p = w[6].split('|'); KINDS.forEach((k, i) => OWN[id][k] = (p[i] || '').split('/')); } for (const M of [X.NEW[id], X.MORE[id]]) for (const k in M || {}) OWN[id][k] = (OWN[id][k] || []).concat(M[k]); }
+  OWN.dg = X.MORE.dg || {}; // alle Doppelgänger teilen sich diese Sprüche, {z} = ihr Vorbild
+  const DG = /^dg_/, self = id => DG.test(id) ? 'dg' : id;
   /* Zeigt eine Figur am Flop ihre echte Laune? open: ehrlich, fake: genau andersherum, mask: sagt irgendwas */
   const FACE = {}; 'lisa emma otto gerda paul heidi susi clara karl kalle ben bruno'.split(' ').forEach(id => FACE[id] = 'open'); 'fatima hans sina'.split(' ').forEach(id => FACE[id] = 'swap');
   const face = (id, strong) => { const f = FACE[id]; return f === 'open' ? (strong ? 'glad' : 'sad') : f === 'swap' ? (strong ? 'glad' : 'sad') : Math.random() < .5 ? 'glad' : 'sad'; };
@@ -51,9 +53,9 @@
   const bag = {};
   function draw(key, l) { let b = bag[key]; if (!b || !b.length) { const old = b && b.last; b = bag[key] = l.map((_, i) => i).sort(() => Math.random() - .5); if (b.length > 1 && b[b.length - 1] === old) b.unshift(b.pop()); } const i = b.pop(); b.last = i; return l[i]; }
   const fill = (t, o) => t.replace(/(^|[.!?„] )?\{(\w)\}/g, (_, a, k, at) => { const v = String(o[k] === undefined || o[k] === '' ? k === 'n' ? 'du' : '' : o[k]); return (a || '') + (a || at === 0 ? v[0] ? v[0].toUpperCase() + v.slice(1) : '' : v); }); // am Satzanfang groß
-  const has = (id, kind) => !!(OWN[id] && OWN[id][kind] && OWN[id][kind][0]);
+  const has = (id, kind) => { id = self(id); return !!(OWN[id] && OWN[id][kind] && OWN[id][kind][0]); };
   // o: Name oder {n, x, h, p, d}
-  function own(id, kind, o) { return has(id, kind) ? fill(draw(id + kind, OWN[id][kind]), typeof o === 'object' && o ? o.item ? Object.assign({}, o, X.cloth(o.item, X.FORMAL.includes(id))) : o : { n: o }) : null; }
+  function own(id, kind, o) { if (DG.test(id)) { o = Object.assign({ z: id.slice(3) }, typeof o === 'object' && o ? o : { n: o }); id = 'dg'; } return has(id, kind) ? fill(draw(id + kind, OWN[id][kind]), typeof o === 'object' && o ? o.item ? Object.assign({}, o, X.cloth(o.item, X.FORMAL.includes(id))) : o : { n: o }) : null; }
   const api = { INFO, OWN, KINDS, FACE, face, own, has, draw, fill };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Persona = api;
 })(typeof window === 'undefined' ? globalThis : window);

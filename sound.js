@@ -131,8 +131,14 @@
   /* Aufnahme zu einem langen Klang (Boss-Stimme): vorab laden, dann auf derselben Spur abspielen. ab: Sekunden nach dem Start */
   const CLIP = {}, load = url => CLIP[url] = CLIP[url] || fetch(url).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).catch(() => { delete CLIP[url]; return null; });
   async function clip(url, ab, v = 1) { if (!AC || !level) return; const my = long, t0 = AC.currentTime, raw = await load(url); if (!raw || !my) return; let b; try { b = await AC.decodeAudioData(raw.slice(0)); } catch (e) { return; } if (long !== my) return; const x = AC.createBufferSource(), g = AC.createGain(), when = t0 + ab; x.buffer = b; g.gain.value = v; x.connect(g); g.connect(my.dry); if (when > AC.currentTime) x.start(when); else if (AC.currentTime - when < .8) x.start(); }
+  /* Kurze Aufnahme (Publikum): ohne v nur vorab laden, mit v abspielen. Gibt eine Funktion zum Ausblenden zurück */
+  const SAMP = {}; function sample(url, v) {
+    if (!SAMP[url]) SAMP[url] = load(url); if (!v || !level || !AC) return null; let off = false, g = null, x = null;
+    SAMP[url].then(async raw => { if (!raw) { delete SAMP[url]; return; } if (raw.byteLength !== undefined && !(raw instanceof AudioBuffer)) { const b = await AC.decodeAudioData(raw.slice(0)); SAMP[url] = Promise.resolve(b); raw = b; } if (off || AC.state !== 'running') return; x = AC.createBufferSource(); g = AC.createGain(); x.buffer = raw; g.gain.value = v; x.connect(g).connect(BUS.input); x.start(); }).catch(() => {});
+    return () => { off = true; if (!g) return; const t = AC.currentTime; g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .35); try { x.stop(t + .4); } catch (e) {} };
+  }
   function volume(v) { level = v; if (BUS) BUS.gain.setTargetAtTime(loud(v), AC.currentTime, .02); }
   // Zum Testen: Ton ohne Lautsprecher berechnen
   async function render(k, v, sec = 5, x, wait = 0) { const keep = [AC, BUS, WET, level]; level = v; build(new OfflineAudioContext(1, 44100 * sec, 44100)); const c = AC, mine = [AC, BUS, WET, level], go = () => { AMP = LOUD[k] || 1; SOUND[k](x); AMP = 1; }; if (wait) c.suspend(wait).then(() => { const other = [AC, BUS, WET, level]; [AC, BUS, WET, level] = mine; go(); [AC, BUS, WET, level] = other; c.resume(); }); else go(); [AC, BUS, WET, level] = keep; return (await c.startRendering()).getChannelData(0); } // wait: erst nach so vielen Sekunden Stille, wie im echten Spiel
-  root.Sound = { get ctx() { return AC; }, wake, play, cut, load, clip, volume, render, KINDS: Object.keys(SOUND) };
+  root.Sound = { get ctx() { return AC; }, wake, play, cut, load, clip, sample, volume, render, KINDS: Object.keys(SOUND) };
 })(globalThis);

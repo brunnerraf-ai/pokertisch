@@ -6,6 +6,59 @@
 (function (root) {
   'use strict';
   const X = typeof module !== 'undefined' && module.exports ? require('./sprueche.js') : root.Sprueche, T = `
+@dg
+greet|Kommt dir mein Gesicht bekannt vor?/Ich bin {z}. Fast. Nur ohne Hunger zwischendurch./{z} schläft vielleicht. Ich nicht./Guten Abend. Ich vertrete heute {z}./Na, {n}? Ich hab {z} lange genug zugesehen.
+idle|Ich habe jede Hand von {z} studiert. Jede. Auch die peinlichen./Mein Spiegelbild und ich haben uns heute gestritten. Wer gewonnen hat, ist unklar./{z} macht manchmal Pausen. Komisches Konzept./Wenn zwei dasselbe tun, ist einer davon ich./Ich lerne nach jeder Hand dazu. Unheimlich, oder?/Bin ich das Original? Frag lieber nicht./Ich hab dieselben Macken wie {z}. Nur mehr Zeit dafür./Links ist bei mir rechts. Sonst ist alles gleich.
+tease|{n}, das hätte {z} genauso gemacht!/Danke, {n}! Ich richte es {z} aus./{n}, verloren gegen eine Kopie. Das tut weh, oder?/Das schreibe ich {z} ins Tagebuch, {n}!
+grudge|{n}, das erzähle ich {z}!/Das hätte {z} auch verloren. Glaube ich./{n}! Jetzt muss ich {z} etwas erklären./Merk dir das, {n}. Ich merke mir nämlich alles.
+praise|{n}, davon mache ich mir auch eine Kopie!/Stark, {n}. Das bringe ich {z} bei./{n}, dich hätte ich gern als Vorlage.
+allin|{n} setzt alles! Was würde {z} jetzt tun?/Alles, {n}? Moment, ich blättere kurz im Handbuch.
+glad|Oh ja. {z} würde jetzt ganz unauffällig gucken. So wie ich./Diese Karten kenne ich. Die liebt {z}!
+sad|{z} würde jetzt seufzen. Also seufze ich./Nicht mein Flop. Und auch nicht der von {z}.
+slow|Ich denke genauso lange wie {z}. Du offenbar auch./Soll ich in der Zeit noch eine Kopie von mir machen?
+caller|Du gehst oft mit. Das steht jetzt in meinen Notizen./Vorsicht, sonst lerne ich das noch von dir!
+raiser|So viel Druck! {z} und ich sind beeindruckt./Du erhöhst ja öfter als das Original!
+folder|{n}, spielst du noch mit oder bist du auch nur eine Kopie?/Du steigst oft aus, {n}. Ist das ansteckend?
+bluffed|Ich hatte so ein Gefühl, {n}. Kopien haben Gefühle, wusstest du das?/{n}, zeig doch mal! Nur für die Forschung.
+rich|{n}, so ein Stapel fehlt noch in meiner Sammlung./Den Turm von {n} kopiere ich als Nächstes.
+poor|{n}, Chips kopieren kann ich leider nicht./Halt durch, {n}. {z} kennt das auch.
+wear|{x}? Steht dir, {n}. Muss ich {z} zeigen!/{n}, {e}, kann man das kopieren?
+retort|Das sag ich {z}!/Kopie, Kopie, Kopie. Langsam trifft es mich./Du redest mit mir, aber du meinst {z}, oder?
+greetback|Hallo {n}! Ja, ich bin es. So ungefähr./Tag, {n}. {z} lässt grüßen.
+hot|{n} hat einen Lauf. Das muss ich mitschreiben!/Drei in Folge, {n}? Ich brauche mehr Speicher.
+lucky|{n}, das war Glück. {z} hätte getobt!/So viel Dusel kann man nicht kopieren, {n}.
+monster|{n}! So eine Hand hatte {z} erst einmal!/Wow, {n}. Das lerne ich auswendig.
+hand|{h} bei {n}. Notiert!/Mit {h} hätte ich auch gewonnen, {n}.
+raise|Hier würde {z} setzen. Also setze ich./Mehr. Das ist genau unser Stil./Original erhöht, Kopie erhöht./Ein kleiner Gruß von {z}!/So steht es im Handbuch.
+shove|Alles! Und wenn es schiefgeht, war es {z}!/Keine Kopie ohne Mut. All-in!/{z} würde sich das trauen. Ich auch!
+call|Da wäre {z} neugierig. Ich bin es auch./Mitgehen kann ich im Schlaf. Wenn ich schlafen könnte./Einmal sehen, bitte. Für die Statistik./Das bezahlen wir. Also {z} und ich.
+fold|Hier steigt {z} aus. Ich folge brav./Weg damit. Das war nie unsere Hand./Nein. Da sind sich Original und Kopie einig./Diesmal nicht.
+check|Erst mal gucken. Typisch {z}./Ich klopfe. Zweimal, wegen doppelt./Check. Doppel-Check.
+win|Ein Punkt für die Kopie!/Das bekommt {z} heute Abend zu hören!/Gleiche Spielweise, doppelter Spaß!/Und das ganz ohne das Original!
+lose|Ich glaube, das war ein Fehler von {z}./Autsch. Das streiche ich aus dem Handbuch./Kopierfehler. Ganz klar Kopierfehler.
+think|Was würde {z} tun …/Moment. Ich schlage kurz nach.
+myhot|Drei in Folge! Vielleicht bin doch ich das Original!/Ich werde besser als die Vorlage. Bitte nicht verraten!
+cold|So eine Pechsträhne hatte {z} auch schon. Da müssen wir durch./Kann mich mal jemand neu starten?
+badbeat|Das hat doppelt wehgetan!/So eine Hand, und dann das. {z} würde jetzt aufstehen.
+morning|Morgen! {z} schläft bestimmt noch./So früh? Kopien brauchen zum Glück keinen Kaffee.
+night|Nachtschicht! {z} träumt schon, ich spiele weiter./So spät noch? Ich leuchte wenigstens im Dunkeln.
+xmas|Frohe Weihnachten! Ich habe {z} einen Spiegel geschenkt./Ich hab mir dieses Jahr eine eigene Persönlichkeit gewünscht.
+silvester|Guten Rutsch! Nächstes Jahr werde ich noch ähnlicher!/Mein Vorsatz? Derselbe wie der von {z}.
+ostern|Frohe Ostern! Ich suche die Eier dort, wo {z} suchen würde.
+halloween|Ich gehe heute als {z}. Gruselig, oder?
+nice|Danke! Das gebe ich weiter./Nett. Hast du auch einen Doppelgänger? Der ist bestimmt auch nett.
+mean|Das hab ich gesehen. {z} erfährt das./Beschwerden bitte an das Original!
+ace|Ein Ass. Das gibt es viermal. Mich nur einmal. Hoffe ich./Da liegt ein Ass. {z} hätte jetzt eine Augenbraue gehoben.
+paired|Ein Paar! Endlich etwas Doppeltes außer mir!/Zwei gleiche Karten. Wie {z} und ich!
+flush3|Drei in einer Farbe. Jetzt wird es ernst, sagt mein Handbuch.
+pot|So ein Pot! Davon hätte ich gern eine Kopie./Der Pot ist riesig. Hoffentlich schaut {z} gerade zu.
+split|Geteilter Pot. Teilen kenne ich, ich bin ja schon ein Doppel./Halbe-halbe. Fair.
+place|{o}? War {z} schon mal hier? Dann finde ich mich zurecht./{o}! Hier gibt es hoffentlich Spiegel.
+long|{d} Hände! Ich habe fleißig mitgelernt./{d} Hände schon. {z} hätte längst Hunger.
+rebuy|Neue Chips, {n}? Die Kopie freut sich./Zweiter Versuch, {n}. Zweite Versionen sind oft besser. Siehe mich.
+bust|{n} ist raus! Das trage ich ein./Schade, {n}. Komm wieder, ich bin immer da.
+byewin|Du gehst mit meinen Chips, {n}? Das gibt Ärger mit {z}!/Gut gespielt, {n}. Ich übe weiter.
+byelose|Tschüss, {n}! Sag {z}, ich habe alles im Griff!/Bis bald, {n}. Ich laufe nicht weg.
 @lisa
 greet|Huhu! Ist hier noch frei? Ich hab auch Servietten dabei!/Ich bin direkt von der Schicht, riecht ihr den Kaffee?
 idle|Ein Gast wollte heute Milch ohne Kuh. Ich hab sehr lange überlegt./Ich kann vier Teller tragen. Karten halten finde ich schwerer./Mein Horoskop sagt: Heute kommt Geld. Es sagt nur nicht, zu wem!/Warum heißt es Flop, wenn er manchmal gut ist?/Ich hab meinem Chef gesagt, ich hab Zahnarzt. Psst!/Zählt Rosa eigentlich als Rot?

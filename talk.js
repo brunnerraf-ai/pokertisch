@@ -121,7 +121,8 @@
   };
   for (const k in MORE3) Object.assign(SOC[k], MORE3[k]);
   // Zuerst die eigenen Sprüche der Figur, sonst die ihres Typs
-  function social(id, kind, o) { const Q = root.Persona, name = o && typeof o === 'object' ? o.n : o, me = Q && Q.has(id, kind) && (((root.Sprueche || {}).NEW || {})[id] || Q.OWN[id][kind].length > 1 || Math.random() < .75 || !(SOC[ARCH[id] || 'warm'] || {})[kind]) && Q.own(id, kind, o); if (me) return me; const a = SOC[ARCH[id] || 'warm'], g = a && a[kind]; return g ? pick(g.split('/')).replace(/\{n\}/g, name || '') : null; }
-  function emoji(id, kind) { if (kind === 'look') return pick([...'👀😱🤯']); if (kind === 'bored') return pick([...'😴🥱']); const e = EMO[ARCH[id] || 'warm'][kind]; return e ? pick([...e]) : null; }
+  const VID = id => /^dg_/.test(id) ? 'dg' : id; ARCH.dg = 'clever';
+  function social(id, kind, o) { if (VID(id) === 'dg') return root.Persona.own(id, kind, o) || null; const Q = root.Persona, name = o && typeof o === 'object' ? o.n : o, me = Q && Q.has(id, kind) && (((root.Sprueche || {}).NEW || {})[id] || Q.OWN[id][kind].length > 1 || Math.random() < .75 || !(SOC[ARCH[id] || 'warm'] || {})[kind]) && Q.own(id, kind, o); if (me) return me; const a = SOC[ARCH[id] || 'warm'], g = a && a[kind]; return g ? pick(g.split('/')).replace(/\{n\}/g, name || '') : null; }
+  function emoji(id, kind) { id = VID(id); if (kind === 'look') return pick([...'👀😱🤯']); if (kind === 'bored') return pick([...'😴🥱']); const e = EMO[ARCH[id] || 'warm'][kind]; return e ? pick([...e]) : null; }
   root.Talk = { line, mood, social, emoji, dialog, LINES, ARCH };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

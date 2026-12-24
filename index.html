@@ -190,7 +190,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #stage:has(#sheet:not([hidden])) .quip{z-index:29} /* offene Fenster liegen über den Sprechblasen */
 </style>
 <main id="stage">
-  <canvas id="roomc"></canvas><canvas id="air"></canvas><canvas id="tablec"></canvas><div id="spot"></div><div id="shade"></div>
+  <canvas id="roomc"></canvas><canvas id="air"></canvas><div id="crowd" aria-hidden="true" hidden></div><canvas id="tablec"></canvas><div id="spot"></div><div id="shade"></div>
   <div id="pot" hidden></div><div id="board"><div></div><div></div><div></div><div></div><div></div></div>
   <div id="seats" style="inset:0"></div><div id="dealer" hidden>D</div>
   <div id="banner" role="status" hidden></div>
@@ -621,6 +621,29 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .fg .scan{animation:fScan 1.900s steps(9,jump-none) infinite alternate}@keyframes fScan{from{transform:translateY(-3px)}to{transform:translateY(3px)}}.fg .bulb{opacity:.5;transition:opacity .4s}.t-karl .fg .bulb{opacity:1;animation:fBulb 1.100s steps(5,jump-none) infinite alternate}@keyframes fBulb{from{opacity:1}to{opacity:.8}}
 .a-shake .snk,.a-jump .snk,.a-dance .snk,.e-angry .snk{animation-duration:.45s}.a-jump .zap,.a-dance .zap,.a-shake .zap,.e-angry .zap{animation-duration:.6s}.a-jump .bulb,.a-dance .bulb{opacity:1}.a-dance .par,.a-jump .par{animation-duration:.3s}
 
+/* Publikum */
+#crowd{inset:0;width:100%;height:100%;pointer-events:none}#crowd[hidden]{display:none}#crowd svg{width:100%;height:100%;display:block;overflow:visible}
+#crowd .cp{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s}#crowd .ch{opacity:0;transition:opacity .15s}
+#crowd[data-m=raunen] .cp{animation:ctusch 1.4s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes ctusch{from{transform:rotate(calc(var(--s)*-2deg))}to{transform:rotate(calc(var(--s)*8deg)) translateX(calc(var(--s)*.5px))}}
+#crowd[data-m=schreck] .cp{transform:translateY(-.9px) scale(1.05,1.1)}#crowd[data-m=oooh] .cp{transform:translateY(-1.6px) scale(1.08);transition:transform 1.4s cubic-bezier(.3,.1,.6,1)}
+#crowd[data-m=applaus] .cp{animation:chopp .34s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes chopp{from{transform:none}to{transform:translateY(-1.2px)}}#crowd[data-m=applaus] .ch{opacity:1}
+#crowd[data-m=nein] .cp{transform:translateY(.9px) rotate(calc(var(--s)*6deg));transition:transform .8s}
+.calm #crowd .cp{animation:none!important;transform:none!important}
+
+/* Doppelgänger: gespiegeltes Bild mit kühlem Schimmer */
+.dgx .dgf,.dgf{display:block;width:100%;height:100%}.dgx .dgf>svg,.seat .ava.dgx>svg{transform:scaleX(-1)}
+.ava.dgx{box-shadow:0 0 0 calc(var(--u)*.35) #58e0ff,0 0 calc(var(--u)*1.6) #38c8ffb0!important}
+.ava.dgx::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(200deg,#7deaff66,#0000 45%,#4ac0ff55),repeating-linear-gradient(0deg,#9ff0ff22 0 1px,#0000 1px 4px);mix-blend-mode:screen;z-index:2}
+#six .ava.dgx,#row .ava.dgx,#card .ava.dgx,#sheet .ava.dgx{position:relative}
+.scene.dgt{background:linear-gradient(120deg,#0b3a52,#155d7d 55%,#0a2c40)!important}#six.dgs .pick[disabled]{opacity:.35}.dgno{grid-column:1/-1;align-self:center;text-align:center;color:var(--mut);padding:calc(var(--u)*2)}
+/* Wochen-Rangliste */
+.week{display:grid;grid-template-columns:1.6fr 1fr;gap:calc(var(--u)*1.4);align-items:start}.week .wl{display:grid;gap:calc(var(--u)*.6)}
+.wrow{display:grid;grid-template-columns:calc(var(--u)*3) calc(var(--u)*4.6) 1fr auto;gap:calc(var(--u)*1);align-items:center;text-align:left;padding:calc(var(--u)*.6) calc(var(--u)*1.2);border-radius:calc(var(--u)*1);background:#10191dcc;border:1px solid #ffffff18;color:inherit}
+.wrow.me{background:#3a2f12e0;border-color:var(--gold)}.wrow em{font-style:normal;font-weight:700;font-size:calc(var(--u)*2.4);text-align:center;color:#a9b8b4}.wrow em.r1{color:#ffd866}.wrow em.r2{color:#dfe8ef}.wrow em.r3{color:#e2a06a}
+.wrow .ava{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);position:relative}.wn{display:grid;min-width:0;line-height:1.2}.wn b{font-size:calc(var(--u)*1.9);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wn small{color:#a9b8b4;font-size:calc(var(--u)*1.55);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wn i{height:calc(var(--u)*.4);border-radius:9px;background:linear-gradient(90deg,#e8b53a,#ffdf7a);margin-top:calc(var(--u)*.3);min-width:2px}
+.wrow strong{font-size:calc(var(--u)*2.3);color:var(--gold)}#toweek{width:100%;margin-bottom:calc(var(--u)*.8)}
+.pill .me.lang{font-size:.82em;letter-spacing:-.02em}
+
 /* Startseite als Szene. Drei Ebenen (fern, mitte, nah) schieben sich leicht gegeneinander, das gibt Tiefe */
 #club{inset:0;z-index:21;overflow:hidden;background:#0a0503;--px:0;--py:0}
 #club .ly{position:absolute;inset:0;pointer-events:none;will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.3,1)}#club .ly>*{pointer-events:auto}
@@ -723,37 +746,38 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 </style>
 </main>
 
-<script src="engine.js?v=1798110056"></script>
-<script src="rooms.js?v=1798110056"></script>
-<script src="sound.js?v=1798110056"></script>
-<script src="music.js?v=1798110056"></script>
-<script src="bots.js?v=1798110056"></script>
-<script src="figuren.js?v=1798110056"></script>
-<script src="faces.js?v=1798110056"></script>
-<script src="mimik.js?v=1798110056"></script>
-<script src="leben.js?v=1798110056"></script>
-<script src="foyer.js?v=1798110056"></script>
-<script src="backs.js?v=1798110056"></script>
-<script src="effekte.js?v=1798110056"></script>
-<script src="auftritt.js?v=1798110056"></script>
-<script src="festraeume.js?v=1798110056"></script>
-<script src="feste.js?v=1798110056"></script>
-<script src="coach.js?v=1798110056"></script>
-<script src="lessons.js?v=1798110056"></script>
-<script src="glossar.js?v=1798110056"></script>
-<script src="sprueche.js?v=1798110056"></script>
-<script src="sprueche2.js?v=1798110056"></script>
-<script src="persona.js?v=1798110056"></script>
-<script src="talk.js?v=1798110056"></script>
-<script src="memory.js?v=1798110056"></script>
-<script src="stats.js?v=1798110056"></script>
-<script src="check.js?v=1798110056"></script>
-<script src="money.js?v=1798110056"></script>
-<script src="career.js?v=1798110056"></script>
-<script src="daily.js?v=1798110056"></script>
-<script src="story.js?v=1798110056"></script>
-<script src="supabase.js?v=1798110056"></script>
-<script src="net.js?v=1798110056"></script>
+<script src="engine.js?v=1798112092"></script>
+<script src="rooms.js?v=1798112092"></script>
+<script src="sound.js?v=1798112092"></script>
+<script src="music.js?v=1798112092"></script>
+<script src="bots.js?v=1798112092"></script>
+<script src="doppel.js?v=1798112092"></script>
+<script src="figuren.js?v=1798112092"></script>
+<script src="faces.js?v=1798112092"></script>
+<script src="mimik.js?v=1798112092"></script>
+<script src="leben.js?v=1798112092"></script>
+<script src="foyer.js?v=1798112092"></script>
+<script src="backs.js?v=1798112092"></script>
+<script src="effekte.js?v=1798112092"></script>
+<script src="auftritt.js?v=1798112092"></script>
+<script src="festraeume.js?v=1798112092"></script>
+<script src="feste.js?v=1798112092"></script>
+<script src="coach.js?v=1798112092"></script>
+<script src="lessons.js?v=1798112092"></script>
+<script src="glossar.js?v=1798112092"></script>
+<script src="sprueche.js?v=1798112092"></script>
+<script src="sprueche2.js?v=1798112092"></script>
+<script src="persona.js?v=1798112092"></script>
+<script src="talk.js?v=1798112092"></script>
+<script src="memory.js?v=1798112092"></script>
+<script src="stats.js?v=1798112092"></script>
+<script src="check.js?v=1798112092"></script>
+<script src="money.js?v=1798112092"></script>
+<script src="career.js?v=1798112092"></script>
+<script src="daily.js?v=1798112092"></script>
+<script src="story.js?v=1798112092"></script>
+<script src="supabase.js?v=1798112092"></script>
+<script src="net.js?v=1798112092"></script>
 <script>
 {
 const $ = id => document.getElementById(id), stage = $('stage'), P = window.Poker;
@@ -784,16 +808,85 @@ const told = news => { news.forEach(toast); if (news.length) { const t = news.jo
 const buyIn = () => S.duel ? Money.DUEL.loan : S.buy || START;
 let calm = matchMedia('(prefers-reduced-motion:reduce)').matches; // keine Bewegungen: vom Handy verlangt oder in den Einstellungen gewählt
 
-const { BOTS, LEVELS, byId } = Bots, face = Faces.face, ME = { id: 'du', name: 'Du' };
+const { BOTS, LEVELS, byId } = Bots, face = id => Doppel.is(id) ? dgFace(id) : Faces.face(id), ME = { id: 'du', name: 'Du' };
 const MIX = ['lisa', 'karl', 'willi', 'emma', 'nina', 'vera', 'otto', 'jonas', 'sophia'];
 
+/* ---------- Doppelgänger und Wochen-Rangliste ----------
+   Dein Doppelgänger spielt wie du (Rechnung in doppel.js). Seine Werte stehen als kurze Zahlenreihe in mem.dg und kommen mit dem Spielstand ins Konto; von dort holt pals_board() die deiner Freunde, auch wenn sie offline sind.
+   Am Tisch sitzt er als S.people[i] mit dg: Gesicht, Kleidung und Kartenrücken wie beim echten Menschen, Züge vom Bot.
+   life.dgv = {Freund: {h Hände, z Big Blinds des Doppelgängers, y/g große Pots für dich/ihn, d Tag}}: deine Hände gegen fremde Doppelgänger, das sieht der Freund.
+   life.wk = {k Montag, x0 Punkte zu Beginn, h Hände, t größter Pot}, life.wl = letzte Woche {k, p, h, t}. Wochenpunkte = Erfahrungspunkte seit Montag. */
+const BOARDKEY = 'pokertisch.freunde.v1';
+let board = (() => { try { const b = JSON.parse(localStorage.getItem(BOARDKEY)); if (b && Array.isArray(b.list)) return b; } catch (e) {} return { at: 0, list: [] }; })(), boardErr = '', boardBusy = false, weekTab = 0;
+const isDg = id => Doppel.is(id), myDg = () => Doppel.idOf(purse.name || 'dir'), dgPals = () => board.list.filter(f => byId[Doppel.idOf(f.name)]), realBots = () => botSeats().filter(i => !isDg(S.players[i].id));
+const palOf = id => id === myDg() ? { name: purse.name || 'dir', look: purse.look, wear: purse.wear, xp: life.xp, self: 1 } : board.list.find(f => Doppel.idOf(f.name) === id) || (S && S.people || []).filter(Boolean).filter(p => p.dg && p.id === id).map(p => ({ name: p.of, look: p.look, wear: p.wear, xp: 0 }))[0] || { name: Doppel.nameOf(id), look: {}, wear: {} };
+const dgFace = id => { const f = palOf(id); return `<span class="dgf">${Faces.me(f.wear || {}, f.look || {})}</span>`; };
+function dgAdd(name, code) { const b = Doppel.add(name, code); if (b) { b.code = code; if (name === 'dir') b.name = 'Doppelgänger'; } return b; }
+const dgOwn = () => { const c = Doppel.code(mem); if (c) dgAdd(purse.name || 'dir', c); return c; };
+function dgLoad() { dgOwn(); for (const f of board.list) dgAdd(f.name, f.dg || (f.mw ? Doppel.code(Object.assign({ b: {} }, f.mw)) : '')); }
+/* Tisch: aus Kennungen werden Mitspieler mit Gesicht */
+function dgSeat(s) { if (s.players.some(p => isDg(p.id))) s.people = s.players.map(p => { if (!isDg(p.id)) return null; const f = palOf(p.id), b = byId[p.id]; return { name: b.name, look: f.look || {}, wear: f.wear || {}, lvl: Career.level(f.xp || 0).level, dg: b.code, of: f.name, id: p.id }; }); }
+const dgBack = s => { (s && s.people || []).forEach(p => { if (p && p.dg && !byId[p.id]) dgAdd(p.of, p.dg); }); return s; }; // gespeicherter Tisch: Doppelgänger wieder anmelden, auch wenn der Freund inzwischen fehlt
+function dgHand() { // nach jeder echten Hand: neue Werte, Bilanz fremder Doppelgänger, Woche
+  mem.dg = dgOwn(); const me = S.players[0], w = S.result.winners, V = life.dgv || (life.dgv = {}), pot = S.players.reduce((a, p) => a + p.total, 0);
+  S.players.forEach((p, i) => { if (!i || !isDg(p.id) || p.id === myDg() || !(p.hole || []).length) return; const n = palOf(p.id).name, e = V[n] || (V[n] = { h: 0, z: 0, y: 0, g: 0 }), won = w.filter(x => x.seat === i).reduce((a, x) => a + x.amount, 0); e.h++; e.d = today(); e.z = Math.round((e.z + (won - p.total) / S.bb) * 10) / 10; if (pot >= S.bb * 12 && me.total >= S.bb * 4 && p.total >= S.bb * 4) { if (w[0] && !w[0].seat) e.y++; else if (won) e.g++; } });
+  const k = Object.keys(V); if (k.length > 40) k.sort((a, b) => V[a].d < V[b].d ? -1 : 1).slice(0, k.length - 40).forEach(n => delete V[n]);
+  weekRoll(); const mine = w.filter(x => !x.seat).reduce((a, x) => a + x.amount, 0); life.wk.h++; if (mine > life.wk.t) life.wk.t = mine;
+}
+/* ---------- Karte im Gegner-Menü ---------- */
+const bbs = z => `${z > 0 ? '+' : z < 0 ? '−' : '±'}${full(Math.round(Math.abs(z)))} Big Blinds`;
+function dgReport() { // was dein Doppelgänger bei Freunden gemacht hat
+  const l = board.list.filter(f => f.vs && +f.vs.h > 0).map(f => ({ n: f.name, h: +f.vs.h, z: +f.vs.z || 0 })).sort((a, b) => b.h - a.h); if (!l.length) return '';
+  return `<p><b>Auf Tour, auch wenn du weg bist:</b> ${l.slice(0, 4).map(x => `bei ${esc(x.n)} ${full(x.h)} ${x.h === 1 ? 'Hand' : 'Hände'}, ${bbs(x.z)}`).join('; ')}.</p>`;
+}
+function dgProfile(b, short) {
+  const f = palOf(b.id), v = (life.dgv || {})[f.name], nm = esc(f.name);
+  return `<div class="prof"><span class="ava dgx">${dgFace(b.id)}</span><div><h3>${esc(b.name)}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Spielt Hände', b.vpip, '', 's')}${bar('Macht Druck', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Geht mit', b.sticky, '', 's')}<p>${f.self ? `Spielt so wie du. Gelernt aus deinen ${full(b.hands)} Händen, und er lernt weiter mit. Freunde können gegen ihn antreten, auch wenn du offline bist.` : `Spielt so wie ${nm}. Gelernt aus ${full(b.hands)} echten Händen.`}</p><p><b>${f.self ? 'Deine Schwäche' : 'Schwäche'}:</b> ${b.flaw}.</p><p class="q">${f.self ? 'So spielen andere dagegen: ' : ''}${b.tip}</p>${f.self ? dgReport() : v ? `<p><b>An deinem Tisch:</b> ${full(v.h)} ${v.h === 1 ? 'Hand' : 'Hände'}, er hat ${bbs(v.z)} gemacht. Große Pots: du ${v.y}, er ${v.g}.</p>` : ''}`;
+}
+const dgIntro = () => { const n = Doppel.stats(mem).n, on = window.Net && Net.me; return `<div class="prof"><span class="ava dgx"><span class="dgf">${Faces.me(purse.wear, purse.look)}</span></span><div><h3>Doppelgänger</h3><span>Ein Bot, der so spielt wie du</span></div></div>${n < Doppel.NEED ? `<p>Deiner lernt noch: <b>${n} von ${Doppel.NEED} Händen</b>. Spiel normal weiter, dann taucht er hier von selbst auf.</p>${bar('Gelernt', n / Doppel.NEED, '', 's')}` : ''}<p>${on ? 'Die Doppelgänger deiner Freunde stehen hier, sobald sie 60 echte Hände gespielt haben. Du kannst auch gegen sie spielen, wenn sie offline sind.' : 'Melde dich unter Online an und füge Freunde hinzu. Dann kannst du gegen ihre Doppelgänger spielen, auch wenn sie offline sind.'}</p>`; };
+const dgList = () => [byId[myDg()]].concat(dgPals().map(f => byId[Doppel.idOf(f.name)])).filter(Boolean);
+/* ---------- Neues von den Freunden ---------- */
+async function loadBoard(force) {
+  if (!window.Net || !Net.me || boardBusy || (!force && Date.now() - board.at < 12e4)) return false; boardBusy = true; boardErr = '';
+  try { const l = await Net.rpc('pals_board'); if (Array.isArray(l)) { board = { at: Date.now(), list: l.filter(f => f && typeof f.name === 'string') }; try { localStorage.setItem(BOARDKEY, JSON.stringify(board)); } catch (e) {} dgLoad(); dgNews(); weekPrize(); } } catch (e) { boardErr = e.message; }
+  boardBusy = false; return true;
+}
+function dgNews() { // hat jemand gegen deinen Doppelgänger gespielt?
+  const old = life.dgs || {}, now = {}; let best = null; for (const f of board.list) { if (!f.vs || !+f.vs.h) continue; const h = +f.vs.h, z = +f.vs.z || 0, o = old[f.name] || [0, 0]; now[f.name] = [h, z]; if (h - o[0] >= 5 && (!best || h - o[0] > best.h)) best = { n: f.name, h: h - o[0], z: z - o[1] }; else if (h - o[0] < 5 && h > o[0]) now[f.name] = o; }
+  life.dgs = now; keepLife(); if (best) setTimeout(() => toast(`Dein Doppelgänger hat bei ${best.n} ${best.h} Hände gespielt: ${bbs(best.z)}`), 2500);
+}
+/* ---------- Wochen-Rangliste ---------- */
+const monday = () => Memory.monday(today()), lastMonday = () => { const d = new Date(monday() + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 7); return d.toISOString().slice(0, 10); };
+function weekRoll() { const k = monday(), w = life.wk; if (w && w.k === k) return; if (w) life.wl = { k: w.k, p: Math.max(0, life.xp - w.x0), h: w.h, t: w.t }; life.wk = { k, x0: life.xp, h: 0, t: 0 }; }
+function weekOf(f, k) { const w = f.wk || {}, l = f.wl || {}, n = x => Math.max(0, Math.floor(+x || 0)); return w.k === k ? { p: n(+f.xp - +w.x0), h: n(w.h), t: n(w.t) } : l.k === k ? { p: n(l.p), h: n(l.h), t: n(l.t) } : { p: 0, h: 0, t: 0 }; }
+function ranking(last) { weekRoll(); const k = last ? lastMonday() : monday(); return [{ name: purse.name || 'Du', look: purse.look, wear: purse.wear, xp: life.xp, wk: life.wk, wl: life.wl, self: 1 }].concat(board.list).map(f => Object.assign({ f }, weekOf(f, k))).sort((a, b) => b.p - a.p || b.h - a.h || (a.f.self ? -1 : 1)); }
+const PRIZES = [60000, 30000, 15000], podium = l => l.filter(x => x.p > 0), champ = () => { const l = podium(ranking(true)); return l.length > 1 ? l[0].f.name : ''; };
+function weekPrize() { // einmal je Woche, sobald der Stand der Freunde da ist
+  const k = lastMonday(); if (life.wr === k) return; const l = podium(ranking(true)), i = l.findIndex(x => x.f.self); life.wr = k; keepLife(); if (l.length < 2 || i < 0 || i > 2 || i >= l.length) return; const n = pay(PRIZES[i]); purse.chips += n; bank();
+  const show = () => { if (['sheet', 'party', 'talk', 'maker', 'guide', 'lesson'].some(id => !$(id).hidden) || $('setup').hidden) return setTimeout(show, 1500); setup(true); sheet(`<div class="home"><h2>${['🥇 Du hast die Woche gewonnen!', '🥈 Zweiter Platz der Woche', '🥉 Dritter Platz der Woche'][i]}</h2><p>${full(l[i].p)} Punkte in der letzten Woche.${i ? ` Vorn lag ${esc(l[0].f.name)} mit ${full(l[0].p)}.` : ' Bis Sonntag trägst du die Krone in der Rangliste.'}</p><div class="haul"><div>${tower('#d9a02b', 4)}<b>+${full(n)} Chips</b></div></div></div>`); sfx(i ? 'bonus' : 'level'); }; setTimeout(show, 1800);
+}
+const weekLeft = () => { const n = new Date(), e = new Date(n); e.setHours(24, 0, 0, 0); e.setDate(e.getDate() + (7 - (n.getDay() + 6) % 7 - 1)); const h = Math.max(1, Math.round((e - n) / 36e5)); return h >= 48 ? `noch ${Math.floor(h / 24)} Tage` : h > 1 ? `noch ${h} Stunden` : 'endet gleich'; };
+function weekPage() {
+  const last = weekTab === 1, l = ranking(last), c = champ(), top = Math.max(1, l[0].p), on = window.Net && Net.me, act = l.filter(x => x.p > 0 || x.f.self);
+  const rows = act.map((x, i) => `<button class="wrow ${x.f.self ? 'me' : ''}" ${x.f.self ? '' : `data-pal="${esc(x.f.name)}"`}><em class="r${x.p ? i + 1 : 0}">${x.p ? i + 1 : '–'}</em><span class="ava">${Faces.me(x.f.wear || {}, x.f.look || {})}</span><span class="wn"><b>${esc(x.f.name)}${c && c === x.f.name ? ' 👑' : ''}</b><small>${x.h ? `${full(x.h)} ${x.h === 1 ? 'Hand' : 'Hände'}${x.t ? `, größter Pot ${fmt(x.t)}` : ''}` : x.p ? 'Aufgaben und Lernen' : 'noch keine Punkte'}</small><i style="width:${Math.round(x.p / top * 100)}%"></i></span><strong>${full(x.p)}</strong></button>`).join(''), rest = l.length - act.length;
+  return `<div class="week"><div class="wl"><div class="seg" id="wkseg"><button aria-pressed="${!last}">Diese Woche</button><button aria-pressed="${last}">Letzte Woche</button></div>${rows}${rest ? `<p>${rest} ${rest === 1 ? 'Freund hat' : 'Freunde haben'} ${last ? '' : 'diese Woche '}noch keine Punkte.</p>` : ''}</div><div class="wr"><div class="pan"><h3>${last ? 'Vorbei' : weekLeft()}</h3><p>Es zählen alle Punkte (EP) seit Montag: gute Entscheidungen, gewonnene Hände, Aufgaben, Lernen und Boxen. Wer viel <b>und</b> gut spielt, liegt vorn.</p><p>🥇 ${full(pay(PRIZES[0]))} Chips und die Krone 👑<br>🥈 ${full(pay(PRIZES[1]))} Chips<br>🥉 ${full(pay(PRIZES[2]))} Chips</p><p class="q">Preise gibt es am Montag, wenn mindestens zwei Leute Punkte haben.</p>${on ? board.list.length ? '' : '<p><b>Noch keine Freunde dabei.</b> Füge sie unter Online hinzu.</p>' : '<p><b>Melde dich unter Online an</b>, dann siehst du hier deine Freunde.</p>'}${boardErr ? `<p class="err">${esc(boardErr)}</p>` : ''}${!on || !board.list.length ? '<button class="act go" id="wkon">Zu Online</button>' : ''}</div></div></div>`;
+}
+function weekWire(el) {
+  if ($('wkseg')) [...$('wkseg').children].forEach((b, i) => b.onclick = () => { weekTab = i; careerPage(); }); if ($('wkon')) $('wkon').onclick = () => { opts.mode = 'online'; save(); setup(true); };
+  el.querySelectorAll('[data-pal]').forEach(b => b.onclick = () => { const f = board.list.find(x => x.name === b.dataset.pal); showPerson({ name: f.name, look: f.look, wear: f.wear, lvl: Career.level(+f.xp || 0).level }, true); });
+  loadBoard().then(x => { if (x && page === 5 && opts.mode === 'career' && !$('setup').hidden) careerPage(); });
+}
+// Im Fenster eines Freundes: gegen seinen Doppelgänger spielen
+function dgOffer(name) { const b = byId[Doppel.idOf(name)]; if (!b || cur) return; $('sheet').lastChild.insertAdjacentHTML('beforebegin', '<button class="act call" id="dgplay">Gegen den Doppelgänger spielen</button>'); $('dgplay').onclick = () => dgPlay(name); }
+const toWeek = () => { page = 5; opts.mode = 'career'; save(); setup(true); };
+function dgPlay(name) { const id = Doppel.idOf(name); if (!byId[id]) return; opts.mode = 'play'; opts.picks = [id]; level = 6; shown = id; clubOn = false; const st = STAKES[opts.stake]; if (byId[id].level < st.min) opts.stake = 0; save(); $('sheet').hidden = true; setup(true); }
 /* ---------- Plätze auf dem Tisch (in % der Fläche), im Uhrzeigersinn ab links unten ---------- */
 const SLOT = { 1: [13, 71.7], 2: [8.3, 42.4], 3: [20.8, 25], 4: [35, 18], 5: [50, 16.5], 6: [65, 18], 7: [79.2, 25], 8: [91.7, 42.4], 9: [87, 70.5] };
 const USE = { 1: [5], 2: [3, 7], 3: [2, 5, 8], 4: [2, 4, 6, 8], 5: [2, 3, 5, 7, 8], 6: [1, 3, 4, 6, 7, 9], 7: [1, 2, 4, 5, 6, 8, 9], 8: [1, 2, 3, 4, 6, 7, 8, 9], 9: [1, 2, 3, 4, 5, 6, 7, 8, 9] };
 const HERO = [50, 83.5], BET = { 1: [25, 66], 2: [22.5, 50], 3: [29, 36], 4: [36.5, 33.5], 5: [63.8, 31.2], 6: [70.5, 36], 7: [75, 38], 8: [78, 51], 9: [74, 65], 0: [50, 64.5] };
 const DEAL = { 1: [20.5, 72], 2: [17.5, 41], 3: [26.5, 28.5], 4: [42, 25], 5: [43, 23.5], 6: [58.5, 24.5], 7: [73.5, 28.5], 8: [82.5, 41], 9: [79, 72], 0: [35.5, 72] };
 const DEPTH = { 1: 1, 2: .97, 3: .93, 4: .9, 5: .9, 6: .9, 7: .93, 8: .97, 9: 1, 0: 1 }; // hinten etwas kleiner
-let W = 800, H = 360, S = null, opts = { picks: ['lisa', 'karl', 'willi', 'emma', 'vera'], clock: 0, pace: 1, mode: 'play', vol: 70, four: false, stake: 0, lot: 100, sub: 'story', still: calm }, run = 0, skip = null;
+let W = 800, H = 360, S = null, opts = { picks: ['lisa', 'karl', 'willi', 'emma', 'vera'], clock: 0, pace: 1, mode: 'play', vol: 70, four: false, stake: 0, lot: 100, sub: 'story', still: calm, crowd: true }, run = 0, skip = null;
 const games = { play: null, train: null, story: null, day: null }; let tour = null, lvNow = 0; // tour: laufendes Story-Level
 const num = l => l.dark ? l.id - 30 : l.id; // Nummer, wie sie der Spieler sieht
 const saga = () => S && S.story ? Story.LEVELS[S.story - 1] : null; // laufende Tische: echtes Spiel und Übung
@@ -838,7 +931,7 @@ const setCalm = () => { calm = !!opts.still; stage.classList.toggle('calm', calm
 /* Aussehen: gewählt und wirklich freigeschaltet? Sonst gilt der Standard */
 const secret = (kind, id) => { const x = Story.SECRETS.find(x => x.kind === kind && x.id === id); return !!x && Story.has(tale, x); };
 const deskNow = () => secret('table', life.desk) ? life.desk : 'room', deckNow = () => secret('deck', life.deck) ? life.deck : 'classic', backNow = () => purse.wear.back || (Career.BACKS.some(b => b.id === life.back) || secret('back', life.back) ? life.back : 'red');
-const scene = (room, table, label = '', look = '', dark = false) => { stage.classList.toggle('dark', !!dark); const F = isFest(room); view = { room, table, label, look: F ? '' : look, felt: F ? '' : life.felt, desk: F ? room : deskNow() }; paint(); };
+const scene = (room, table, label = '', look = '', dark = false) => { stage.classList.toggle('dark', !!dark); const F = isFest(room); view = { room, table, label, look: F ? '' : look, felt: F ? '' : life.felt, desk: F ? room : deskNow() }; paint(); crowdDraw(); };
 function tableScene() {
   const l = saga(), st = LEVELROOM[S.stake || 0];
   if (S.guide) return scene('kitchen', true, 'Küchentisch');
@@ -870,11 +963,11 @@ const auraClass = w => w.aura ? 'aura ' + w.aura : '';
 let seatEls = [], betEls = []; const folk = i => S && S.people && S.people[i] && S.people[i].name ? S.people[i] : null; // echter Mitspieler auf Platz i
 function build() {
   tableScene(); doorSign();
-  $('seats').innerHTML = S.players.map((p, i) => { const [x, y] = seatXY(i), [a, b] = betXY(i); return `<div class="seat ${i ? '' : 'hero'}" data-s="${slot(i)}" data-side="${x < 51 ? 'l' : 'r'}" style="position:absolute;left:${x}%;top:${y}%;--d:${DEPTH[slot(i)]}"><span class="tag" hidden></span><div class="hand"></div><div class="ava ${auraClass(i ? (folk(i) || {}).wear || {} : purse.wear)}" style="${Mimik.temper(i && !folk(i) ? p.id : 'du')}">${i ? (folk(i) ? Faces.meLive(folk(i).wear, folk(i).look) : Faces.lively(p.id, festHat(p.id))) : Faces.meLive(purse.wear, purse.look)}<i class="tring"></i></div><div class="pill">${i ? (folk(i) ? `<span class="me">${p.name}</span>` : p.name) : `<span class="me">${purse.name || 'Du'}</span> <em>Lv ${Career.level(life.xp).level}</em>`}<i></i></div></div><div class="bet" style="position:absolute;left:${a}%;top:${b}%" hidden></div>`; }).join('');
+  $('seats').innerHTML = S.players.map((p, i) => { const [x, y] = seatXY(i), [a, b] = betXY(i); return `<div class="seat ${i ? '' : 'hero'}" data-s="${slot(i)}" data-side="${x < 51 ? 'l' : 'r'}" style="position:absolute;left:${x}%;top:${y}%;--d:${DEPTH[slot(i)]}"><span class="tag" hidden></span><div class="hand"></div><div class="ava ${auraClass(i ? (folk(i) || {}).wear || {} : purse.wear)}${i && folk(i) && folk(i).dg ? ' dgx' : ''}" style="${Mimik.temper(i && !folk(i) ? p.id : 'du')}">${i ? (folk(i) ? Faces.meLive(folk(i).wear, folk(i).look) : Faces.lively(p.id, festHat(p.id))) : Faces.meLive(purse.wear, purse.look)}<i class="tring"></i></div><div class="pill">${i ? (folk(i) ? `<span class="me${p.name.length > 12 ? ' lang' : ''}">${esc(p.name)}</span>` : p.name) : `<span class="me">${purse.name || 'Du'}</span> <em>Lv ${Career.level(life.xp).level}</em>`}<i></i></div></div><div class="bet" style="position:absolute;left:${a}%;top:${b}%" hidden></div>`; }).join('');
   $('seats').classList.toggle('eng', S.players.length > 7); $('seats').style.setProperty('--av', S.players.length > 7 ? 6.200 : 7); endDrama(); gaze = ''; $('seats').style.setProperty('--oc', S.players.length > 7 ? 4.8 : 5.8); // viele Gegner: Karten etwas kleiner, damit sie sich nicht berühren
   seatEls = [...document.querySelectorAll('.seat')]; betEls = [...document.querySelectorAll('.bet')]; seatEls.forEach(e => { const a = e.querySelector('.ava'); a.dataset.b = a.className; });
   [...$('board').children].forEach(e => { e._h = null; e.innerHTML = ''; });
-  seatEls.forEach((e, i) => e.onclick = () => { if (!S || !S.players[i]) return; if (i && folk(i)) { const f = folk(i); showPerson({ name: f.name, look: f.look, wear: f.wear, lvl: f.lvl, card: f.look && f.look.stats }); } else if (i) sheet(profile(byId[S.players[i].id]) + (S.players[i].tilt && byId[S.players[i].id].quirk.includes('tilt') ? '<p><b>Gerade gereizt: spielt wilder als sonst.</b></p>' : '')); else if (train() && S.players[0].hole.length) versus(S.players[0].hole, S.board); });
+  seatEls.forEach((e, i) => e.onclick = () => { if (!S || !S.players[i]) return; if (i && folk(i) && folk(i).dg) sheet(dgProfile(byId[S.players[i].id])); else if (i && folk(i)) { const f = folk(i); showPerson({ name: f.name, look: f.look, wear: f.wear, lvl: f.lvl, card: f.look && f.look.stats }); } else if (i) sheet(profile(byId[S.players[i].id]) + (S.players[i].tilt && byId[S.players[i].id].quirk.includes('tilt') ? '<p><b>Gerade gereizt: spielt wilder als sonst.</b></p>' : '')); else if (train() && S.players[0].hole.length) versus(S.players[0].hole, S.board); });
   $('tip').hidden = !train() || (saga() && saga().help !== 'tipp');
   stage.dataset.felt = life.felt; stage.dataset.back = backNow(); stage.dataset.deck = deckNow();
 }
@@ -1022,7 +1115,7 @@ const shine = c => { if (calm) return; c.classList.remove('shine'); void c.offse
 // Letzte Karte bei All-in: langsam, mit Herzklopfen
 async function squeeze(c, on) {
   const q = opts.pace, b = await cover(c, DECK, 420 * q, { spin: -90, from: .6, high: .05 }); if (!b || !on()) return turnUp(c, b, 100);
-  stage.classList.add('beat'); hold(); sfx('swell', { d: 2.450 * q, v: heartLoud }); await wait(600 * q); if (!on() || !b.isConnected) return turnUp(c, b, 100);
+  stage.classList.add('beat'); hold(); sfx('swell', { d: 2.450 * q, v: heartLoud }); crowd('oooh', heartLoud, 1150 * q); await wait(600 * q); if (!on() || !b.isConnected) return turnUp(c, b, 100);
   await done1(b.animate([{ transform: 'none' }, { transform: 'translateY(-8%) rotateY(38deg) scale(1.12)', offset: .45 }, { transform: 'translateY(-8%) rotateY(30deg) scale(1.12)', offset: .7 }, { transform: 'translateY(-14%) rotateY(90deg) scale(1.2)' }], { duration: 1500 * q, easing: 'ease-in-out' })); b.remove(); stage.classList.remove('beat'); heartStop(); c.style.visibility = ''; if (!c.isConnected || !on()) return;
   await done1(c.animate([{ transform: 'translateY(-14%) rotateY(-90deg) scale(1.2)' }, { transform: 'translateY(-14%) rotateY(-62deg) scale(1.2)' }], { duration: 560 * q, easing: 'ease-out' })); if (!on()) return;
   $('flash').animate([{ opacity: .8 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' }); const w = document.createElement('div'); w.className = 'wave one'; const [x, y] = middle(c.parentNode); w.style.left = x + '%'; w.style.top = y + '%'; stage.append(w); setTimeout(() => w.remove(), 800);
@@ -1179,9 +1272,42 @@ async function bigWord() {
   if (me && !calm && (r.shown && w.category > 4 || pot >= S.bb * 40)) effect('confetti'); if (!t || calm || (!me && pot < S.bb * 12)) return;
   const e = document.createElement('div'); e.className = 'word one'; e.innerHTML = [...t.toUpperCase()].map((c, i) => `<b style="animation-delay:${i * 45}ms">${c === ' ' ? '&nbsp;' : c}</b>`).join(''); stage.append(e); sfx('bonus'); const bn = $('banner'); bn.style.visibility = 'hidden'; setTimeout(() => { bn.style.visibility = ''; if (!bn.hidden) land(bn); }, 1350); setTimeout(() => done1(e.animate([{ opacity: 1 }, { opacity: 0, translate: '0 -12px' }], { duration: 260, fill: 'forwards' })).then(() => e.remove()), 1200); await wait(650 * opts.pace);
 }
+/* ---------- Publikum im Casino und im Weltfinale ----------
+   Zuschauer stehen hinter dem Tisch: raunen bei großen Einsätzen, erschrecken bei All-in, „Oooh“ vor der letzten Karte, Applaus für große Gewinne, Enttäuschung bei knappen Niederlagen.
+   Töne in app/publikum/, Bild als eine Ebene zwischen Raum und Tisch. An Feiertagen auch am Fest-Tisch, wenn so starke Gegner sitzen, dass sonst Casino oder Weltfinale dran wäre. */
+const CROWD = { raunen: { ms: 5000, rang: 1, v: .75 }, schreck: { ms: 1900, rang: 3, v: .85 }, oooh: { ms: 1800, rang: 4, v: .8 }, nein: { ms: 2700, rang: 4, v: .7 }, applaus: { ms: 7000, rang: 5, v: .8 } };
+let crowdTill = 0, crowdRank = 0, crowdStop = null, crowdDrawn = '';
+const tableGrade = () => S.online ? cur ? cur.strength - 1 : 0 : gradeOf(S.players.slice(1).map(p => p.id));
+const crowdHere = () => !!(S && !S.guide && opts.crowd !== false && (['casino', 'final'].includes(view.room) || isFest(view.room) && tableGrade() >= 3));
+function crowdDraw() { // Silhouetten nur neu bauen, wenn sich der Raum ändert
+  const el = $('crowd'), on = crowdHere(), key = on ? view.room : ''; el.hidden = !on; if (!on || crowdDrawn === key) return; crowdDrawn = key; Object.keys(CROWD).forEach(k => Sound.sample('publikum/' + k + '.m4a'));
+  const [far, near, rim] = { casino: ['#4a1f16', '#25100d', '#f4b45a'], final: ['#2b1550', '#140a28', '#c79bff'] }[view.room] || ['#27304a', '#121829', '#ffd98a'];
+  let r = 7; const R = () => (r = r * 16807 % 2147483647) / 2147483647, edge = x => 24.5 - 13.2 * Math.sqrt(Math.max(0, 1 - ((x - 50) / 52) ** 2)); // Tischkante
+  const man = (x, y, g, c, i) => { const kind = i % 5; return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${g.toFixed(2)})"><g class="cp" style="--d:-${(R() * 1.6).toFixed(2)}s;--s:${i % 2 ? 1 : -1}"><g class="ch" fill="${c}"><path d="M-3.4-3.2Q-4.8-6.8-2.9-9.4l1 .5Q-2.7-6.3-1.7-3.800zM3.4-3.200Q4.8-6.8 2.9-9.400l-1 .5Q2.7-6.3 1.7-3.800z"/></g><path d="M-3.9 3.500C-3.9-1.5-2.5-2.7 0-2.700S3.9-1.5 3.9 3.500z" fill="${c}"/><ellipse cy="-4.7" rx="1.9" ry="2.35" fill="${c}"/>${kind === 1 ? `<path d="M-2.3-1.800C-2.8-8-1.4-7.6 0-7.600s2.8-.4 2.3 5.800z" fill="${c}"/>` : kind === 2 ? `<path d="M-3-6.100h6v-.7h-1.300l-.3-2.200h-2.800l-.3 2.200H-3z" fill="${c}"/>` : kind === 3 ? `<circle cy="-7.5" r="1" fill="${c}"/>` : ''}<path d="M-1.5-6.300A1.9 2.35 0 0 1 1.5-6.300M-3.5-.6Q-2.9-2.3-1.2-2.600M3.5-.6Q2.9-2.3 1.2-2.6" fill="none" stroke="${rim}" stroke-width=".28" stroke-linecap="round" opacity=".55"/></g></g>`; };
+  const row = (n, lift, g, c, k) => Array.from({ length: n }, (_, i) => { const x = -1 + i * 102 / (n - 1) + (R() - .5) * 2; return man(x, edge(x) - lift + (R() - .5) * .8, g * (.94 + R() * .12), c, i + k); }).join('');
+  el.innerHTML = `<svg viewBox="0 0 100 46" preserveAspectRatio="none">${row(19, 1.6, .82, far, 3)}${row(16, -.4, 1, near, 0)}</svg>`;
+}
+/* Ein Moment: Wichtigeres unterbricht, Unwichtigeres wartet nicht, sondern fällt aus */
+function crowd(kind, v = 1, later0 = 0) {
+  if (!crowdHere()) return; const c = CROWD[kind], now = Date.now(); if (now < crowdTill && c.rang <= crowdRank) return; const my = run; crowdTill = now + later0 + c.ms * .8; crowdRank = c.rang;
+  setTimeout(() => {
+    if (my !== run || !crowdHere() || !$('setup').hidden) return; if (crowdStop) crowdStop(); crowdStop = Sound.sample('publikum/' + kind + '.m4a', c.v * v); const el = $('crowd'); el.dataset.m = kind; clearTimeout(crowd.t); crowd.t = setTimeout(() => { el.dataset.m = ''; }, c.ms * .92);
+  }, later0);
+}
+function crowdAct(p, before) { // nach jedem Zug: großer Einsatz oder All-in
+  if (!crowdHere()) return; const add = p.bet - before, pot = S.players.reduce((a, q) => a + q.total, 0) - add;
+  if (p.last === 'All-in') crowd('schreck', 1, 150); else if (/Bet|Raise|Setz|Erh/.test(p.last) && add >= S.bb * 12 && add >= pot * .5 && Math.random() < .6) crowd('raunen', .9, 200);
+}
+function crowdEnd() { // Ergebnis der Hand
+  if (!crowdHere() || !S.result) return; const me = S.players[0], w = S.result.winners, mine = w.filter(x => !x.seat).reduce((a, x) => a + x.amount, 0) / S.bb, top = Math.max(...w.map(x => x.amount)) / S.bb;
+  if (mine >= 12) crowd('applaus', Math.min(1, .5 + mine / 100), 350); else if (!mine && !me.folded && me.total >= S.bb * 12) crowd('nein', 1, 200); else if (!mine && top >= 40) crowd('applaus', .4, 500);
+}
 /* ---------- Spielschleife ---------- */
 function save() { if (S && S.day && !S.day.again && S.phase !== 'done') { life.hdt = { d: S.day.d, S }; keepLife(); } try { localStorage.setItem(KEY, JSON.stringify({ v: 1, S: games.play, opts })); } catch (e) {} }
-async function play() {
+// Sicherheitsnetz: Bricht die Schleife mit einem Fehler ab, geht es nach einem Moment mit dem letzten Stand weiter statt stehen zu bleiben
+let crashes = 0;
+function play() { return playOn().catch(e => { setTimeout(() => { throw e; }); if (++crashes > 6) return toast('Da ist etwas schiefgelaufen. Lad das Spiel bitte neu'); const s = S; setTimeout(() => { if (S === s && S && $('setup').hidden && !S.online) play(); }, 400); }); }
+async function playOn() {
   sitDown();
   const my = ++run, on = () => my === run;
   if (S.intro) { const id = S.intro; delete S.intro; await bossShow(id); if (!on()) return; }
@@ -1191,7 +1317,7 @@ async function play() {
     save(); draw();
     if (S.phase === 'bet') {
       const i = S.toAct; let a;
-      if (i === 0) { if (!preOn()) sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a && on()) { seenAct(a.type); if (real()) Memory.seen(mem, botSeats().map(j => S.players[j].id), { toCall: P.legal(S).toCall, type: a.type }); if (S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } } else { await readFirst(); if (!on()) return; const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } if (due >= S.bb * 2 || Math.random() < .3) feel(i, 'think'); await wait((420 + Math.random() * 520) * speed()); if (!on()) return; feel(i, ''); a = S.day ? Daily.decide(S) : Bots.decide(S); }
+      if (i === 0) { if (!preOn()) sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a && on()) { seenAct(a.type); if (real()) Memory.seen(mem, realBots().map(j => S.players[j].id), { toCall: P.legal(S).toCall, type: a.type }); if (S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } } else { await readFirst(); if (!on()) return; const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } if (due >= S.bb * 2 || Math.random() < .3) feel(i, 'think'); await wait((420 + Math.random() * 520) * speed()); if (!on()) return; feel(i, ''); a = S.day ? Daily.decide(S) : Bots.decide(S); }
       if (!on()) return;
       const before = S.players[i].bet, seen = i === 0 ? (S.day ? Daily.seeded(S, () => Coach.analyse(S, a)) : Coach.analyse(S, a)) : null; if (seen && S.day) S.day.moves.push({ st: S.street, did: seen.did, best: seen.best, same: seen.same, v: seen.v }); if (seen && real()) Memory.own(mem, { toCall: seen.toCall, type: a.type, street: seen.street, pair: seen.pair }); if (seen && !S.guide) judge(seen, real(), tipAt === S.handNo + S.street); const verdict = train() ? seen : null;
       if (seen && !train()) (S.mine = S.mine || []).push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
@@ -1199,7 +1325,7 @@ async function play() {
       P.act(S, a); if (S.day) Daily.step(S); save(); draw();
       betSound(S.players[i], before);
       if (verdict && verdict.v === 'good') { verdict.coins = Money.practice(purse, today(), factor()); told(Career.track(life, purse, today(), { train: 1 })); }
-      if (i) chatAct(i); potTalk(); if (S.players[i].last === 'All-in') reactAllin(i);
+      if (i) chatAct(i); potTalk(); crowdAct(S.players[i], before); if (S.players[i].last === 'All-in') reactAllin(i);
       const pl = S.players[i]; note(`${pl.name}: ${pl.last}${pl.bet > before ? ' ' + fmt(pl.bet) : ''}`, verdict);
       await acted(i, before);
       if (verdict && on() && !(saga() && saga().help === 'end')) await explain(verdict);
@@ -1211,7 +1337,7 @@ async function play() {
       if (S.phase === 'done') endDrama(); else veil = had; draw(); if (S.phase === 'done') lift();
       if (S.reveal && S.phase === 'advance') await drama(had, was, on); else await openBoard(had); if (!on()) return;
       if (!had && S.board.length === 3 && S.phase === 'bet' && !S.reveal) flopTalk();
-      if (S.phase === 'done') { note('Ergebnis'); told(news); await bigWord(); if (!on()) return; await party(S.result); if (!on()) return; moods(); const mine = S.result.winners.some(w => !w.seat); sfx(mine ? winSound(S.result.winners.find(w => !w.seat).amount / S.bb) : S.players[0].folded ? 'chip' : 'lose'); await payWin(); }
+      if (S.phase === 'done') { note('Ergebnis'); told(news); await bigWord(); if (!on()) return; await party(S.result); if (!on()) return; moods(); const mine = S.result.winners.some(w => !w.seat); sfx(mine ? winSound(S.result.winners.find(w => !w.seat).amount / S.bb) : S.players[0].folded ? 'chip' : 'lose'); crowdEnd(); await payWin(); }
     } else {
       await next(on); if (!on()) return;
       const tl = saga(); S.players.forEach((p, i) => { if (tl ? !tl.goal.duel : train() || (i && p.stack <= 0)) p.stack = buyIn(); });
@@ -1270,7 +1396,7 @@ function preTap(kind) {
 // Ich bin dran und habe schon entschieden: kurz zeigen, dann handeln. Ein Tipp auf den Knopf bricht ab (undefined = normal weiterfragen)
 function preTurn() {
   return new Promise(done => {
-    const end = a => { clearTimeout(t); preStop = skip = null; pre = null; $('pre').hidden = true; done(a); }, t = setTimeout(() => { const L = P.legal(S), k = pre && preOn() ? pre.kind : ''; end(k === 'fold' ? { type: 'fold' } : k === 'check' && L.canCheck ? { type: 'check' } : k === 'call' && L.toCall === pre.pay ? { type: 'call' } : undefined); }, 520);
+    const end = a => { clearTimeout(t); preStop = skip = null; pre = null; $('pre').hidden = true; done(a); }, t = setTimeout(() => { const L = P.legal(S), k = pre && preOn() ? pre.kind : ''; end(k === 'fold' ? S.online && L.canCheck && !opts.srv2 ? undefined : { type: 'fold' } : k === 'check' && L.canCheck ? { type: 'check' } : k === 'call' && L.toCall === pre.pay ? { type: 'call' } : undefined); }, 520);
     preStop = () => end(undefined); skip = () => end(null); $('acts').innerHTML = ''; preDraw();
   });
 }
@@ -1345,7 +1471,7 @@ function trophies() { // Rekorde nach jeder echten Hand festhalten
   Memory.record(mem, { day: today(), won: w ? w.amount : 0, put: me.total, online: !!S.online, hand }); setTimeout(newCups, 3200);
 }
 function mateHand() { // Online-Hand vorbei: eigene Werte und gemeinsame Hände merken
-  const me = S.players[0], w = S.result.winners[0]; if (!(me.hole || []).length) return; Memory.ownHand(mem, played, today()); trophies(); played = false;
+  const me = S.players[0], w = S.result.winners[0]; if (!(me.hole || []).length) return; Memory.ownHand(mem, played, today()); trophies(); dgHand(); played = false;
   if (w) Memory.mates(mem, S.players.map((p, i) => i && folk(i) && (p.hole || []).length ? folk(i).name : '').filter(Boolean), { day: today(), pot: S.players.reduce((a, p) => a + p.total, 0), bb: S.bb, winner: !w.seat ? '' : folk(w.seat) ? folk(w.seat).name : '-', losers: S.players.map((p, i) => i && i !== w.seat && folk(i) && !p.folded && p.total >= S.bb * 6 ? folk(i).name : '').filter(Boolean), me: !me.folded && me.total >= S.bb * 6 }); keepMem();
 }
 function person(p, note = '') { // p: {name, look, wear, lvl, card}
@@ -1359,7 +1485,7 @@ async function showPerson(p, friend) { // sofort zeigen, was bekannt ist; bei Fr
   try { d = await Net.rpc('friend_card', { who: p.name }); } catch (e) {}
   if (my !== cardAsk || $('sheet').hidden || $('sheet').firstChild !== mineBox) return; // schon geschlossen oder anderes Fenster offen
   if (d) { const newer = Memory.read(d.card), had = Memory.read(p.card); Object.assign(p, { lvl: d.xp ? Career.level(+d.xp).level : p.lvl }); if (!p.look) { p.look = d.look || {}; p.wear = d.wear || {}; } if (newer && (!had || newer.n >= had.n)) p.card = d.card; p.best = d.best; p.cups = d.cups; }
-  sheet(person(p));
+  sheet(person(p)); if (friend) dgOffer(p.name);
 }
 const nameOf = i => { const p = S.players[i]; return !p ? '' : p.name === 'Du' ? (purse.name || 'du') : p.name; };
 const botSeats = () => S.players.map((p, i) => i && byId[p.id] && !p.out ? i : -1).filter(i => i > 0);
@@ -1372,14 +1498,14 @@ const MEMKEY = 'pokertisch.gedaechtnis.v1', oldRivals = (() => { try { return JS
 const mem = (() => { let m = null; try { m = JSON.parse(localStorage.getItem(MEMKEY)); } catch (e) {} return Memory.fresh(m, oldRivals); })(), rivals = mem.b;
 const keepMem = () => { try { localStorage.setItem(MEMKEY, JSON.stringify(mem)); } catch (e) {} };
 const real = () => S && !train() && !S.online && !S.guide && !S.day && S.mode !== 'online'; // nur echte Hände gegen Bots zählen für ihr Gedächtnis
-const facts = () => { if (real()) S.know = Memory.forTable(mem, botSeats().map(i => byId[S.players[i].id])); else if (S) delete S.know; };
+const facts = () => { if (real()) S.know = Memory.forTable(mem, realBots().map(i => byId[S.players[i].id])); else if (S) delete S.know; };
 let after = 0, played = false; // after: so viele Hände wirkt ein großer Verlust noch nach
 /* Nach jeder Hand: Bots merken sich, was passiert ist */
 function remember() {
   const me = S.players[0], w = S.result.winners[0], lost = !S.result.winners.some(x => !x.seat) && me.total >= S.bb * 15; after = lost ? 3 : Math.max(0, after - 1);
-  if (real()) { Memory.ownHand(mem, played, today()); trophies(); }
+  if (real()) { Memory.ownHand(mem, played, today()); trophies(); dgHand(); }
   if (real() && w) {
-    const ids = botSeats().map(i => S.players[i].id), id = w.seat ? S.players[w.seat].id : 'du', new0 = Memory.hand(mem, ids, { day: today(), played, pot: S.players.reduce((a, p) => a + p.total, 0), bb: S.bb, winner: id, losers: S.players.filter((p, i) => i && i !== w.seat && p.total >= S.bb * 6 && !p.folded).map(p => p.id), me: !me.folded && me.total >= S.bb * 6 }, Persona.INFO, x => Talk.ARCH[x] || 'warm')[0];
+    const ids = realBots().map(i => S.players[i].id), id = w.seat ? S.players[w.seat].id : 'du', new0 = Memory.hand(mem, ids, { day: today(), played, pot: S.players.reduce((a, p) => a + p.total, 0), bb: S.bb, winner: id, losers: S.players.filter((p, i) => i && i !== w.seat && p.total >= S.bb * 6 && !p.folded).map(p => p.id), me: !me.folded && me.total >= S.bb * 6 }, Persona.INFO, x => Talk.ARCH[x] || 'warm')[0];
     if (new0) { const n = byId[new0.id].name; setTimeout(() => toast({ 2: `${n} ist jetzt dein Freund`, 1: `${n} mag dich`, '-1': `${n} ist jetzt dein Rivale`, '-2': `${n} ist jetzt dein Erzrivale` }[new0.stage]), 2600); }
   }
   played = false; keepMem();
@@ -1498,7 +1624,7 @@ const usTwo = id => {
   return `<div class="us s${s}"><b>${Memory.STAGE[s]}</b><i><u style="left:${50 + (r.f || 0) / 12 * 46}%"></u></i><span>${full(r.h || 0)} ${r.h === 1 ? 'Hand' : 'Hände'} zusammen. Große Pots: du ${r.you || 0}, ${b.name} ${r.bot || 0}.${r.big ? ` Der größte: ${full(r.big[1])} Chips für ${r.big[0] === 'du' ? 'dich' : b.name}.` : ''}</span><span><b>Weiß über dich:</b> ${b.level < 2 ? 'Merkt sich Gesichter, aber keine Spielweise.' : t ? Memory.SEES[t].join(' ') : 'Kennt dein Spiel noch nicht gut genug.'}</span></div>`;
 };
 const about = id => { const w = Persona.INFO[id], r = rivals[id]; return !w ? '' : `<p>${w.bio}</p><p class="motto">„${w.motto}“</p><p><b>Lieblingshand:</b> ${w.hand}</p><p><b>Verrät sich:</b> ${w.tell}</p><p><b>Mag:</b> ${byId[w.friend].name} · <b>Kann nicht ab:</b> ${byId[w.rival].name}</p>${usTwo(id)}`; };
-const profile = (b, short) => `${short ? '' : '<div class="two2"><div>'}<div class="prof"><span class="ava">${face(b.id)}</span><div><h3>${b.name}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Spielt Hände', b.vpip, '', 's')}${bar('Macht Druck', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Geht mit', b.sticky, '', 's')}${short ? `<p>${Persona.INFO[b.id].bio}</p><p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p>` : `<p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p></div><div>${about(b.id)}</div></div>`}`;
+const profile = (b, short) => isDg(b.id) ? dgProfile(b, short) : `${short ? '' : '<div class="two2"><div>'}<div class="prof"><span class="ava">${face(b.id)}</span><div><h3>${b.name}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Spielt Hände', b.vpip, '', 's')}${bar('Macht Druck', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Geht mit', b.sticky, '', 's')}${short ? `<p>${Persona.INFO[b.id].bio}</p><p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p>` : `<p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p></div><div>${about(b.id)}</div></div>`}`;
 const versusHTML = (hole, board, mark) => `<div class="vs">${Coach.versus(hole, board).map((x, i) => `<div class="${i + 1 === mark ? 'me' : ''}">${pc(x).replace(' %', '')}<i style="height:${x * 80}%"></i>${i + 1}</div>`).join('')}</div>`;
 function versus(hole, board) { const n = S.players.filter((p, i) => i && !p.folded).length; sheet(`<b>Gewinnchance deiner Hand in %, je nach Zahl der Gegner</b>${versusHTML(hole, board, n)}<p class="q">Gegen zufällige Karten gerechnet. Gelb: so viele Gegner sind gerade noch dabei.</p>`); }
 let tipAt = ''; // mit Tipp getroffene Entscheidungen zählen nicht für die Analyse
@@ -1561,7 +1687,7 @@ function setup(open) {
   $('mode').querySelector('[data-v=career]').classList.toggle('ping', dayOpen() || !Career.series(life, today()).today);
   press($('mode'), b => b.dataset.v === (learn ? 'train' : opts.mode)); $('school').hidden = !(train() || learn); press($('school'), b => b.dataset.s === (learn ? classTab : opts.sub)); [...$('school').children].forEach(b => b.onclick = () => { const k = b.dataset.s, c = k === 'learn' || k === 'check'; opts.mode = c ? 'learn' : 'train'; if (c) classTab = k; else opts.sub = k; save(); setup(true); }); [...$('mode').children].forEach(b => b.onclick = () => { opts.mode = b.dataset.v; save(); setup(true); });
   $('lounge').hidden = !net; $('learn').hidden = !learn; $('shop').hidden = !shop; $('picker').hidden = learn || shop || tell || kar || net; $('tale').hidden = !tell; $('career').hidden = !kar; if (inClub) rest(); else if (!tell) scene(learn ? 'library' : shop ? 'boutique' : kar ? 'trophy' : net ? 'beach' : nextRoom()); if (tell) return storyMap(); if (net) return lounge(); if (kar) return careerPage(); $('learn').classList.toggle('chk', classTab === 'check'); if (learn) return classTab === 'check' ? checkup() : lessons(); if (shop) return store();
-  const min = train() ? 1 : st.min; if (level < min) { level = min; shown = BOTS.find(x => x.level === level).id; }
+  const min = train() ? 1 : st.min; if (level === 6 && !isDg(shown)) shown = (dgList()[0] || BOTS[0]).id; if (level < min) { level = min; shown = BOTS.find(x => x.level === level).id; }
   { const need = opts.picks.length, ok = opts.picks.filter(id => byId[id].level >= min); for (const b of P.shuffle(BOTS.slice())) if (ok.length < need && b.level >= min && !ok.includes(b.id)) ok.push(b.id); opts.picks = ok; }
   if (!inClub) scene(nextRoom()); $('resume').hidden = !games[opts.mode] || games[opts.mode].paid; $('exit').hidden = train() || !canLeave(); $('exit').innerHTML = games.play && games.play.duel ? 'Duell abbrechen' : `Tisch verlassen und <b>${full(onTable())}</b> auszahlen`; $('start').textContent = !train() && Money.broke(purse) && !games.play ? 'Comeback starten' : games[opts.mode] ? 'Neuer Tisch' : 'Karten geben';
   if (!train() && !(Money.broke(purse) && !games.play)) $('start').innerHTML += `<small>Blinds ${fmt(st.sb)}/${fmt(st.bb)}${st.min > 1 && $('resume').hidden ? ', ab ' + st.min + ' ★' : ''}</small>`;
@@ -1575,23 +1701,23 @@ function setup(open) {
   [...$('nums').children].forEach((b, i) => b.onclick = () => {
     let p = opts.picks.slice(0, i + 1); if (i === 9) p = P.shuffle(BOTS.filter(x => x.level >= min).map(x => x.id)).slice(0, opts.picks.length);
     for (const id of MIX.concat(BOTS.map(x => x.id))) if (p.length <= i && i < 9 && !p.includes(id) && byId[id].level >= min) p.push(id); opts.picks = p; setup(true); });
-  $('tabs').innerHTML = LEVELS.slice(1).map((l, i) => `<button class="scene" style="background-image:${Rooms.thumb(Rooms.place(i, opts.trip || 0))}"><span>${l}</span></button>`).join(''); press($('tabs'), b => b.textContent === LEVELS[level]);
+  $('tabs').innerHTML = LEVELS.slice(1).map((l, i) => `<button class="scene" style="background-image:${Rooms.thumb(Rooms.place(i, opts.trip || 0))}"><span>${l}</span></button>`).join('') + '<button class="scene dgt"><span>Doppel</span></button>'; [...$('tabs').children].forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === level));
   [...$('tabs').children].forEach((b, i) => { b.disabled = i + 1 < min; });
-  [...$('tabs').children].forEach((b, i) => b.onclick = () => { level = i + 1; shown = BOTS.find(x => x.level === level).id; setup(true); });
-  $('six').innerHTML = BOTS.filter(b => b.level === level).map(b => `<button class="pick" data-id="${b.id}" aria-pressed="${opts.picks.includes(b.id)}"><span class="ava">${face(b.id)}</span><span class="nm ${b.name.split(' ').some(w => w.length > 9) ? 'lg' : ''}">${b.name}</span></button>`).join('');
+  [...$('tabs').children].forEach((b, i) => b.onclick = () => { level = i + 1; if (level === 6) { shown = (dgList()[0] || { id: myDg() }).id; loadBoard().then(x => { if (x && level === 6 && opts.mode === 'play' && !$('setup').hidden) setup(true); }); } else shown = BOTS.find(x => x.level === level).id; setup(true); });
+  $('six').classList.toggle('dgs', level === 6); $('six').innerHTML = (level === 6 ? dgList() : BOTS.filter(b => b.level === level)).map(b => `<button class="pick" data-id="${esc(b.id)}" ${level === 6 && b.level < min ? 'disabled title="Zu schwach für diesen Tisch"' : ''} aria-pressed="${opts.picks.includes(b.id)}"><span class="ava ${level === 6 ? 'dgx' : ''}">${face(b.id)}</span><span class="nm ${b.name.split(' ').some(w => w.length > 9) ? 'lg' : ''}">${esc(b.name)}</span></button>`).join('') || `<p class="dgno">${'Noch keine Doppelgänger da.'}</p>`;
   [...$('six').children].forEach(b => b.onclick = () => { const id = b.dataset.id, has = opts.picks.includes(id); shown = id; if (has ? opts.picks.length > 1 : opts.picks.length < 9) opts.picks = has ? opts.picks.filter(x => x !== id) : opts.picks.concat(id); setup(true); });
-  $('row').classList.toggle('many', opts.picks.length > 5); $('row').innerHTML = '<span class="at">Am Tisch:</span>' + opts.picks.map(id => `<button class="ava" data-id="${id}" aria-label="${byId[id].name}">${face(id)}</button>`).join('') + (festNow() ? `<button class="spot fest" id="festspot">Ort: <b>${Rooms.NAMES[nextRoom()]}</b> <u>ändern</u></button>` : `<span class="spot">Ort: <b>${Rooms.NAMES[nextRoom()]}</b></span>`); if ($('festspot')) $('festspot').onclick = e => { e.stopPropagation(); opts.festOff = !opts.festOff; save(); setup(true); };
-  $('row').querySelectorAll('button.ava').forEach(b => b.onclick = () => { shown = b.dataset.id; level = byId[shown].level; setup(true); });
-  $('card').innerHTML = profile(byId[shown], true); if (inClub) club();
+  $('row').classList.toggle('many', opts.picks.length > 5); $('row').innerHTML = '<span class="at">Am Tisch:</span>' + opts.picks.map(id => `<button class="ava ${isDg(id) ? 'dgx' : ''}" data-id="${esc(id)}" aria-label="${esc(byId[id].name)}">${face(id)}</button>`).join('') + (festNow() ? `<button class="spot fest" id="festspot">Ort: <b>${Rooms.NAMES[nextRoom()]}</b> <u>ändern</u></button>` : `<span class="spot">Ort: <b>${Rooms.NAMES[nextRoom()]}</b></span>`); if ($('festspot')) $('festspot').onclick = e => { e.stopPropagation(); opts.festOff = !opts.festOff; save(); setup(true); };
+  $('row').querySelectorAll('button.ava').forEach(b => b.onclick = () => { shown = b.dataset.id; level = isDg(shown) ? 6 : byId[shown].level; setup(true); });
+  $('card').innerHTML = level === 6 && (!isDg(shown) || !byId[shown]) ? dgIntro() : profile(byId[shown], true); if (inClub) club();
 }
 addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('button'); if (b && !b.disabled && !b.closest('#acts,#party')) sfx('tap'); });
 let loudBefore = 70;
 function options() {
   const row = (t, id, list) => `<p>${t}</p><div class="seg" data-k="${id}">${list.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(opts[id]) === String(v)}">${l}</button>`).join('')}</div>`;
-  sheet(row('Bedenkzeit für dich', 'clock', [[0, 'Ohne'], [20, '20 s'], [40, '40 s']]) + `<div class="duo"><div style="flex:1">${row('Tempo der Gegner', 'pace', [[1, 'Normal'], [.45, 'Schnell']])}</div><div style="flex:1">${row('Bewegungen', 'still', [[false, 'An'], [true, 'Aus']])}</div></div>` + `<p>Lautstärke der Spielgeräusche <b id="volp"></b></p><div class="volume"><button id="mute" aria-label="Ton aus oder an"></button><button data-step="-10" aria-label="Leiser">−</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Lautstärke"><button data-step="10" aria-label="Lauter">+</button></div>` + row('Kartenfarben', 'four', [[false, 'Rot und Schwarz'], [true, 'Vier Farben']]) + `<div class="duo" style="margin-top:calc(var(--u)*1)"><button class="set" id="tomusic">🎵 Musik: ${MUSIC[opts.music][0]}</button><button class="set" id="appset">Als App aufs Handy</button><button class="set" id="tour">Einführung ansehen</button><button class="set" id="move">Spielstand übertragen</button><button class="set" id="talkon">${opts.chat === false ? 'Sprüche der Bots: aus' : 'Sprüche der Bots: an'}</button></div>`); $('move').hidden = !window.Net; $('talkon').onclick = e => { opts.chat = opts.chat === false; save(); e.currentTarget.textContent = 'Sprüche der Bots: ' + (opts.chat === false ? 'aus' : 'an'); sfx('tap'); }; $('move').onclick = moveSheet; $('tour').onclick = () => guide(); $('appset').hidden = isApp(); $('appset').onclick = appSheet; $('tomusic').onclick = () => { sfx('turn'); musicMenu(); }; tips('einst', [['#tomusic', 'Tipp hier auf <b>Musik</b>. Dort kannst du aussuchen: <b>Vocals</b> sind Lieder mit Gesang, <b>Entspannt</b> ist Jazz ohne Gesang, oder <b>Beides</b> gemischt.']]);
+  sheet(row('Bedenkzeit für dich', 'clock', [[0, 'Ohne'], [20, '20 s'], [40, '40 s']]) + `<div class="duo"><div style="flex:1">${row('Tempo der Gegner', 'pace', [[1, 'Normal'], [.45, 'Schnell']])}</div><div style="flex:1">${row('Bewegungen', 'still', [[false, 'An'], [true, 'Aus']])}</div></div>` + `<p>Lautstärke der Spielgeräusche <b id="volp"></b></p><div class="volume"><button id="mute" aria-label="Ton aus oder an"></button><button data-step="-10" aria-label="Leiser">−</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Lautstärke"><button data-step="10" aria-label="Lauter">+</button></div>` + `<div class="duo"><div style="flex:1">${row('Kartenfarben', 'four', [[false, 'Zwei'], [true, 'Vier']])}</div><div style="flex:1">${row('Publikum', 'crowd', [[true, 'An'], [false, 'Aus']])}</div></div>` + `<div class="duo" style="margin-top:calc(var(--u)*1)"><button class="set" id="tomusic">🎵 Musik: ${MUSIC[opts.music][0]}</button><button class="set" id="appset">Als App aufs Handy</button><button class="set" id="tour">Einführung ansehen</button><button class="set" id="move">Spielstand übertragen</button><button class="set" id="talkon">${opts.chat === false ? 'Sprüche der Bots: aus' : 'Sprüche der Bots: an'}</button></div>`); $('move').hidden = !window.Net; $('talkon').onclick = e => { opts.chat = opts.chat === false; save(); e.currentTarget.textContent = 'Sprüche der Bots: ' + (opts.chat === false ? 'aus' : 'an'); sfx('tap'); }; $('move').onclick = moveSheet; $('tour').onclick = () => guide(); $('appset').hidden = isApp(); $('appset').onclick = appSheet; $('tomusic').onclick = () => { sfx('turn'); musicMenu(); }; tips('einst', [['#tomusic', 'Tipp hier auf <b>Musik</b>. Dort kannst du aussuchen: <b>Vocals</b> sind Lieder mit Gesang, <b>Entspannt</b> ist Jazz ohne Gesang, oder <b>Beides</b> gemischt.']]);
   const vol = $('vol'), set = (v, sample) => { opts.vol = Math.max(0, Math.min(100, v)); if (opts.vol) loudBefore = opts.vol; vol.value = opts.vol; vol.style.setProperty('--v', opts.vol + '%'); $('volp').textContent = opts.vol ? opts.vol + ' %' : 'aus'; $('mute').textContent = opts.vol ? (opts.vol < 40 ? '🔉' : '🔊') : '🔇'; Sound.volume(opts.vol); save(); if (sample) { wake(); sfx('win'); } };
   set(opts.vol); vol.oninput = () => set(+vol.value); vol.onchange = () => set(+vol.value, true); $('mute').onclick = () => set(opts.vol ? 0 : loudBefore, true); $('sheet').querySelectorAll('[data-step]').forEach(b => b.onclick = () => set(opts.vol + +b.dataset.step, true));
-  $('sheet').querySelectorAll('[data-k] button').forEach(b => b.onclick = () => { opts[b.parentNode.dataset.k] = JSON.parse(b.dataset.v); wake(); save(); stage.classList.toggle('four', opts.four); setCalm(); sfx('turn'); options(); });
+  $('sheet').querySelectorAll('[data-k] button').forEach(b => b.onclick = () => { opts[b.parentNode.dataset.k] = JSON.parse(b.dataset.v); wake(); save(); stage.classList.toggle('four', opts.four); setCalm(); if (S && $('setup').hidden) crowdDraw(); sfx('turn'); options(); });
 }
 
 /* ---------- Startseite als Szene (Clubraum). window.CLUB = false schaltet sie für Tests der alten Kopfzeile aus ---------- */
@@ -1661,7 +1787,7 @@ function sure(name, price, done) { // Rückfrage vor jedem Kauf
 const MUSIC = { ruhig: ['Entspannt', `${Music.LIST.ruhig.length} Jazz-Stücke von Kevin MacLeod, immer neu gemischt. Im Menü ruhig, beim Lernen leicht, am Tisch mit Schwung.`], stimme: ['Vocals', `${Music.LIST.stimme.length} Jazz- und Soul-Lieder mit Gesang, immer neu gemischt.`], beides: ['Beides', 'Entspannt und Vocals im Wechsel.'], aus: ['Aus', 'Nur die Spielgeräusche.'] };
 let nowT = 0;
 function musicMenu() {
-  sheet(`<b>Musik</b><div class="seg" id="mkind">${Object.entries(MUSIC).map(([k, [n]]) => `<button data-v="${k}" aria-pressed="${opts.music === k}">${n}</button>`).join('')}</div><p>${songs(opts.music) ? songs(opts.music) + ' eigene Lieder, immer neu gemischt.' : MUSIC[opts.music][1]} <button id="mwho" class="lnk">Quellen</button></p><div class="nowrow"><p id="mnow"></p><button id="mlike" class="like" aria-label="Lied mögen" hidden>♡</button></div><p class="hint" id="mlikes"></p><p>Lautstärke der Musik <b id="mvp"></b></p><div class="volume"><button data-m="-10" aria-label="Musik leiser">−</button><input type="range" id="mvol" min="0" max="100" step="5" aria-label="Lautstärke der Musik"><button data-m="10" aria-label="Musik lauter">+</button></div><div class="duo" style="margin-top:calc(var(--u)*1)"><button class="set" id="mown">📂 Eigene Musik</button><button class="set" id="mnext" ${opts.music === 'aus' ? 'disabled' : ''}>⏭ Nächstes Lied</button></div><button class="set" id="mback" style="width:100%;margin-top:calc(var(--u)*.6)">Zurück zu den Einstellungen</button>`); $('mown').onclick = () => ownMusic(); $('mwho').onclick = () => { sheet(`<b>Musik und Lizenz</b><p>${Object.values(Music.JAZZ).map(t => `„${t}“`).join(', ')}</p><p>Alle von Kevin MacLeod (<a class="lnk" href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), lizenziert unter <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons: By Attribution 4.0</a>. Die Lautstärke wurde angeglichen.</p><p><b>Vocals</b> von <a class="lnk" href="https://freemusicarchive.org" target="_blank" rel="noopener">Free Music Archive</a>: ${Object.entries(Music.VOX).map(([f, [t, a]]) => `„${t}“ (${a})`).join(', ')}.</p><p>Pierce Murphy unter <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, Dazie Mae unter <a class="lnk" href="https://creativecommons.org/licenses/by-nc-sa/3.0/us/" target="_blank" rel="noopener">CC BY-NC-SA 3.0 US</a>, Here's How unter <a class="lnk" href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>. Lautstärke angeglichen, als AAC gespeichert; diese Fassungen stehen unter denselben Lizenzen.</p><button class="set" id="wback" style="width:100%;margin-top:calc(var(--u)*1)">Zurück zur Musik</button>`); $('wback').onclick = () => musicMenu(); };
+  sheet(`<b>Musik</b><div class="seg" id="mkind">${Object.entries(MUSIC).map(([k, [n]]) => `<button data-v="${k}" aria-pressed="${opts.music === k}">${n}</button>`).join('')}</div><p>${songs(opts.music) ? songs(opts.music) + ' eigene Lieder, immer neu gemischt.' : MUSIC[opts.music][1]} <button id="mwho" class="lnk">Quellen</button></p><div class="nowrow"><p id="mnow"></p><button id="mlike" class="like" aria-label="Lied mögen" hidden>♡</button></div><p class="hint" id="mlikes"></p><p>Lautstärke der Musik <b id="mvp"></b></p><div class="volume"><button data-m="-10" aria-label="Musik leiser">−</button><input type="range" id="mvol" min="0" max="100" step="5" aria-label="Lautstärke der Musik"><button data-m="10" aria-label="Musik lauter">+</button></div><div class="duo" style="margin-top:calc(var(--u)*1)"><button class="set" id="mown">📂 Eigene Musik</button><button class="set" id="mnext" ${opts.music === 'aus' ? 'disabled' : ''}>⏭ Nächstes Lied</button></div><button class="set" id="mback" style="width:100%;margin-top:calc(var(--u)*.6)">Zurück zu den Einstellungen</button>`); $('mown').onclick = () => ownMusic(); $('mwho').onclick = () => { sheet(`<b>Musik und Lizenz</b><p>${Object.values(Music.JAZZ).map(t => `„${t}“`).join(', ')}</p><p>Alle von Kevin MacLeod (<a class="lnk" href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), lizenziert unter <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons: By Attribution 4.0</a>. Die Lautstärke wurde angeglichen.</p><p><b>Vocals</b> von <a class="lnk" href="https://freemusicarchive.org" target="_blank" rel="noopener">Free Music Archive</a>: ${Object.entries(Music.VOX).map(([f, [t, a]]) => `„${t}“ (${a})`).join(', ')}.</p><p>Pierce Murphy unter <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, Dazie Mae unter <a class="lnk" href="https://creativecommons.org/licenses/by-nc-sa/3.0/us/" target="_blank" rel="noopener">CC BY-NC-SA 3.0 US</a>, Here's How unter <a class="lnk" href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>. Lautstärke angeglichen, als AAC gespeichert; diese Fassungen stehen unter denselben Lizenzen.</p><p><b>Publikum:</b> Applaus von AlaskaRobotics (Freesound, CC0). Raunen und Schreck sind mit KI erzeugt (ElevenLabs), die übrigen Rufe sind aus Computerstimmen gemischt.</p><button class="set" id="wback" style="width:100%;margin-top:calc(var(--u)*1)">Zurück zur Musik</button>`); $('wback').onclick = () => musicMenu(); };
   const now = () => { const e = $('mnow'); if (!e || $('sheet').hidden) return clearInterval(nowT); e.textContent = Music.title ? 'Läuft gerade: ' + Music.title : ''; e.hidden = !Music.title; const c = Music.cur, lb = $('mlike'), on = !!c && (opts.likes || []).includes(c); lb.hidden = !Music.title || !c; lb.textContent = on ? '❤' : '♡'; lb.setAttribute('aria-pressed', on); const n = (opts.likes || []).length; $('mlikes').textContent = n ? n === 1 ? "1 Lieblingslied. Es läuft öfter." : `${n} Lieblingslieder. Die laufen öfter.` : 'Tipp aufs Herz, wenn dir ein Lied gefällt. Es läuft dann öfter.'; };
   $('mlike').onclick = () => { const c = Music.cur; if (!c) return; const l = new Set(opts.likes || []); l.has(c) ? l.delete(c) : l.add(c); opts.likes = [...l]; Music.like(opts.likes); save(); bank(); sfx('tap'); now(); }; clearInterval(nowT); nowT = setInterval(now, 800); now(); $('mnext').onclick = () => { wake(); Music.skip(); sfx('turn'); };
   const bar = $('mvol'), set = v => { opts.mvol = Math.max(0, Math.min(100, v)); bar.value = opts.mvol; bar.style.setProperty('--v', opts.mvol + '%'); $('mvp').textContent = opts.mvol ? opts.mvol + ' %' : 'aus'; tuneIn(); save(); }; set(opts.mvol);
@@ -1853,7 +1979,7 @@ async function collect() { // Chips vom Tisch zurück ins Konto, jede Gutschrift
 function netStart() {
   $('onmode').hidden = false;
   const q = new URLSearchParams(location.search).get('tisch'); if (q) { joinCode = q.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5); opts.mode = 'online'; history.replaceState(null, '', location.pathname); }
-  if (!Net.me) return; Net.sync().catch(() => {}); Net.watch(heard); Net.look().then(v => { if (v) Net.call('view', { room: v.code }).catch(() => {}); collect(); });
+  if (!Net.me) return; setTimeout(() => loadBoard(true), 2500); Net.sync().catch(() => {}); Net.watch(heard); Net.look().then(v => { if (v) Net.call('view', { room: v.code }).catch(() => {}); collect(); });
   setInterval(() => { // Uhr: läuft eine Frist ab, klopft ein Handy beim Server an
     if (!cur || !cur.frames.length || document.hidden) return; const t = serverNow() - (cur.host ? 0 : 900 + (cur.me.key.charCodeAt(0) % 8) * 350), due = cur.deadline ? t > cur.deadline + 6200 : cur.nextAt ? t > nextDue() : cur.queue.length; if (!due) return;
     const k = cur.code + cur.n; if (knocked === k && Date.now() - sentAt < 5000) return; knocked = k; sentAt = Date.now(); Net.call('tick', { room: cur.code }).catch(() => {});
@@ -1885,7 +2011,7 @@ async function playNet() {
       if (f.k === 'deal' && fxLeft()) { await wait(Math.min(2200, fxLeft() + 100)); if (!on()) return; } // Siegeffekt noch zu Ende zeigen
       if (f.k === 'deal' || f.k === 'wait') { put2(f.s); mine = []; played = false; log = []; $('setup').hidden = true; $('acts').innerHTML = ''; build(); draw(); moodsNet(); if (f.k === 'deal') { note('Karten gegeben'); tableLife(); await dealHands(); } }
       else if (f.k === 'act') {
-        if (f.i) { if (Math.random() < .35) feel(f.i, 'think'); await wait(380 * speed()); if (!on()) return; feel(f.i, ''); } const before = S.players[f.i].bet; P.act(S, f.a); draw(); moodsNet(); if (f.i) chatAct(f.i); potTalk(); if (S.players[f.i] && S.players[f.i].last === 'All-in') reactAllin(f.i);
+        if (f.i) { if (Math.random() < .35) feel(f.i, 'think'); await wait(380 * speed()); if (!on()) return; feel(f.i, ''); } const before = S.players[f.i].bet; P.act(S, f.a); draw(); moodsNet(); if (f.i) chatAct(f.i); potTalk(); crowdAct(S.players[f.i], before); if (S.players[f.i] && S.players[f.i].last === 'All-in') reactAllin(f.i);
         const p = S.players[f.i]; betSound(p, before); note(`${p.name}: ${p.last}${p.bet > before ? ' ' + fmt(p.bet) : ''}`); await acted(f.i, before);
       } else {
         await wait(350 * speed()); if (!on()) return; const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]), had = S.board.length, people = S.people, was = S.reveal; put2(f.s); S.people = people; allIn0(had, was);
@@ -1894,7 +2020,7 @@ async function playNet() {
         if (S.phase === 'done') endDrama(); else veil = had; draw(); moodsNet(); if (S.phase === 'done') lift(); if (S.reveal && S.phase === 'advance') await drama(had, was, on); else await openBoard(had); if (!on()) return;
         if (S.phase === 'done' && S.result) {
           note('Ergebnis'); handOver(true); mateHand(); told(Career.combo(life, S, purse)); told([...Career.hand(life, purse, today(), S, mine).news, ...festHand()]); mine = []; await bigWord(); if (!on()) return; await party(S.result); if (!on()) return; moods();
-          const won = S.result.winners.find(w => !w.seat); sfx(won ? winSound(won.amount / S.bb) : S.players[0].folded ? 'chip' : 'lose'); await payWin();
+          const won = S.result.winners.find(w => !w.seat); sfx(won ? winSound(won.amount / S.bb) : S.players[0].folded ? 'chip' : 'lose'); crowdEnd(); await payWin();
         }
       }
       continue;
@@ -1927,7 +2053,7 @@ async function joinRoom(code) {
 }
 /* Freundesliste: wer ist online, einladen, dazusetzen */
 let pals = [], palErr = '', palAt = 0, invited = {};
-const palBox = () => Net.me ? `<div class="box" id="palbox"><h3>Freunde</h3><p class="hint">Füge Freunde mit ihrem Spielernamen hinzu. Ein grüner Punkt heißt: gerade online. Sonst steht da, wann dein Freund zuletzt da war. Das sehen deine Freunde auch von dir. Mit „Einladen“ holst du sie an deinen Tisch, ohne Code. Spielt ein Freund gerade, kommst du mit „Dazusetzen“ direkt zu ihm.</p><div id="palist"></div><div class="paladd"><input class="field" id="padd" maxlength="12" placeholder="Spielername" aria-label="Freund hinzufügen" autocomplete="off" spellcheck="false"><button class="act call" id="paddgo">Hinzufügen</button></div><p class="err" id="palerr"></p></div>` : '';
+const palBox = () => Net.me ? `<div class="box" id="palbox"><h3>Freunde</h3><p class="hint">Füge Freunde mit ihrem Spielernamen hinzu. Ein grüner Punkt heißt: gerade online. Sonst steht da, wann dein Freund zuletzt da war. Das sehen deine Freunde auch von dir. Mit „Einladen“ holst du sie an deinen Tisch, ohne Code. Spielt ein Freund gerade, kommst du mit „Dazusetzen“ direkt zu ihm.</p><button class="act call" id="toweek">🏆 Wochen-Rangliste</button><div id="palist"></div><div class="paladd"><input class="field" id="padd" maxlength="12" placeholder="Spielername" aria-label="Freund hinzufügen" autocomplete="off" spellcheck="false"><button class="act call" id="paddgo">Hinzufügen</button></div><p class="err" id="palerr"></p></div>` : '';
 /* „zuletzt heute um 16:38“: Uhrzeit immer in der Zeit des eigenen Handys */
 function wasHere(t, now = new Date()) {
   const d = new Date(t); if (!t || isNaN(d)) return 'offline';
@@ -1935,7 +2061,7 @@ function wasHere(t, now = new Date()) {
   return 'zuletzt ' + (n <= 0 ? 'heute' : n === 1 ? 'gestern' : n < 7 ? 'am ' + ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][d.getDay()] : `am ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear() === now.getFullYear() ? '' : d.getFullYear()}`) + at;
 }
 function renderPals() {
-  const el = $('palist'); if (!el) return; const at = cur && cur.code;
+  const el = $('palist'); if (!el) return; if ($('toweek')) $('toweek').onclick = toWeek; const at = cur && cur.code;
   const row = f => {
     const dot = `<i class="dot ${f.online ? 'on' : ''}"></i>`, where = f.state === 'freund' ? (f.online ? (f.room ? (f.room === at ? 'sitzt bei dir' : 'spielt gerade') : 'online') : wasHere(f.seen)) : f.state === 'anfrage' ? 'möchte dein Freund sein' : 'Anfrage gesendet';
     let btn = '';
@@ -1944,11 +2070,13 @@ function renderPals() {
       btn = Date.now() - (invited[f.id] || 0) < 60000 ? '<button class="mini sent" disabled>Einladung geschickt ✓</button>' : `<button class="mini go" data-inv="${f.id}">Einladen</button>`;
       if (!at && f.room) btn = `<button class="mini" data-sit="${f.room}">Dazusetzen</button>` + btn;
     }
+    else if (f.state === 'freund' && !at && byId[Doppel.idOf(f.name)]) btn = `<button class="mini" data-dg="${esc(f.name)}">Doppelgänger</button>`;
     return `<div class="pal">${dot}${f.state === 'freund' ? `<button class="who" data-who="${esc(f.name)}"><b>${f.name}</b><span>${where} · Werte ansehen</span></button>` : `<b>${f.name}</b><span>${where}</span>`}${btn}<button class="mini x" data-del="${f.id}" aria-label="Entfernen">×</button></div>`;
   };
   el.innerHTML = pals.length ? pals.map(row).join('') : '<p>Noch keine Freunde. Gib unten den Spielernamen ein, mit dem sich dein Freund angemeldet hat.</p>';
   const go = async (fn, a, msg) => { try { await Net.rpc(fn, a); if (msg) toast(msg); sfx('tap'); } catch (e) { palErr = e.message; } await loadPals(true); };
   el.querySelectorAll('[data-who]').forEach(b => b.onclick = () => { const f = pals.find(x => x.name === b.dataset.who) || {}; showPerson({ name: b.dataset.who, there: f.online ? 'gerade online' : f.seen ? wasHere(f.seen) : '' }, true); });
+  el.querySelectorAll('[data-dg]').forEach(b => b.onclick = () => dgPlay(b.dataset.dg));
   el.querySelectorAll('[data-yes]').forEach(b => b.onclick = () => go('friend_answer', { other: b.dataset.yes, yes: true }, 'Ihr seid jetzt Freunde'));
   el.querySelectorAll('[data-no]').forEach(b => b.onclick = () => go('friend_answer', { other: b.dataset.no, yes: false }));
   el.querySelectorAll('[data-inv]').forEach(b => b.onclick = async () => {
@@ -2223,7 +2351,7 @@ function helloSheet() {
 let page = 0, lookTab = 0;
 function careerPage() {
   Career.today(life, today()); keepLife(); const lv = Career.level(life.xp), st = Money.style(purse), stickers = Career.album(life);
-  const PAGES = ['Heute', 'Bot-Album', 'Bosse', 'Tisch-Look', 'Trophäen']; if (page > 4) page = 0;
+  const PAGES = ['Heute', 'Bot-Album', 'Bosse', 'Tisch-Look', 'Trophäen', 'Rangliste']; if (page > 5) page = 0;
   const body = [
     todayPage,
     () => `<div class="album">${BOTS.map(b => `<button class="${life.stickers[b.id] ? '' : 'no'}" data-b="${b.id}"><span class="ava">${face(b.id)}</span>${b.name}${life.stickers[b.id] > 1 ? ' ×' + life.stickers[b.id] : ''}</button>`).join('')}</div><p>${stickers} von 30. Einen Sticker gibt es, wenn du einem Bot in einer Hand mindestens 15 Big Blinds abnimmst, dazu ${full(pay(Career.REWARD.sticker))} Chips.</p><p class="stage">Bosse: ${Career.BOSS.filter(b => life.boss[b.stake]).length} von 5</p><div class="album boss">${Career.BOSS.map(b => { const x = byId[b.id], n = life.boss[b.stake] || 0; return `<button class="${n ? 'won' : 'no'}" ${n ? `data-b="${b.id}"` : ''}><span class="ava">${n ? face(b.id) : '<b class="q">?</b>'}</span>${n ? x.name : 'Boss ' + (b.stake + 1)}${n > 1 ? ' ×' + n : ''}</button>`; }).join('')}</div><p>Einen Boss bekommst du ins Album, wenn du ihn im Duell besiegst.</p>`,
@@ -2231,13 +2359,14 @@ function careerPage() {
     () => { const q = kind => Story.SECRETS.filter(x => x.kind === kind).map(x => Story.has(tale, x) ? { id: x.id, name: x.name, pic: sample(kind, x.id) } : { id: '', name: tale.stars[30] ? `Geheime Runde, Level ${x.need - 30}` : 'Geheim', pic: '<span class="qq">?</span>' }), own = (list, pic) => list.map(b => ({ id: lv.level < b.level ? '' : b.id, name: lv.level < b.level ? 'Ab Level ' + b.level : b.name, pic: pic(b.id) }));
       const TABS = [['Kartenrücken', 'back', backNow(), () => own(Career.BACKS, id => `<span class="card back b_${id}"></span>`).concat(q('back'), cheap(Money.ITEMS.filter(i => i.slot === 'back' && Money.owns(purse, i.id))).map(i => ({ id: i.id, name: i.name, pic: backPic(i.id) })))], ['Kartendeck', 'deck', deckNow(), () => [{ id: 'classic', name: 'Klassisch', pic: sample('deck', 'classic') }].concat(q('deck'))], ['Tischfarbe', 'felt', life.felt, () => own(Career.FELTS, id => `<span class="tb" style="background-image:url(${Rooms.mini('casino', id === 'green' ? '' : id)})"></span>`)], ['Tischdesign', 'desk', deskNow(), () => [{ id: 'room', name: 'Passend zum Raum', pic: `<span class="tb" style="background-image:url(${Rooms.mini('casino')})"></span>` }].concat(q('table'))]], t = TABS[lookTab];
       return `<div class="seg" id="lookseg">${TABS.map((x, i) => `<button aria-pressed="${i === lookTab}">${x[0]}</button>`).join('')}</div><div class="look6 big">${t[3]().map(x => `<button data-look="${t[1]}" data-id="${x.id}" aria-pressed="${x.id === t[2]}" ${x.id ? '' : 'disabled'}>${x.pic}${x.name}</button>`).join('')}</div>${t[1] === 'felt' && deskNow() !== 'room' ? '<p>Dein Tischdesign bringt eigene Farben mit. Wählst du hier eine Farbe, wechselt der Tisch zurück zum normalen Design.</p>' : t[1] === 'felt' ? '<p>Die erste Wahl nimmt immer die Farbe, die zum Raum passt.</p>' : t[1] === 'back' ? '<p>Mehr Kartenrücken gibt es im Shop unter <b>Karten</b>.</p>' : '<p>Die Fragezeichen kannst du nicht kaufen.</p>'}`; }
-    , trophyRoom
+    , trophyRoom, weekPage
   ][page]();
   const el = $('career'); el.classList.toggle('heut', page === 0); el.innerHTML = `<div id="badge"><span class="lvl">${lv.level}</span><div class="bar n"><b>${Career.title(lv.level)}</b><div><i style="width:${lv.need ? lv.have / lv.need * 100 : 100}%"></i></div><span>${lv.need ? `${lv.have} von ${lv.need}` : 'Höchstes Level'}</span></div><span>Belohnungen <b style="color:var(--gold)">×${factor().toLocaleString('de-DE')}</b> · Stil ${st.name}${st.step ? ': +' + st.step * 5 + ' %' : ''}</span></div><div class="seg" id="pages">${PAGES.map((n, i) => `<button aria-pressed="${i === page}">${n}</button>`).join('')}</div>${body}`;
   [...$('pages').children].forEach((b, i) => b.onclick = () => { page = i; careerPage(); }); if (page === 0) { todayWire(el); setTimeout(() => $('sheet').hidden && page === 0 && opts.mode === 'career' && !$('setup').hidden && tips('heute', [['.runbox', 'Neu: deine <b>Tages-Serie</b>. Spielst du jeden Tag mindestens eine Hand, wird die Belohnung größer. Am siebten Tag wartet eine Level-Truhe. Einen Pausentag pro Woche hast du frei.'], ['.hdt', 'Die <b>Hand des Tages</b> bekommen alle Spieler genau gleich: dieselben Karten, dieselben Bots. Danach siehst du, was deine Freunde daraus gemacht haben.'], ['.todo', 'Jeden Tag gibt es <b>fünf Aufgaben</b>. Mehr Punkte links heißen schwerer und mehr Belohnung. Passt dir eine nicht, tausch sie einmal am Tag mit den Pfeilen.']]), 120); }
   if (page === 4 && trTab === 0) tips('antro', ANTIPS.tro);
   if (page === 2) tips('bosse', [['.five5', 'Hier sind die Bosse. Um einen Boss herauszufordern, brauchst du <b>Sticker</b>. Einen Sticker bekommst du, wenn du einem Bot in einer Hand viele Chips abnimmst. <b>Ab 8 Stickern</b> heißt: Du musst schon acht verschiedene Bots so geschlagen haben. Besiegst du einen Boss, kommt er in dein Album.']]);
   el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const id = b.dataset.b, show = !calm && Auftritt.IDS.includes(id); sheet(profile(byId[id]) + (show ? '<button class="act call" id="again">Auftritt ansehen</button>' : '')); if (show) $('again').onclick = () => { $('sheet').hidden = true; wake(); bossShow(id, -1); }; });
+  if (page === 5) weekWire(el);
   if ($('trseg')) [...$('trseg').children].forEach((b, i) => b.onclick = () => { trTab = i; careerPage(); });
   if ($('lookseg')) [...$('lookseg').children].forEach((b, i) => b.onclick = () => { lookTab = i; careerPage(); });
   el.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { if (b.dataset.look === 'back') { delete purse.wear.back; if (Money.byId[b.dataset.id]) { purse.wear.back = b.dataset.id; bank(); return setup(true); } bank(); } life[b.dataset.look] = b.dataset.id; if (b.dataset.look === 'felt') life.desk = 'room'; keepLife(); setup(true); });
@@ -2297,7 +2426,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798110056';
+const BUILD = '1798112092';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -2584,7 +2713,7 @@ function newTable() {
     const n = Money.fit(opts.stake, opts.lot, purse.chips); if (!n || !Money.sit(purse, opts.stake, n)) { bank(); save(); if (Money.broke(purse)) { setup(true); return comeback(); } opts.stake = 0; return setup(true); }
     S = games.play = P.createGame([ME, ...opts.picks.map(who)].map(b => ({ id: b.id, name: b.name, stack: n })), { sb: st.sb, bb: st.bb }); S.buy = S.put = n; S.stake = st.id; bank();
   }
-  S.room = room; opts.trip = ((opts.trip || 0) + 1) % 2; log = []; save(); build(); setup(false); play();
+  dgSeat(S); S.room = room; opts.trip = ((opts.trip || 0) + 1) % 2; log = []; save(); build(); setup(false); play();
 }
 $('start').onclick = () => {
   const g = games.play, pot = g && !train() && g.phase !== 'done' ? g.players[0].total : 0;
@@ -2597,12 +2726,13 @@ $('menu').onclick = () => S && (S.online || S === games.play) ? askLeave() : toM
 $('exit').onclick = askLeave;
 
 document.body.insertAdjacentHTML('afterbegin', Faces.LIGHT); { const s = document.createElement('style'); s.textContent = Backs.css(); $('stage').append(s); } // gezeichnete Kartenrücken
-try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) { opts = Object.assign(opts, d.opts); if (opts.sound === false && d.opts.vol === undefined) opts.vol = 0; delete opts.sound; opts.vol = Number.isFinite(opts.vol) ? opts.vol : 70; opts.picks = opts.picks.filter(id => byId[id]); if (!opts.picks.length) opts.picks = ['lisa', 'karl', 'willi']; if (!STAKES[opts.stake]) opts.stake = 0; if (!Money.LOTS.includes(opts.lot)) opts.lot = 100; if (d.S && d.S.v === 1 && d.S.players.every(p => who(p.id))) { games.play = d.S; d.S.players.forEach(p => { if (byId[p.id]) p.name = byId[p.id].name; }); } /* Figuren können seit dem Speichern neu besetzt sein */ } } catch (e) {}
+dgLoad(); weekRoll();
+try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) { dgBack(d.S); opts = Object.assign(opts, d.opts); if (opts.sound === false && d.opts.vol === undefined) opts.vol = 0; delete opts.sound; opts.vol = Number.isFinite(opts.vol) ? opts.vol : 70; opts.picks = opts.picks.filter(id => byId[id]); if (!opts.picks.length) opts.picks = ['lisa', 'karl', 'willi']; if (!STAKES[opts.stake]) opts.stake = 0; if (!Money.LOTS.includes(opts.lot)) opts.lot = 100; if (d.S && d.S.v === 1 && d.S.players.every(p => who(p.id))) { games.play = d.S; d.S.players.forEach(p => { if (byId[p.id]) p.name = byId[p.id].name; }); } /* Figuren können seit dem Speichern neu besetzt sein */ } } catch (e) {}
 if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; setCalm(); Sound.volume(opts.vol); Music.like(opts.likes); Music.set(opts.music, opts.mvol); wake(); Music.start(Sound.ctx); /* Musik gleich beim Öffnen, wenn der Browser es erlaubt, sonst bei der ersten Berührung */ if (window.Net) netStart(); /* frisch geöffnet: immer in den Club. Beim Neuladen (Anmelden, neue Version) bleibt die Seite, außer am Start */ { let again = null; try { again = sessionStorage.getItem('pokertisch.da'); sessionStorage.setItem('pokertisch.da', 1); } catch (e) {} if (CLUB && !joinCode && !again) opts.mode = 'play'; } if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (opts.guided && purse.look) { let n = 0; const t = setInterval(() => { if (++n > 30 || (opts.seen && opts.seen.musik0)) return clearInterval(t); if (opts.mode === 'play' && $('sheet').hidden && (!CLUB || opts.seen && opts.seen.club)) tips('musik0', [[$('club').hidden ? '#gear' : '#clubopt', 'Kleiner Tipp: Tipp hier auf die <b>Einstellungen</b> und dann auf <b>Musik</b>. Dort wählst du zwischen Liedern mit Gesang (<b>Vocals</b>) und ohne Gesang (<b>Entspannt</b>), machst sie leiser oder magst Lieder, die dann öfter laufen.']]); }, 2500); } if (!purse.look && isApp() && window.Net && !Net.me && !opts.pasteSeen) pasteSave(() => maker()); else if (!purse.look) maker(); else if (opts.guided === false) guide(); else setTimeout(hello, 900); // beim ersten Start zuerst die eigene Figur
 }
 </script>
 <div id="gloss" role="dialog" hidden></div>
-<script src="install.js?v=1798110056"></script>
+<script src="install.js?v=1798112092"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

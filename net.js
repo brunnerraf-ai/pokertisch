@@ -32,7 +32,7 @@
     if (p.save && guest && played() && (p.save['pokertisch.karriere.v1'] || '') !== (get('pokertisch.karriere.v1') || '')) { wait = p; return 'wahl'; }
     meta = { name: p.name, id: p.id, rev: p.rev, sent: '' }; keep();
     if (p.save) { apply(p.save); return 'geladen'; } // Konto hat schon einen Spielstand
-    if (other) KEYS.concat('pokertisch.fehler.v1').forEach(k => put(k, null)); else await upload(); return 'neu';
+    if (other) KEYS.concat('pokertisch.fehler.v1', 'pokertisch.freunde.v1').forEach(k => put(k, null)); else await upload(); return 'neu';
   }
   let wait = null; // Konto, bei dem die Wahl noch aussteht
   const played = () => { try { return (JSON.parse(get('pokertisch.karriere.v1') || '{}').xp || 0) > 0; } catch (e) { return false; } };
@@ -49,7 +49,7 @@
     if (!d['pokertisch.geld.v1']) throw bad('Das ist kein Spielstand-Code'); KEYS.forEach(k => put(k, typeof d[k] === 'string' ? d[k] : null)); if (meta) { meta.sent = ''; keep(); }
   }
   const signup = (name, pass, code) => call('signup', { name, pass, code });
-  async function logout() { try { await upload(); } catch (e) {} if (FAKE) put('pokertisch.login', null); else await sb.auth.signOut({ scope: 'local' }).catch(() => {}); meta = null; keep(); KEYS.concat('pokertisch.fehler.v1').forEach(k => put(k, null)); }
+  async function logout() { try { await upload(); } catch (e) {} if (FAKE) put('pokertisch.login', null); else await sb.auth.signOut({ scope: 'local' }).catch(() => {}); meta = null; keep(); KEYS.concat('pokertisch.fehler.v1', 'pokertisch.freunde.v1').forEach(k => put(k, null)); }
   function apply(save) { KEYS.forEach(k => put(k, typeof save[k] === 'string' ? save[k] : null)); meta.sent = hash(JSON.stringify(pack())); keep(); }
   let busy = null, stop = false;
   function upload() { // Spielstand ins Konto, wenn sich etwas geändert hat
