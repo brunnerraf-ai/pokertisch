@@ -187,5 +187,5 @@
   // Standbild für den Shop: Effekt ein Stück vorspulen und das Bild behalten
   const AT = { fx_confetti: .22, fx_hearts: .42, fx_coins: .5, fx_cards: .45, fx_bolt: .225, fx_firework: .46, fx_gold: .4, fx_ufo: .64, fx_dragon: .5, fx_hole: .33, fx_xmas: .34, fx_midnight: .2, fx_eggs: .56, fx_ghosts: .42 };
   function still(cv, kind, w, h) { cv.width = w; cv.height = h; const c = cv.getContext('2d'), E = { u: w / 46, W: w, H: h, x: w / 2, y: kind === 'fx_hole' ? h * .5 : h * .74, px: w / 2, py: h * .5 }, st = FX[kind].make(E), end = FX[kind].ms * AT[kind] / 1000; for (let t = 0; t < end;) { t += 1 / 30; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, w, h); st(c, t, 1 / 30); } }
-  root.Effekte = { FX, still, play, coinPic, heartPic, cardPic };
+  root.Effekte = { FX, AT, still, play, coinPic, heartPic, cardPic };
 })(globalThis);

@@ -304,7 +304,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #sheet .field{margin:calc(var(--u)*.8) 0}
 
 /* Vorschau neuer Siegeffekte (?probe=siege) */
-#probe{position:absolute;right:calc(var(--u)*1);bottom:calc(var(--u)*1);z-index:8;width:calc(var(--u)*35);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7)}#probe p{grid-column:1/-1;margin:0;text-align:center;font-size:calc(var(--u)*1.6);color:#fff;text-shadow:0 1px 3px #000}#probe{transition:opacity .25s}#probe.zu{opacity:0;pointer-events:none}#probe .set{background:linear-gradient(#3a434c,#1a1f24);box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #0b0e11;width:100%;height:calc(var(--u)*4.6);font-size:calc(var(--u)*1.9);font-weight:700;position:static}#probe .set[aria-pressed=true]{background:linear-gradient(#ffe28a,#d99a2b);color:#241603}
+#fxprobe{position:absolute;right:calc(var(--u)*1);bottom:calc(var(--u)*1);z-index:8;width:calc(var(--u)*35);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7)}#fxprobe p{grid-column:1/-1;margin:0;text-align:center;font-size:calc(var(--u)*1.6);color:#fff;text-shadow:0 1px 3px #000}#fxprobe{transition:opacity .25s}#fxprobe.zu{opacity:0;pointer-events:none}#fxprobe[hidden]{display:none}#fxprobe .breit{grid-column:1/-1}#fxprobe .set{background:linear-gradient(#3a434c,#1a1f24);box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #0b0e11;width:100%;height:calc(var(--u)*4.6);font-size:calc(var(--u)*1.9);font-weight:700;position:static}#fxprobe .set[aria-pressed=true]{background:linear-gradient(#ffe28a,#d99a2b);color:#241603}
 </style>
   <section id="setup">
     <header id="top"><button id="heim" aria-label="Zurück in den Clubraum" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 11.500L12 4l8.500 7.500M6 10v9.500h12V10M10 19.500v-5h4v5"/></svg></button><div class="seg" id="mode"><button data-v="play">Spielen</button><button data-v="online" id="onmode" hidden>Online</button><button data-v="train">Lernen</button><button data-v="shop">Shop</button><button data-v="career">Karriere</button></div><button id="gift" aria-label="Gratis-Boxen öffnen" hidden></button><span id="cash"></span><button class="ava" id="self" aria-label="Avatar bearbeiten"></button><button class="set" id="getapp" aria-label="Als App aufs Handy holen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 7v7M9 11.500l3 3 3-3M10.500 18.500h3"/></svg></button><button class="set" id="gear" aria-label="Optionen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button></header>
@@ -774,38 +774,39 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 </style>
 </main>
 
-<script src="engine.js?v=1798118543"></script>
-<script src="rooms.js?v=1798118543"></script>
-<script src="sound.js?v=1798118543"></script>
-<script src="music.js?v=1798118543"></script>
-<script src="bots.js?v=1798118543"></script>
-<script src="doppel.js?v=1798118543"></script>
-<script src="figuren.js?v=1798118543"></script>
-<script src="faces.js?v=1798118543"></script>
-<script src="mimik.js?v=1798118543"></script>
-<script src="leben.js?v=1798118543"></script>
-<script src="foyer.js?v=1798118543"></script>
-<script src="backs.js?v=1798118543"></script>
-<script src="effekte.js?v=1798118543"></script>
-<script src="auftritt.js?v=1798118543"></script>
-<script src="festraeume.js?v=1798118543"></script>
-<script src="feste.js?v=1798118543"></script>
-<script src="coach.js?v=1798118543"></script>
-<script src="lessons.js?v=1798118543"></script>
-<script src="glossar.js?v=1798118543"></script>
-<script src="sprueche.js?v=1798118543"></script>
-<script src="sprueche2.js?v=1798118543"></script>
-<script src="persona.js?v=1798118543"></script>
-<script src="talk.js?v=1798118543"></script>
-<script src="memory.js?v=1798118543"></script>
-<script src="stats.js?v=1798118543"></script>
-<script src="check.js?v=1798118543"></script>
-<script src="money.js?v=1798118543"></script>
-<script src="career.js?v=1798118543"></script>
-<script src="daily.js?v=1798118543"></script>
-<script src="story.js?v=1798118543"></script>
-<script src="supabase.js?v=1798118543"></script>
-<script src="net.js?v=1798118543"></script>
+<script src="engine.js?v=1798119794"></script>
+<script src="rooms.js?v=1798119794"></script>
+<script src="sound.js?v=1798119794"></script>
+<script src="music.js?v=1798119794"></script>
+<script src="bots.js?v=1798119794"></script>
+<script src="doppel.js?v=1798119794"></script>
+<script src="figuren.js?v=1798119794"></script>
+<script src="faces.js?v=1798119794"></script>
+<script src="mimik.js?v=1798119794"></script>
+<script src="leben.js?v=1798119794"></script>
+<script src="foyer.js?v=1798119794"></script>
+<script src="backs.js?v=1798119794"></script>
+<script src="effekte.js?v=1798119794"></script>
+<script src="effekte2.js?v=1798119794"></script>
+<script src="auftritt.js?v=1798119794"></script>
+<script src="festraeume.js?v=1798119794"></script>
+<script src="feste.js?v=1798119794"></script>
+<script src="coach.js?v=1798119794"></script>
+<script src="lessons.js?v=1798119794"></script>
+<script src="glossar.js?v=1798119794"></script>
+<script src="sprueche.js?v=1798119794"></script>
+<script src="sprueche2.js?v=1798119794"></script>
+<script src="persona.js?v=1798119794"></script>
+<script src="talk.js?v=1798119794"></script>
+<script src="memory.js?v=1798119794"></script>
+<script src="stats.js?v=1798119794"></script>
+<script src="check.js?v=1798119794"></script>
+<script src="money.js?v=1798119794"></script>
+<script src="career.js?v=1798119794"></script>
+<script src="daily.js?v=1798119794"></script>
+<script src="story.js?v=1798119794"></script>
+<script src="supabase.js?v=1798119794"></script>
+<script src="net.js?v=1798119794"></script>
 <script>
 {
 const $ = id => document.getElementById(id), stage = $('stage'), P = window.Poker;
@@ -1224,12 +1225,27 @@ function lift() { if (calm) return; [...document.querySelectorAll('#board .card.
 /* Siegeffekt, für alle am Tisch zu sehen. Dein eigener läuft bei JEDEM Pot, den du gewinnst: ab 10 Big Blinds in voller Länge, darunter in einer schnellen Fassung.
    Bei den anderen erst ab 10 Big Blinds. Die nächste Hand wartet, bis er fertig ist (fxLeft) */
 const FXMIN = 10, FXFAST = 1.700; let fxOff = null, fxTill = 0; const fxLeft = () => Math.max(0, fxTill - Date.now());
-function endFx() { fxTill = 0; if (fxOff) fxOff(); fxOff = null; stage.classList.remove('fxon', 'fxhoch'); document.querySelectorAll('.fxw').forEach(e => { e.classList.add('aus'); setTimeout(() => e.remove(), 300); }); }
+/* Hilfe der Bühne für große Effekte. beben: alles wackelt kurz. schnitt: Raum, Tisch, Mitspieler und Karten rutschen entlang einer Linie auseinander
+   und wieder zusammen. Das sind nur Animationen, danach (oder bei endFx) ist alles spurlos weg */
+let fxWeg = [];
+function fxHilfe(was, o, rate, top) {
+  const s = o.s, ms = o.ms / rate, run = (e, k, x) => { const a = e.animate(k, Object.assign({ duration: ms }, x)); fxWeg.push(() => a.cancel()); return a; };
+  if (was === 'beben') return void run(stage, { translate: [[0, 0], [s, -.7 * s], [-.9 * s, .6 * s], [.6 * s, .5 * s], [-.4 * s, -.3 * s], [.2 * s, .1 * s], [0, 0]].map(([x, y]) => `${x}px ${y}px`) }, { easing: 'ease-out' });
+  if (was !== 'schnitt' || top || !$('setup').hidden) return;
+  const ca = Math.cos(o.a), sa = Math.sin(o.a), far = W + H, at = (l, q) => `${(o.x + ca * l - sa * q).toFixed(1)}px ${(o.y + sa * l + ca * q).toFixed(1)}px`, half = n => `polygon(${at(-far, 0)},${at(far, 0)},${at(far, n * far)},${at(-far, n * far)})`;
+  const move = (e, n) => { const x = n * (-ca * s * .85 - sa * s * .6), y = n * (-sa * s * .85 + ca * s * .6), to = k => `${(x * k).toFixed(1)}px ${(y * k).toFixed(1)}px`; return run(e, [{ translate: '0px 0px', easing: 'cubic-bezier(.1,.9,.3,1)' }, { translate: to(1), offset: .13 }, { translate: to(1.180), offset: .82, easing: 'cubic-bezier(.7,0,1,.6)' }, { translate: '0px 0px' }]); };
+  for (const id of ['roomc', 'tablec']) { // obere Hälfte ist das Original, die untere eine Kopie
+    const e = $(id), k = document.createElement('canvas'), cs = getComputedStyle(e); k.width = e.width; k.height = e.height; k.getContext('2d').drawImage(e, 0, 0); k.style.cssText = `position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:${cs.zIndex};filter:${cs.filter};transform:${cs.transform};clip-path:${half(1)}`;
+    e.after(k); e.style.clipPath = half(-1); const weg = () => { k.remove(); e.style.clipPath = ''; }; fxWeg.push(weg); move(k, 1); move(e, -1).onfinish = weg;
+  }
+  for (const e of [$('pot'), $('dealer'), $('crowd'), ...$('board').children, ...seatEls.slice(1)]) { if (!e || e.hidden || !e.offsetWidth) continue; const r = onStage(e); move(e, e.id === 'crowd' || (r.y + r.h / 2 - o.y) * ca - (r.x + r.w / 2 - o.x) * sa < 0 ? -1 : 1); }
+}
+function endFx() { fxTill = 0; if (fxOff) fxOff(); fxOff = null; fxWeg.forEach(f => f()); fxWeg = []; stage.classList.remove('fxon', 'fxhoch'); document.querySelectorAll('.fxw').forEach(e => { e.classList.add('aus'); setTimeout(() => e.remove(), 300); }); }
 function playFx(id, at, pot, top, rate = 1) { // at und pot: Prozent der Bühne, rate: Tempo
-  endFx(); if (calm || !Effekte.FX[id]) return; const c = document.createElement('canvas'); c.className = 'fx fxw' + (top ? ' oben' : ''); stage.append(c); stage.classList.add('fxon'); fxTill = Date.now() + Effekte.FX[id].ms / rate; fxOff = Effekte.play(c, id, { rate, W, H, dpr: Math.min(1.500, DPR), x: at[0] / 100 * W, y: at[1] / 100 * H, px: pot[0] / 100 * W, py: pot[1] / 100 * H, end: () => { if (c.isConnected) endFx(); } }); sfx(id, undefined, rate);
+  endFx(); if (calm || !Effekte.FX[id]) return; const c = document.createElement('canvas'); c.className = 'fx fxw' + (top ? ' oben' : ''); stage.append(c); stage.classList.add('fxon'); if (Effekte.FX[id].hoch && !top) stage.classList.add('fxhoch'); fxTill = Date.now() + Effekte.FX[id].ms / rate; fxOff = Effekte.play(c, id, { rate, do: (was, o) => fxHilfe(was, o, rate, top), W, H, dpr: Math.min(1.500, DPR), x: at[0] / 100 * W, y: at[1] / 100 * H, px: pot[0] / 100 * W, py: pot[1] / 100 * H, end: () => { if (c.isConnected) endFx(); } }); sfx(id, undefined, rate);
 }
 function winFx() {
-  if (!S.result || S.guide) return; if (S.probe) return probeFx(S.probe); const sum = {}; S.result.winners.forEach(w => { sum[w.seat] = (sum[w.seat] || 0) + w.amount; });
+  if (!S.result || S.guide) return; if (S.probe) return playFx(S.probe, [HERO[0] - 8.500, HERO[1] + 1], POT, false, 1); const sum = {}; S.result.winners.forEach(w => { sum[w.seat] = (sum[w.seat] || 0) + w.amount; });
   const i = sum[0] && ownDeco(0, 'win') ? 0 : +Object.keys(sum).sort((a, b) => sum[b] - sum[a])[0], big = sum[i] >= FXMIN * S.bb, id = ownDeco(i, 'win'); // gewinnst du mit, zählt dein Effekt
   if (id && (big || !i)) playFx(id, i ? seatXY(i) : [HERO[0] - 8.500, HERO[1] + 1], POT, false, big ? 1 : FXFAST);
 }
@@ -1889,7 +1905,7 @@ function store() {
   const deco = Money.DECO.includes(i.slot), label = i.slot === 'emote' ? (own ? '' : 'Kaufen') : own ? (deco ? (on ? 'Nicht mehr benutzen' : 'Benutzen') : on ? 'Ausziehen' : 'Anziehen') : 'Kaufen';
   $('look').innerHTML = (i.slot === 'back' ? `<span class="fan">${backPic(i.id).repeat(2)}</span>` : i.slot === 'win' ? `<span class="probe"><canvas id="probe"></canvas><span class="ava">${Faces.me(purse.wear, purse.look)}</span></span>` : i.slot === 'emote' ? `<span class="em">${i.x.split(' ')[0]}</span>` : `<span class="fig ${auraClass(look).split(' ')[1] || ''}">${Faces.figure(look, purse.look)}</span>`) + `<h3>${i.name}</h3><span style="color:${TC[i.tier]};font-weight:600">${Money.TIERS[i.tier]}<span style="color:#f4f1ea;font-weight:500"> · ${own ? (i.slot === 'emote' ? 'Gehört dir. Am Tisch unter 🙂' : 'Gehört dir') : srcOf(i) ? HOW[i.id] || srcOf(i)[1] : full(i.price) + ' Chips'}</span></span>${label && (own || !srcOf(i)) ? `<button class="act ${own ? 'call' : poor ? 'fold' : 'go'}">${label}${!own && poor ? `<small>Dir fehlen ${fmt(i.price - purse.chips)}</small>` : ''}</button>` : ''}`;
   if (finds && !own) $('look').innerHTML = `<span class="em">?</span><h3>Noch nicht gefunden</h3><span>${i.x === 'rare' ? 'Seltenes Teil' : 'Trash-Teil'}, nur in Tagesboxen und Level-Truhen</span>`;
-  if (i.slot === 'win') { const c = $('probe'), n = c.offsetWidth, m = c.offsetHeight, go = () => { if (c.isConnected && $('look').offsetParent) Effekte.play(c, i.id, { W: n, H: m, dpr: 2, x: n / 2, y: m * .8, px: n / 2, py: m * .32, u: n / 46, end: () => setTimeout(go, 500) }); }; if (!calm) go(); const b = document.createElement('button'); b.className = 'set'; b.id = 'grossfx'; b.textContent = 'Groß ansehen'; b.onclick = () => { wake(); playFx(i.id, [50, 78], POT, 1); }; $('look').append(b); }
+  if (i.slot === 'win') { const c = $('probe'), n = c.offsetWidth, m = c.offsetHeight, go = () => { if (c.isConnected && $('look').offsetParent) Effekte.play(c, i.id, { W: n, H: m, dpr: 2, x: n / 2, y: m * .8, px: n / 2, py: m * .32, u: n / 46, end: () => setTimeout(go, 500) }); }; if (!calm) go(); const b = document.createElement('button'); b.className = 'set'; b.id = 'grossfx'; b.textContent = 'Am Tisch ansehen'; b.onclick = () => schauFx(i.id); $('look').append(b); }
   $('look').classList.remove('fein'); if (fest) festShop(fest, i, own); else if (finds) $('rankline').innerHTML = `<b>${FOUND.filter(x => Money.owns(purse, x.id)).length} von ${FOUND.length}</b> gefunden. Die fünf mit lila Rand sind besonders selten.`;
   else if (deco) $('rankline').innerHTML = i.slot === 'back' ? 'Alle am Tisch sehen deinen Kartenrücken, auch online. Ohne eigenen gilt der aus <b>Karriere, Tisch-Look</b>. Selten auch in Truhen.' : `Läuft bei <b>jedem Pot</b>, den du gewinnst. Ab ${FXMIN} Big Blinds in voller Länge, und dann sehen ihn auch alle anderen. Selten auch in Truhen.`;
   else { const s = Money.style(purse); $('rankline').innerHTML = `Dein Stil: <b>${s.name}</b>${s.next ? `, noch ${s.next} ${s.next === 1 ? 'Punkt' : 'Punkte'} bis zur nächsten Stufe` : ''}`; }
@@ -2044,7 +2060,7 @@ const HELP = {
   kleidung: () => [['#goods', 'Der Strich oben am Feld zeigt, wie <b>selten</b> ein Teil ist: Grün, Blau, Lila, Gold. Gold ist am seltensten.'], ['#look', 'Hier siehst du es an deiner Figur. Gekauft ist es erst, wenn du auf <b>Kaufen</b> tippst und noch einmal bestätigst.'], ['#rankline', 'Bessere Kleidung hebt deinen <b>Stil</b>. Der bringt dir bis zu 20 % mehr Erfahrung.']],
   aura: () => [['#goods', 'Eine <b>Aura</b> leuchtet um deine Figur. Am Tisch sehen sie alle, auch online.'], ['#look', 'Steht bei einer Aura <b>Erfolg</b>, kannst du sie nicht kaufen. Hier steht dann, wofür du sie bekommst.']],
   back: () => [['#goods', 'Der <b>Kartenrücken</b> ist die Rückseite deiner Karten. Online sehen ihn auch deine Freunde.']],
-  win: () => [['#goods', 'Ein <b>Siegeffekt</b> läuft, wenn du einen Pot gewinnst. Es ist immer nur einer aktiv.'], ['#grossfx', 'Hier schaust du ihn dir vor dem Kauf einmal <b>groß</b> an, mit Ton.']],
+  win: () => [['#goods', 'Ein <b>Siegeffekt</b> läuft, wenn du einen Pot gewinnst. Es ist immer nur einer aktiv.'], ['#grossfx', 'Hier siehst du ihn vor dem Kauf einmal <b>am echten Tisch</b>, mit Ton. Das kostet nichts.']],
   emote: () => [['#goods', '<b>Emotes</b> schickst du am Tisch über das Smiley unten links. Die Bots antworten dir darauf.']],
   finds: () => [['#goods', '<b>Funde</b> gibt es nur in Boxen. Was du noch nicht hast, ist ein Fragezeichen.']],
   fest: () => [['#goods', 'Diese Teile gibt es nur <b>während des Feiertags</b>. Was du dir holst, behältst du für immer.']],
@@ -2584,7 +2600,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798118543';
+const BUILD = '1798119794';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -2883,33 +2899,33 @@ function askBar(f) { // „X möchte dein Freund sein“, nur in den Menüs, nie
 async function befriend(name) { // Anfrage schicken oder annehmen
   try { const r = await Net.rpc('friend_add', { who: name }); palState[name] = r === 'gesendet' ? 'gesendet' : 'freund'; toast(r === 'freunde' ? `Du und ${name} seid jetzt Freunde` : r === 'schon' ? `${name} ist schon dein Freund` : `Anfrage an ${name} gesendet`); sfx('tap'); palAt = 0; if (r !== 'gesendet') loadBoard(true).then(boardShown); return true; } catch (e) { toast(e.message); return false; }
 }
-/* ---------- Vorschau am echten Tisch: Seite mit ?probe=siege öffnen ----------
-   Neue Siegeffekte ansehen, bevor sie in den Shop kommen: echter Raum, echte Karten, echte Auszahlung. Der Tisch ist nur gestellt:
-   nichts wird gespeichert, keine Chips bewegt, nichts gezählt. Die Effekte liegen in probe_siege.js und werden nur hier geladen. */
-const PROBE = new URLSearchParams(location.search).get('probe');
-function probe() {
-  const s = document.createElement('script'); s.src = 'probe_siege.js?v=' + Date.now(); s.onload = () => { Object.assign(Effekte.FX, PokerFX.FX); probeTable(PokerFX.LIST); }; s.onerror = () => { toast('Die Vorschau ist gerade nicht da.'); afterGate(); }; document.body.append(s);
-}
-function probeTable(list) {
-  const C = t => t.split(' ').map(x => ('23456789TJQKA'.indexOf(x[0]) << 2) | 'shdc'.indexOf(x[1])), foes = ['lisa', 'karl', 'willi', 'vera', 'emma'].filter(id => byId[id]), full0 = 362000;
+/* ---------- Siegeffekte am gestellten Tisch ansehen ----------
+   Echter Raum, echte Karten, echte Auszahlung, aber nichts wird gespeichert, bewegt oder gezählt. Zwei Wege hierher:
+   Shop, „Am Tisch ansehen“ (ein Effekt, danach zurück in den Shop) und die Seite mit ?probe=siege (alle neuen Effekte zum Durchtippen). */
+const PROBE = new URLSearchParams(location.search).get('probe'), NEUFX = ['fx_slash', 'fx_train', 'fx_kraken', 'fx_phoenix'];
+function schauTisch(ids, zurueck, sofort) {
+  const altS = S, altLog = log, C = t => t.split(' ').map(x => ('23456789TJQKA'.indexOf(x[0]) << 2) | 'shdc'.indexOf(x[1])), foes = ['lisa', 'karl', 'willi', 'vera', 'emma'].filter(id => byId[id]), full0 = 362000;
   S = P.createGame([{ id: 'du', name: purse.name || 'Du', stack: full0 }, ...foes.map(id => ({ id, name: byId[id].name, stack: full0 }))], { sb: 500, bb: 1000 }); Object.assign(S, { probe: '', room: 'final', stake: 3, buy: full0, put: full0 }); P.startHand(S);
   C('As Kh Qs Qd 9c 4d Jh 3s 8s 2h Td 6c').forEach((c, i) => { S.players[i >> 1].hole[i & 1] = c; }); S.deck = C('Ks 4h Ac 5h 7d Kd Ah 6h'); // von hinten: verdeckt, Flop, verdeckt, Turn, verdeckt, River
   while (S.board.length < 4) { if (S.phase === 'advance') P.advance(S); else { const i = S.toAct, p = S.players[i]; P.act(S, i > 1 ? { type: 'fold' } : S.currentBet >= full0 ? { type: 'call' } : { type: 'raise', amount: p.stack + p.bet }); } }
-  const snap = JSON.stringify(S), still = () => { endFx(); S = JSON.parse(snap); log = []; $('banner').hidden = true; build(); draw(); }; let busy = 0, all = false;
-  clubHide(); build(); setup(false); still(); wide();
-  const el = document.createElement('div'); el.id = 'probe'; el.innerHTML = `<p>Vorschau: Tipp auf einen Effekt, dann gewinnst du den Pot.</p>${list.map(([k, n]) => `<button class="set" data-k="${k}">${n}</button>`).join('')}<button class="set" data-k="">Alle nacheinander</button>`; stage.append(el);
-  $('menu').onclick = () => { location.href = location.pathname; }; if (calm) toast('Animationen sind in deinen Einstellungen ausgeschaltet.');
+  const snap = JSON.stringify(S), still = () => { endFx(); S = JSON.parse(snap); log = []; $('banner').hidden = true; build(); draw(); }, menu = $('menu').onclick; let busy = 0, all = false;
+  run++; clubHide(); build(); setup(false); still();
+  const el = document.createElement('div'); el.id = 'fxprobe'; el.hidden = !!sofort; el.innerHTML = `<p>Vorschau: Tipp auf einen Effekt, dann gewinnst du den Pot.</p>${ids.map(id => `<button class="set" data-k="${id}">${Money.byId[id].name}</button>`).join('')}<button class="set breit" data-k="">Alle nacheinander</button>`; stage.append(el);
+  const weg = () => { busy++; endFx(); el.remove(); $('menu').onclick = menu; $('acts').innerHTML = ''; S = altS; log = altLog; document.querySelectorAll('.quip').forEach(x => x.remove()); zurueck(); }; $('menu').onclick = weg; if (calm) toast('Animationen sind in deinen Einstellungen ausgeschaltet.');
   const show = async k => { // während der Effekt läuft, sind die Knöpfe weg wie im echten Spiel. Ein Tipp auf den Tisch holt sie sofort zurück
     const my = ++busy, on = () => my === busy; wake(); still(); el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); el.classList.add('zu'); await wait(500); if (!on()) return;
-    let had = S.board.length; P.advance(S); veil = had; draw(); await openBoard(had); await wait(500); if (!on()) return; // River
+    const had = S.board.length; P.advance(S); veil = had; draw(); await openBoard(had); await wait(500); if (!on()) return; // River
     while (S.phase !== 'done') P.advance(S); S.probe = k; draw(); moods(); sfx('win3'); await payWin(); if (!on()) return;
-    await wait(Math.max(0, fxLeft()) + 700); if (on() && all) { const i = list.findIndex(x => x[0] === k) + 1; if (i < list.length) return show(list[i][0]); all = false; }
-    if (on()) { el.classList.remove('zu'); el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', false)); }
+    await wait(Math.max(0, fxLeft()) + 700); if (!on()) return; if (sofort) return weg();
+    if (all) { const i = ids.indexOf(k) + 1; if (i < ids.length) return show(ids[i]); all = false; }
+    el.classList.remove('zu'); el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', false));
   };
-  stage.addEventListener('pointerdown', e => { if (el.classList.contains('zu') && !e.target.closest('button')) el.classList.remove('zu'); }, true);
-  el.querySelectorAll('button').forEach(b => b.onclick = () => { all = !b.dataset.k; show(b.dataset.k || list[0][0]); });
+  el.onpointerdown = null; stage.addEventListener('pointerdown', e => { if (el.isConnected && el.classList.contains('zu') && !sofort && !e.target.closest('button')) el.classList.remove('zu'); }, true);
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { all = !b.dataset.k; show(b.dataset.k || ids[0]); }); if (sofort) show(ids[0]);
 }
-function probeFx(k) { playFx(k, [HERO[0] - 8.500, HERO[1] + 1], POT, false, 1); stage.classList.add('fxhoch'); if (!Sound.ctx || !opts.vol || calm) return; const g = Sound.ctx.createGain(); g.gain.value = Math.pow(opts.vol / 100, 1.700) * 1.150; g.connect(Sound.ctx.destination); PokerFX.sound(Sound.ctx, g, k); }
+const probe = () => { schauTisch(NEUFX, () => { location.href = location.pathname; }); wide(); };
+// Aus dem Shop: ein Effekt am Tisch. Wer gerade online an einem Tisch sitzt, sieht ihn über dem Shop
+function schauFx(id) { wake(); if (cur || calm) return playFx(id, [50, 78], POT, 1); schauTisch([id], () => setup(true), true); }
 /* ---------- Tisch verlassen: Chips zurück aufs Konto ----------
    Ausgezahlt wird immer der Stand im Moment des Antippens, nie der angezeigte alte Wert.
    Chips, die schon im Pot liegen, bleiben dort. Deshalb gibt es auch "Nach dieser Hand". */
@@ -2985,7 +3001,7 @@ function afterGate() { if (!purse.look) maker(); else if (opts.guided === false)
 }
 </script>
 <div id="gloss" role="dialog" hidden></div>
-<script src="install.js?v=1798118543"></script>
+<script src="install.js?v=1798119794"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
