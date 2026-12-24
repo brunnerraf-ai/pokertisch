@@ -584,7 +584,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 /* Raum */
 #air,#shade,#flash{inset:0;width:100%;height:100%;pointer-events:none}#stage.dark #air{opacity:.45}#flash{opacity:0;z-index:20;background:radial-gradient(circle at 50% 47%,#fffbe6,#ffe9a000 65%)}
 #roomc{transition:transform 1.2s cubic-bezier(.4,0,.2,1)}#stage.drama #roomc,#stage.drama #air{transform:scale(1.06)}#air{transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
-#shade{opacity:0;transition:opacity .8s;background:radial-gradient(ellipse 42% 54% at 50% 50%,#0000 25%,#05030ae0 100%)}#stage.drama #shade{opacity:1}#stage.beat #shade{animation:beat .74s ease-in-out infinite}@keyframes beat{0%,100%{opacity:1}18%{opacity:.6}34%{opacity:1}48%{opacity:.74}}
+#shade{opacity:0;transition:opacity .8s;background:radial-gradient(ellipse 42% 54% at 50% 50%,#0000 25%,#05030ae0 100%)}#stage.drama #shade{opacity:1}
 /* Ausgestiegen: still und dunkel. Bei All-in schauen alle zu */
 .seat.gone .ava,.seat.gone .hand{filter:grayscale(.6) brightness(.48)}.seat.gone .fg *{animation-play-state:paused!important}
 #stage.drama .seat.gone .ava{filter:brightness(.62)}#stage.drama .seat.gone .fg *{animation-play-state:running!important}
@@ -896,7 +896,10 @@ function draw() {
 }
 
 /* ---------- Töne: siehe sound.js ---------- */
-const wake = () => Sound.wake(), sfx = k => Sound.play(k), winSound = bb => bb >= 50 ? 'win3' : bb >= 15 ? 'win2' : 'win';
+/* Musik duckt sich: In großen Momenten wird sie leiser und kommt danach langsam zurück (18_avatar_editor.js prüft dimTill) */
+let dimTill = 0; const DIM = { allin: [.4, 1800], win2: [.4, 2400], win3: [.25, 3800], big: [.2, 5200], level: [.4, 2400], bonus: [.6, 1400] };
+function dim(x, ms) { if (!opts.vol || !window.Music || !$('guide').hidden || voiceNow || showNow) return; dimTill = Math.max(dimTill, Date.now() + ms); Music.duck(x, .35); }
+const wake = () => Sound.wake(), sfx = (k, x) => { Sound.play(k, x); const d = DIM[k] || (k.startsWith('fx_') && Effekte.FX[k] ? [.35, Effekte.FX[k].ms] : 0); if (d) dim(...d); }, winSound = bb => bb >= 50 ? 'win3' : bb >= 15 ? 'win2' : 'win';
 
 /* ---------- Boss-Auftritt: Licht aus, eigene Show, dann setzt sich der Boss. Gemalt wird in auftritt.js ---------- */
 const SHOWLINE = { kalle: 'In meiner Kneipe gewinnt nur einer. Prost!', sina: 'Schöne Uhr hast du da. Ach nein … hattest.', aurelio: 'Alles, was glänzt, gehört mir. Auch dein Stapel.', blanche: 'Bonsoir. Verlieren kann man auch mit Stil.', magnus: 'Knie nieder. Oder setz dich, wenn du dich traust.' };
@@ -999,20 +1002,22 @@ const shine = c => { if (calm) return; c.classList.remove('shine'); void c.offse
 // Letzte Karte bei All-in: langsam, mit Herzklopfen
 async function squeeze(c, on) {
   const q = opts.pace, b = await cover(c, DECK, 420 * q, { spin: -90, from: .6, high: .05 }); if (!b || !on()) return turnUp(c, b, 100);
-  stage.classList.add('beat'); hold(); await wait(600 * q); if (!on() || !b.isConnected) return turnUp(c, b, 100);
-  await done1(b.animate([{ transform: 'none' }, { transform: 'translateY(-8%) rotateY(38deg) scale(1.12)', offset: .45 }, { transform: 'translateY(-8%) rotateY(30deg) scale(1.12)', offset: .7 }, { transform: 'translateY(-14%) rotateY(90deg) scale(1.2)' }], { duration: 1500 * q, easing: 'ease-in-out' })); b.remove(); stage.classList.remove('beat'); c.style.visibility = ''; if (!c.isConnected || !on()) return;
+  stage.classList.add('beat'); hold(); sfx('swell', { d: 2.450 * q, v: heartLoud }); await wait(600 * q); if (!on() || !b.isConnected) return turnUp(c, b, 100);
+  await done1(b.animate([{ transform: 'none' }, { transform: 'translateY(-8%) rotateY(38deg) scale(1.12)', offset: .45 }, { transform: 'translateY(-8%) rotateY(30deg) scale(1.12)', offset: .7 }, { transform: 'translateY(-14%) rotateY(90deg) scale(1.2)' }], { duration: 1500 * q, easing: 'ease-in-out' })); b.remove(); stage.classList.remove('beat'); heartStop(); c.style.visibility = ''; if (!c.isConnected || !on()) return;
   await done1(c.animate([{ transform: 'translateY(-14%) rotateY(-90deg) scale(1.2)' }, { transform: 'translateY(-14%) rotateY(-62deg) scale(1.2)' }], { duration: 560 * q, easing: 'ease-out' })); if (!on()) return;
   $('flash').animate([{ opacity: .8 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' }); const w = document.createElement('div'); w.className = 'wave one'; const [x, y] = middle(c.parentNode); w.style.left = x + '%'; w.style.top = y + '%'; stage.append(w); setTimeout(() => w.remove(), 800);
-  shine(c); sfx('card'); await done1(c.animate([{ transform: 'translateY(-14%) rotateY(-62deg) scale(1.2)' }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.3,1.5,.5,1)' }));
+  shine(c); sfx('card'); sfx('rise', { k: 4, all: 1, v: heartLoud, end: riverEnd() }); await done1(c.animate([{ transform: 'translateY(-14%) rotateY(-62deg) scale(1.2)' }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.3,1.5,.5,1)' }));
 }
+// Wie löst sich die Spannung auf? 1 gut für dich, -1 schlecht, 0 du bist nicht dabei
+const riverEnd = () => { if (!S || S.players[0].folded || S.board.length < 5) return 0; const o = chances(S.board); return !o || o[0] === undefined ? 0 : o[0] >= 50 ? 1 : -1; };
 /* Gemeinschaftskarten: fliegen verdeckt auf den Tisch und drehen sich nacheinander um */
 async function openBoard(had, slow, on = () => true) { try { await turnBoard(had, slow, on); } finally { veil = null; if (S && S.players[0]) info(); } }
 async function turnBoard(had, slow, on) {
-  const l = [...$('board').children].slice(had, S.board.length).map(e => e.firstChild).filter(Boolean); if (!l.length) return; lookAll([50, 47]);
-  if (calm) return sfx('card'); if (slow) return squeeze(l[0], on);
+  const loud = S.players[0].folded ? .45 : S.reveal ? 1.150 : .8, l = [...$('board').children].slice(had, S.board.length).map(e => e.firstChild).filter(Boolean); if (!l.length) return; lookAll([50, 47]);
+  if (calm) { sfx('card'); return sfx('rise', { k: had ? Math.min(4, had) : 2, v: loud }); } if (slow) return squeeze(l[0], on);
   const q = Math.max(.32, speed()); l.forEach(c => { c.style.visibility = 'hidden'; });
   const b = await Promise.all(l.map((c, k) => { setTimeout(() => sfx('card'), k * 110 * q); return cover(c, DECK, 330 * q, { delay: k * 60 * q, spin: -90, from: .6, high: .05 }); }));
-  await Promise.all(l.map((c, k) => wait(k * 130 * q).then(() => turnUp(c, b[k], 130 * q))));
+  await Promise.all(l.map((c, k) => wait(k * 130 * q).then(() => { sfx('rise', { k: Math.min(4, had + k), v: loud, all: S.reveal && had === 4, end: S.reveal && had === 4 ? riverEnd() : 0 }); return turnUp(c, b[k], 130 * q); })));
 }
 async function dealHands() {
   endFx();
@@ -1029,6 +1034,8 @@ function chipsFly(list, from, to, o = {}) {
     return arc(e, [from[0] + j(), from[1] + j()], to, o.ms || 340, { delay: i * (o.gap || 28), spin: (i % 2 ? 1 : -1) * (120 + i * 20), high: o.high ?? .28, grow: .25 }).then(() => { e.remove(); if (o.each) o.each(i); }); }));
 }
 const seatPot = i => { const [x, y] = seatXY(i); return [x + (50 - x) * .12, y + (47 - y) * .12]; };
+// Ton zum Zug: Einsatz nach Größe in Big Blinds, All-in mit passend großem Rasseln
+function betSound(p, before) { const q = (p.bet - before) / S.bb; if (p.bet <= before) return sfx(p.last); if (p.allIn) { sfx('allin'); return sfx('chip', Math.max(8, q)); } sfx('chip', q); }
 // Zug zeigen: klopfen, wegwerfen, setzen oder alles reinschieben
 async function acted(i, before) {
   const p = S.players[i], el = betEls[i], q = speed(); if (!p) return;
@@ -1044,7 +1051,7 @@ function knock(i) { if (calm) return; const [x, y] = seatPot(i); for (let j = 0;
 function muck(i) { if (calm || !i) return; const from = seatPot(i); for (let j = 0; j < 2; j++) { const e = document.createElement('div'); { const [k, por] = backOf(i); e.className = 'card back one ' + k; e.innerHTML = por; } e.style.cssText = `left:${from[0]}%;top:${from[1]}%`; stage.append(e); const [a, b] = px([DECK[0] - from[0], DECK[1] - from[1]]); done1(e.animate([{ translate: '0 0', opacity: 1 }, { translate: `${a}px ${b}px`, rotate: 200 + j * 60 + 'deg', opacity: 0, scale: .6 }], { duration: 420, delay: j * 50, easing: 'ease-in', fill: 'both' })).then(() => e.remove()); } }
 // Einsätze in die Mitte
 async function sweep(bets) {
-  betEls.forEach(e => { e.hidden = true; }); sfx('chip'); lookAll(POT); if (calm) return; const q = Math.max(.4, speed());
+  betEls.forEach(e => { e.hidden = true; }); sfx('chip', bets.reduce((a, b) => a + b[0], 0) / S.bb * .6); lookAll(POT); if (calm) return; const q = Math.max(.4, speed());
   await Promise.all(bets.map(([n, i]) => chipsFly(chipList(n, 6), betXY(i), POT, { ms: 360 * q, gap: 24 * q, high: .14, each: () => land($('pot')) })));
 }
 // Gewinnkarten heben sich nacheinander
@@ -1131,10 +1138,14 @@ function react() { // Beteiligte zeigen, wie es steht
   Object.entries(odds).forEach(([k, v]) => { const i = +k, b = byId[S.players[i].id], top = v === best && v >= 50; if (b && !folk(i)) feel(i, top ? b.mood[2] : v < 35 ? b.mood[1] : 'think'); else feel(i, top ? 'glad' : v < 35 ? 'hope' : 'think'); });
 }
 const watchers = () => S.players.map((p, i) => i && p.folded && !p.out ? i : 0).filter(Boolean), hold = () => watchers().forEach(i => feel(i, ['🙈', '😱', '😬', 'wow'][Math.floor(Math.random() * 4)]));
-function endDrama() { odds = veil = null; if (stage.classList.contains('drama')) { stage.classList.remove('drama', 'beat'); seatEls.forEach((e, i) => { const a = e.querySelector('.ava'); if (a && a._w) feel(i, ''); }); } }
+/* Herzschlag: Bild und Ton im selben Takt. Mit jeder Karte schneller, bei der letzten am schnellsten, dann kurz Stille */
+let heartT = 0, heartLoud = 1; const heartGap = () => stage.classList.contains('beat') ? Math.max(380, 640 - (heartFast += 45)) : [1050, 1050, 1050, 900, 760, 700][S.board.length] || 1000; let heartFast = 0;
+function heart() { clearTimeout(heartT); if (!stage.classList.contains('drama') || !S || document.hidden) return; const last = stage.classList.contains('beat'), gap = heartGap(); sfx('heart', heartLoud * (last ? 1 : .55 + .1 * Math.max(0, S.board.length - 2))); if (!calm) $('shade').animate([{ opacity: 1 }, { opacity: last ? .55 : .8, offset: .14 }, { opacity: 1, offset: .3 }, { opacity: last ? .7 : .88, offset: .44 }, { opacity: 1 }], { duration: Math.min(620, gap) }); dim(.22, 2600); heartT = setTimeout(heart, gap); }
+const heartStop = () => { clearTimeout(heartT); heartFast = 0; };
+function endDrama() { heartStop(); odds = veil = null; if (stage.classList.contains('drama')) { stage.classList.remove('drama', 'beat'); seatEls.forEach((e, i) => { const a = e.querySelector('.ava'); if (a && a._w) feel(i, ''); }); } }
 async function drama(had, was, on) {
   const cards = [...$('board').children].slice(had, S.board.length).map(e => e.firstChild).filter(Boolean), mine = !S.players[0].folded, q = opts.pace * (mine ? 1 : .6), last = S.board.length === 5; if (!calm) cards.forEach(c => { c.style.visibility = 'hidden'; });
-  if (!was) { stage.classList.add('drama'); odds = chances(S.board.slice(0, had)); draw(); lookAll([50, 47]); watchers().forEach(i => feel(i, 'wow', 1800)); react(); await wait((mine ? 1300 : 700) * q); if (!on()) return; }
+  heartLoud = mine ? 1 : .5; if (!was) { stage.classList.add('drama'); heartStop(); setTimeout(heart, 350); odds = chances(S.board.slice(0, had)); draw(); lookAll([50, 47]); watchers().forEach(i => feel(i, 'wow', 1800)); react(); await wait((mine ? 1300 : 700) * q); if (!on()) return; }
   await openBoard(had, last && mine, on); if (!on()) return; odds = chances(S.board); draw(); document.querySelectorAll('.tag.pct').forEach(land); react(); await wait((last ? 450 : mine ? 1100 : 650) * q);
 }
 // Großes Wort für Straße, Flush und Full House. Ab dem Vierling kommt die große Feier
@@ -1161,7 +1172,7 @@ async function play() {
       if (seen && !train()) (S.mine = S.mine || []).push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
       if (verdict) { Story.learn(tale, verdict); if (saga() && tour) verdict.counts = Story.note(tour, saga(), verdict); keepTale(); }
       P.act(S, a); if (S.day) Daily.step(S); save(); draw();
-      sfx(S.players[i].bet > before ? (S.players[i].allIn ? 'allin' : 'chip') : S.players[i].last);
+      betSound(S.players[i], before);
       if (verdict && verdict.v === 'good') { verdict.coins = Money.practice(purse, today(), factor()); told(Career.track(life, purse, today(), { train: 1 })); }
       if (i) chatAct(i); if (S.players[i].last === 'All-in') reactAllin(i);
       const pl = S.players[i]; note(`${pl.name}: ${pl.last}${pl.bet > before ? ' ' + fmt(pl.bet) : ''}`, verdict);
@@ -1681,7 +1692,7 @@ async function guide() {
     el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { guideStop = null; ok(+b.dataset.i); }); say.done = () => { guideStop = null; ok(); };
   });
   const hush = () => { el.innerHTML = '<button class="skip">Überspringen</button>'; guidePlace = null; el.querySelector('.skip').onclick = close; };
-  const put = async (i, a) => { const p = S.players[i], old = p.bet; P.act(S, a); draw(); sfx(p.bet > old ? (p.allIn ? 'allin' : 'chip') : p.last); await acted(i, old); await wait(380); live(); };
+  const put = async (i, a) => { const p = S.players[i], old = p.bet; P.act(S, a); draw(); betSound(p, old); await acted(i, old); await wait(380); live(); };
   const mine = async (text, list, pick, a) => { // der Spieler tippt selbst, nur der richtige Knopf geht
     stage.classList.add('lift'); buttons(list.map(([c, t, sub]) => [c, t, sub, () => say.done()])); [...$('acts').children].forEach((b, i) => { b.disabled = i !== pick; }); await say('#acts', text, []); $('acts').innerHTML = ''; stage.classList.remove('lift'); hush(); await put(0, a);
   };
@@ -1784,7 +1795,7 @@ async function playNet() {
       if (f.k === 'deal' || f.k === 'wait') { put2(f.s); mine = []; played = false; log = []; $('setup').hidden = true; $('acts').innerHTML = ''; build(); draw(); moodsNet(); if (f.k === 'deal') { note('Karten gegeben'); tableLife(); await dealHands(); } }
       else if (f.k === 'act') {
         if (f.i) { if (Math.random() < .35) feel(f.i, 'think'); await wait(380 * speed()); if (!on()) return; feel(f.i, ''); } const before = S.players[f.i].bet; P.act(S, f.a); draw(); moodsNet(); if (f.i) chatAct(f.i); if (S.players[f.i] && S.players[f.i].last === 'All-in') reactAllin(f.i);
-        const p = S.players[f.i]; sfx(p.bet > before ? (p.allIn ? 'allin' : 'chip') : p.last); note(`${p.name}: ${p.last}${p.bet > before ? ' ' + fmt(p.bet) : ''}`); await acted(f.i, before);
+        const p = S.players[f.i]; betSound(p, before); note(`${p.name}: ${p.last}${p.bet > before ? ' ' + fmt(p.bet) : ''}`); await acted(f.i, before);
       } else {
         await wait(350 * speed()); if (!on()) return; const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]), had = S.board.length, people = S.people, was = S.reveal; put2(f.s); S.people = people; allIn0(had, was);
         if (S.phase !== 'done') note({ flop: 'Der Flop', turn: 'Der Turn', river: 'Der River' }[S.street]);
@@ -2195,13 +2206,13 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798076879';
+const BUILD = '1798077102';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
 let voiceMap = null, voiceNow = null; fetch('stimme/voice.json').then(r => r.json()).then(m => { voiceMap = m; }).catch(() => {});
 const hush2 = () => { if (voiceNow) { voiceNow.pause(); voiceNow = null; } Music.duck(.45); };
-setInterval(() => { if ($('guide').hidden && !voiceNow && !showNow) Music.duck(1); }, 700); // Erklärung vorbei: Musik wieder normal
+setInterval(() => { if ($('guide').hidden && !voiceNow && !showNow && Date.now() > dimTill) Music.duck(1, 1.800); }, 700); // Erklärung vorbei: Musik wieder normal
 function speak(html) {
   hush2(); if (!voiceMap || opts.voice === false) return; const t = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), list = [];
   if (/^Hi\b.*ich bin/.test(t)) list.push('greet'); else if (/^Welche Hand gewinnt\?/.test(t)) list.push('ranks');

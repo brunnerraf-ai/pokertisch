@@ -61,7 +61,17 @@
   const dunkel = () => { noise(.02, .03, .4, 'bandpass', 1500, { q: 1.500 }); thud(.03, .5, 88); osc('triangle', 240, .05, .6, .12, { to: 46, a: .01, cut: [500, 300] }); noise(.2, .02, .16, 'bandpass', 2600); noise(.34, .02, .12, 'bandpass', 2300); }, wumm = t => { for (let i = 0; i < 5; i++) thud(t + i * .055, .2, 96); thud(t + .3, .7, 74); }; // Licht aus, Name schlägt ein
   const SOUND = {
     card: () => { swish(0, .12, .9, 900, 2300); noise(.075, .03, .35, 'lowpass', 900); }, deal: () => { for (let i = 0; i < 6; i++) swish(i * .09, .085, .5, 950 + i * 60, 2100); },
-    chip: () => { glint(.01, .07); glint(.06, .05); clack(0, .42); clack(.05, .3); clack(.11, .22); }, Check: () => { const p = .94 + R() * .12; knock(.16, .5, p); knock(.35, .4, p); }, crate: () => { thud(0, .34, 150); thud(.13, .26, 140); }, Fold: () => swish(0, .24, .75, 1300, 420),
+    /* Einsatz: q = Big Blinds. Ein kleiner Einsatz klickt nur, ein großer rasselt schwer auf den Tisch */
+    chip: (q = 4) => { if (q < 2.500) { clack(0, .36); glint(.012, .045); return; } if (q < 7) { glint(.01, .07); glint(.06, .05); clack(0, .42); clack(.05, .3); clack(.11, .22); return; }
+      const n = q < 20 ? 7 : q < 60 ? 15 : 27, d = q < 20 ? .26 : q < 60 ? .46 : .78; swish(0, d * .8, .09 + n * .004, 420, 1500); spill(.02, d, n, .3 + n * .003); if (q >= 20) { thud(.05, q < 60 ? .3 : .46, q < 60 ? 108 : 92); noise(.04, d + .1, .1, 'lowpass', 420, { a: .05 }); } if (q >= 60) { thud(d * .72, .4, 84); spill(d * .85, d + .42, 9, .2); } },
+    /* Herzschlag beim All-in: v = Stärke. Mit Obertönen, damit ihn auch kleine Handy-Lautsprecher wiedergeben */
+    heart: (v = 1) => { const lub = (t, a, f) => { osc('sine', f, t, .2, .62 * a, { to: f * .42, a: .008 }); osc('triangle', f * 1.900, t, .1, .17 * a, { to: f * .9, a: .006, cut: [420, 520] }); noise(t, .07, .34 * a, 'lowpass', 240, { a: .006 }); }; lub(0, v, 118); lub(.2, v * .72, 142); },
+    /* Tischkarten: Jede Karte klingt höher, die fünfte löst die Spannung auf. o = {k: 0 bis 4, v: Stärke, all: All-in, end: 1 gewonnen, -1 verloren} */
+    rise: (o = {}) => { const k = o.k || 0, v = o.v === undefined ? 1 : o.v, f = [294, 330, 392, 494, 523][k]; mallet(f, 0, .13 * v, .7); osc('sine', f * 2, .012, .5, .035 * v, { a: .02, wet: 1 });
+      if (k === 3) pad([247, 294, 349], 0, .95, .024 * v); if (k < 4) return; const l = o.end === -1 ? [220, 262, 330, 440] : [262, 330, 392, 523]; if (!o.all) { l.slice(1).forEach((x, i) => mallet(x * (o.end === -1 ? 1 : 1), .05 + i * .045, .07 * v, .8)); pad(l.slice(0, 3), .02, .8, .02 * v); return; }
+      thud(0, .7 * v, 88); noise(0, .5, .16 * v, 'highpass', 3000, { wet: 1 }); if (o.end === -1) { [440, 392, 330, 262, 220].forEach((x, i) => mallet(x, .05 + i * .11, .15 * v, .9)); pad([110, 131, 165, 220], .05, 2, .05 * v); } else { [523, 659, 784, 1047, 1319].forEach((x, i) => mallet(x, .02 + i * .05, .15 * v, 1)); pad([131, 196, 262, 330, 392], .02, 1.900, .05 * v); for (let i = 0; i < 9; i++) glint(.1 + i * .07, .05 * v); } },
+    /* Anlauf vor der letzten Karte: o = {d: Sekunden, v: Stärke} */
+    swell: (o = {}) => { const d = o.d || 2.400, v = o.v === undefined ? 1 : o.v; for (const [f, g] of [[196, .036], [247, .03], [294, .026], [349, .024]]) for (const det of [-6, 6]) osc('triangle', f, 0, d, g * v, { det, a: d * .92, hold: .97, cut: [300, 1500], wet: 1 }); osc('sine', 196, 0, d, .05 * v, { to: 392, a: d * .9, hold: .96, wet: 1 }); noise(0, d, .13 * v, 'bandpass', 380, { to: 2400, a: d * .94, q: 1.100 }); let t = 0, g = .3; while (t < d - .06) { wood(700 + 500 * t / d, t, (.05 + .13 * t / d) * v); t += g; g = Math.max(.055, g * .87); } }, Check: () => { const p = .94 + R() * .12; knock(.16, .5, p); knock(.35, .4, p); }, crate: () => { thud(0, .34, 150); thud(.13, .26, 140); }, Fold: () => swish(0, .24, .75, 1300, 420),
     turn: () => { mallet(392, 0, .15, .45); mallet(523, .11, .15, .6); },
     allin: () => { thud(0, .75, 80); thud(.26, .5, 74); pad([110, 165, 220], .02, 1, .05); spill(.08, .5, 9, .3); },
     win: () => { run([523, 659, 784], 0, .09, .2, .7); spill(.12, .42, 5, .26); },
@@ -100,12 +110,12 @@
       thud(2.700, 1, 64); noise(2.700, 1.700, .75, 'lowpass', 5200, { to: 180, wet: 1 }); for (let i = 0; i < 46; i++) glint(2.720 + 2 * Math.pow(R(), 1.600), .1 * R() + .03); pad([87, 131, 175, 208, 262], 2.950, 1.300, .07); pad([98, 147, 196, 247, 294, 392], 4.050, 2.200, .07); wumm(3.300); thud(4.050, .8, 70); },
     lose: () => { mallet(294, 0, .17, .6); mallet(247, .2, .16, .9); }
   };
-  const play = k => { if (level && AC && AC.state !== 'suspended' && SOUND[k]) { if (k.startsWith('boss_')) { cut(); LANE = long = lane(); } try { SOUND[k](); } catch (e) {} LANE = null; } };
+  const play = (k, x) => { if (level && AC && AC.state !== 'suspended' && SOUND[k]) { if (k.startsWith('boss_') || k === 'swell') { cut(); LANE = long = lane(); } try { SOUND[k](x); } catch (e) {} LANE = null; } };
   /* Aufnahme zu einem langen Klang (Boss-Stimme): vorab laden, dann auf derselben Spur abspielen. ab: Sekunden nach dem Start */
   const CLIP = {}, load = url => CLIP[url] = CLIP[url] || fetch(url).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).catch(() => { delete CLIP[url]; return null; });
   async function clip(url, ab, v = 1) { if (!AC || !level) return; const my = long, t0 = AC.currentTime, raw = await load(url); if (!raw || !my) return; let b; try { b = await AC.decodeAudioData(raw.slice(0)); } catch (e) { return; } if (long !== my) return; const x = AC.createBufferSource(), g = AC.createGain(), when = t0 + ab; x.buffer = b; g.gain.value = v; x.connect(g); g.connect(my.dry); if (when > AC.currentTime) x.start(when); else if (AC.currentTime - when < .8) x.start(); }
   function volume(v) { level = v; if (BUS) BUS.gain.setTargetAtTime(loud(v), AC.currentTime, .02); }
   // Zum Testen: Ton ohne Lautsprecher berechnen
-  async function render(k, v, sec = 5) { const keep = [AC, BUS, WET, level]; level = v; build(new OfflineAudioContext(1, 44100 * sec, 44100)); const c = AC; SOUND[k](); [AC, BUS, WET, level] = keep; return (await c.startRendering()).getChannelData(0); }
+  async function render(k, v, sec = 5, x) { const keep = [AC, BUS, WET, level]; level = v; build(new OfflineAudioContext(1, 44100 * sec, 44100)); const c = AC; SOUND[k](x); [AC, BUS, WET, level] = keep; return (await c.startRendering()).getChannelData(0); }
   root.Sound = { get ctx() { return AC; }, wake, play, cut, load, clip, volume, render, KINDS: Object.keys(SOUND) };
 })(globalThis);

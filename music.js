@@ -68,7 +68,7 @@
     setTimeout(() => { if (my !== tok || kind === 'aus' || el.paused) return; load().then(() => { if (my !== tok) return; want = true; soft = 4; go(); }); }, 1600);
   }
   // leiser, solange Lisa erklärt oder spricht (1 = normal)
-  function duck(x) { dkTo = x; if (!dk) return; const g = dk.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(x, t + .5); }
+  function duck(x, sec = .5) { if (dkTo === x) return; dkTo = x; if (!dk) return; const g = dk.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(x, t + sec); }
   const skip = () => { if (el && kind !== 'aus') load().then(() => { if (gain) { want = want || el.paused; go(); } }); };
 
   // ---- Eigene Lieder: einzelne Musikdateien oder ein ZIP mit Musik
