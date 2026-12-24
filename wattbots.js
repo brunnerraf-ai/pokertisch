@@ -59,6 +59,14 @@
   }
   const blur = (l, z) => l.map(x => Object.assign({}, x, { q: x.p + (rnd() + rnd() - 1) * z })).sort((a, b) => b.q - a.q);
 
+  /* Hausverstand: Stichproben schwanken. Ist eine starke Karte kaum besser als eine billige, nimmt man die billige:
+     nicht über den Stich des Partners stechen, bei verlorenem Stich klein zugeben, als Letzter knapp stechen */
+  function thrifty(g, i, l, lv) {
+    const T = g.trick, x = l[0]; if (lv < 2 || !T.length || l.length < 2) return x; const S = g.schlag, F = g.farbe, lead = T[0].c, own = c => power(c, c, S, F), k = W.best(T, S, F), top = power(T[k].c, lead, S, F), mate = side(g, T[k].i) === side(g, i), last = T.length === g.n - 1, wins = c => power(c, lead, S, F) > top;
+    const some = l.some(q => wins(q.c)); let pool = null; if (mate && (last || top >= 900) || !some) pool = l; else if (last && wins(x.c)) pool = l.filter(q => wins(q.c)); if (!pool) return x;
+    const low = pool.reduce((a, b) => own(b.c) < own(a.c) ? b : a); return own(x.c) >= 700 && own(x.c) > own(low.c) && x.p - low.p < (lv > 4 ? .02 : .07) ? low : x;
+  }
+
   /* Entscheidung für den Spieler, der dran ist */
   function decide(g, i = g.toAct) {
     const b = who(g.players[i]), lv = b.level, n = ITER[lv], me = side(g, i), my = W.points(g, me), op = W.points(g, 1 - me);
@@ -77,7 +85,7 @@
       let want = false; if (lost && lv > 2) want = p > .3; else if (!over) { const left = g.n * 5 - g.tricks.length * g.n - g.trick.length, bar = .82 - .2 * b.aggr + .05 * (g.value - 2) + (rnd() - .5) * NOISE[lv]; want = p > bar && rnd() < .1 + .34 * b.aggr + (lv > 3 && p > .8 && left < 12 ? .2 : 0); if (!want && p < .42 && p > .05 && rnd() < b.bluff * .1 / (g.value - 1)) want = true; }
       if (want) return { type: 'raise', p };
     }
-    return { type: 'card', c: l[0].c, p };
+    return { type: 'card', c: thrifty(g, i, l, lv).c, p };
   }
   // Soll der Bot deuten? Sobald es erlaubt ist, starke zuverlässiger
   const wantsSign = (g, i) => W.canSign(g, i) && g.players[i].bot;
