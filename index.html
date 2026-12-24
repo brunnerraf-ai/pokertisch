@@ -157,7 +157,7 @@ svg{display:block}
 #party h2{margin:0 0 calc(var(--u)*1.2);font-size:calc(var(--u)*9);line-height:.95;font-weight:700;background:linear-gradient(#fff6cf,#ffd24d 45%,#c07f10 55%,#ffe58f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a3305) drop-shadow(0 6px 14px #000)}
 #party .card{--w:calc(var(--u)*7);box-shadow:0 0 0 2px var(--gold),0 0 calc(var(--u)*2.5) var(--p)}
 #party p{margin:calc(var(--u)*1.2) 0 0;font-weight:700;font-size:calc(var(--u)*3);text-shadow:0 2px 6px #000}
-#toast{left:50%;top:calc(var(--u)*1);transform:translateX(-50%);z-index:50;background:#f2c14e;color:#1d1503;font-weight:700;font-size:calc(var(--u)*2.1);padding:calc(var(--u)*.8) calc(var(--u)*1.8);border-radius:99px;box-shadow:0 4px 16px #000a;white-space:nowrap;animation:pop .35s both}
+#toast{left:50%;top:calc(var(--u)*1);transform:translateX(-50%);z-index:62;background:#f2c14e;color:#1d1503;font-weight:700;font-size:calc(var(--u)*2.1);padding:calc(var(--u)*.8) calc(var(--u)*1.8);border-radius:99px;box-shadow:0 4px 16px #000a;white-space:nowrap;animation:pop .35s both}
 #emotes{left:calc(var(--u)*.8);bottom:calc(var(--u)*7);z-index:11;display:flex;gap:calc(var(--u)*1);width:max-content;max-width:calc(100% - var(--u)*2);padding:calc(var(--u)*.8)}
 #emotes[hidden]{display:none}
 #emotes .emos{display:grid;grid-template-columns:repeat(4,calc(var(--u)*5.4));gap:calc(var(--u)*.5);align-content:start}
@@ -522,7 +522,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .namer{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1.5)}
 #name{flex:0 1 calc(var(--u)*27);height:calc(var(--u)*5);padding:0 calc(var(--u)*1.4);border-radius:calc(var(--u)*1);border:2px solid #f2c14e88;background:#0008;color:#fff;font:700 max(16px,calc(var(--u)*2.3)) "Barlow Condensed","Roboto Condensed",sans-serif;user-select:text;-webkit-user-select:text}
 #name::placeholder{color:#ffffff80}
-#maker h1{white-space:nowrap}
+#maker h1{white-space:nowrap;padding-bottom:.12em}
 #maker h1{margin:0;font-size:calc(var(--u)*3.4);line-height:1}
 #maker .pool{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:calc(var(--u)*.6)}
 #getapp{color:var(--gold)}
@@ -717,20 +717,26 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <section id="gate" hidden></section>
   <div id="sheet" class="box" role="dialog" hidden></div>
   <div id="guide" hidden></div>
-  <div id="party" hidden></div><div id="toast" role="status" hidden></div>
+  <div id="party" hidden></div>
+<div id="bon" hidden></div>
+<div id="kurier" hidden></div><div id="toast" role="status" hidden></div>
 <div id="flash"></div>
 <style>/* ===== Optik: Räume, 3D-Tisch, Glas und Metall ===== */
 #stage{background:#08090a}
 #roomc,#tablec{inset:0;width:100%;height:100%;display:block}
 /* Menüs und Gespräche liegen direkt im Raum, der Tisch ist dann verdeckt */
-#stage#stage.ist-setup>:not(#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#toast,#guide,#gloss,#auftritt,.fx),#stage#stage.ist-voll>:not(#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#toast,#guide,#gloss,.fx){visibility:hidden}
+#stage#stage.ist-setup:not(.ist-voll)>:not(#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#auftritt,.fx),#stage#stage.ist-voll>:not(#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,.fx){visibility:hidden}
 #stage#stage.ist-gate>#club{visibility:visible}
 #stage#stage.ist-gate>#club :is(.oben,.los,.schild,.tafel,.ich,.namen,.kegel){visibility:hidden}
 /* Poker-Menüs: ruhiger Filz statt Raum. So bleibt alles lesbar, und das Handy malt den Raum dahinter nicht mit */
 #setup{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='%23ffffff' fill-opacity='.028'%3E%3Cpath d='M22 9c5 6 11 9 11 15a6 6 0 0 1-9 5l2 6h-8l2-6a6 6 0 0 1-9-5c0-6 6-9 11-15z'/%3E%3Cpath d='M66 53l10 13-10 13-10-13z'/%3E%3C/g%3E%3C/svg%3E") 0 0/calc(var(--u)*11) calc(var(--u)*11),radial-gradient(ellipse at 50% -10%,#1f6a4e 0,#113e30 38%,#081b16 78%,#050f0d 100%)}
 #lesson{background:linear-gradient(#04141bd6,#04141be8)}
 #talk{background:radial-gradient(ellipse at 22% 55%,#0000 0,#0006 45%,#000c 100%)}
-#maker{background:linear-gradient(90deg,#0003 0,#0a0508c9 42%,#0a0508ea 100%)}
+#maker{background:linear-gradient(90deg,#1c0c16 0,#1a0c15 36%,#0d070bf2 100%)}
+#maker .stand{position:relative}
+#maker .stand .fig{position:relative}
+#maker .umk{position:absolute;left:50%;bottom:calc(var(--u)*-1.400);width:calc(var(--u)*46);height:calc(100% + var(--u)*2.800);translate:-50% 0;-webkit-mask-image:linear-gradient(90deg,#000 72%,#0000 95%);mask-image:linear-gradient(90deg,#000 72%,#0000 95%);pointer-events:none}
+#maker .side{position:relative}
 /* Knöpfe */
 .act{border-radius:calc(var(--u)*1.5);box-shadow:inset 0 2px 0 #ffffff70,inset 0 calc(var(--u)*-1.2) calc(var(--u)*1.2) #0000003d,0 calc(var(--u)*.5) 0 var(--e,#20262a),0 calc(var(--u)*.9) calc(var(--u)*1.2) #000b;text-shadow:0 1px 2px #0007;transform:translateY(calc(var(--u)*-.35));position:relative;overflow:hidden}
 .act::after{content:"";position:absolute;left:4%;right:4%;top:4%;height:42%;border-radius:calc(var(--u)*1.2);background:linear-gradient(#ffffff4d,#ffffff0a);pointer-events:none}
@@ -1303,6 +1309,55 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #pre [aria-pressed=true]{background:linear-gradient(#ffd97a,#c98a1c);color:#221503;text-shadow:none;--e:#7a5210}
 #pre [aria-pressed=true] i{background:#221503;box-shadow:none}
 #pre [aria-pressed=true] i::after{content:"";position:absolute;left:34%;top:12%;width:24%;height:52%;border:solid #ffd97a;border-width:0 calc(var(--u)*.35) calc(var(--u)*.35) 0;transform:rotate(42deg)}
+/* Einstellungen: Schalter in zwei Spalten */
+.einst{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.6);margin:calc(var(--u)*1) 0 calc(var(--u)*.4)}
+.einst .schalt{margin:0;padding:calc(var(--u)*.55) calc(var(--u)*1)}
+.einst .schalt small{display:block;font-size:calc(var(--u)*1.500)}
+#sheet .mehr{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);margin-top:calc(var(--u)*1)}
+#sheet .mehr .set{flex:1 1 30%;white-space:nowrap}
+/* Meldungen am Pokertisch: oben rechts in der Ecke, damit sie nie die aufgedeckten Karten verdecken */
+#stage:not(.ist-setup):not(.ist-voll):not(.watten)>#toast{left:auto;right:calc(var(--u)*1);transform:none;font-size:calc(var(--u)*1.900);padding:calc(var(--u)*.6) calc(var(--u)*1.500)}
+/* Kassenbon beim Verlassen des Tisches */
+#bon{position:absolute;inset:0;z-index:42;display:grid;justify-items:center;align-items:start;background:#0009;cursor:pointer}
+#bon[hidden]{display:none}
+#bon .schlitz{position:absolute;top:0;left:50%;width:calc(var(--u)*40);height:calc(var(--u)*1.600);translate:-50% 0;border-radius:0 0 calc(var(--u)*1) calc(var(--u)*1);background:linear-gradient(#2a2d33,#0c0d10);box-shadow:0 calc(var(--u)*.3) calc(var(--u)*.8) #000c;z-index:2}
+#bon .bonp{position:relative;margin-top:calc(var(--u)*1);width:calc(var(--u)*34);max-height:calc(var(--u)*44);padding:calc(var(--u)*1.300) calc(var(--u)*2) calc(var(--u)*2.200);background:linear-gradient(90deg,#e9e6dc,#fdfcf7 12%,#fdfcf7 88%,#e4e0d4);color:#26241f;font-family:'Courier New',Courier,monospace;font-weight:700;font-size:calc(var(--u)*1.750);line-height:1.200;-webkit-mask-image:conic-gradient(from -45deg at 50% 100%,#0000 90deg,#000 0);-webkit-mask-size:calc(var(--u)*1.600) 100%;mask-image:conic-gradient(from 135deg at 50% calc(100% - var(--u)*.8),#0000 0 90deg,#000 0);mask-size:calc(var(--u)*1.600) 100%;-webkit-mask-image:conic-gradient(from 135deg at 50% calc(100% - var(--u)*.8),#0000 0 90deg,#000 0)}
+#bon .bonp>div{display:flex;justify-content:space-between;gap:calc(var(--u)*1)}
+#bon .bonp>div span:first-child{flex:none}
+#bon .bonp>div span:last-child{flex:1;text-align:right}
+#bon .kopf{display:block;text-align:center;font-size:calc(var(--u)*3);letter-spacing:.12em;line-height:1.200}
+#bon small{display:block;text-align:center;font-size:calc(var(--u)*1.350);font-weight:600}
+#bon hr{border:0;border-top:calc(var(--u)*.18) dashed #26241f99;margin:calc(var(--u)*.45) 0}
+#bon hr.dick{border-top-style:double;border-top-width:calc(var(--u)*.45)}
+#bon .summe{font-size:calc(var(--u)*2.500)}
+#bon .strich{display:block;height:calc(var(--u)*2.600);margin:calc(var(--u)*.6) calc(var(--u)*4) 0;background:repeating-linear-gradient(90deg,#26241f 0 2px,#0000 2px 5px,#26241f 5px 6px,#0000 6px 9px,#26241f 9px 13px,#0000 13px 15px)}
+#bon em{position:absolute;left:50%;bottom:calc(var(--u)*.8);translate:-50% 0;white-space:nowrap;rotate:-8deg;padding:calc(var(--u)*.4) calc(var(--u)*1.200);border:calc(var(--u)*.35) solid currentColor;border-radius:calc(var(--u)*.8);color:#b3202bd9;font:700 calc(var(--u)*3)/1.050 'Barlow Condensed',sans-serif;text-transform:uppercase;background:#fdfcf7e6}
+#bon em.gut{color:#1c7a3cd9}
+/* Clubzeitung */
+#kurier{position:absolute;inset:0;z-index:41;display:grid;grid-template-rows:minmax(0,1fr);justify-items:center;padding:calc(var(--u)*1) calc(var(--u)*5.600);background:#080503d9}
+#kurier[hidden]{display:none}
+#kurier .blatt{width:min(calc(var(--u)*94),100%);overflow:auto;padding:calc(var(--u)*1.200) calc(var(--u)*2.200) calc(var(--u)*1.600);background:linear-gradient(97deg,#e9e0ca,#f7f1e0 14%,#f3ebd6 49.600%,#e2d8bf 50%,#f5eedc 50.600%,#f7f1e0 86%,#e6dcc4);color:#241d14;box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) #000;font-size:calc(var(--u)*1.750);line-height:1.250}
+#kurier header{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:calc(var(--u)*1);border-bottom:calc(var(--u)*.45) double #241d14;padding-bottom:calc(var(--u)*.5);font-weight:600;font-size:calc(var(--u)*1.500)}
+#kurier header span:last-child{text-align:right}
+#kurier h2{margin:0;font:700 calc(var(--u)*5)/1 'Gotisch','Wirtshaus',serif;letter-spacing:.01em}
+#kurier .spalten{columns:3;column-gap:calc(var(--u)*2.600);column-rule:calc(var(--u)*.12) solid #241d1466;margin-top:calc(var(--u)*.9)}
+#kurier article{display:flow-root;break-inside:avoid;padding-bottom:calc(var(--u)*.8);margin-bottom:calc(var(--u)*.8);border-bottom:calc(var(--u)*.12) solid #241d1455}
+#kurier article:last-child{border-bottom:0}
+#kurier h3{margin:0 0 calc(var(--u)*.3);font:700 calc(var(--u)*2.350)/1.050 'Wirtshaus',Georgia,serif}
+#kurier .gross h3{font-size:calc(var(--u)*3.100)}
+#kurier h4{margin:0 0 calc(var(--u)*.2);font-size:calc(var(--u)*1.500);letter-spacing:.1em;text-transform:uppercase;color:#7a2a1a}
+#kurier p{margin:0;font-weight:500}
+#kurier p+p{margin-top:calc(var(--u)*.35)}
+#kurier .rot{color:#b3202b}
+#kurier .foto{float:right;width:calc(var(--u)*8);height:calc(var(--u)*8);margin:0 0 calc(var(--u)*.4) calc(var(--u)*.9);border-radius:calc(var(--u)*.3)!important;border:calc(var(--u)*.2) solid #241d14;overflow:hidden;box-shadow:none;filter:sepia(.75) saturate(.8) contrast(1.050)}
+#kurier .foto svg{border-radius:0}
+#kurier .gross .foto{width:calc(var(--u)*10);height:calc(var(--u)*10)}
+#kurier .kk{display:flex;gap:calc(var(--u)*.4);margin-bottom:calc(var(--u)*.6)}
+#kurier .kk .card{--w:calc(var(--u)*4.600);box-shadow:0 0 0 1px #241d1444}
+#kurier .neu{background:#241d140f;padding:calc(var(--u)*.8)!important;border:calc(var(--u)*.16) solid #7a2a1a!important}
+#kurier .anz{font-style:italic}
+#kurier #kurierzu{position:absolute;right:calc(var(--u)*1);top:calc(var(--u)*1);width:calc(var(--u)*4.600);height:calc(var(--u)*4.600);border-radius:50%;background:#f7f1e0;color:#241d14;font-size:calc(var(--u)*3.400);font-weight:700;line-height:1;box-shadow:0 calc(var(--u)*.3) calc(var(--u)*1) #000}
+#coach h3 span.term{padding:0;border-radius:0;color:inherit}
 
 /* Lebendige Figuren. Jede Figur besteht aus Ebenen, die der Grafikchip bewegt. --q ist ein Vierundsechzigstel der Breite */
 .fg{display:block;position:relative;width:100%;height:100%;container-type:inline-size}
@@ -1771,6 +1826,22 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #club .glanz{position:absolute;pointer-events:none!important}
 #club .glanz .ich{inset:0;width:100%;height:100%}
 #club .glanz *{animation:none!important;transition:none!important}
+
+/* River selbst aufdecken (04_lupfen.js) */
+.lupf{position:absolute;inset:0;z-index:30;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 60% 52%,#0000 30%,#0009 85%);animation:lupfein .3s both}
+@keyframes lupfein{from{opacity:0}}
+.lupft .quip{visibility:hidden}
+.lupf p{position:absolute;bottom:calc(var(--u)*2.200);translate:-50% 0;margin:0;padding:calc(var(--u)*.5) calc(var(--u)*2);border-radius:99px;background:#120c06e0;box-shadow:0 0 0 calc(var(--u)*.16) #f2c14e;color:#ffe9b0;font-weight:700;font-size:calc(var(--u)*2.500);white-space:nowrap}
+.lupf .lk{position:absolute;perspective:calc(var(--u)*90);filter:drop-shadow(0 calc(var(--u)*1.200) calc(var(--u)*1.600) #000b)}
+.lupf .lk .card{--w:inherit;position:absolute;inset:0;width:100%;height:100%;margin:0;box-shadow:none}
+.lupf .vorn{position:absolute;inset:0;transform-origin:0 0}
+.lupf .vorn i{position:absolute;left:0;right:0;bottom:0;height:var(--f,0);background:linear-gradient(#0009,#0003 18%,#fff5 42%,#0000 70%);border-radius:0 0 calc(var(--w)*.11) calc(var(--w)*.11)}
+.lupf em{position:absolute;left:3%;right:3%;top:calc(var(--u)*-1.400);height:calc(var(--u)*1.400);background:linear-gradient(#0000,#0009);opacity:0}
+.lupf .zieh{position:absolute;left:0;right:0;bottom:12%;display:grid;justify-items:center;gap:calc(var(--u)*.6);text-align:center;line-height:1.050;font-weight:700;font-size:calc(var(--u)*2.400);color:#fff;text-shadow:0 1px 4px #000;transition:opacity .2s}
+.lupf .zieh svg{width:calc(var(--u)*4.500);height:calc(var(--u)*4.500);fill:none;stroke:#f2c14e;stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round;animation:zieh 1s steps(10,jump-none) infinite alternate}
+@keyframes zieh{from{transform:translateY(18%)}to{transform:translateY(-22%)}}
+.lupf.los .zieh{opacity:0}
+.lupf.aus{pointer-events:none}
 
 /* Siegeffekte liegen über dem Filz, aber unter Spielern, Tischkarten und Sieg-Banner: Karten bleiben immer lesbar */
 .fxw{inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .28s}
@@ -2465,50 +2536,51 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <div id="gloss" role="dialog" hidden></div>
 </main>
 
-<script src="engine.js?v=1798147145"></script>
-<script src="rooms.js?v=1798147145"></script>
-<script src="sound.js?v=1798147145"></script>
-<script src="music.js?v=1798147145"></script>
-<script src="bots.js?v=1798147145"></script>
-<script src="doppel.js?v=1798147145"></script>
-<script src="figuren.js?v=1798147145"></script>
-<script src="faces.js?v=1798147145"></script>
-<script src="mimik.js?v=1798147145"></script>
-<script src="leben.js?v=1798147145"></script>
-<script src="foyer.js?v=1798147145"></script>
-<script src="backs.js?v=1798147145"></script>
-<script src="effekte.js?v=1798147145"></script>
-<script src="effekte_watt.js?v=1798147145"></script>
-<script src="effekte_klein.js?v=1798147145"></script>
-<script src="effekte_gross.js?v=1798147145"></script>
-<script src="effekte_feste.js?v=1798147145"></script>
-<script src="auftritt.js?v=1798147145"></script>
-<script src="festraeume.js?v=1798147145"></script>
-<script src="feste.js?v=1798147145"></script>
-<script src="coach.js?v=1798147145"></script>
-<script src="lessons.js?v=1798147145"></script>
-<script src="glossar.js?v=1798147145"></script>
-<script src="sprueche.js?v=1798147145"></script>
-<script src="sprueche2.js?v=1798147145"></script>
-<script src="persona.js?v=1798147145"></script>
-<script src="talk.js?v=1798147145"></script>
-<script src="memory.js?v=1798147145"></script>
-<script src="stats.js?v=1798147145"></script>
-<script src="check.js?v=1798147145"></script>
-<script src="money.js?v=1798147145"></script>
-<script src="career.js?v=1798147145"></script>
-<script src="daily.js?v=1798147145"></script>
-<script src="watten.js?v=1798147145"></script>
-<script src="wattbots.js?v=1798147145"></script>
-<script src="wattblatt.js?v=1798147145"></script>
-<script src="wattraum.js?v=1798147145"></script>
-<script src="wattmenu.js?v=1798147145"></script>
-<script src="wattwort.js?v=1798147145"></script>
-<script src="wattspiel.js?v=1798147145"></script>
-<script src="watttalk.js?v=1798147145"></script>
-<script src="story.js?v=1798147145"></script>
-<script src="supabase.js?v=1798147145"></script>
-<script src="net.js?v=1798147145"></script>
+<script src="engine.js?v=1798149055"></script>
+<script src="rooms.js?v=1798149055"></script>
+<script src="sound.js?v=1798149055"></script>
+<script src="music.js?v=1798149055"></script>
+<script src="bots.js?v=1798149055"></script>
+<script src="doppel.js?v=1798149055"></script>
+<script src="figuren.js?v=1798149055"></script>
+<script src="faces.js?v=1798149055"></script>
+<script src="mimik.js?v=1798149055"></script>
+<script src="leben.js?v=1798149055"></script>
+<script src="foyer.js?v=1798149055"></script>
+<script src="backs.js?v=1798149055"></script>
+<script src="effekte.js?v=1798149055"></script>
+<script src="effekte_watt.js?v=1798149055"></script>
+<script src="effekte_klein.js?v=1798149055"></script>
+<script src="effekte_gross.js?v=1798149055"></script>
+<script src="effekte_feste.js?v=1798149055"></script>
+<script src="auftritt.js?v=1798149055"></script>
+<script src="festraeume.js?v=1798149055"></script>
+<script src="feste.js?v=1798149055"></script>
+<script src="kurier.js?v=1798149055"></script>
+<script src="coach.js?v=1798149055"></script>
+<script src="lessons.js?v=1798149055"></script>
+<script src="glossar.js?v=1798149055"></script>
+<script src="sprueche.js?v=1798149055"></script>
+<script src="sprueche2.js?v=1798149055"></script>
+<script src="persona.js?v=1798149055"></script>
+<script src="talk.js?v=1798149055"></script>
+<script src="memory.js?v=1798149055"></script>
+<script src="stats.js?v=1798149055"></script>
+<script src="check.js?v=1798149055"></script>
+<script src="money.js?v=1798149055"></script>
+<script src="career.js?v=1798149055"></script>
+<script src="daily.js?v=1798149055"></script>
+<script src="watten.js?v=1798149055"></script>
+<script src="wattbots.js?v=1798149055"></script>
+<script src="wattblatt.js?v=1798149055"></script>
+<script src="wattraum.js?v=1798149055"></script>
+<script src="wattmenu.js?v=1798149055"></script>
+<script src="wattwort.js?v=1798149055"></script>
+<script src="wattspiel.js?v=1798149055"></script>
+<script src="watttalk.js?v=1798149055"></script>
+<script src="story.js?v=1798149055"></script>
+<script src="supabase.js?v=1798149055"></script>
+<script src="net.js?v=1798149055"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -3490,6 +3562,13 @@ function dim(x, ms) {
   dimTill = Math.max(dimTill, Date.now() + ms);
   Music.duck(x, 0.35);
 }
+// Kurzes Brummen des Handys zu großen Momenten. Geht nur auf Android, in den Einstellungen abschaltbar
+const vibr = m => {
+  if (opts.vibr !== false && navigator.vibrate)
+    try {
+      navigator.vibrate(m);
+    } catch (e) {}
+};
 const wake = () => Sound.wake(),
   sfx = (k, x, rate = 1) => {
     Sound.play(k, x, rate);
@@ -3918,6 +3997,14 @@ async function squeeze(c, on) {
   crowd('oooh', heartLoud, 1150 * q);
   await wait(600 * q);
   if (!on() || !b.isConnected) return turnUp(c, b, 100);
+  if (lupfAn()) {
+    const gut = await lupfen(c, b, on);
+    if (!gut) return turnUp(c, b, 100);
+    b.remove();
+    c.style.visibility = '';
+    shine(c);
+    return land(c);
+  }
   await done1(
     b.animate(
       [
@@ -4916,6 +5003,190 @@ function takt() {
   }
 }
 setInterval(takt, 2500);
+/* ---------- Die letzte Karte selbst aufdecken ----------
+   Entscheidet bei deinem All-in der River, liegt er groß und verdeckt vor dir. Du ziehst ihn langsam hoch und siehst zuerst die Farbe, dann die ganze Karte.
+   Wer nicht zieht, dem deckt sie sich nach ein paar Sekunden von selbst auf. Nur am eigenen Tisch: online wartet niemand auf deinen Daumen */
+const lupfAn = () => {
+  if (opts.lupf === false || calm || !S || S.online || S.day || S.probe || S.guide || S.players[0].folded) return false;
+  const r = retter();
+  return !!r && r.gut > 0 && r.gut < r.alle; // ist schon alles entschieden, gibt es nichts zu zittern
+};
+// Wie viele der Karten, die du nicht kennst, lassen dich (mit)gewinnen?
+function retter() {
+  const l = S.players.map((p, i) => (!p.folded && p.hole && p.hole.length === 2 && p.hole[0] >= 0 ? i : -1)).filter(i => i >= 0),
+    b = S.board.slice(0, 4),
+    weg = new Set(b.concat(...l.map(i => S.players[i].hole)));
+  let gut = 0,
+    alle = 0;
+  if (l[0] !== 0 || l.length < 2) return null;
+  for (let c = 0; c < 52; c++) {
+    if (weg.has(c)) continue;
+    alle++;
+    const s = l.map(i => P.evaluate(S.players[i].hole.concat(b, c)));
+    if (s[0] === Math.max(...s)) gut++;
+  }
+  return { gut, alle };
+}
+const lupfText = r =>
+  r.gut * 2 > r.alle
+    ? `Nur ${r.alle - r.gut === 1 ? 'eine Karte schlägt' : r.alle - r.gut + ' von ' + r.alle + ' Karten schlagen'} dich`
+    : r.gut === 1
+      ? 'Eine einzige Karte rettet dich'
+      : `${r.gut} von ${r.alle} Karten retten dich`;
+/* c: die offene Karte auf dem Tisch, b: ihre verdeckte Hülle. Liefert false, wenn dazwischen abgebrochen wurde */
+function lupfen(c, b, on) {
+  return new Promise(fertig => {
+    const u = Math.min(W / 100, H / 46),
+      w = 17.5 * u,
+      h = w * 1.4,
+      start = onStage(b),
+      X = Math.min(start.x, W - w - 2 * u), // wächst aus ihrem Platz heraus, die vier anderen Karten bleiben sichtbar
+      Y = H * 0.47 - h / 2,
+      e = document.createElement('div'),
+      [k, por] = backOf(0);
+    e.className = 'lupf';
+    e.innerHTML = `<p style="left:${X + w / 2 + 4.5 * u}px">${lupfText(retter())}</p><div class="lk" style="left:${X}px;top:${Y}px;width:${w}px;height:${h}px;--w:${w}px"><div class="card back ${k}">${por}</div><div class="vorn">${card(S.board[4])}<i></i></div><em></em><span class="zieh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V5M5 11l7-7 7 7"/></svg>Zieh mich<br>hoch</span></div>`;
+    stage.append(e);
+    stage.classList.add('lupft');
+    const lk = e.querySelector('.lk'),
+      back = e.querySelector('.back'),
+      vorn = e.querySelector('.vorn'),
+      kante = e.querySelector('em');
+    let f = 0,
+      von = null,
+      aus = false,
+      auto = 0,
+      ton = 0;
+    const legen = x => {
+      // x: Anteil der Karte, der schon hochgeklappt ist
+      f = Math.max(0, Math.min(0.5, x));
+      const y = h * f;
+      back.style.clipPath = `inset(0 0 ${y}px 0)`;
+      vorn.style.transform = `translateY(${2 * h - 2 * y}px) scaleY(-1)`;
+      vorn.style.clipPath = `inset(${h - y}px 0 0 0)`;
+      vorn.style.setProperty('--f', y + 'px');
+      kante.style.opacity = f > 0.01 ? 1 : 0;
+      kante.style.transform = `translateY(${h - 2 * y}px)`;
+      e.classList.toggle('los', f > 0.02);
+    };
+    legen(0);
+    lk.animate(
+      [
+        { transform: `translate(${start.x + start.w / 2 - (X + w / 2)}px,${start.y + start.h / 2 - (Y + h / 2)}px) scale(${start.w / w})` },
+        { transform: 'none' }
+      ],
+      { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1.1)' }
+    );
+    b.style.visibility = 'hidden';
+    const lage = v => {
+      const r = stage.getBoundingClientRect(),
+        t = getComputedStyle(document.documentElement).getPropertyValue('--rot').trim() === '90deg';
+      return t ? r.right - v.clientX : v.clientY - r.top;
+    };
+    const ende = async () => {
+      if (aus) return;
+      aus = true;
+      clearTimeout(auto);
+      e.classList.add('los', 'aus');
+      if (!on() || !e.isConnected) {
+        stage.classList.remove('lupft');
+        e.remove();
+        return fertig(false);
+      }
+      const x0 = f,
+        t0 = performance.now();
+      await new Promise(ok => {
+        (function lauf(t) {
+          const q = Math.min(1, Math.max(0, (t - t0) / 170));
+          legen(x0 + (0.5 - x0) * q);
+          q < 1 ? requestAnimationFrame(lauf) : ok();
+        })(t0);
+      });
+      heartStop();
+      stage.classList.remove('beat');
+      vibr([20, 40, 60]);
+      sfx('card');
+      sfx('rise', { k: 4, all: 1, v: heartLoud, end: riverEnd() });
+      lk.innerHTML = card(S.board[4], 'gross');
+      $('flash').animate([{ opacity: 0.7 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' });
+      const g = lk.firstChild;
+      await done1(
+        g.animate([{ transform: 'rotateX(-80deg) scale(1.1)' }, { transform: 'rotateX(12deg) scale(1.12)', offset: 0.6 }, { transform: 'none' }], {
+          duration: 330,
+          easing: 'ease-out'
+        })
+      );
+      await wait(420);
+      const z = onStage(c);
+      await done1(
+        lk.animate(
+          [{ transform: 'none' }, { transform: `translate(${z.x + z.w / 2 - (X + w / 2)}px,${z.y + z.h / 2 - (Y + h / 2)}px) scale(${z.w / w})` }],
+          { duration: 300, easing: 'ease-in', fill: 'forwards' }
+        )
+      );
+      stage.classList.remove('lupft');
+      e.remove();
+      fertig(true);
+    };
+    // Von selbst: langsam anheben, kurz zögern, dann ganz
+    const vonSelbst = ms => {
+      if (aus) return;
+      clearTimeout(auto);
+      von = null;
+      const x0 = f,
+        t0 = performance.now();
+      e.classList.add('los');
+      (function lauf(t) {
+        if (aus || von !== null) return;
+        if (!on()) return ende();
+        const q = Math.min(1, Math.max(0, (t - t0) / ms));
+        legen(x0 + (0.42 - x0) * (q < 0.6 ? (q / 0.6) * 0.62 : 0.62 + 0.38 * ((q - 0.6) / 0.4) ** 2));
+        q < 1 ? requestAnimationFrame(lauf) : ende();
+      })(t0);
+    };
+    auto = setTimeout(() => vonSelbst(1700), 5200);
+    let weit = 0,
+      wo = 0;
+    e.onpointerdown = v => {
+      if (aus) return;
+      v.preventDefault();
+      clearTimeout(auto);
+      von = lage(v) + 2 * h * f;
+      weit = 0;
+      wo = lage(v);
+      try {
+        e.setPointerCapture(v.pointerId);
+      } catch (x) {}
+    };
+    e.onpointermove = v => {
+      if (aus || von === null) return;
+      const y = lage(v),
+        x = (von - y) / (2 * h);
+      weit = Math.max(weit, Math.abs(y - wo));
+      if (Math.abs(x - ton) > 0.055) {
+        ton = x;
+        sfx('tick');
+        vibr(4);
+      }
+      legen(x);
+      if (x > 0.4) ende();
+    };
+    e.onpointerup = e.onpointercancel = () => {
+      if (aus || von === null) return;
+      von = null;
+      if (weit < 6) return vonSelbst(900); // nur getippt: dann deckt sie sich von selbst auf
+      const x0 = f,
+        t0 = performance.now();
+      (function lauf(t) {
+        if (aus || von !== null) return;
+        const q = Math.min(1, Math.max(0, (t - t0) / 260));
+        legen(x0 * (1 - q));
+        if (q < 1) requestAnimationFrame(lauf);
+      })(t0);
+      auto = setTimeout(() => vonSelbst(1700), 5200);
+    };
+  });
+}
 /* ---------- Publikum im Casino und im Weltfinale ----------
    Zuschauer stehen hinter dem Tisch: raunen bei großen Einsätzen, erschrecken bei All-in, „Oooh“ vor der letzten Karte, Applaus für große Gewinne, Enttäuschung bei knappen Niederlagen.
    Töne in app/publikum/, Bild als eine Ebene zwischen Raum und Tisch. An Feiertagen auch am Fest-Tisch, wenn so starke Gegner sitzen, dass sonst Casino oder Weltfinale dran wäre. */
@@ -5452,6 +5723,7 @@ function explain(c) {
     el.scrollTop = 0;
     el.lastChild.onclick = end;
     skip = end;
+    document.querySelectorAll('.quip').forEach(placeQuip); // Sprechblasen machen der Erklärung Platz
   });
 }
 function review() {
@@ -5525,7 +5797,7 @@ function placeQuip(e) {
   // etwas Luft, weil Gewinnkarten sich anheben und das Brett am Ende hochrückt
   const no = [
     ...document.querySelectorAll(
-      '.seat.up .hand.open .card, .hero .hand .card, #board .card, .seat.up .pill, .seat.up .tag, #acts .act, #pre, #menu, #mood, #info, #whand .wk0, .wst .blk, #wtafel, #wfrage'
+      '.seat.up .hand.open .card, .hero .hand .card, #board .card, .seat.up .pill, .seat.up .tag, #acts .act, #pre, #menu, #mood, #info, #whand .wk0, .wst .blk, #wtafel, #wfrage, #coach, #review'
     )
   ]
     .filter(x => x.offsetWidth)
@@ -5633,7 +5905,8 @@ const cupData = () => ({
     lessons: Object.keys(know.done).filter(k => know.done[k]).length,
     album: Career.album(life),
     bosses: Career.BOSS.filter(b => life.boss[b.stake]).length,
-    level: Career.level(life.xp).level
+    level: Career.level(life.xp).level,
+    W: watt.st
   }),
   METAL = ['', 'Bronze', 'Silber', 'Gold'];
 function newCups() {
@@ -5661,6 +5934,7 @@ function trophies() {
     }
   }
   Memory.record(mem, { day: today(), won: w ? w.amount : 0, put: me.total, online: !!S.online, hand });
+  bonHand(w ? w.amount : 0, me.folded || all.length < 5 ? null : { s: P.evaluate(all), n: P.handName(P.evaluate(all)) });
   setTimeout(newCups, 3200);
 }
 function mateHand() {
@@ -6667,39 +6941,53 @@ addEventListener('pointerdown', e => {
   if (b && !b.disabled && !b.closest('#acts,#party')) sfx('tap');
 });
 let loudBefore = 70;
+/* Schalter der Einstellungen: [Name, Erklärung, an?, umschalten] */
+const EINST = () =>
+  [
+    ['Bewegungen', 'Figuren und Effekte', !opts.still, () => (opts.still = !opts.still)],
+    ['Schnelle Gegner', 'Sie überlegen kürzer', opts.pace < 1, () => (opts.pace = opts.pace < 1 ? 1 : 0.45)],
+    ['River selbst ziehen', 'Letzte Karte beim All-in', opts.lupf !== false, () => (opts.lupf = opts.lupf === false)],
+    ['Sprüche der Bots', 'Sie reden am Tisch', opts.chat !== false, () => (opts.chat = opts.chat === false)],
+    ['Publikum', 'Zuschauer am Tisch', opts.crowd, () => (opts.crowd = !opts.crowd)],
+    ['Vier Kartenfarben', 'Karo blau, Kreuz grün', opts.four, () => (opts.four = !opts.four)],
+    navigator.vibrate && ['Handy brummt', 'Bei großen Momenten', opts.vibr !== false, () => (opts.vibr = opts.vibr === false)],
+    kippGeht() && ['Raum kippt mit', 'Handy im Club neigen', opts.kipp !== false, () => (opts.kipp = opts.kipp === false)]
+  ].filter(Boolean);
 function options() {
   const row = (t, id, list) =>
     `<p>${t}</p><div class="seg" data-k="${id}">${list.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(opts[id]) === String(v)}">${l}</button>`).join('')}</div>`;
   sheet(
-    row('Bedenkzeit für dich', 'clock', [
-      [0, 'Ohne'],
-      [20, '20 s'],
-      [40, '40 s']
-    ])
-      + `<div class="duo"><div style="flex:1">${row('Tempo der Gegner', 'pace', [
-        [1, 'Normal'],
-        [0.45, 'Schnell']
-      ])}</div><div style="flex:1">${row('Bewegungen', 'still', [
-        [false, 'An'],
-        [true, 'Aus']
-      ])}</div></div>`
-      + `<p>Lautstärke der Spielgeräusche <b id="volp"></b></p><div class="volume"><button id="mute" aria-label="Ton aus oder an"></button><button data-step="-10" aria-label="Leiser">−</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Lautstärke"><button data-step="10" aria-label="Lauter">+</button></div>`
-      + `<div class="duo"><div style="flex:1">${row('Kartenfarben', 'four', [
-        [false, 'Zwei'],
-        [true, 'Vier']
-      ])}</div><div style="flex:1">${row('Publikum', 'crowd', [
-        [true, 'An'],
-        [false, 'Aus']
-      ])}</div></div>`
-      + `<div class="duo" style="margin-top:calc(var(--u)*1)"><button class="set" id="tomusic">🎵 Musik: ${MUSIC[opts.music][0]}</button><button class="set" id="appset">Als App aufs Handy</button><button class="set" id="hilfset">Diese Seite erklären</button><button class="set" id="tour">Einführung ansehen</button><button class="set" id="move">Spielstand übertragen</button><button class="set" id="talkon">${opts.chat === false ? 'Sprüche der Bots: aus' : 'Sprüche der Bots: an'}</button></div>`
+    `<p>Lautstärke der Spielgeräusche <b id="volp"></b></p><div class="volume"><button id="mute" aria-label="Ton aus oder an"></button><button data-step="-10" aria-label="Leiser">−</button><input type="range" id="vol" min="0" max="100" step="5" aria-label="Lautstärke"><button data-step="10" aria-label="Lauter">+</button></div>`
+      + `<div class="einst">${EINST()
+        .map(([n, x, an]) => `<button class="schalt" aria-pressed="${!!an}"><span><b>${n}</b><small>${x}</small></span><i></i></button>`)
+        .join('')}</div>`
+      + row('Bedenkzeit für dich', 'clock', [
+        [0, 'Ohne'],
+        [20, '20 s'],
+        [40, '40 s']
+      ])
+      + `<div class="mehr"><button class="set" id="tomusic">🎵 Musik: ${MUSIC[opts.music][0]}</button><button class="set" id="hilfset">Diese Seite erklären</button><button class="set" id="tour">Einführung ansehen</button><button class="set" id="move">Spielstand übertragen</button><button class="set" id="appset">Als App aufs Handy</button></div>`
   );
+  const L = EINST();
+  $('sheet')
+    .querySelectorAll('.schalt')
+    .forEach(
+      (b, k) =>
+        (b.onclick = () => {
+          L[k][3]();
+          wake();
+          save();
+          stage.classList.toggle('four', opts.four);
+          setCalm();
+          if (S && $('setup').hidden) crowdDraw();
+          sfx('tap');
+          if (L[k][0] === 'Handy brummt') vibr(40);
+          const o = $('sheet').scrollTop;
+          options();
+          $('sheet').scrollTop = o;
+        })
+    );
   $('move').hidden = !window.Net;
-  $('talkon').onclick = e => {
-    opts.chat = opts.chat === false;
-    save();
-    e.currentTarget.textContent = 'Sprüche der Bots: ' + (opts.chat === false ? 'aus' : 'an');
-    sfx('tap');
-  };
   $('move').onclick = moveSheet;
   $('hilfset').onclick = () => {
     $('sheet').hidden = true;
@@ -6768,6 +7056,8 @@ const clubWhen = () => Object.assign({ zeit: Foyer.zeit(new Date()), fest: Foyer
 function clubHide() {
   clubStop && clubStop();
   clubStop = null;
+  if (kippAus) kippAus();
+  kippAus = null;
   clubT.forEach(clearInterval);
   clubT = [];
   $('club').hidden = true;
@@ -6929,7 +7219,7 @@ function club() {
       <button class="namen" id="clubnm" style="left:${(L.ich.cx / L.w) * 100}%;top:${(352 - 27) / 3.6}%"><span class="rg" style="--v:${lv.need ? (lv.have / lv.need) * 100 : 100}%">${lv.level}</span><span>${purse.name || 'Du'}<small>${Career.title(lv.level)}</small></span></button>
       <button class="tafel" id="clubheute" style="${pc(L.heute)}">${heute()}</button>
       <button class="truhe ${life.boxes ? 'voll' : ''}" id="clubbox" style="${pc(L.truhe)}" aria-label="Boxen">${chest('daily')}<span class="schild">Boxen${life.boxes ? `<span class="neu">${life.boxes}</span>` : ''}</span></button>${gabenKnopf(L)}</div></div>
-    <div class="oben"><span class="geld">${tower('#d9a02b', 2)}${purse.chips >= 1e9 ? fmt(purse.chips) : full(purse.chips)}</span>${isApp() ? '' : `<button class="set ${opts.appSeen ? '' : 'neuer'}" id="clubapp" aria-label="Als App aufs Handy holen">${$('getapp').innerHTML.replace('<svg', '<svg class="i"')}</button>`}<button class="set" id="clubopt" aria-label="Optionen">${$('gear').innerHTML.replace('<svg', '<svg class="i"')}</button></div>${wKnopf()}<div class="nachtl"></div>`;
+    <div class="oben"><span class="geld">${tower('#d9a02b', 2)}${purse.chips >= 1e9 ? fmt(purse.chips) : full(purse.chips)}</span>${kurierKnopf()}${isApp() ? '' : `<button class="set ${opts.appSeen ? '' : 'neuer'}" id="clubapp" aria-label="Als App aufs Handy holen">${$('getapp').innerHTML.replace('<svg', '<svg class="i"')}</button>`}<button class="set" id="clubopt" aria-label="Optionen">${$('gear').innerHTML.replace('<svg', '<svg class="i"')}</button></div>${wKnopf()}<div class="nachtl"></div>`;
   C.classList.toggle('watt', isWatt());
   C.hidden = false;
   C.classList.remove('weg');
@@ -7013,6 +7303,7 @@ function club() {
   };
   $('clubopt').onclick = options;
   if ($('clubgabe')) $('clubgabe').onclick = bescherung;
+  $('clubzeit').onclick = kurier;
   if ($('clubapp')) $('clubapp').onclick = appSheet;
   doorPals();
   if ($('festort'))
@@ -7083,6 +7374,7 @@ function club() {
       })
   );
   if (calm) return;
+  kippen(C);
   seats.forEach(s => gx(s, 0, 0.5));
   const say = () => {
     if (
@@ -7127,6 +7419,10 @@ function club() {
     });
   };
   clubT = [
+    setInterval(() => {
+      const k = bisNeujahr() && festNow() && document.querySelector('#festort small');
+      if (k) k.textContent = restTage(festNow());
+    }, 15e3),
     setInterval(say, 1500),
     setInterval(() => {
       const s = any(seats),
@@ -7241,6 +7537,67 @@ function sure(name, price, done) {
   $('yes').onclick = () => {
     $('sheet').hidden = true;
     done();
+  };
+}
+/* ---------- Der Clubraum kippt mit ----------
+   Neigst du das Handy, verschieben sich Wand, Tisch und Vordergrund gegeneinander, als würdest du durch ein Fenster schauen.
+   Gemessen wird die Schwerkraft (devicemotion). Die Ruhelage stellt sich von selbst auf deine Haltung ein.
+   Beim iPhone müsste man dafür erst um Erlaubnis fragen, darum gibt es das dort nicht */
+const APFEL = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1),
+  kippGeht = () => typeof DeviceMotionEvent !== 'undefined' && !APFEL && matchMedia('(pointer:coarse)').matches,
+  KIPP = [
+    [-0.8, -0.6],
+    [0.45, 0.3],
+    [1.5, 0.9]
+  ]; // wie weit wandert welche Ebene (fern, mitte, nah), in Prozent quer und hoch
+let kippAus = null;
+function kippen(C) {
+  if (kippAus) kippAus();
+  kippAus = null;
+  if (calm || opts.kipp === false || !kippGeht()) return;
+  const L = [...C.querySelectorAll('.ly')],
+    grenze = v => Math.max(-1, Math.min(1, v));
+  let ruhe = null,
+    x = 0,
+    y = 0,
+    ax = 0,
+    ay = 0,
+    lauf = 0,
+    da = false;
+  const zeichnen = () => {
+    lauf = 0;
+    const dx = ax - x,
+      dy = ay - y;
+    if (Math.abs(dx) + Math.abs(dy) < 0.012) return;
+    x += dx * 0.18;
+    y += dy * 0.18;
+    L.forEach(
+      (e, i) => (e.style.transform = `translate3d(${(x * KIPP[i][0]).toFixed(2)}%,${(y * KIPP[i][1]).toFixed(2)}%,0)${i ? '' : ' scale(1.03)'}`)
+    );
+    lauf = requestAnimationFrame(zeichnen);
+  };
+  const messen = e => {
+    const g = e.accelerationIncludingGravity;
+    if (!g || g.x === null || C.hidden || C.classList.contains('weg') || document.hidden) return;
+    const w = (screen.orientation && screen.orientation.angle) || 0,
+      n = 9.81,
+      [r, o] = w === 90 ? [-g.y, g.x] : w === 270 ? [g.y, -g.x] : w === 180 ? [-g.x, -g.y] : [g.x, g.y],
+      quer = getComputedStyle(document.documentElement).getPropertyValue('--rot').trim() === '90deg', // hochkant gehalten, das Bild liegt gedreht
+      p = quer ? [-o / n, r / n] : [r / n, o / n];
+    if (!ruhe) ruhe = p.slice();
+    ruhe = ruhe.map((v, i) => v + (p[i] - v) * 0.012);
+    ax = grenze((p[0] - ruhe[0]) * 3.2);
+    ay = grenze((p[1] - ruhe[1]) * 2.4);
+    if (!da) {
+      da = true;
+      L.forEach(e => (e.style.transition = 'none'));
+    }
+    if (!lauf && Math.abs(ax - x) + Math.abs(ay - y) > 0.07) lauf = requestAnimationFrame(zeichnen); // kleines Zittern der Hand zählt nicht
+  };
+  addEventListener('devicemotion', messen);
+  kippAus = () => {
+    removeEventListener('devicemotion', messen);
+    cancelAnimationFrame(lauf);
   };
 }
 /* ---------- Musik ---------- */
@@ -8849,10 +9206,7 @@ async function playNet() {
     if (S && S.phase === 'bet' && S.toAct === 0 && S.sentN !== netN) {
       S.asking = true;
       if (!preOn()) sfx('turn');
-      if (!preOn() && navigator.vibrate)
-        try {
-          navigator.vibrate(60);
-        } catch (e) {}
+      if (!preOn()) vibr(60);
       const a = await ask(on);
       if (!on()) return;
       S.asking = false;
@@ -9860,10 +10214,7 @@ function unbox(kind) {
         const h = el.querySelector('.hint small');
         if (h) h.style.visibility = 'hidden';
       }
-      if (navigator.vibrate)
-        try {
-          navigator.vibrate(30);
-        } catch (e) {}
+      vibr(big >= 3 ? [40, 50, 120] : 30);
       setTimeout(show, quick ? 500 : 950);
     })(t0);
   };
@@ -10093,7 +10444,48 @@ const FESTICON = {
     '<path d="M14.500 6c0-3 2-5 5-5l.5 2.500c-2 .2-2.500 1.500-2.500 3z" fill="#5f8a34"/><ellipse cx="9" cy="18" rx="7.500" ry="11" fill="#c4560e"/><ellipse cx="23" cy="18" rx="7.500" ry="11" fill="#c4560e"/><ellipse cx="16" cy="18" rx="9" ry="12" fill="#f78a24"/><path d="M8 16h5.500L10.500 11zM24 16h-5.500l3-5zM6.500 20q9.500 5.500 19 0-3 7.500-9.500 7.500T6.500 20z" fill="#ffe27a"/>'
 };
 const festIcon = id => `<svg viewBox="0 0 32 32" aria-hidden="true">${FESTICON[id]}</svg>`,
-  restTage = f => (f.left === 1 ? 'nur noch heute' : `noch ${f.left} Tage`);
+  /* Jahreswechsel: nächstes Neujahr 0 Uhr nach der Uhr des Handys (NULLUHR: nur für Tests). bisNeujahr: Minuten, aber nur am 31.12. */
+  neujahr = () => window.NULLUHR || +new Date(new Date().getFullYear() + 1, 0, 1),
+  bisNeujahr = () => {
+    const m = Math.ceil((neujahr() - Date.now()) / 6e4);
+    return m > 0 && m <= 1440 ? m : 0;
+  },
+  restTage = f => {
+    const m = f.id === 'silvester' && bisNeujahr();
+    return m
+      ? m < 60
+        ? `noch ${m} min`
+        : `noch ${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} Std`
+      : f.left === 1
+        ? 'nur noch heute'
+        : `noch ${f.left} Tage`;
+  };
+/* Punkt Mitternacht an Silvester läuft bei allen derselbe Countdown, egal wo man gerade ist. Die Uhr im Effekt steht nach 3 Sekunden auf null */
+const VORLAUF = 3000;
+let nullT = 0;
+function mitternacht() {
+  clearTimeout(nullT);
+  const ms = neujahr() - VORLAUF - Date.now();
+  if (ms < 0 || ms > 864e5) return;
+  nullT = setTimeout(() => {
+    if (document.hidden || Math.abs(neujahr() - VORLAUF - Date.now()) > 2500) return;
+    wake();
+    if (calm) return toast('Frohes neues Jahr!');
+    playFx('fx_midnight', [50, 78], POT, 1);
+    setTimeout(() => {
+      vibr([60, 60, 60, 60, 200]);
+      toast(`Frohes neues Jahr${purse.name ? ', ' + purse.name : ''}!`);
+      if (S && $('setup').hidden)
+        S.players.forEach((p, i) => {
+          if (!p.out) feel(i, i ? 'cheer' : 'glad', 5000);
+        });
+      else if (!$('club').hidden) [...document.querySelectorAll('#club .sitz')].forEach((s, i) => clubMood(s, clubLeute()[i], '🥳', 5000));
+    }, VORLAUF);
+  }, ms);
+}
+addEventListener('visibilitychange', () => document.hidden || mitternacht());
+setInterval(mitternacht, 36e5);
+mitternacht();
 // Hängeschild im Club zwischen Tür und Schaufenster
 function festSign(L) {
   const f = festNow();
@@ -11051,7 +11443,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798147145';
+const BUILD = '1798149055';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -11312,6 +11704,26 @@ function closet(look) {
       : '<p>Kleidung hast du noch keine. Die bekommst du im Shop und in Boxen.</p>')
   );
 }
+/* Umkleide hinter der Figur: Spiegel mit Lampen, Vorhang, Podest. 10 Einheiten sind eine Bühneneinheit, die Figur steht bei x 200 */
+const umkleide = () => {
+  const l = [],
+    lampe = (x, y) => `<circle cx="${x}" cy="${y}" r="15" fill="url(#umL)"/><circle cx="${x}" cy="${y}" r="5.500" fill="#fffbe8"/>`;
+  for (let i = 0; i <= 8; i++) {
+    const a = Math.PI + (i / 8) * Math.PI;
+    l.push(lampe((200 + Math.cos(a) * 137).toFixed(1), (172 + Math.sin(a) * 137).toFixed(1)));
+  }
+  for (const y of [222, 272, 322, 372]) l.push(lampe(63, y), lampe(337, y));
+  const falte = (x, b, f) => `<path d="M${x} -10q${b * 0.7} 200 ${b * 0.2} 440h${-b}q${-b * 0.4}-220 0-440z" fill="${f}"/>`;
+  return `<svg class="umk" viewBox="-30 0 460 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="umW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3148"/><stop offset="1" stop-color="#36162a"/></linearGradient><linearGradient id="umG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6f2"/><stop offset=".45" stop-color="#7fa3ba"/><stop offset="1" stop-color="#3d5468"/></linearGradient><linearGradient id="umR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#d79a2e"/><stop offset="1" stop-color="#8a560a"/></linearGradient><linearGradient id="umB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#4a2a14"/></linearGradient><linearGradient id="umP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4a10"/><stop offset=".3" stop-color="#ffe08a"/><stop offset="1" stop-color="#8a560a"/></linearGradient><radialGradient id="umS"><stop offset="0" stop-color="#d8354f"/><stop offset="1" stop-color="#8d1428"/></radialGradient><radialGradient id="umL"><stop offset="0" stop-color="#fff2c0" stop-opacity=".95"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient><linearGradient id="umK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path fill="url(#umW)" d="M-200-20h800v420h-800z"/><g fill="#fff" fill-opacity=".04">${Array.from({ length: 14 }, (_, i) => `<path d="M${-190 + i * 56}-20h26v420h-26z"/>`).join('')}</g>
+    <path fill="url(#umB)" d="M-200 392h800v90h-800z"/><g stroke="#2a1508" stroke-opacity=".5" stroke-width="2">${Array.from({ length: 13 }, (_, i) => `<path d="M${200 + (i - 6) * 42} 392L${200 + (i - 6) * 74} 470"/>`).join('')}</g><path fill="#000" fill-opacity=".25" d="M-200 388h800v7h-800z"/>
+    <path d="M50 400V172a150 150 0 0 1 300 0v228z" fill="url(#umR)"/><path d="M76 400V172a124 124 0 0 1 248 0v228z" fill="url(#umG)"/><g fill="#fff" fill-opacity=".16"><path d="M92 300L238 62l34 14L92 372zM150 400L322 128v44L188 400z"/></g>${l.join('')}
+    ${falte(-6, 40, '#8d1428')}${falte(26, 38, '#b81f38')}${falte(56, 30, '#8d1428')}<path d="M-30 300q60 14 92-16l4 14q-34 34-96 18z" fill="url(#umR)"/>${falte(372, 40, '#8d1428')}${falte(404, 38, '#b81f38')}
+    <path d="M150-20h100l74 452H76z" fill="url(#umK)"/>
+    <g transform="translate(338 384)"><rect x="-34" y="6" width="68" height="44" rx="5" fill="#2f7fa8"/><path d="M-34 6h68v12h-68z" fill="#8fd6ea"/><path d="M-5 6H5v44H-5z" fill="#fff" fill-opacity=".7"/><rect x="-26" y="-26" width="52" height="33" rx="5" fill="#f2c14e"/><path d="M-26-26h52v10h-52z" fill="#fff3c8"/></g>
+    <path d="M84 432v12q0 20 116 20t116-20v-12z" fill="url(#umP)"/><ellipse cx="200" cy="432" rx="116" ry="19" fill="url(#umP)"/><ellipse cx="200" cy="431" rx="106" ry="16" fill="url(#umS)"/></svg>`;
+};
+let figurVor = '';
 function maker(draft) {
   scene('boutique');
   const first = !purse.look,
@@ -11321,10 +11733,17 @@ function maker(draft) {
     y = keep && !el.hidden ? keep.scrollTop : 0;
   const color = k => ['k', 'hc', 'tc', 'b', 'bc'].includes(k),
     zoom = (k, v) => Faces.me({}, Object.assign({}, l, { [k]: v }));
-  el.innerHTML = `<div class="stand"><span class="fig ${purse.wear.aura || ''}">${Faces.figure(purse.wear, l)}</span></div><div class="side"><div class="namer"><h1>${first ? 'Erstelle deine Figur' : 'Deine Figur'}</h1><input id="name" type="text" maxlength="12" placeholder="Dein Name" aria-label="Dein Name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></div>
+  el.innerHTML = `<div class="stand">${umkleide()}<span class="fig ${purse.wear.aura || ''}">${Faces.figure(purse.wear, l)}</span></div><div class="side"><div class="namer"><h1>${first ? 'Erstelle deine Figur' : 'Deine Figur'}</h1><input id="name" type="text" maxlength="12" placeholder="Dein Name" aria-label="Dein Name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></div>
     <div class="seg">${MAKER.map(([n], i) => `<button data-t="${i}" aria-pressed="${i === makerTab}">${n}</button>`).join('')}</div>
     <div class="pool">${MAKER[makerTab][1].map(([k, t]) => `<div><p>${t}</p><div class="sw" data-k="${k}">${Faces.CHOICE[k].map((v, i) => `<button data-i="${i}" aria-label="${t} ${i + 1}" aria-pressed="${l[k] === v}" ${color(k) ? `style="background:${v || 'repeating-linear-gradient(45deg,#ccc 0 4px,#888 4px 8px)'}"` : ''}>${color(k) ? '' : zoom(k, v)}</button>`).join('')}</div></div>`).join('')}${makerTab === 2 && purse.wear.suit ? '<p>Du trägst gerade ein Outfit darüber. Im Kleiderschrank kannst du ihn ausziehen.</p>' : ''}${makerTab === 3 ? closet(l) : ''}</div>
     <div class="duo">${first ? '' : '<button class="act fold" id="quitmk">Beenden<small>ohne Speichern</small></button>'}<button class="act fold" id="mix">Zufällig</button><button class="act go" id="done">${first ? 'Los geht’s' : 'Speichern'}</button></div></div>`;
+  const jetzt = JSON.stringify([l, purse.wear]);
+  if (figurVor && figurVor !== jetzt && !calm && draft)
+    el.querySelector('.fig').animate([{ transform: 'scale(1.04,.95)' }, { transform: 'scale(.97,1.04) translateY(-2%)' }, { transform: 'none' }], {
+      duration: 300,
+      easing: 'ease-out'
+    }); // kurzer Hüpfer, wenn sich etwas geändert hat
+  figurVor = jetzt;
   const name = $('name');
   if (first && window.Net && Net.me) name.readOnly = true;
   /* heißt wie das Konto */ if (!draft) nameDraft = purse.name;
@@ -12027,6 +12446,74 @@ function lesson(l, quiz) {
   };
   show();
 }
+/* ---------- Kassenbon beim Verlassen des Tisches ----------
+   Fasst den Besuch zusammen: Hände, Pots, beste Hand, Ergebnis. Mitgezählt wird in trophies() nach jeder echten Hand, der Stand liegt am Tisch selbst (S.bon) */
+const bonNeu = () => ({ t: Date.now(), h: 0, w: 0, pot: 0, s: 0, n: '' });
+function bonHand(gewonnen, hand) {
+  if (S.online) return; // dort zahlt der Server aus
+  const b = S.bon || (S.bon = bonNeu());
+  b.h++;
+  if (gewonnen) {
+    b.w++;
+    b.pot = Math.max(b.pot, gewonnen);
+  }
+  if (hand && hand.s > b.s) {
+    b.s = hand.s;
+    b.n = hand.n;
+  }
+}
+const BONFUSS = [
+  'Umtausch ausgeschlossen.',
+  'Beleg bitte aufheben. Die Bots tun es auch.',
+  'Trinkgeld: ein Lächeln reicht.',
+  'Chips können Spuren von Glück enthalten.',
+  'Bluffs sind vom Umtausch ausgenommen.',
+  'Bitte nicht knicken. Außer Asse.',
+  'Beehren Sie uns bald wieder.',
+  'Pechsträhnen kühl und trocken lagern.'
+];
+/* d: {tisch, bon, put: Einkauf, out: ausgezahlt, kellner: Name} */
+function kassenbon(d) {
+  const b = d.bon,
+    e = $('bon'),
+    min = Math.max(1, Math.round((Date.now() - b.t) / 60000)),
+    plus = d.put === undefined ? null : d.out - d.put,
+    z = (l, r, cls = '') => `<div class="${cls}"><span>${l}</span><span>${r}</span></div>`,
+    zahl = n => (n < 1e8 ? full(n) : fmt(n)), // sehr große Beträge kurz, sonst passen sie nicht auf den Zettel
+    jetzt = new Date();
+  e.innerHTML = `<div class="schlitz"></div><div class="bonp"><b class="kopf">POKERTISCH</b><small>${jetzt.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric' })}, ${jetzt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr</small><small>Es bediente Sie: ${esc(d.kellner)}</small><hr>
+    ${z('Tisch', esc(d.tisch))}${min < 600 ? z('Dauer', min < 60 ? min + ' min' : `${Math.floor(min / 60)} h ${min % 60} min`) : ''}${z('Hände, gewonnen', `${b.h}, ${b.w}`)}${b.pot ? z('Größter Pot', zahl(b.pot)) : ''}${b.n ? z('Beste Hand', esc(b.n)) : ''}<hr>
+    ${plus === null ? '' : z('Einkauf', '−' + zahl(d.put))}${z(plus === null ? 'Mitgenommen' : 'Ausgezahlt', (plus === null ? '' : '+') + zahl(d.out))}${plus === null ? '' : `<hr class="dick">${z(plus < 0 ? 'Verlust' : 'Gewinn', (plus < 0 ? '−' : '+') + zahl(Math.abs(plus)), 'summe')}`}
+    <hr><small>${anyOf(BONFUSS)}</small><i class="strich"></i>${plus ? `<em class="${plus > 0 ? 'gut' : ''}">${plus > 0 ? (plus > d.put ? 'Abgeräumt!' : 'Im Plus!') : 'Nächstes Mal!'}</em>` : ''}</div>`;
+  e.hidden = false;
+  const p = e.querySelector('.bonp'),
+    zu = () => {
+      if (e.hidden) return;
+      e.hidden = true;
+      e.innerHTML = '';
+    };
+  e.onclick = zu;
+  if (calm) return;
+  p.animate({ transform: ['translateY(-100%)', 'none'] }, { duration: 1150, easing: 'steps(16,end)' });
+  for (let i = 0; i < 8; i++) setTimeout(() => !e.hidden && sfx('tick'), 60 + i * 140);
+  const st = p.querySelector('em');
+  if (st) {
+    st.animate(
+      [
+        { opacity: 0, scale: 2.6 },
+        { opacity: 0, scale: 2.6, offset: 0.86 },
+        { opacity: 1, scale: 0.92, offset: 0.96 },
+        { opacity: 1, scale: 1 }
+      ],
+      { duration: 1650 }
+    );
+    setTimeout(() => {
+      if (e.hidden) return;
+      sfx('hauen');
+      vibr(35);
+    }, 1560);
+  }
+}
 /* ---------- Konto gleich am Anfang ----------
    Wer neu ist, legt zuerst ein Konto an (oder meldet sich an), erst danach kommen Figur und Einführung. Wer schon ohne Konto spielt, wird nicht aufgehalten.
    Ein Einladungslink (?e=CODE) füllt den Einladungscode selbst aus. Ist der Server nicht erreichbar, geht es ausnahmsweise ohne Konto (opts.gast), beim nächsten Öffnen kommt die Seite wieder. */
@@ -12286,6 +12773,55 @@ async function befriend(name) {
     return false;
   }
 }
+/* ---------- Die Clubzeitung ----------
+   Liegt oben in der Leiste. Roter Punkt: heute noch nicht gelesen. Der Inhalt entsteht in kurier.js */
+const ZEITUNG =
+  '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.500 9h6M7.500 12.500h6M7.500 16h3.500"/></svg>';
+const kurierNeu = () => life.kurier !== today();
+const kurierKnopf = () => `<button class="set ${kurierNeu() ? 'neuer' : ''}" id="clubzeit" aria-label="Clubzeitung lesen">${ZEITUNG}</button>`;
+function kurier() {
+  const e = $('kurier'),
+    da = !e.hidden,
+    A = Kurier.ausgabe({
+      tag: today(),
+      name: purse.name || 'Du',
+      rec: Memory.rec(mem),
+      watt: watt.st,
+      woche: board.all.length ? ranking().map(x => ({ name: x.f.name, p: x.p, ich: x.f.self })) : []
+    }),
+    art = (t, x, cls = '', bild = '') => `<article class="${cls}">${bild}<h3>${esc(t)}</h3><p>${esc(x)}</p></article>`,
+    K = byId[A.klatsch[0]];
+  e.innerHTML = `<div class="blatt"><header><span>Nr. ${A.nr}</span><h2>Pokertisch-Kurier</h2><span>${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</span></header>
+    <div class="spalten">${art(A.haupt.titel, A.haupt.text, 'gross', A.haupt.karten ? `<span class="kk">${A.haupt.karten.map(c => card(c)).join('')}</span>` : `<span class="ava foto">${Faces.me(purse.wear, purse.look)}</span>`)}${A.woche ? art(A.woche.titel, A.woche.text) : ''}${art(A.klatsch[1], A.klatsch[2], '', K ? `<span class="ava foto">${face(K.id)}</span>` : '')}${A.neu.length ? `<article class="neu"><h4>Neu im Spiel</h4>${A.neu.map(n => `<p><b>${n[1]}.</b> ${n[2]}</p>`).join('')}</article>` : ''}<article><h4>Horoskop</h4>${A.horoskop.map(h => `<p><b class="${'♥♦'.includes(h[0]) ? 'rot' : ''}">${h[0]} ${h[1]}:</b> ${h[2]}</p>`).join('')}</article><article><h4>Wetter</h4><p>${A.wetter}</p></article><article><h4>Kleinanzeigen</h4>${A.anzeigen.map(a => `<p class="anz">${a}</p>`).join('')}</article><article><h4>Tipp des Tages</h4><p>${A.tipp}</p></article></div></div><button id="kurierzu" aria-label="Zeitung schließen">×</button>`;
+  e.hidden = false;
+  e.onclick = v => {
+    if (v.target !== e && v.target.id !== 'kurierzu') return; // daneben getippt oder auf das Kreuz
+    e.hidden = true;
+    e.innerHTML = '';
+    sfx('card');
+  };
+  if (da) return;
+  sfx('turn');
+  if (life.kurier !== today()) {
+    life.kurier = today();
+    keepLife();
+    const k = $('clubzeit');
+    if (k) k.classList.remove('neuer');
+  }
+  if (!calm)
+    e.querySelector('.blatt').animate(
+      [
+        { transform: 'rotate(-540deg) scale(.08)', opacity: 0.4 },
+        { transform: 'rotate(4deg) scale(1.04)', opacity: 1, offset: 0.8 },
+        { transform: 'none' }
+      ],
+      { duration: 720, easing: 'cubic-bezier(.2,.7,.3,1)' }
+    );
+  // Die Rangliste der Woche kommt nach, falls sie noch nicht da ist
+  loadBoard().then(neu => {
+    if (neu && !e.hidden && !e.querySelector('.blatt').scrollTop) kurier();
+  });
+}
 /* ---------- Siegeffekte am gestellten Tisch ansehen ----------
    Echter Raum, echte Karten, echte Auszahlung, aber nichts wird gespeichert, bewegt oder gezählt. Zwei Wege hierher:
    Shop, „Am Tisch ansehen“ (ein Effekt, danach zurück in den Shop) und die Seite mit ?probe=siege (alle neuen Effekte zum Durchtippen). */
@@ -12504,13 +13040,23 @@ function standUp() {
         if (!$('club').hidden && $('sheet').hidden) clubSpeak(i, Talk.social(opts.picks[i], plus > 0 ? 'byewin' : 'byelose', purse.name || 'du'));
       }, 1200);
   }
-  toast(
-    g.duel
-      ? 'Duell abgebrochen'
-      : n
-        ? `${full(n)} Chips ausgezahlt` + (plus ? `, ${plus > 0 ? 'Gewinn +' : 'Verlust −'}${full(Math.abs(plus))}` : '')
-        : 'Tisch verlassen'
-  );
+  const bon = !g.duel && g.boss === undefined && g.bon && g.bon.h > 2 && g.put;
+  if (bon)
+    kassenbon({
+      tisch: `${STAKES[g.stake || 0].name}, ${g.players.length - 1} Gegner`,
+      bon: g.bon,
+      put: g.put,
+      out: n,
+      kellner: byId[g.players[1].id] ? anyOf(g.players.slice(1)).name : 'Lisa'
+    });
+  else
+    toast(
+      g.duel
+        ? 'Duell abgebrochen'
+        : n
+          ? `${full(n)} Chips ausgezahlt` + (plus ? `, ${plus > 0 ? 'Gewinn +' : 'Verlust −'}${full(Math.abs(plus))}` : '')
+          : 'Tisch verlassen'
+    );
   if (!n && Money.broke(purse)) comeback();
 }
 function askLeave() {
@@ -13079,10 +13625,7 @@ async function wThrow(i, c, v, from) {
 function wSlam(v, [x, y]) {
   // Karte hinhauen: Tisch bebt, Krüge hüpfen
   sfx('hauen', v);
-  if (navigator.vibrate)
-    try {
-      navigator.vibrate(Math.round(30 + 40 * v));
-    } catch (e) {}
+  vibr(Math.round(30 + 40 * v));
   if (calm) return;
   const s = 3 + 5 * v,
     r = document.createElement('div');
@@ -14242,6 +14785,7 @@ async function wMatchEnd(on) {
     m = wm,
     won = g.champs.includes(0),
     r = WattSpiel.countMatch(watt, m);
+  setTimeout(newCups, 4200);
   m.serie = m.serie || [0, 0];
   m.serie[won ? 0 : 1]++;
   const pay1 = m.online && won ? Math.round((m.lot * g.n) / g.champs.length) : WattSpiel.matchPay(m);
@@ -14565,6 +15109,7 @@ function wCupShow(news) {
     };
     if (!c.out && news) {
       watt.st.cupw++;
+      setTimeout(newCups, 2500);
       keepWatt();
       sfx('big');
       effect('fireworks');
@@ -15478,10 +16023,7 @@ async function wNetTurn(on) {
     before = JSON.stringify(g);
   let a;
   S.asking = true;
-  if (!document.hidden && navigator.vibrate)
-    try {
-      navigator.vibrate(50);
-    } catch (e) {}
+  if (!document.hidden) vibr(50);
   if (!(g.phase === 'play' && g.trick.length === 1)) sfx('turn');
   if (g.phase === 'cut') a = await wAskCut(on);
   else if (g.phase === 'schlag' || g.phase === 'farbe') a = await wAsk(on, end => wCallPanel(g.phase, end));
@@ -16132,8 +16674,8 @@ function wortBild(g) {
   if (!l.length) return '<p><b>Gerade gibt es keinen</b>, denn diese Karte ist schon ein Kritischer.</p>';
   return `<div class="wbild">${regel ? `<em>${live ? 'Gerade' : 'Beispiel'}:</em>` : ''}${l.map((c, i) => (g.z === 'stich' && !i ? `<span class="wsieg">${wMini(c)}<small>sticht</small></span>` : wMini(c))).join('')}</div>`;
 }
-/* Markiert in einem Fenster jedes Fachwort einmal. Knöpfe bleiben, wie sie sind, nur die kleine Erklärung an Schaltern zählt mit */
-function wWorte(el) {
+/* Markiert in einem Fenster jedes Fachwort einmal. Knöpfe bleiben, wie sie sind, nur die kleine Erklärung an Schaltern zählt mit. D: Wörterbuch (Watten oder Poker) */
+function wWorte(el, D = Wattwort) {
   const used = new Set([...el.querySelectorAll('.term')].map(e => e.dataset.g)),
     lauf = document.createTreeWalker(el, NodeFilter.SHOW_TEXT),
     l = [];
@@ -16143,7 +16685,7 @@ function wWorte(el) {
     if (n.data.trim().length > 3 && (!p.closest('button,.term,.wtipp,svg,.pill,.nm') || p.matches('.schalt small'))) l.push(n);
   }
   for (const n of l) {
-    const h = Wattwort.mark(esc(n.data), used);
+    const h = D.mark(esc(n.data), used);
     if (h.includes('class="term"')) {
       const t = document.createElement('template');
       t.innerHTML = h;
@@ -16155,6 +16697,7 @@ function wWorte(el) {
   // sobald eins dieser Fenster neuen Inhalt bekommt
   const seh = new MutationObserver(l => {
     if (isWatt()) for (const id of new Set(l.map(x => x.target.id))) if (id !== 'sheet' || $(id).classList.contains('papier')) wWorte($(id));
+    if (!isWatt() && l.some(x => x.target.id === 'coach')) wWorte($('coach'), Glossar); // beim Pokern in den Erklärungen des Trainers
   });
   for (const id of ['sheet', 'wset', 'wfrage', 'wsage', 'wruf', 'coach', 'guide']) seh.observe($(id), { childList: true });
 }
@@ -16358,7 +16901,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798147145"></script>
+<script src="install.js?v=1798149055"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

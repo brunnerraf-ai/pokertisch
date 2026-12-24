@@ -46,7 +46,12 @@
     { id: 'level', icon: '🚀', n: 'Aufsteiger', t: 'Dein Level', at: [10, 25, 50], have: x => x.level },
     { id: 'pal', icon: '🤝', n: 'Beliebt', t: 'Bots als Freunde', at: [1, 3, 8], have: x => Object.values(x.M.b).filter(b => stage(b) === 2).length },
     { id: 'foe', icon: '⚔️', n: 'Gefürchtet', t: 'Erzrivalen', at: [1, 3, 8], have: x => Object.values(x.M.b).filter(b => stage(b) === -2).length },
-    { id: 'net', icon: '🌍', n: 'Gute Gesellschaft', t: 'Hände online gespielt', at: [20, 200, 1000], have: x => x.R.on }
+    { id: 'net', icon: '🌍', n: 'Gute Gesellschaft', t: 'Hände online gespielt', at: [20, 200, 1000], have: x => x.R.on },
+    /* Watten: W sind die Werte aus wattspiel.js */
+    { id: 'wwin', icon: '🍺', n: 'Wirtshauskönig', t: 'Partien Watten gewonnen', at: [3, 25, 100], have: x => (x.W || {}).w || 0 },
+    { id: 'wrun', icon: '🥨', n: 'Unaufhaltsam', t: 'Watt-Siege in Folge', at: [2, 4, 8], have: x => (x.W || {}).best || 0 },
+    { id: 'wmach', icon: '🔔', n: 'Maschinist', t: 'Maschinen beim Watten', at: [1, 5, 20], have: x => (x.W || {}).mach || 0 },
+    { id: 'wcup', icon: '🥇', n: 'Preiswatter', t: 'Preiswatten gewonnen', at: [1, 5, 15], have: x => (x.W || {}).cupw || 0 }
   ];
   const tier = (c, v) => c.at.filter(a => v >= a).length;
   // Neue Pokale seit dem letzten Mal; einmal gewonnene bleiben
