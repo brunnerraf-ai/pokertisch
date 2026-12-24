@@ -554,7 +554,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .h-tie .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(33*var(--q)),calc(56*var(--q))) rotate(-30deg)}.h-tie .lv-h.r .hs.open{display:none}.h-tie .lv-h.r .hs.fist{display:inline}
 .h-read .lv-h.l{opacity:1;transition-delay:0s;transform:translate(calc(24*var(--q)),calc(61*var(--q))) rotate(20deg) scaleX(-1)}
 .h-cross .lv-x{display:inline}
-.p-cup .pr.cup,.p-cake .pr.cake,.p-book .pr.book,.p-pen .pr.pen,.p-lens .pr.lens,.p-pawn .pr.pawn,.p-die .pr.die,.p-gem .pr.gem,.p-chart .pr.chart,.p-rose .pr.rose,.p-glass .pr.glass,.p-chip .pr.chip,.p-hanky .pr.hanky,.p-beer .pr.beer,.p-cup2 .pr.cup2{display:inline}
+.p-cup .pr.cup,.p-cake .pr.cake,.p-book .pr.book,.p-pen .pr.pen,.p-lens .pr.lens,.p-pawn .pr.pawn,.p-die .pr.die,.p-gem .pr.gem,.p-chart .pr.chart,.p-rose .pr.rose,.p-glass .pr.glass,.p-chip .pr.chip,.p-hanky .pr.hanky,.p-beer .pr.beer,.p-cup2 .pr.cup2,.p-bolt .pr.bolt,.p-phone .pr.phone,.p-ball .pr.ball,.p-juice .pr.juice,.p-oil .pr.oil,.p-flask .pr.flask,.p-map .pr.map,.p-mirror .pr.mirror{display:inline}
 .pst{animation:hSteam 1.6s ease-in-out infinite alternate}@keyframes hSteam{from{opacity:.3}to{opacity:1}}
 .h-up .hw{animation:hUp .5s ease-in-out infinite alternate}@keyframes hUp{from{transform:rotate(-9deg)}to{transform:rotate(11deg) translateY(calc(-1.5*var(--q)))}}
 .h-wave .lv-h.r .hw{animation:hWave .32s ease-in-out infinite alternate}@keyframes hWave{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}
@@ -604,6 +604,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 /* Einstellung „Bewegungen: Aus“ */
 .calm .fg *,.calm .tring,.calm .seat .ava,.calm #spot{animation:none!important;transition:none!important}
 @supports not (width:1cqw){.lv-h{display:none!important}} /* ältere iPhones: Figur ohne Hände */
+
+/* Besondere Figuren (figuren.js): Schlangen, Fühler, Papagei, Blitze, Leuchten. Nur in der beweglichen Fassung */
+.fg .snk,.fg .ant,.fg .par{transform-box:view-box}.fg .snk{animation:fSnake 2.900s steps(22,jump-none) var(--d) infinite alternate}@keyframes fSnake{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+.fg .ant{transform-origin:23px 16px;animation:fSnake 2.200s steps(16,jump-none) var(--d) infinite alternate}.fg .ant.b{transform-origin:41px 16px}.fg .par{transform-origin:11px 62px;animation:fPar 1.700s steps(12,jump-none) var(--d) infinite alternate}@keyframes fPar{0%,60%{transform:none}100%{transform:rotate(-7deg) translateY(-1px)}}
+.fg .led{animation:fLed 1.600s steps(2,jump-none) infinite}.fg .led.b{animation-delay:-.8s}@keyframes fLed{from{opacity:1}to{opacity:.35}}.fg .zap{opacity:0;animation:fZap 3.700s step-end var(--d,0s) infinite}@keyframes fZap{0%,6%,12%{opacity:0}2%,9%{opacity:1}}
+.fg .scan{animation:fScan 1.900s steps(9,jump-none) infinite alternate}@keyframes fScan{from{transform:translateY(-3px)}to{transform:translateY(3px)}}.fg .bulb{opacity:.6}.fg.t-karl .bulb,.t-karl .fg .bulb{opacity:1;animation:fLed .5s steps(2,jump-none) infinite alternate}
+.a-shake .snk,.a-jump .snk,.a-dance .snk,.e-angry .snk{animation-duration:.45s}.a-jump .zap,.a-dance .zap,.a-shake .zap,.e-angry .zap{animation-duration:.6s}.a-jump .bulb,.a-dance .bulb{opacity:1}.a-dance .par,.a-jump .par{animation-duration:.3s}
 
 /* Startseite als Szene. Drei Ebenen (fern, mitte, nah) schieben sich leicht gegeneinander, das gibt Tiefe */
 #club{inset:0;z-index:21;overflow:hidden;background:#0a0503;--px:0;--py:0}
@@ -711,6 +718,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 <script src="sound.js"></script>
 <script src="music.js"></script>
 <script src="bots.js"></script>
+<script src="figuren.js"></script>
 <script src="faces.js"></script>
 <script src="mimik.js"></script>
 <script src="leben.js"></script>
@@ -723,6 +731,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 <script src="coach.js"></script>
 <script src="lessons.js"></script>
 <script src="glossar.js"></script>
+<script src="sprueche.js"></script>
 <script src="persona.js"></script>
 <script src="talk.js"></script>
 <script src="memory.js"></script>
@@ -1095,7 +1104,7 @@ function goodHand(p) {
   const r = p.hole.map(P.rank), b = S.board.map(P.rank), hi = Math.max(...r), lo = Math.min(...r); if (!b.length) return hi === lo ? hi > 8 : lo > 11 || (hi === 14 && lo > 10);
   const c = P.category(P.evaluate(p.hole.concat(S.board))); if (c > 1) return !(b.length === 5 && P.category(P.evaluate(S.board)) >= c); return c === 1 && (b.includes(hi) && hi === Math.max(...b) || b.includes(lo) && lo === Math.max(...b) || hi === lo && hi > Math.max(...b));
 }
-const TELLIF = { otto: goodHand, fatima: goodHand, hans: goodHand, emma: p => P.suit(p.hole[0]) === P.suit(p.hole[1]), paul: p => { const r = p.hole.map(P.rank); return r[0] === r[1] || S.board.some(c => r.includes(P.rank(c))); }, gerda: () => S.board.some(c => P.rank(c) > 10 && P.rank(c) < 14), heidi: () => S.board.some(c => P.rank(c) === 14), bruno: p => p.tilt, igor: p => S.currentBet - p.bet >= S.bb * 6, jonas: () => true, sophia: () => true };
+const TELLIF = { otto: goodHand, fatima: goodHand, hans: goodHand, emma: p => P.suit(p.hole[0]) === P.suit(p.hole[1]), paul: p => { const r = p.hole.map(P.rank); return r[0] === r[1] || S.board.some(c => r.includes(P.rank(c))); }, gerda: () => S.board.some(c => P.rank(c) > 10 && P.rank(c) < 14), heidi: () => S.board.some(c => P.rank(c) === 14), bruno: p => p.tilt, igor: p => S.currentBet - p.bet >= S.bb * 6, jonas: () => true, sophia: () => true, karl: goodHand };
 function tellNow(i) {
   const p = i && S && S.players[i], f = p && TELLIF[p.id]; if (!f || folk(i) || p.folded || bare || S.guide || S.phase === 'done' || S.reveal || !p.hole || p.hole.length < 2 || p.hole[0] < 0) return '';
   const k = [S.handNo, S.street, p.id].join(); if (tellRoll.k !== S.handNo) tellRoll = { k: S.handNo }; if (tellRoll[k] === undefined) tellRoll[k] = Math.random() < .8; return tellRoll[k] && f(p) ? Mimik.tell(p.id) : ''; // nicht jedes Mal
@@ -1281,7 +1290,7 @@ function chat(i, kind, force, text) {
 }
 // Bots warten mit ihrem Zug kurz, wenn gerade jemand etwas gesagt hat
 const readFirst = () => { const r = talkAt + 1900 - Date.now(); return opts.chat !== false && r > 0 && document.querySelector('.quip') ? wait(r * Math.min(1, opts.pace)) : null; };
-function chatAct(i) { const l = S.players[i] && S.players[i].last, k = { Fold: 'fold', Call: 'call', 'All-in': 'allin', Bet: 'raise', Raise: 'raise' }[l], odds = { allin: .85, raise: .35, call: .14, fold: .18 }[k]; if (k && Math.random() < odds) chat(i, k); }
+function chatAct(i) { const l = S.players[i] && S.players[i].last, k = { Fold: 'fold', Call: 'call', 'All-in': 'allin', Bet: 'raise', Raise: 'raise', Check: 'check' }[l], odds = { allin: .9, raise: .42, call: .2, fold: .22, check: .07 }[k]; if (k && Math.random() < odds) chat(i, k); }
 /* Tisch-Leben: Bots begrüßen, plaudern, sticheln, reagieren aufeinander und schicken selbst Sticker */
 /* Steckbrief echter Mitspieler, aufgebaut wie bei den Bots */
 const cupData = () => ({ stars: Object.keys(tale.stars).filter(k => tale.stars[k]).length, lessons: Object.keys(know.done).filter(k => know.done[k]).length, album: Career.album(life), bosses: Career.BOSS.filter(b => life.boss[b.stake]).length, level: Career.level(life.xp).level }), METAL = ['', 'Bronze', 'Silber', 'Gold'];
@@ -1312,7 +1321,8 @@ const nameOf = i => { const p = S.players[i]; return !p ? '' : p.name === 'Du' ?
 const botSeats = () => S.players.map((p, i) => i && byId[p.id] && !p.out ? i : -1).filter(i => i > 0);
 const later = (ms, f) => setTimeout(() => { if (S && opts.chat !== false) f(); }, ms * Math.max(.9, opts.pace || 1));
 function emoAt(i, m) { if (!m || !seatEls[i] || opts.chat === false) return; emoji(i, m, 3200); }
-function say(i, kind, other) { const b = byId[S.players[i] && S.players[i].id]; if (b) chat(i, kind, true, Talk.social(b.id, kind, other == null ? '' : nameOf(other))); }
+// more: {item: Kleidungsstück, h: Name der Hand}
+function say(i, kind, other, more) { const b = byId[S.players[i] && S.players[i].id]; if (b) chat(i, kind, true, Talk.social(b.id, kind, Object.assign({ n: other == null ? '' : nameOf(other) }, more))); }
 let handsSeen = 0, seatedIds = [], foldRun = {}, streak = {}, coldRun = {};
 const MEMKEY = 'pokertisch.gedaechtnis.v1', oldRivals = (() => { try { return JSON.parse(localStorage.getItem('pokertisch.rivalen') || '{}'); } catch (e) { return {}; } })();
 const mem = (() => { let m = null; try { m = JSON.parse(localStorage.getItem(MEMKEY)); } catch (e) {} return Memory.fresh(m, oldRivals); })(), rivals = mem.b;
@@ -1330,7 +1340,7 @@ function remember() {
   }
   played = false; keepMem();
 }
-const recall = (i, kind, o) => { const b = byId[S.players[i] && S.players[i].id]; if (b) chat(i, kind, true, Memory.line(Talk.ARCH[b.id] || 'warm', kind, Object.assign({ n: nameOf(0) }, o))); };
+const recall = (i, kind, o) => { const b = byId[S.players[i] && S.players[i].id], v = Object.assign({ n: nameOf(0) }, o), k = b && [kind, 'du_' + kind].find(k => /^(fold|call|raise)$/.test(k) ? 0 : Persona.has(b.id, k)); if (b) chat(i, kind, true, k ? Persona.own(b.id, k, v) : Memory.line(Talk.ARCH[b.id] || 'warm', kind, v)); };
 let lastSeen = {}, toldAt = {}; // toldAt: hat dieser Bot heute schon gesagt, was er über dich weiß?
 function memoryTalk(bots) { // ein Bot sagt, was er gelernt hat, oder ein Freund gibt dir einen Tipp
   if (!real()) return false;
@@ -1345,6 +1355,14 @@ const seenAct = t => { myActs.push(t); if (myActs.length > 24) myActs.shift(); }
 function styleTalk(bots) { // jemand spricht dich auf deinen Stil an, höchstens alle 12 Hände
   if (myActs.length < 14 || handsSeen - styleAt < 12) return false; const n = t => myActs.filter(x => x === t).length / myActs.length, k = n('call') > .5 ? 'caller' : n('raise') + n('bet') + n('allin') > .5 ? 'raiser' : ''; if (!k) return false;
   styleAt = handsSeen; later(1000, () => say(bots[Math.floor(Math.random() * bots.length)], k)); return true;
+}
+/* Auf dich gemünzt: Kleidung, Stapel, ständiges Aussteigen. Jede Art höchstens alle paar Hände, zusammen höchstens jede dritte Hand */
+let youAt = {}, youLast = 0, myFolds = 0; const LUXUS = ['hat', 'suit', 'glasses', 'chain'];
+function youTalk(bots) {
+  if (handsSeen < 3 || handsSeen - youLast < 3 || S.guide || S.day) return false; const me = S.players[0], bb = S.bb, all = S.players.filter(p => !p.out).map(p => p.stack + (p.total || 0)), mine = me.stack + (me.total || 0), avg = all.reduce((a, b) => a + b, 0) / all.length;
+  const free = (k, n) => youAt[k] === undefined || handsSeen - youAt[k] >= n, folkSeat = S.players.map((p, i) => !i || folk(i) ? i : -1).filter(i => i >= 0), who = folkSeat[Math.floor(Math.random() * folkSeat.length)], wear = who ? folk(who).wear || {} : purse.wear, items = LUXUS.map(k => Money.byId[wear[k]]).filter(Boolean);
+  const k = myFolds >= 5 && free('folder', 12) ? 'folder' : mine < bb * 12 && !saga() && free('poor', 15) ? 'poor' : mine > avg * 2 && mine === Math.max(...all) && free('rich', 20) ? 'rich' : items.length && free('wear', 11) && Math.random() < .4 ? 'wear' : ''; if (!k) return false;
+  youAt[k] = youLast = handsSeen; const i = bots[Math.floor(Math.random() * bots.length)]; later(1000, () => say(i, k, k === 'wear' ? who : 0, k === 'wear' ? { item: items[Math.floor(Math.random() * items.length)].name } : null)); return true;
 }
 function slowTalk() { // du überlegst lange
   const bots = botSeats().filter(i => !S.players[i].folded); if (!bots.length || handsSeen - slowAt < 3) return; slowAt = handsSeen; say(bots[Math.floor(Math.random() * bots.length)], 'slow');
@@ -1363,7 +1381,7 @@ function tableLife() { // vor jeder neuen Hand
     const g = P.shuffle(bots.slice()), h = new Date().getHours(), feel = i => Math.abs((mem.b[S.players[i].id] || {}).f || 0), hi = real() ? g.slice().sort((a, b) => feel(b) - feel(a)).map(i => [i, Memory.hello(mem, S.players[i].id, today(), lastSeen[S.players[i].id] || (mem.b[S.players[i].id] || {}).t)]).find(x => x[1]) : null, rv = hi ? 0 : bots.find(i => (rivals[S.players[i].id] || {}).last), first = hi ? hi[0] : rv || g[0], k = rv ? (rivals[S.players[rv].id].last === 'l' ? 'revenge' : 'gloat') : festNow() && Math.random() < .6 ? festNow().id : h < 10 && Math.random() < .5 ? 'morning' : (h >= 23 || h < 4) && Math.random() < .6 ? 'night' : 'greet';
     later(500, () => hi ? recall(first, hi[1][0], hi[1][1]) : say(first, k, 0)); const two = g.find(i => i !== first && bond(i, first)) || g.find(i => i !== first); if (two) later(2500, () => say(two, bond(two, first) || 'greetback', first)); const more = g.find(i => i !== first && i !== two && g.some(j => j !== i && bond(i, j))); if (more) later(5000, () => { const j = g.find(j => j !== more && bond(more, j)); say(more, bond(more, j), j); }); return;
   }
-  if (memoryTalk(bots) || (!real() && styleTalk(bots))) return; if (bots.length > 1 && Math.random() < .17) talkPair(bots); else if (Math.random() < .2) { const i = bots[Math.floor(Math.random() * bots.length)]; later(1200, () => say(i, 'idle')); }
+  if (youTalk(bots) || memoryTalk(bots) || (!real() && styleTalk(bots))) return; if (bots.length > 1 && Math.random() < .26) talkPair(bots); else if (Math.random() < .3) { const i = bots[Math.floor(Math.random() * bots.length)]; later(1200, () => say(i, 'idle')); }
   const tired = bots.find(i => (foldRun[S.players[i].id] || 0) >= 4); if (tired && Math.random() < .3) later(800, () => emoAt(tired, Talk.emoji(S.players[tired].id, 'bored')));
 }
 function talkPair(bots) { // zwei Bots unterhalten sich
@@ -1374,16 +1392,21 @@ function reactAllin(i) { // jemand anderes geht All-in
   const bots = botSeats().filter(j => j !== i && !S.players[j].folded); if (!bots.length) return; const j = bots[Math.floor(Math.random() * bots.length)];
   if (Math.random() < .45) later(1100, () => say(j, 'allin', i)); else if (Math.random() < .5) later(700, () => emoAt(j, Talk.emoji(S.players[j].id, 'look')));
 }
+const HANDS = ['', '', '', 'Drilling', 'Straße', 'Flush', 'Full House', 'Vierling', 'Straight Flush'];
 function socialEnd() { // nach dem Showdown: Sticheleien, Komplimente, Sticker
   const pot = S.players.reduce((a, p) => a + p.total, 0), big = pot >= S.bb * 12, w = S.result.winners[0]; if (!w) return;
   // Strähnen merken
   S.players.forEach((p, i) => { const won = S.result.winners.some(x => x.seat === i); streak[i] = won ? (streak[i] || 0) + 1 : 0; if (i && byId[p.id]) coldRun[p.id] = !won && p.total >= S.bb * 3 ? (coldRun[p.id] || 0) + 1 : 0; });
+  { const me = S.players[0]; myFolds = me.folded && me.total <= S.bb ? myFolds + 1 : 0; }
   const bots0 = botSeats(), cat = i => S.result.scores && S.result.scores[i] != null ? P.category(S.result.scores[i]) : -1;
   if (S.result.shown) {
     const wc = w.category, bad = S.players.map((p, i) => i !== w.seat && !p.folded && cat(i) >= 4 ? i : -1).filter(i => i > 0 && byId[S.players[i].id]);
     if (bad.length && Math.random() < .6) { later(2200, () => say(bad[0], 'badbeat')); if (wc <= 1 && Math.random() < .5) { const o = bots0.filter(i => i !== w.seat && i !== bad[0]); if (o.length) later(4300, () => say(o[0], 'lucky', w.seat)); } return; }
+    if (wc >= 3 && wc < 6 && Math.random() < .4) { const o = bots0.filter(i => i !== w.seat); if (o.length) { later(2400, () => say(o[Math.floor(Math.random() * o.length)], 'hand', w.seat, { h: HANDS[wc] })); return; } }
     if (wc >= 6 && Math.random() < .5) { const o = bots0.filter(i => i !== w.seat); if (o.length) { later(2400, () => say(o[Math.floor(Math.random() * o.length)], 'monster', w.seat)); return; } }
   }
+  if (w.seat && streak[w.seat] === 3 && Math.random() < .5) { later(2400, () => say(w.seat, 'myhot')); return; }
+  if (!S.result.shown && !w.seat && pot >= S.bb * 8) { const o = bots0.filter(i => S.players[i].total >= S.bb * 3); if (o.length && Math.random() < .55) { later(1700, () => say(o[Math.floor(Math.random() * o.length)], 'bluffed', 0)); return; } }
   if (streak[w.seat] === 3) { const o = bots0.filter(i => i !== w.seat); if (o.length) { later(2400, () => say(o[Math.floor(Math.random() * o.length)], 'hot', w.seat)); return; } }
   const sad = bots0.find(i => coldRun[S.players[i].id] === 3); if (sad && Math.random() < .6) { later(2400, () => say(sad, 'cold')); return; }
   S.players.forEach((p, i) => { if (i && byId[p.id]) foldRun[p.id] = p.folded && p.total <= S.bb ? (foldRun[p.id] || 0) + 1 : 0; });
@@ -1780,7 +1803,7 @@ function moodsNet() {
   cur.people.forEach((p, i) => { if (!seatEls[i]) return; seatEls[i].classList.toggle('away', !!p.away); if (!p.mood || !i) return; const k = p.name + i, old = moodN[k]; moodN[k] = p.mood.n; if (old === p.mood.n || old === undefined && p.mood.n !== 1) return; emoji(i, p.mood.e, 4000); sfx('turn'); });
 }
 function enter() { if (!cur || cur.state !== 'table') return; sitDown(); wide(); wake(); netN = 0; S = null; moodN = {}; run++; playNet(); }
-const put2 = s => { S = JSON.parse(JSON.stringify(s)); Object.assign(S, { online: cur.code, stake: cur.stake, room: cur.place, people: cur.people, buy: cur.lot || STAKES[cur.stake].buy }); };
+const put2 = s => { S = JSON.parse(JSON.stringify(s)); S.players.forEach(p => { if (byId[p.id]) p.name = byId[p.id].name; }); /* der Server kennt noch die alten Bot-Namen */ Object.assign(S, { online: cur.code, stake: cur.stake, room: cur.place, people: cur.people, buy: cur.lot || STAKES[cur.stake].buy }); };
 function still(f) { if (f.k === 'act') P.act(S, f.a); else put2(f.s); netN = f.n; }
 async function playNet() {
   const my = ++run, on = () => my === run; let mine = [];
@@ -2206,7 +2229,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798077102';
+const BUILD = '1798079916';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -2291,7 +2314,7 @@ function maker(draft) {
 /* ---------- Comeback ---------- */
 function comeback() {
   const stuff = purse.own.filter(id => Money.byId[id].price), close = () => $('sheet').hidden = true;
-  sheet(`<b style="font-size:1.35em">Pleite? Such dir dein Comeback aus</b><div class="ways"><button><b>Pokerquiz</b>3 Fragen richtig beantworten: ${full(pay(Money.QUIZ))} Chips. So oft du willst.</button><button><b>Letzte Chance</b>Duell gegen Ben mit geliehenen 3.000 Chips. Sieg ${full(pay(Money.DUEL.win))}, sonst ${full(pay(Money.DUEL.lose))}.</button><button ${stuff.length ? '' : 'disabled style="opacity:.4"'}><b>Pfandhaus</b>${stuff.length ? 'Verkaufe Kleidung und Emotes zum halben Preis.' : 'Du besitzt noch nichts zum Verkaufen.'}</button></div>`);
+  sheet(`<b style="font-size:1.35em">Pleite? Such dir dein Comeback aus</b><div class="ways"><button><b>Pokerquiz</b>3 Fragen richtig beantworten: ${full(pay(Money.QUIZ))} Chips. So oft du willst.</button><button><b>Letzte Chance</b>Duell gegen BEN-7 mit geliehenen 3.000 Chips. Sieg ${full(pay(Money.DUEL.win))}, sonst ${full(pay(Money.DUEL.lose))}.</button><button ${stuff.length ? '' : 'disabled style="opacity:.4"'}><b>Pfandhaus</b>${stuff.length ? 'Verkaufe Kleidung und Emotes zum halben Preis.' : 'Du besitzt noch nichts zum Verkaufen.'}</button></div>`);
   const b = $('sheet').querySelectorAll('.ways button');
   b[0].onclick = () => { close(); lesson(null, { title: 'Comeback-Quiz', tasks: Lessons.exam().slice(0, 3), need: 3, win: () => { const n = pay(Money.QUIZ); Money.cash(purse, n); bank(); sfx('buy'); toast(full(n) + ' Chips für dein Comeback'); } }); };
   b[1].onclick = () => { close(); wake(); opts.mode = 'play'; S = games.play = P.createGame([ME, byId.ben].map(x => ({ id: x.id, name: x.name, stack: Money.DUEL.loan })), { sb: 50, bb: 100 }); S.duel = true; S.buy = Money.DUEL.loan; log = []; save(); build(); setup(false); play(); };

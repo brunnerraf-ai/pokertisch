@@ -39,12 +39,12 @@
     ['Ah Qh', 'Qd 9c 2s', 'Lisa', 1, 'Value Bet', 'Du hast das höchste Paar mit starker Beikarte, und Lisa bezahlt auch mit schwächeren Paaren.'],
     ['7h 6h', 'Ks Qd 3c 2s 9d', 'Lisa', 1, 'Check', 'Du hast nichts, und Lisa steigt fast nie aus. Ein Bluff verliert hier nur Chips.'],
     ['7h 6h', 'Ks Qd 3c 2s 9d', 'Otto', 1, 'Bluff', 'Gewinnen kannst du nur, wenn Otto aussteigt. Er ist ängstlich und tut das bei großen Einsätzen oft.'],
-    ['7h 6h', 'Ks Qd 3c 2s 9d', 'Otto, Karl und Lisa', 3, 'Check', 'Für einen Bluff müssten alle drei aussteigen. Das passiert fast nie.'],
+    ['7h 6h', 'Ks Qd 3c 2s 9d', 'Otto, Frank Stein und Lisa', 3, 'Check', 'Für einen Bluff müssten alle drei aussteigen. Das passiert fast nie.'],
     ['8s 8h', 'Ac Kd 5h', 'Takeo', 1, 'Check', 'Schlechtere Hände bezahlen kaum, bessere steigen nicht aus. Weder Value Bet noch Bluff.'],
-    ['Ks Kh', 'Kd 8c 3s 2h Jd', 'Clara', 1, 'Value Bet', 'Drei Könige sind fast immer vorn, und Clara geht am Ende oft noch mit.'],
-    ['Ad Kd', 'Td 6d 2c', 'Susi', 1, 'Bluff', 'Genauer: ein Semi-Bluff. Susi steigt nach dem Flop oft aus, und wenn nicht, hast du 9 Outs zum Flush.'],
-    ['Js Jh', '9c 5d 2h', 'Paul', 1, 'Value Bet', 'Deine Buben sind höher als alles auf dem Tisch. Paul gibt kein kleineres Paar her und bezahlt.'],
-    ['Tc 9c', 'Ah Th 4s 4d 2c', 'Viktor', 1, 'Check', 'Dein mittleres Paar ist zu gut zum Bluffen und zu schwach für Value. Check und günstig zum Showdown.'],
+    ['Ks Kh', 'Kd 8c 3s 2h Jd', 'Käpt\'n Rubina', 1, 'Value Bet', 'Drei Könige sind fast immer vorn, und Rubina geht am Ende oft noch mit.'],
+    ['Ad Kd', 'Td 6d 2c', 'Roxy Skandal', 1, 'Bluff', 'Genauer: ein Semi-Bluff. Roxy steigt nach dem Flop oft aus, und wenn nicht, hast du 9 Outs zum Flush.'],
+    ['Js Jh', '9c 5d 2h', 'Jekyll & Hyde', 1, 'Value Bet', 'Deine Buben sind höher als alles auf dem Tisch. Die zwei geben auch ein kleineres Paar nicht her und bezahlen.'],
+    ['Tc 9c', 'Ah Th 4s 4d 2c', 'Sherlock Holmes', 1, 'Check', 'Dein mittleres Paar ist zu gut zum Bluffen und zu schwach für Value. Check und günstig zum Showdown.'],
     ['Qc Qd', 'Qs 7h 7d 4c', 'Toni', 1, 'Value Bet', 'Full House gegen jemanden, der fast alles spielt: so viel wie möglich in den Pot bringen.']
   ];
   function t3() {

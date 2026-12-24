@@ -1,4 +1,5 @@
-/* Die 30 Bots: Werte, Steckbriefe und Entscheidungen. Kennt keine Anzeige.
+/* Die Kennungen (id) bleiben für immer gleich, auch wenn eine Figur ersetzt wird: Server, Sticker und Gedächtnis hängen daran.
+   Seit 24.12. sind 14 Plätze neu besetzt (Aussehen in figuren.js), Spielwerte unverändert. Die 30 Bots: Werte, Steckbriefe und Entscheidungen. Kennt keine Anzeige.
    vpip  Anteil der Hände, die der Bot am 6er-Tisch spielt      pfr    davon der Anteil, den er vor dem Flop erhöht
    aggr  wie oft er nach dem Flop setzt oder erhöht             bluff  wie oft er blufft
    sticky wie ungern er aussteigt                               quirk  persönliche Marotten (siehe decide)
@@ -11,35 +12,35 @@
   // mood: gewonnen, verloren, ohne Showdown gewonnen
   const BOTS = [
     B('lisa', 'Lisa', 1, .62, .1, .15, .02, .95, '', 'Geht fast immer mit', 'Callt viel zu viel', 'Nie bluffen. Mit guten Händen groß setzen, sie bezahlt.', '🥳 😱 😊'),
-    B('emma', 'Emma', 1, .5, .15, .2, .04, .78, 'suited', 'Liebt gleiche Farben', 'Spielt jede Hand in einer Farbe', 'Liegen drei gleiche Farben, wird es ernst. Sonst abkassieren.', '💖 😭 🤭'),
+    B('emma', 'Zorp', 1, .5, .15, .2, .04, .78, 'suited', 'Alien vom Planeten Blorx', 'Spielt jede Hand in einer Farbe', 'Liegen drei gleiche Farben, wird es ernst. Sonst abkassieren.', '🛸 🌍 👽'),
     B('otto', 'Otto', 1, .4, .1, .12, .01, .1, 'scared', 'Ängstlich', 'Steigt bei großen Einsätzen aus', 'Groß setzen, auch ohne Hand. Geht er mit, hat er etwas.', '😌 😰 😮'),
     B('toni', 'Toni', 1, .82, .55, .8, .45, .75, '', 'Chaot', 'Setzt ohne Plan', 'Geduldig auf ein gutes Paar warten und dann mitgehen.', '🤪 🙈 😜'),
     B('gerda', 'Gerda', 1, .42, .12, .12, .02, .82, 'paint', 'Mag Bildkarten', 'Spielt jede Dame und jeden König', 'Liegen nur kleine Karten, hat sie meist nichts. Trotzdem nicht bluffen.', '☺️ 😢 🍰'),
-    B('ben', 'Ben', 1, .56, .35, .42, .1, .62, 'small', 'Vorsichtiger Tester', 'Setzt immer nur das Minimum', 'Seine kleinen Einsätze geben dir günstige Karten. Oft mitgehen.', '😃 😕 😏'),
-    B('paul', 'Paul', 2, .42, .35, .4, .08, .68, 'pair', 'Verliebt in Paare', 'Gibt kein Paar mehr her', 'Mit zwei Paaren oder besser bis zum Ende setzen.', '😎 😫 🎧'),
-    B('heidi', 'Heidi', 2, .32, .25, .28, .04, .62, 'ace', 'Wartet auf das Ass', 'Spielt jedes Ass, auch schwache', 'Liegt ein Ass, aufpassen. Dein Ass mit hoher Beikarte schlägt ihres oft.', '😇 😩 🌸'),
+    B('ben', 'BEN-7', 1, .56, .35, .42, .1, .62, 'small', 'Roboter im Sparmodus', 'Setzt immer nur das Minimum', 'Seine kleinen Einsätze geben dir günstige Karten. Oft mitgehen.', '🤖 🔌 🔋'),
+    B('paul', 'Jekyll & Hyde', 2, .42, .35, .4, .08, .68, 'pair', 'Zwei Seelen, ein Stuhl', 'Gibt kein Paar mehr her', 'Mit zwei Paaren oder besser bis zum Ende setzen.', '🧪 🧟 🎩'),
+    B('heidi', 'Münchhausen', 2, .32, .25, .28, .04, .62, 'ace', 'Der Lügenbaron', 'Spielt jedes Ass, auch schwache', 'Liegt ein Ass, aufpassen. Dein Ass mit hoher Beikarte schlägt seines oft.', '🪶 💥 🤥'),
     B('rolf', 'Rolf', 2, .12, .45, .3, .01, .5, '', 'Der Fels', 'Spielt fast nie', 'Seine Blinds angreifen. Erhöht er selbst, sofort aussteigen.', '👍 😑 😴'),
     B('bruno', 'Bruno', 2, .4, .5, .6, .24, .5, 'tilt', 'Hitzkopf', 'Verliert nach großen Verlusten die Nerven', 'Nach einem verlorenen Pot spielt er wild. Dann mit guten Händen warten.', '🔥 🤬 😤'),
-    B('susi', 'Susi', 2, .52, .15, .25, .08, .22, '', 'Neugierig', 'Schaut sich jeden Flop an und gibt dann auf', 'Nach dem Flop setzen, sie steigt oft aus.', '🤩 😅 👀'),
+    B('susi', 'Roxy Skandal', 2, .52, .15, .25, .08, .22, '', 'Gefallener Fernsehstar', 'Schaut sich jeden Flop an und gibt dann auf', 'Nach dem Flop setzen, sie steigt oft aus.', '📸 💔 🤳'),
     B('chris', 'Chris', 2, .46, .6, .72, .32, .48, 'big', 'Angeber', 'Setzt viel zu groß', 'Hinter großen Einsätzen steckt oft Luft. Ein gutes Paar reicht zum Mitgehen.', '💪 😡 😎'),
-    B('karl', 'Karl', 3, .24, .5, .45, .06, .48, '', 'Solide', 'Leicht zu durchschauen', 'Setzt er, hat er etwas. Checkt er, ist der Pot zu haben.', '🙂 😒 🧐'),
+    B('karl', 'Frank Stein', 3, .24, .5, .45, .06, .48, '', 'Zusammengenähtes Monster', 'Leicht zu durchschauen', 'Setzt er, hat er etwas. Checkt er, ist der Pot zu haben.', '💡 🪫 🔩'),
     B('nina', 'Nina', 3, .24, .6, .5, .1, .36, '', 'Rechnet alles aus', 'Steigt aus, sobald die Zahlen nicht stimmen', 'Setz den ganzen Pot. Dann stimmen ihre Pot Odds nicht mehr.', '🤓 🤔 📈'),
-    B('jonas', 'Jonas', 3, .33, .65, .66, .24, .4, '', 'Draufgänger', 'Blufft zu oft', 'Mit mittleren Paaren öfter mitgehen.', '😁 😬 🏄'),
+    B('jonas', 'Rico Rendite', 3, .33, .65, .66, .24, .4, '', 'Skandal-Chef', 'Blufft zu oft', 'Mit mittleren Paaren öfter mitgehen.', '🤑 📉 📈'),
     B('fatima', 'Fatima', 3, .22, .45, .42, .06, .42, 'trap', 'Stellt Fallen', 'Verpasst durch Checken viele Chips', 'Checkt sie und erhöht dann, ist sie stark. Aussteigen.', '😌 😯 🤫'),
     B('igor', 'Meister Takeo', 3, .17, .75, .66, .1, .45, '', 'Stoischer Kampfkunst-Meister', 'Zu wenige Hände', 'Viel stehlen, aber seinen Erhöhungen glauben.', '🥋 🧘 🍵'),
-    B('clara', 'Clara', 3, .34, .5, .5, .16, .52, '', 'Spielfreudig', 'Geht am Ende zu oft mit', 'Am River mit guten Händen noch einmal setzen.', '😄 😖 💃'),
+    B('clara', 'Käpt\'n Rubina', 3, .34, .5, .5, .16, .52, '', 'Piratin der sieben Meere', 'Geht am Ende zu oft mit', 'Am River mit guten Händen noch einmal setzen.', '🦜 ⚓ 🗺️'),
     B('willi', 'Willi', 4, .38, .75, .84, .38, .5, '', 'Aggressiver Cowboy', 'Übertreibt es mit den Bluffs', 'Nicht einschüchtern lassen. Mit guten Paaren mitgehen statt erhöhen.', '🤠 😾 😏'),
-    B('max', 'Max', 4, .25, .75, .62, .16, .38, '', 'Kühler Kopf', 'Gibt gegen Gegenwehr oft nach', 'Ab und zu seine Einsätze erhöhen.', '😎 😶 🧊'),
-    B('yuki', 'Yuki', 4, .21, .8, .6, .14, .35, '', 'Präzise', 'Spielt wenige Hände', 'Ihre Blinds stehlen. Bei Widerstand vorsichtig sein.', '😊 😐 🌙'),
+    B('max', 'Graf Dracula', 4, .25, .75, .62, .16, .38, '', 'Vampir aus Transsilvanien', 'Gibt gegen Gegenwehr oft nach', 'Ab und zu seine Einsätze erhöhen.', '🧛 🧄 🦇'),
+    B('yuki', 'Glitch', 4, .21, .8, .6, .14, .35, '', 'Hackerin aus dem Jahr 2184', 'Spielt wenige Hände', 'Ihre Blinds stehlen. Bei Widerstand vorsichtig sein.', '👾 🐛 💾'),
     B('hans', 'Hans', 4, .27, .6, .52, .2, .4, 'trap', 'Der alte Fuchs', 'Spielt starke Hände manchmal zu langsam', 'Checkt er auf gefährlichen Karten, lieber auch checken.', '🦊 🤨 😉'),
-    B('ines', 'Ines', 4, .3, .8, .72, .24, .38, '', 'Dauerdruck', 'Setzt auch mit schwachen Händen weiter', 'Starke Hände nur mitgehen und sie weiter setzen lassen.', '⚡ 😣 😼'),
+    B('ines', 'Zeus', 4, .3, .8, .72, .24, .38, '', 'Göttervater', 'Setzt auch mit schwachen Händen weiter', 'Starke Hände nur mitgehen und ihn weiter setzen lassen.', '⚡ 🌩️ 🦅'),
     B('falk', 'Dr. Aßenmacher', 4, .34, .7, .8, .32, .5, 'big tilt', 'Statistik-Dozent an der LMU', 'Liebt große Einsätze', 'Geduld. Gegen ihn gewinnst du wenige, aber große Pots.', '📊 🎲 😎'),
-    B('vera', 'Vera', 5, .29, .8, .66, .19, .38, '', 'Eiskalt', 'Kaum Schwächen', 'Nur gute Hände in guter Position gegen sie spielen.', '💋 🕶️ 😏'),
-    B('viktor', 'Viktor', 5, .26, .82, .64, .17, .37, '', 'Schachspieler', 'Blufft etwas zu selten', 'Setzt er am River groß, meistens glauben.', '♟️ 😐 🧠'),
+    B('vera', 'Medusa', 5, .29, .8, .66, .19, .38, '', 'Blick aus Stein', 'Kaum Schwächen', 'Nur gute Hände in guter Position gegen sie spielen.', '🐍 💔 🗿'),
+    B('viktor', 'Sherlock Holmes', 5, .26, .82, .64, .17, .37, '', 'Meisterdetektiv', 'Blufft etwas zu selten', 'Setzt er am River groß, meistens glauben.', '🔎 🌫️ 🎻'),
     B('aylin', 'Aylin', 5, .32, .8, .7, .22, .38, '', 'Liest den Tisch', 'Spielt ein paar Hände zu viel', 'Wechsel oft dein Spiel, sie merkt sich, wie aggressiv du bist.', '✨ 🙃 👁️'),
     B('kern', 'Prof. Waldinger', 5, .26, .75, .6, .16, .36, '', 'VWL-Professor an der LMU', 'Sehr berechenbar, nur eben richtig', 'Kleine Pots spielen und auf starke Hände warten.', '🎓 📈 ☝️'),
     B('leo', 'Henry Vale', 5, .34, .82, .76, .25, .4, '', 'Krimiautor auf Recherche', 'Riskiert manchmal zu viel', 'Mit starken Händen in die Falle locken.', '🖋️ 🕵️ 📚'),
-    B('sophia', 'Sophia', 5, .3, .8, .68, .2, .38, 'trap', 'Die Königin', 'Fast keine', 'Die härteste Gegnerin. Vermeide große Pots ohne Spitzenhand.', '👸 💎 😌')
+    B('sophia', 'Kleopatra', 5, .3, .8, .68, .2, .38, 'trap', 'Königin vom Nil', 'Fast keine', 'Die härteste Gegnerin. Vermeide große Pots ohne Spitzenhand.', '👸 🐈 🏺')
   ];
   // Fünf Bosse, je Einsatzstufe einer, nur im Duell
   const BOSSES = [

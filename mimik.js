@@ -111,12 +111,49 @@
     😠 angry flat angry vein nod
     ❄️ half flat flat - still
     💅 half smirk up - tilt
-    🎉 arc laugh up blush jump`);
+    🎉 arc laugh up blush jump
+    🛸 star laugh up - dance
+    🌍 wide wob up sweat tremble
+    👽 half smirk one - lean
+    🤖 - grin - - jump
+    🔌 cross flat flat - shake
+    🔋 arc smile up - nod
+    🧪 angry grin angry - jump
+    🧟 cross grit angry vein shake
+    🎩 arc smile one - nod
+    🪶 arc laugh up blush dance
+    💥 wide wow up steam tremble
+    🤥 side smirk one - tilt
+    📸 arc laugh up blush dance
+    💔 line wob sad tears shake
+    🤳 wink kiss up blush tilt
+    💡 star laugh up - jump
+    🪫 line sad sad - slump
+    🔩 - smile - - nod
+    📉 wide grit sad sweat tremble
+    🦜 arc laugh up - dance
+    ⚓ angry grit angry steam slump
+    🗺️ wink smirk up - sway
+    🧛 half grin one - lean
+    🧄 cross wob sad sweat shake
+    🦇 half smirk one - sway
+    👾 star grin up - dance
+    🐛 angry flat angry vein shake
+    💾 wink smirk one - nod
+    🔎 half smirk one - lean
+    🌫️ down think flat - still
+    🎻 line smile up - sway
+    🐍 half kiss angry - sway
+    🗿 half flat flat - still
+    🐈 side flat angry - tilt
+    🏺 line smirk up - sway
+    🌩️ angry grit angry steam shake
+    🦅 half smirk angry - lean`);
   // Haltung der Hände und Gegenstand je Emoji
-  const H = {}; `🥳 up|😱 cheeks|😊 chest|💖 chest|😭 hold:hanky|🤭 mouth|😌 pray|😰 fists|😮 mouth|🤪 up|🙈 eyes|😜 wave|☺️ pray|😢 hold:hanky|🍰 hold:cake|😃 clap|😕 shrug|😏 chin|😎 thumb|😫 head|🎧 ears|😇 pray|😩 palm|🌸 hold:rose|👍 thumb|😑 cross|😴 -|🔥 fists|🤬 fist|😤 cross|🤩 cheeks|😅 head|👀 chin|💪 flex|😡 fists|🙂 thumb|😒 cross|🧐 hold:lens|🤓 one|🤔 chin|📈 hold:chart|😁 thumb|😬 fists|🏄 up|😯 mouth|🤫 shh|🥋 fists|🧘 pray|🍵 hold:cup|😄 clap|😖 head|💃 up|🤠 hat|😾 cross|😶 cross|🧊 cross|😐 cross|🌙 pray|🦊 drum|🤨 chin|😉 thumb|⚡ fist|😣 palm|😼 drum|📊 hold:chart|🎲 hold:die|💋 kiss|🕶️ cross|♟️ hold:pawn|🧠 one|✨ wave|🙃 shrug|👁️ one|🎓 one|☝️ one|🖋️ hold:pen|🕵️ hold:lens|📚 read:book|👸 chest|💎 hold:gem|👋 wave|😂 chest|🙌 up|👎 fist|😍 chest|😘 kiss|🤯 head|💀 -|🤑 hold:chip|🥺 pray|😈 drum|🥱 mouth|🤡 wave|💸 head|🕺 up|🪩 up|🎆 up|👑 pray|🚀 fist|🦈 fists|👻 cheeks|🦄 chest|🏆 hold:cup2|🍺 hold:beer|🥈 cross|😠 fists|❄️ cross|💅 chest|🎉 up`.split('|').forEach(t => { const [e, h] = t.split(' '); const [a, b] = h.split(':'); H[e] = (a === '-' ? '' : ' h-' + a) + (b ? ' p-' + b : ''); });
+  const H = {}; `🥳 up|😱 cheeks|😊 chest|💖 chest|😭 hold:hanky|🤭 mouth|😌 pray|😰 fists|😮 mouth|🤪 up|🙈 eyes|😜 wave|☺️ pray|😢 hold:hanky|🍰 hold:cake|😃 clap|😕 shrug|😏 chin|😎 thumb|😫 head|🎧 ears|😇 pray|😩 palm|🌸 hold:rose|👍 thumb|😑 cross|😴 -|🔥 fists|🤬 fist|😤 cross|🤩 cheeks|😅 head|👀 chin|💪 flex|😡 fists|🙂 thumb|😒 cross|🧐 hold:lens|🤓 one|🤔 chin|📈 hold:chart|😁 thumb|😬 fists|🏄 up|😯 mouth|🤫 shh|🥋 fists|🧘 pray|🍵 hold:cup|😄 clap|😖 head|💃 up|🤠 hat|😾 cross|😶 cross|🧊 cross|😐 cross|🌙 pray|🦊 drum|🤨 chin|😉 thumb|⚡ hold:bolt|😣 palm|😼 drum|📊 hold:chart|🎲 hold:die|💋 kiss|🕶️ cross|♟️ hold:pawn|🧠 one|✨ wave|🙃 shrug|👁️ one|🎓 one|☝️ one|🖋️ hold:pen|🕵️ hold:lens|📚 read:book|👸 chest|💎 hold:gem|👋 wave|😂 chest|🙌 up|👎 fist|😍 chest|😘 kiss|🤯 head|💀 -|🤑 hold:chip|🥺 pray|😈 drum|🥱 mouth|🤡 wave|💸 head|🕺 up|🪩 up|🎆 up|👑 pray|🚀 fist|🦈 fists|👻 cheeks|🦄 chest|🏆 hold:cup2|🍺 hold:beer|🥈 cross|😠 fists|❄️ cross|💅 chest|🎉 up|🛸 up|🌍 head|👽 one|🤖 up|🔌 head|🔋 hold:oil|🧪 hold:flask|🧟 fists|🎩 hat|🪶 hat|💥 head|🤥 hold:ball|📸 hold:phone|💔 hold:hanky|🤳 hold:phone|💡 up|🪫 palm|🔩 thumb|📉 head|🦜 up|⚓ fist|🗺️ hold:map|🧛 hold:juice|🧄 mouth|🦇 cross|👾 up|🐛 fists|💾 drum|🔎 hold:lens|🌫️ chin|🎻 chin|🐍 hold:mirror|🗿 cross|🐈 palm|🏺 chest|🌩️ fists|🦅 hold:bolt`.split('|').forEach(t => { const [e, h] = t.split(' '); const [a, b] = h.split(':'); H[e] = (a === '-' ? '' : ' h-' + a) + (b ? ' p-' + b : ''); });
   for (const e in M) M[e] += H[e] || '';
   // Temperament im Ruhezustand: [Ausschlag, Tempo]
-  const T = { wild: [2.1, .6], leicht: [1.35, .85], ruhig: [.7, 1.2], stein: [.25, 1.6] }, WHO = {}; Object.entries({ wild: 'toni bruno clara jonas emma kalle', leicht: 'lisa susi ben chris paul heidi willi ines gerda leo', ruhig: 'otto fatima hans nina falk yuki aylin sophia kern sina blanche', stein: 'rolf karl igor max vera viktor magnus' }).forEach(([k, l]) => l.split(' ').forEach(id => WHO[id] = T[k]));
+  const T = { wild: [2.1, .6], leicht: [1.35, .85], ruhig: [.7, 1.2], stein: [.25, 1.6] }, WHO = {}; Object.entries({ wild: 'toni bruno clara jonas emma kalle ines', leicht: 'lisa susi chris paul heidi willi gerda leo', ruhig: 'otto fatima hans nina falk yuki aylin sophia kern sina blanche viktor max', stein: 'rolf karl igor vera magnus ben' }).forEach(([k, l]) => l.split(' ').forEach(id => WHO[id] = T[k]));
   // Zustände ohne Emoji. Je Temperament mehrere Varianten, jeder Bot behält seine
   const kind = id => Object.keys(T).find(k => WHO[id] === T[k]) || 'leicht', cls = t => t.split(' ').map((v, i) => v === '-' ? '' : 'embxahg'[i] + '-' + v).filter(Boolean).join(' ');
   const STATE = {
@@ -133,8 +170,8 @@
     hope: { wild: ['wide wob sad sweat tremble head'], leicht: ['wide wob sad blush sway pray'], ruhig: ['line wob sad - still pray'], stein: ['half flat sad - still pray'] },
     fold: { wild: ['roll tongue up - tilt shrug'], leicht: ['down sad sad - slump shrug'], ruhig: ['line flat - - nod -'], stein: ['half flat flat - still -'] } };
   // Körpersprache aus dem Steckbrief: so verrät sich, wer sich verrät
-  const TELL = { otto: ['- flat flat - still', 'Wird ganz still, wenn er etwas Gutes hat'], gerda: ['arc smile up blush nod chest', 'Schmunzelt, wenn ein Bild auf dem Tisch liegt'], paul: ['arc grin up blush dance ears', 'Grinst, sobald er ein Paar hat'], heidi: ['wide smile up - still - tall', 'Setzt sich gerade hin, wenn ein Ass fällt'], fatima: ['down sad sad tears slump hold:hanky', 'Jammert, wenn sie stark ist'], hans: ['line sad sad - slump palm low', 'Tut schwach, wenn er stark ist'], emma: ['star smile up blush jump clap', 'Strahlt bei zwei gleichen Farben'], igor: ['line flat - - still pray bow', 'Verneigt sich vor starken Gegnern'], aylin: ['wide rest one - lean chin', 'Schaut dich an, nie die Karten'], jonas: ['arc grin up - sway -', 'Grinst, wenn er blufft. Und auch, wenn nicht'], sophia: ['line smirk - - sway -', 'Lächelt immer gleich'], bruno: ['angry talk angry vein shake fist', 'Wird nach Niederlagen laut'] };
-  const tell = id => TELL[id] ? cls(TELL[id][0].replace(/:(\w+)/, '')) + (/:(\w+)/.test(TELL[id][0]) ? ' p-' + /:(\w+)/.exec(TELL[id][0])[1] : '') : '';
+  const TELL = { otto: ['- flat flat - still', 'Wird ganz still, wenn er etwas Gutes hat'], gerda: ['arc smile up blush nod chest', 'Schmunzelt, wenn ein Bild auf dem Tisch liegt'], paul: ['arc grin up blush dance ears', 'Reibt sich die Hände, sobald ein Paar da ist'], heidi: ['wide smile up - still - tall', 'Setzt sich kerzengerade hin, wenn ein Ass fällt'], fatima: ['down sad sad tears slump hold:hanky', 'Jammert, wenn sie stark ist'], hans: ['line sad sad - slump palm low', 'Tut schwach, wenn er stark ist'], emma: ['star smile up blush jump clap', 'Die Fühler wackeln bei zwei gleichen Farben'], igor: ['line flat - - still pray bow', 'Verneigt sich vor starken Gegnern'], aylin: ['wide rest one - lean chin', 'Schaut dich an, nie die Karten'], jonas: ['arc grin up - sway -', 'Grinst, wenn er blufft. Und auch, wenn nicht'], sophia: ['line smirk - - sway -', 'Lächelt immer gleich'], karl: ['- rest up - still -', 'Seine Glühbirne leuchtet, wenn er etwas Gutes hat'], bruno: ['angry talk angry vein shake fist', 'Wird nach Niederlagen laut'] };
+  const tell = id => TELL[id] ? (id === 'karl' ? 't-karl ' : '') + cls(TELL[id][0].replace(/:(\w+)/, '')) + (/:(\w+)/.test(TELL[id][0]) ? ' p-' + /:(\w+)/.exec(TELL[id][0])[1] : '') : '';
   const hash = t => [...String(t)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   const face = e => M[e] || M[e + '\uFE0F'] || '', state = (id, k) => { const l = STATE[k] && STATE[k][kind(id)]; return l ? cls(l[hash(id + k) % l.length]) : ''; }, temper = id => { const [a, t] = WHO[id] || T.leicht; return `--amp:${a};--t:${t}`; };
   // Blinzeln: ein Taktgeber für alle, statt einer Dauerbewegung je Auge
