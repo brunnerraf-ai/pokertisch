@@ -3,7 +3,7 @@
   'use strict';
   let AC = null, BUS = null, WET = null, level = 70, AMP = 1, RATE = 1;
   /* Verstärkung je Ton, damit ihn auch kleine Handy-Lautsprecher über der Musik hörbar machen. Gemessen mit sicht/handyton.py, Ziel dort: mindestens -33 */
-  const LOUD = { chip: 1, heart: 1.200, card: 1.700, deal: 1.350, tick: 2, tap: 2.100, lose: 2, rise: 1.700, Fold: 1.400, Check: 1.300, crate: 2, allin: 1.200, turn: 1.150, fx_cards: 1.900, fx_confetti: 1.500, fx_firework: 1.500, fx_dragon: 1.250, fx_ufo: 1.200, fx_train: 2, fx_phoenix: 1.300, fx_kraken: 1.200, fx_eggs: 1.200 };
+  const LOUD = { hauen: 1.900, krug: 2.000, chip: 1, heart: 1.200, card: 1.700, deal: 1.350, tick: 2, tap: 2.100, lose: 2, rise: 1.700, Fold: 1.400, Check: 1.300, crate: 2, allin: 1.200, turn: 1.150, fx_cards: 1.900, fx_confetti: 1.500, fx_firework: 1.500, fx_dragon: 1.250, fx_ufo: 1.200, fx_train: 2, fx_phoenix: 1.300, fx_kraken: 1.200, fx_eggs: 1.200 };
   const loud = v => Math.pow(Math.max(0, Math.min(100, v)) / 100, 1.7) * 1.15; // gleichmäßig empfundene Stufen
   function build(ctx) {
     AC = ctx; BUS = AC.createGain(); BUS.gain.value = loud(level);
@@ -80,6 +80,9 @@
       thud(0, .7 * v, 88); noise(0, .5, .16 * v, 'highpass', 3000, { wet: 1 }); if (o.end === -1) { [440, 392, 330, 262, 220].forEach((x, i) => mallet(x, .05 + i * .11, .15 * v, .9)); pad([110, 131, 165, 220], .05, 2, .05 * v); } else { [523, 659, 784, 1047, 1319].forEach((x, i) => mallet(x, .02 + i * .05, .15 * v, 1)); pad([131, 196, 262, 330, 392], .02, 1.900, .05 * v); for (let i = 0; i < 9; i++) glint(.1 + i * .07, .05 * v); } },
     /* Anlauf vor der letzten Karte: o = {d: Sekunden, v: Stärke} */
     swell: (o = {}) => { const d = o.d || 2.400, v = o.v === undefined ? 1 : o.v; for (const [f, g] of [[196, .036], [247, .03], [294, .026], [349, .024]]) for (const det of [-6, 6]) osc('triangle', f, 0, d, g * v, { det, a: d * .92, hold: .97, cut: [300, 1500], wet: 1 }); osc('sine', 196, 0, d, .05 * v, { to: 392, a: d * .9, hold: .96, wet: 1 }); noise(0, d, .13 * v, 'bandpass', 380, { to: 2400, a: d * .94, q: 1.100 }); let t = 0, g = .3; while (t < d - .06) { wood(700 + 500 * t / d, t, (.05 + .13 * t / d) * v); t += g; g = Math.max(.055, g * .87); } }, Check: () => { const p = .94 + R() * .12; knock(.16, .5, p); knock(.35, .4, p); }, crate: () => { thud(0, .34, 150); thud(.13, .26, 140); }, Fold: () => swish(0, .24, .75, 1300, 420),
+    /* Watten: Karte auf den Tisch hauen (v = Schwung), Bierkrüge klirren */
+    hauen: (v = 1) => { thud(0, .5 + .3 * v, 82); knock(0, 1 + .5 * v, .82); noise(0, .045, .55 * v, 'lowpass', 1500, { a: .001 }); for (let i = 0; i < 3 + 3 * v; i++) { const f = 1900 + R() * 1500, t = .05 + i * .035 + R() * .03; osc('sine', f, t, .12, .05 * v, { a: .002, wet: 1 }); osc('sine', f * 2.76, t, .06, .018 * v, { a: .002 }); } },
+    krug: () => { osc('sine', 1760, 0, .34, .16, { a: .002, wet: 1 }); osc('sine', 2790, 0, .22, .09, { a: .002, wet: 1 }); osc('sine', 4350, 0, .1, .04, { a: .001 }); osc('sine', 1865, .045, .26, .08, { a: .002, wet: 1 }); thud(0, .12, 150); },
     turn: () => { mallet(392, 0, .15, .45); mallet(523, .11, .15, .6); },
     allin: () => { thud(0, .75, 80); thud(.26, .5, 74); pad([110, 165, 220], .02, 1, .05); spill(.08, .5, 9, .3); },
     win: () => { run([523, 659, 784], 0, .09, .2, .7); spill(.12, .42, 5, .26); },

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const URL0 = 'https://etxvmgtwhfkrvuuvrbsz.supabase.co', KEY0 = 'sb_publishable_8wQnBxwHCeV_-44UQThTVw_IF5FG9-M', FAKE = window.FAKE;
-  const KEYS = ['pokertisch.v1', 'pokertisch.geld.v1', 'pokertisch.lern.v1', 'pokertisch.karriere.v1', 'pokertisch.story.v1', 'pokertisch.gedaechtnis.v1'], META = 'pokertisch.konto.v1';
+  const KEYS = ['pokertisch.v1', 'pokertisch.geld.v1', 'pokertisch.lern.v1', 'pokertisch.karriere.v1', 'pokertisch.story.v1', 'pokertisch.gedaechtnis.v1', 'pokertisch.watten.v1'], META = 'pokertisch.konto.v1';
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
   let meta = null; try { meta = JSON.parse(get(META)); } catch (e) {} // {name, id, rev, sent}
   const keep = () => put(META, meta ? JSON.stringify(meta) : null);

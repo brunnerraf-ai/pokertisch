@@ -8,7 +8,7 @@
     gerda: F('curls', '#d9d6df', '#f2cdb2', '#8e6bb0', '#e6cfe8', 'glasses smile'), ben: F('beanie', '#d9822b', '#f1c7a4', '#5a6b3b', '#bcd19a', 'freckles'),
     paul: F('short', '#1a1412', '#8d5a3b', '#d9dde0', '#c96f3b', 'phones smile'), heidi: F('braids', '#d99a3d', '#f5cdae', '#3b7d4f', '#cfe3a8', 'smile'),
     rolf: F('bald', '#8b8f92', '#d9a582', '#4b5257', '#8f9aa0', 'beard'), bruno: F('slick', '#2a1a12', '#e0a27a', '#b3261e', '#f08a4b', 'brow'),
-    susi: F('pony', '#8a4b2a', '#f4caa8', '#f2a541', '#8fd0e6', 'smile'), chris: F('cap', '#e8e3d5', '#e8b38a', '#151515', '#6f5bd0', 'chain smirk'),
+    resi: F('bun', '#b8682a', '#f4caa8', '#fffdf6', '#8fc46a', 'lips smile'), susi: F('pony', '#8a4b2a', '#f4caa8', '#f2a541', '#8fd0e6', 'smile'), chris: F('cap', '#e8e3d5', '#e8b38a', '#151515', '#6f5bd0', 'chain smirk'),
     karl: F('cap', '#59636b', '#e0a77e', '#37474f', '#9db0bb', 'beard'), nina: F('bob', '#1d1a1c', '#c98d62', '#f0b429', '#5e8fd6', 'glasses'),
     jonas: F('curls', '#c98a3c', '#f0c09a', '#1f8a8a', '#7fd1c0', 'smirk'), fatima: F('long', '#2b1a14', '#c68a5e', '#0f766e', '#e2b766', 'lips earring'),
     igor: F('bun', '#c9ccce', '#e3b48c', '#22304a', '#8a3b2a', 'mustache brow'), clara: F('bob', '#a8322d', '#f6d0b5', '#e7e3da', '#f2b8a0', 'lips smile'),
