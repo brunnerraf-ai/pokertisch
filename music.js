@@ -57,7 +57,7 @@
   }
   function rest() { if (!gain) return; const g = gain.gain, t = ac.currentTime, v = g.value; g.cancelScheduledValues(t); g.setValueAtTime(v, t); g.linearRampToValueAtTime(0, t + .4); clearTimeout(pause); pause = setTimeout(() => { pause = 0; el.pause(); }, 450); }
   function set(k, v) {
-    const same = vol === v; kind = LIST[k] ? k : 'aus'; vol = Math.max(0, Math.min(100, v)); if (!el) return; if (kind === 'aus' || !vol) return rest();
+    const same = vol === v; kind = LIST[k] ? k : 'aus'; vol = Math.max(0, Math.min(100, v)); try { if (navigator.audioSession) navigator.audioSession.type = kind !== 'aus' && vol ? 'playback' : 'auto'; } catch (e) {} /* iPhone: Spieltöne verschwinden sonst bei stummem Schalter, sobald kein Lied läuft */ if (!el) return; if (kind === 'aus' || !vol) return rest();
     const fits = tracks().includes(cur); if (pause) { clearTimeout(pause); pause = 0; } if (!gain || el.paused) { if (!fits) load(); return; } if (!fits) load().then(go); if (!same || gain.gain.value < .001) ramp(.4); // passt das laufende Lied auch zur neuen Auswahl, läuft es weiter
   }
   // Bildschirm gewechselt: passt das laufende Lied nicht mehr, sanft aus- und das nächste passende einblenden

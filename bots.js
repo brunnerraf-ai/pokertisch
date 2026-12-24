@@ -35,9 +35,9 @@
     B('hans', 'Hans', 4, .27, .6, .52, .2, .4, 'trap', 'Der alte Fuchs', 'Spielt starke Hände manchmal zu langsam', 'Checkt er auf gefährlichen Karten, lieber auch checken.', '🦊 🤨 😉'),
     B('ines', 'Zeus', 4, .3, .8, .72, .24, .38, '', 'Göttervater', 'Setzt auch mit schwachen Händen weiter', 'Starke Hände nur mitgehen und ihn weiter setzen lassen.', '⚡ 🌩️ 🦅'),
     B('falk', 'Dr. Aßenmacher', 4, .34, .7, .8, .32, .5, 'big tilt', 'Statistik-Dozent an der LMU', 'Liebt große Einsätze', 'Geduld. Gegen ihn gewinnst du wenige, aber große Pots.', '📊 🎲 😎'),
-    B('vera', 'Medusa', 5, .29, .8, .66, .19, .38, '', 'Blick aus Stein', 'Kaum Schwächen', 'Nur gute Hände in guter Position gegen sie spielen.', '🐍 💔 🗿'),
+    B('vera', 'Vera', 5, .29, .8, .66, .19, .38, '', 'Eiskalt', 'Kaum Schwächen', 'Nur gute Hände in guter Position gegen sie spielen.', '💋 🕶️ 😏'),
     B('viktor', 'Sherlock Holmes', 5, .26, .82, .64, .17, .37, '', 'Meisterdetektiv', 'Blufft etwas zu selten', 'Setzt er am River groß, meistens glauben.', '🔎 🌫️ 🎻'),
-    B('aylin', 'Aylin', 5, .32, .8, .7, .22, .38, '', 'Liest den Tisch', 'Spielt ein paar Hände zu viel', 'Wechsel oft dein Spiel, sie merkt sich, wie aggressiv du bist.', '✨ 🙃 👁️'),
+    B('aylin', 'Medusa', 5, .32, .8, .7, .22, .38, '', 'Blick aus Stein', 'Spielt ein paar Hände zu viel', 'Wechsel oft dein Spiel, sie merkt sich, wie aggressiv du bist.', '🐍 💔 🗿'),
     B('kern', 'Prof. Waldinger', 5, .26, .75, .6, .16, .36, '', 'VWL-Professor an der LMU', 'Sehr berechenbar, nur eben richtig', 'Kleine Pots spielen und auf starke Hände warten.', '🎓 📈 ☝️'),
     B('leo', 'Henry Vale', 5, .34, .82, .76, .25, .4, '', 'Krimiautor auf Recherche', 'Riskiert manchmal zu viel', 'Mit starken Händen in die Falle locken.', '🖋️ 🕵️ 📚'),
     B('sophia', 'Kleopatra', 5, .3, .8, .68, .2, .38, 'trap', 'Königin vom Nil', 'Fast keine', 'Die härteste Gegnerin. Vermeide große Pots ohne Spitzenhand.', '👸 🐈 🏺')

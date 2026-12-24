@@ -185,6 +185,9 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 .volume{display:flex;align-items:center;gap:calc(var(--u)*.8)}.volume button{flex:0 0 calc(var(--u)*5.4);height:calc(var(--u)*5);border-radius:calc(var(--u)*1);background:#ffffff1f;font-weight:700;font-size:calc(var(--u)*2.8);line-height:1}#sheet .set:disabled,#sheet [data-lot]:disabled,#lots button:disabled,.lab button:disabled{opacity:.4}.lnk{text-decoration:underline;color:var(--gold);font-weight:600}.home{text-align:center}.home h2{margin:0;font-size:calc(var(--u)*4.6);color:var(--gold);line-height:1.1;animation:pop .45s both}.home p{margin:calc(var(--u)*.6) 0}.haul{display:flex;justify-content:center;gap:calc(var(--u)*2.4);margin:calc(var(--u)*.8) 0 calc(var(--u)*1)}.haul>div{display:grid;justify-items:center;align-content:end;gap:calc(var(--u)*.4);font-size:calc(var(--u)*1.9)}.haul svg{height:calc(var(--u)*7);width:auto}.haul .stk{font-size:calc(var(--u)*5.6);line-height:calc(var(--u)*7)}.lab,#lots{display:flex;align-items:center;gap:calc(var(--u)*1)}#lots[hidden]{display:none}#lounge:has(#omake) .box:first-child .seg button{height:calc(var(--u)*4.7);min-height:0}#lounge:has(#omake) .box:first-child{gap:calc(var(--u)*.75);padding-top:calc(var(--u)*.9);padding-bottom:calc(var(--u)*.9)}#lounge:has(#omake) .box:first-child h3{line-height:1.05}#lounge #omake{height:calc(var(--u)*5.6)}#picker:has(#lots:not([hidden])) #start,#picker:has(#lots:not([hidden])) #resume{height:calc(var(--u)*5.8)}.lab>span,#lots>span{flex:0 0 calc(var(--u)*6.6);font-size:calc(var(--u)*1.9);color:#b9cdc0;font-weight:600}.lab .seg,#lots .seg{flex:1;min-width:0}#lots button{height:calc(var(--u)*4.4);min-height:0;font-size:calc(var(--u)*1.9)}#sheet:has(#tour) .seg button,#sheet:has(#tour) .set{height:calc(var(--u)*4.5);min-height:0}#sheet:has(#tour) .volume button{height:calc(var(--u)*4.4)}#sheet:has(#tour) .act{height:calc(var(--u)*4.9);margin-top:calc(var(--u)*.7)}#vol::-webkit-slider-runnable-track,#mvol::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--gold) var(--v),#ffffff30 var(--v))}#volp,#mvp{color:var(--gold)}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:#ffffff30}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 2px 5px #000}
+#menu.last{background:linear-gradient(#e0a93a,#8a5a10)!important;color:#1b1203}
+#exit{align-self:center;padding:calc(var(--u)*.5) calc(var(--u)*1.2);min-height:32px;font-weight:600;font-size:calc(var(--u)*1.6);color:#e9dfc9;text-decoration:underline;text-underline-offset:.25em}#exit b{color:var(--gold)}
+#stage:has(#sheet:not([hidden])) .quip{z-index:29} /* offene Fenster liegen über den Sprechblasen */
 </style>
 <main id="stage">
   <canvas id="roomc"></canvas><canvas id="air"></canvas><canvas id="tablec"></canvas><div id="spot"></div><div id="shade"></div>
@@ -295,6 +298,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
         <div id="card" class="box"></div>
         <div id="lots"></div>
         <div class="duo"><button class="act fold" id="resume" hidden>Weiter</button><button class="act go" id="start">Karten geben</button></div>
+        <button id="exit" hidden></button>
         <p id="note"></p>
       </div>
     </div>
@@ -660,6 +664,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .calm #club *,.calm #club{animation:none!important;transition:none!important}
 #heim:not([hidden])~#mode{flex-basis:calc(var(--u)*46)}#heim:not([hidden])~#mode button{font-size:calc(var(--u)*2.050)}#heim:not([hidden])~#cash{font-size:calc(var(--u)*2.150);flex:none}
 #club .neuer{position:relative}#club .neuer::after,.tafel .punkt{content:"";position:absolute;right:calc(var(--u)*-.4);top:calc(var(--u)*-.4);width:calc(var(--u)*1.500);height:calc(var(--u)*1.500);border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 2px #0b0d10}.tafel .punkt{right:calc(var(--u)*.8);top:calc(var(--u)*1.100)}.schild.da{background:linear-gradient(#1f8f5c,#0c4a2e)}
+#club .reihe{display:flex;gap:calc(var(--u)*1)}#club .reihe #clubset{padding-left:calc(var(--u)*.4)}#club .raus span{color:#ffe9c7}
 
 /* Siegeffekte liegen über dem Filz, aber unter Spielern, Tischkarten und Sieg-Banner: Karten bleiben immer lesbar */
 .fxw{inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .28s}.fxw.oben{z-index:60}.fxw.aus{opacity:0}
@@ -713,36 +718,36 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 </style>
 </main>
 
-<script src="engine.js"></script>
-<script src="rooms.js"></script>
-<script src="sound.js"></script>
-<script src="music.js"></script>
-<script src="bots.js"></script>
-<script src="figuren.js"></script>
-<script src="faces.js"></script>
-<script src="mimik.js"></script>
-<script src="leben.js"></script>
-<script src="foyer.js"></script>
-<script src="backs.js"></script>
-<script src="effekte.js"></script>
-<script src="auftritt.js"></script>
-<script src="festraeume.js"></script>
-<script src="feste.js"></script>
-<script src="coach.js"></script>
-<script src="lessons.js"></script>
-<script src="glossar.js"></script>
-<script src="sprueche.js"></script>
-<script src="persona.js"></script>
-<script src="talk.js"></script>
-<script src="memory.js"></script>
-<script src="stats.js"></script>
-<script src="check.js"></script>
-<script src="money.js"></script>
-<script src="career.js"></script>
-<script src="daily.js"></script>
-<script src="story.js"></script>
-<script src="supabase.js"></script>
-<script src="net.js"></script>
+<script src="engine.js?v=1798098954"></script>
+<script src="rooms.js?v=1798098954"></script>
+<script src="sound.js?v=1798098954"></script>
+<script src="music.js?v=1798098954"></script>
+<script src="bots.js?v=1798098954"></script>
+<script src="figuren.js?v=1798098954"></script>
+<script src="faces.js?v=1798098954"></script>
+<script src="mimik.js?v=1798098954"></script>
+<script src="leben.js?v=1798098954"></script>
+<script src="foyer.js?v=1798098954"></script>
+<script src="backs.js?v=1798098954"></script>
+<script src="effekte.js?v=1798098954"></script>
+<script src="auftritt.js?v=1798098954"></script>
+<script src="festraeume.js?v=1798098954"></script>
+<script src="feste.js?v=1798098954"></script>
+<script src="coach.js?v=1798098954"></script>
+<script src="lessons.js?v=1798098954"></script>
+<script src="glossar.js?v=1798098954"></script>
+<script src="sprueche.js?v=1798098954"></script>
+<script src="persona.js?v=1798098954"></script>
+<script src="talk.js?v=1798098954"></script>
+<script src="memory.js?v=1798098954"></script>
+<script src="stats.js?v=1798098954"></script>
+<script src="check.js?v=1798098954"></script>
+<script src="money.js?v=1798098954"></script>
+<script src="career.js?v=1798098954"></script>
+<script src="daily.js?v=1798098954"></script>
+<script src="story.js?v=1798098954"></script>
+<script src="supabase.js?v=1798098954"></script>
+<script src="net.js?v=1798098954"></script>
 <script>
 {
 const $ = id => document.getElementById(id), stage = $('stage'), P = window.Poker;
@@ -858,7 +863,7 @@ const heap = n => { const q = n / (S && S.bb || 100), k = q < 3 ? 1 : q < 25 ? 2
 const auraClass = w => w.aura ? 'aura ' + w.aura : '';
 let seatEls = [], betEls = []; const folk = i => S && S.people && S.people[i] && S.people[i].name ? S.people[i] : null; // echter Mitspieler auf Platz i
 function build() {
-  tableScene();
+  tableScene(); doorSign();
   $('seats').innerHTML = S.players.map((p, i) => { const [x, y] = seatXY(i), [a, b] = betXY(i); return `<div class="seat ${i ? '' : 'hero'}" data-s="${slot(i)}" data-side="${x < 51 ? 'l' : 'r'}" style="position:absolute;left:${x}%;top:${y}%;--d:${DEPTH[slot(i)]}"><span class="tag" hidden></span><div class="hand"></div><div class="ava ${auraClass(i ? (folk(i) || {}).wear || {} : purse.wear)}" style="${Mimik.temper(i && !folk(i) ? p.id : 'du')}">${i ? (folk(i) ? Faces.meLive(folk(i).wear, folk(i).look) : Faces.lively(p.id, festHat(p.id))) : Faces.meLive(purse.wear, purse.look)}<i class="tring"></i></div><div class="pill">${i ? (folk(i) ? `<span class="me">${p.name}</span>` : p.name) : `<span class="me">${purse.name || 'Du'}</span> <em>Lv ${Career.level(life.xp).level}</em>`}<i></i></div></div><div class="bet" style="position:absolute;left:${a}%;top:${b}%" hidden></div>`; }).join('');
   $('seats').classList.toggle('eng', S.players.length > 7); $('seats').style.setProperty('--av', S.players.length > 7 ? 6.200 : 7); endDrama(); gaze = ''; $('seats').style.setProperty('--oc', S.players.length > 7 ? 4.8 : 5.8); // viele Gegner: Karten etwas kleiner, damit sie sich nicht berühren
   seatEls = [...document.querySelectorAll('.seat')]; betEls = [...document.querySelectorAll('.bet')]; seatEls.forEach(e => { const a = e.querySelector('.ava'); a.dataset.b = a.className; });
@@ -908,7 +913,7 @@ function draw() {
 /* Musik duckt sich: In großen Momenten wird sie leiser und kommt danach langsam zurück (18_avatar_editor.js prüft dimTill) */
 let dimTill = 0; const DIM = { allin: [.4, 1800], win2: [.4, 2400], win3: [.25, 3800], big: [.2, 5200], level: [.4, 2400], bonus: [.6, 1400] };
 function dim(x, ms) { if (!opts.vol || !window.Music || !$('guide').hidden || voiceNow || showNow) return; dimTill = Math.max(dimTill, Date.now() + ms); Music.duck(x, .35); }
-const wake = () => Sound.wake(), sfx = (k, x) => { Sound.play(k, x); const d = DIM[k] || (k.startsWith('fx_') && Effekte.FX[k] ? [.35, Effekte.FX[k].ms] : 0); if (d) dim(...d); }, winSound = bb => bb >= 50 ? 'win3' : bb >= 15 ? 'win2' : 'win';
+const wake = () => Sound.wake(), sfx = (k, x, rate = 1) => { Sound.play(k, x, rate); const d = DIM[k] || (k.startsWith('fx_') && Effekte.FX[k] ? [.35, Effekte.FX[k].ms / rate] : 0); if (d) dim(...d); }, winSound = bb => bb >= 50 ? 'win3' : bb >= 15 ? 'win2' : 'win';
 
 /* ---------- Boss-Auftritt: Licht aus, eigene Show, dann setzt sich der Boss. Gemalt wird in auftritt.js ---------- */
 const SHOWLINE = { kalle: 'In meiner Kneipe gewinnt nur einer. Prost!', sina: 'Schöne Uhr hast du da. Ach nein … hattest.', aurelio: 'Alles, was glänzt, gehört mir. Auch dein Stapel.', blanche: 'Bonsoir. Verlieren kann man auch mit Stil.', magnus: 'Knie nieder. Oder setz dich, wenn du dich traust.' };
@@ -1066,13 +1071,18 @@ async function sweep(bets) {
 // Gewinnkarten heben sich nacheinander
 function lift() { if (calm) return; [...document.querySelectorAll('#board .card.hit,.seat.win .card.hit')].forEach((c, k) => { c.animate([{ transform: 'none', boxShadow: '0 0 0 0 #0000' }, {}], { duration: 340, delay: 150 + k * 120, fill: 'backwards', easing: 'cubic-bezier(.3,1.7,.5,1)' }); setTimeout(() => shine(c), 150 + k * 120); }); }
 // Chips strömen zum Gewinner, dein Stand zählt hoch
-/* Siegeffekt des größten Gewinners, für alle am Tisch zu sehen. Erst ab 10 Big Blinds, damit er etwas Besonderes bleibt */
-const FXMIN = 10; let fxOff = null;
-function endFx() { if (fxOff) fxOff(); fxOff = null; stage.classList.remove('fxon'); document.querySelectorAll('.fxw').forEach(e => { e.classList.add('aus'); setTimeout(() => e.remove(), 300); }); }
-function playFx(id, at, pot, top) { // at und pot: Prozent der Bühne
-  endFx(); if (calm || !Effekte.FX[id]) return; const c = document.createElement('canvas'); c.className = 'fx fxw' + (top ? ' oben' : ''); stage.append(c); stage.classList.add('fxon'); fxOff = Effekte.play(c, id, { W, H, dpr: Math.min(1.500, DPR), x: at[0] / 100 * W, y: at[1] / 100 * H, px: pot[0] / 100 * W, py: pot[1] / 100 * H, end: () => { if (c.isConnected) endFx(); } }); sfx(id);
+/* Siegeffekt, für alle am Tisch zu sehen. Dein eigener läuft bei JEDEM Pot, den du gewinnst: ab 10 Big Blinds in voller Länge, darunter in einer schnellen Fassung.
+   Bei den anderen erst ab 10 Big Blinds. Die nächste Hand wartet, bis er fertig ist (fxLeft) */
+const FXMIN = 10, FXFAST = 1.700; let fxOff = null, fxTill = 0; const fxLeft = () => Math.max(0, fxTill - Date.now());
+function endFx() { fxTill = 0; if (fxOff) fxOff(); fxOff = null; stage.classList.remove('fxon'); document.querySelectorAll('.fxw').forEach(e => { e.classList.add('aus'); setTimeout(() => e.remove(), 300); }); }
+function playFx(id, at, pot, top, rate = 1) { // at und pot: Prozent der Bühne, rate: Tempo
+  endFx(); if (calm || !Effekte.FX[id]) return; const c = document.createElement('canvas'); c.className = 'fx fxw' + (top ? ' oben' : ''); stage.append(c); stage.classList.add('fxon'); fxTill = Date.now() + Effekte.FX[id].ms / rate; fxOff = Effekte.play(c, id, { rate, W, H, dpr: Math.min(1.500, DPR), x: at[0] / 100 * W, y: at[1] / 100 * H, px: pot[0] / 100 * W, py: pot[1] / 100 * H, end: () => { if (c.isConnected) endFx(); } }); sfx(id, undefined, rate);
 }
-function winFx() { const w = S.result && S.result.winners.slice().sort((a, b) => b.amount - a.amount)[0]; if (!w || S.guide || w.amount < FXMIN * S.bb) return; const id = ownDeco(w.seat, 'win'); if (id) playFx(id, w.seat ? seatXY(w.seat) : [HERO[0] - 8.500, HERO[1] + 1], POT); }
+function winFx() {
+  if (!S.result || S.guide) return; const sum = {}; S.result.winners.forEach(w => { sum[w.seat] = (sum[w.seat] || 0) + w.amount; });
+  const i = sum[0] && ownDeco(0, 'win') ? 0 : +Object.keys(sum).sort((a, b) => sum[b] - sum[a])[0], big = sum[i] >= FXMIN * S.bb, id = ownDeco(i, 'win'); // gewinnst du mit, zählt dein Effekt
+  if (id && (big || !i)) playFx(id, i ? seatXY(i) : [HERO[0] - 8.500, HERO[1] + 1], POT, false, big ? 1 : FXFAST);
+}
 async function payWin() {
   const w = S.result.winners; lookAll(seatXY(w[0].seat)); winFx(); if (calm) return; const q = Math.max(.45, opts.pace);
   await Promise.all(w.map(x => {
@@ -1095,7 +1105,7 @@ function emoji(i, m, ms, cls = 'emo') { const s = seatEls[i]; if (!s) return; s.
 const speakFace = (i, t) => { const a = seatEls[i] && seatEls[i].querySelector('.ava'); if (a && !(a._w && !/^[a-z]/.test(a._w))) feel(i, 'talk', Math.min(3400, 700 + t.length * 45)); };
 // Blick: x und y in Prozent der Bühne
 function look(i, [x, y]) {
-  const a = seatEls[i] && seatEls[i].querySelector('.ava'); if (!a || !S) return; if (S.players[i] && S.players[i].id === 'aylin' && !folk(i)) [x, y] = HERO; // Aylin schaut immer dich an
+  const a = seatEls[i] && seatEls[i].querySelector('.ava'); if (!a || !S) return; if (S.players[i] && S.players[i].id === 'aylin' && !folk(i)) [x, y] = HERO; // Medusa schaut immer dich an
   const [sx, sy] = seatXY(i), dx = (x - sx) * W / H, dy = y - sy, l = Math.hypot(dx, dy) || 1; a.style.setProperty('--gx', (dx / l * 1.3).toFixed(2) + 'px'); a.style.setProperty('--gy', (dy / l * .9).toFixed(2) + 'px');
 }
 const lookAll = to => { if (S) S.players.forEach((p, i) => look(i, to)); };
@@ -1212,21 +1222,22 @@ function next(on) {
   if (S.day) return dayEnd(on);
   if (!S.handNo) return Promise.resolve();
   return new Promise(done => {
-    const me = S.players[0], out = !train() && me.stack <= 0, won = (S.duel || S.boss !== undefined) && S.players[1].stack <= 0, tl = saga(); let t = 0;
-    if (tl && tour) { tour.hands++; if (S.result.winners.some(w => !w.seat)) tour.pots++; const c = Story.check(tour, tl, S); if (c.done) { setTimeout(() => { if (on()) finale(tl, c); }, me.folded ? 300 : 1800); return; } if (me.folded) { const z = setTimeout(() => { skip = null; done(); }, 500); skip = () => { clearTimeout(z); done(); }; return; } }
+    const me = S.players[0], out = !train() && me.stack <= 0, won = (S.duel || S.boss !== undefined) && S.players[1].stack <= 0, tl = saga(), bye = leaveSoon && S === games.play && !out && !won; let t = 0;
+    if (tl && tour) { tour.hands++; if (S.result.winners.some(w => !w.seat)) tour.pots++; const c = Story.check(tour, tl, S); if (c.done) { setTimeout(() => { if (on()) finale(tl, c); }, me.folded ? 300 : Math.max(1800, fxLeft() + 200)); return; } if (me.folded) { const z = setTimeout(() => { skip = null; done(); }, 500); skip = () => { clearTimeout(z); done(); }; return; } }
     const end = () => { clearTimeout(t); skip = null; $('acts').innerHTML = ''; $('review').hidden = true; done(); };
-    const refill = n => { purse.chips -= n; me.stack += n; bank(); save(); sfx('buy'); end(); };
+    const refill = n => { purse.chips -= n; me.stack += n; if (S.put) S.put += n; bank(); save(); sfx('buy'); end(); };
     const last = () => {
       payout(); // auch für Tische aus älteren Spielständen
       if (S.duel && S.paid) return ['go', S.paid.won ? 'Duell gewonnen' : 'Duell verloren', '+' + full(S.paid.chips), () => { const g = S.paid; games.play = null; save(); toast(g.won ? `Stark! ${full(g.chips)} Chips für dein Comeback` : `Trostpreis: ${full(g.chips)} Chips`); sfx('buy'); setup(true); }];
       if (S.boss !== undefined && S.paid) return ['go', 'Boss besiegt!', 'Preis ansehen', () => { const g = S.paid; games.play = null; save(); told(g.news); setup(true); if (g.first) prize(g.item, 'BOSS BESIEGT'); }];
       if (out && S.boss === undefined && purse.chips >= Money.least(S.stake || 0)) return ['go', 'Neu einkaufen', 'Betrag wählen', () => chooseBuy(S.stake || 0, 'Neu einkaufen', `${STAKES[S.stake || 0].name}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`, 'Einkaufen', n => { S.buy = n; refill(n); })];
       if (out) return purse.chips >= buyIn() && S.boss !== undefined ? ['go', 'Neu einkaufen', full(buyIn()), () => refill(buyIn())] : ['go', 'Chips sind weg', 'weiter', () => { games.play = null; save(); setup(true); if (Money.broke(purse)) comeback(); }];
+      if (bye) return ['go', 'Auszahlen', full(me.stack), standUp];
       return ['go', 'Nächste Hand', '', end];
     };
     const gap = buyIn() - me.stack, low = !train() && !S.duel && !out && me.stack < buyIn() / 2 && purse.chips >= gap;
-    const show = () => buttons([log.length > 1 && ['fold', 'Rückblick', '', async () => { clearTimeout(t); $('acts').innerHTML = ''; await review(); if (on()) { skip = end; show(); } }], low && ['call', 'Auffüllen', fmt(gap), () => refill(gap)], last()].filter(Boolean));
-    if (!out && !won && !train()) t = setTimeout(end, (S.result.shown ? 6500 : 2800) * Math.max(.6, opts.pace));
+    const show = () => buttons([log.length > 1 && ['fold', 'Rückblick', '', async () => { clearTimeout(t); $('acts').innerHTML = ''; await review(); if (on()) { skip = end; show(); } }], low && !bye && ['call', 'Auffüllen', fmt(gap), () => refill(gap)], out && !S.paid && purse.chips >= Money.least(S.stake || 0) && ['fold', 'Verlassen', 'Tisch aufgeben', standUp], last()].filter(Boolean));
+    if (!out && !won && !train()) t = setTimeout(() => { if (leaveSoon && S === games.play) return standUp(); end(); }, Math.max((S.result.shown ? 6500 : 2800) * Math.max(.6, opts.pace), fxLeft() + 350)); // Siegeffekt immer zu Ende zeigen
     skip = end; show();
   });
 }
@@ -1486,6 +1497,7 @@ function homecoming() {
 }
 let homeT = 0;
 function setup(open) {
+  leaveSoon = false;
   if (open && life.away) { if (!life.away.got) life.away.got = Career.since(life, life.away); clearTimeout(homeT); homeT = setTimeout(homecoming, 450); } if (open) festGift();
   $('setup').hidden = !open; const inClub = open && CLUB && clubOn && opts.mode === 'play'; if (!inClub) clubHide(); if (!open) return; $('heim').hidden = !CLUB; $('heim').onclick = () => { sfx('tap'); clubOn = true; opts.mode = 'play'; save(); setup(true); };
   document.querySelectorAll('.fx,.fly,.quip,.one').forEach(e => e.remove()); endDrama();
@@ -1497,7 +1509,7 @@ function setup(open) {
   $('lounge').hidden = !net; $('learn').hidden = !learn; $('shop').hidden = !shop; $('picker').hidden = learn || shop || tell || kar || net; $('tale').hidden = !tell; $('career').hidden = !kar; if (inClub) rest(); else if (!tell) scene(learn ? 'library' : shop ? 'boutique' : kar ? 'trophy' : net ? 'beach' : nextRoom()); if (tell) return storyMap(); if (net) return lounge(); if (kar) return careerPage(); $('learn').classList.toggle('chk', classTab === 'check'); if (learn) return classTab === 'check' ? checkup() : lessons(); if (shop) return store();
   const min = train() ? 1 : st.min; if (level < min) { level = min; shown = BOTS.find(x => x.level === level).id; }
   { const need = opts.picks.length, ok = opts.picks.filter(id => byId[id].level >= min); for (const b of P.shuffle(BOTS.slice())) if (ok.length < need && b.level >= min && !ok.includes(b.id)) ok.push(b.id); opts.picks = ok; }
-  if (!inClub) scene(nextRoom()); $('resume').hidden = !games[opts.mode] || games[opts.mode].paid; $('start').textContent = !train() && Money.broke(purse) && !games.play ? 'Comeback starten' : games[opts.mode] ? 'Neuer Tisch' : 'Karten geben';
+  if (!inClub) scene(nextRoom()); $('resume').hidden = !games[opts.mode] || games[opts.mode].paid; $('exit').hidden = train() || !canLeave(); $('exit').innerHTML = games.play && games.play.duel ? 'Duell abbrechen' : `Tisch verlassen und <b>${full(onTable())}</b> auszahlen`; $('start').textContent = !train() && Money.broke(purse) && !games.play ? 'Comeback starten' : games[opts.mode] ? 'Neuer Tisch' : 'Karten geben';
   if (!train() && !(Money.broke(purse) && !games.play)) $('start').innerHTML += `<small>Blinds ${fmt(st.sb)}/${fmt(st.bb)}${st.min > 1 && $('resume').hidden ? ', ab ' + st.min + ' ★' : ''}</small>`;
   const table = onTable(), funds = purse.chips + table;
   $('stakes').hidden = train(); $('stakes').innerHTML = STAKES.map(x => `<button class="scene" style="background-image:radial-gradient(ellipse at 50% 20%,${Rooms.STYLE[LEVELROOM[x.id]].felt.join()})" aria-pressed="${x.id === opts.stake}" ${funds < Money.least(x.id) ? 'disabled' : ''}><span style="color:${x.color}">${x.name}</span><small>ab ${fmt(Money.least(x.id))}</small></button>`).join('');
@@ -1558,7 +1570,7 @@ function club() {
     <button class="ort" data-go="career" style="${pc(L.karriere)}" aria-label="Karriere"><span class="schild">Karriere<small>${Career.album(life)} von 30 Stickern</small></span></button>${festSign(L)}</div>
     <div class="ly mitte">${opts.picks.map((id, i) => { const s = seat(i); return `<button class="sitz" data-b="sitz" data-i="${i}" aria-label="${byId[id].name}" style="left:${s.x / L.w * 100}%;top:${s.y / 3.600}%;width:${s.z / L.w * 100}%;z-index:${Math.round(s.y)};${Mimik.temper(id)}"><span>${Faces.lively(id, festHat(id))}</span></button>`; }).join('')}<canvas id="clubt" style="z-index:400;inset:auto;left:${t.x / L.w * 100}%;top:${t.y / 3.600}%;width:${t.w / L.w * 100}%;height:${t.h / 3.600}%"></canvas>
       ${opts.picks.map((id, i) => { const s = seat(i), v = (s.x - t.cx) / (t.w / 2); return `<span class="paar" style="z-index:401;left:${(t.cx + v * t.w * .47) / L.w * 100}%;top:${(s.y + 17 + (n > 6 ? 3 : 0)) / 3.600}%">${card(-1)}${card(-1)}</span>`; }).join('')}
-      <div class="los" style="z-index:402;left:${t.cx / L.w * 100}%;top:${(t.back + (t.front - t.back) * .62) / 3.600}%"><button class="act go" id="clubgo">${run ? 'Weiterspielen' : Money.broke(purse) && !g ? 'Comeback starten' : 'Karten geben'}<small>${run ? `Hand ${g.handNo}, ${fmt(g.players[0].stack)} Chips` : `Blinds ${fmt(st.sb)}/${fmt(st.bb)}`}</small></button><button class="setz" id="clubset"><span style="color:${st.color}">${st.name}</span><i>|</i><span>${n} Gegner</span><i>|</i><span>${lot ? 'Einkauf ' + fmt(lot) : Rooms.NAMES[nextRoom()]}</span><em>Ändern</em></button></div></div>
+      <div class="los" style="z-index:402;left:${t.cx / L.w * 100}%;top:${(t.back + (t.front - t.back) * .62) / 3.600}%"><button class="act go" id="clubgo">${run ? 'Weiterspielen' : Money.broke(purse) && !g ? 'Comeback starten' : 'Karten geben'}<small>${run ? `Hand ${g.handNo}, ${fmt(g.players[0].stack)} Chips` : `Blinds ${fmt(st.sb)}/${fmt(st.bb)}`}</small></button>${run ? `<div class="reihe"><button class="setz" id="clubset"><em>Neuer Tisch</em></button><button class="setz raus" id="clubout"><span>${g.duel ? 'Duell abbrechen' : 'Tisch verlassen'}</span>${g.duel ? '' : `<em>${fmt(onTable())} auszahlen</em>`}</button></div>` : `<button class="setz" id="clubset"><span style="color:${st.color}">${st.name}</span><i>|</i><span>${n} Gegner</span><i>|</i><span>${lot ? 'Einkauf ' + fmt(lot) : Rooms.NAMES[nextRoom()]}</span><em>Ändern</em></button>`}</div></div>
     <div class="ly nah"><span class="kegel" style="${pc({ x: L.ich.x - L.ich.w * .3, y: L.ich.y + L.ich.h * .78, w: L.ich.w * 1.600, h: L.ich.h * .34 })}"></span><button class="ich fig ${purse.wear.aura || ''}" data-b="ich fig ${purse.wear.aura || ''}" id="clubme" aria-label="Deine Figur ändern" style="${pc(L.ich)};${Mimik.temper('du')}">${Faces.stand(purse.wear, purse.look)}</button>
       <button class="namen" id="clubnm" style="left:${L.ich.cx / L.w * 100}%;top:${(352 - 27) / 3.600}%"><span class="rg" style="--v:${lv.need ? lv.have / lv.need * 100 : 100}%">${lv.level}</span><span>${purse.name || 'Du'}<small>${Career.title(lv.level)}</small></span></button>
       <button class="tafel" data-go="career" data-page="0" style="${pc(L.heute)}"><b>Heute</b>${open || !S7.today ? '<i class="punkt"></i>' : ''}<span class="${open ? '' : 'ok'}">Tageshand</span><span class="${S7.today ? 'ok' : ''}">Serie Tag ${Math.max(1, S7.n)}</span><span class="${done > 4 ? 'ok' : ''}">Aufgaben ${done}/5</span></button>
@@ -1568,6 +1580,7 @@ function club() {
   if (clubFirst && !calm) { C.classList.add('auf'); setTimeout(() => C.classList.remove('auf'), 1500); }
   C.querySelectorAll('[data-go]').forEach(b => b.onclick = () => leaveClub(b, () => { if (b.dataset.page) page = +b.dataset.page; opts.mode = b.dataset.go; if (opts.mode === 'online' && !window.Net) { opts.mode = 'play'; toast('In der Vorschau ist Online ausgeschaltet.'); } save(); setup(true); }));
   $('clubset').onclick = () => leaveClub(C.querySelector('.los'), () => { opts.mode = 'play'; setup(true); }); $('clubme').onclick = $('clubnm').onclick = () => leaveClub($('clubme'), () => { setup(true); maker(); }); $('clubbox').onclick = () => { if (life.boxes) return unbox('daily'); leaveClub($('clubbox'), () => { slotNow = 'boxes'; opts.mode = 'shop'; save(); setup(true); }); }; $('clubopt').onclick = options; if ($('clubapp')) $('clubapp').onclick = appSheet; doorPals(); if ($('festort')) $('festort').onclick = () => leaveClub($('festort'), () => { slotNow = 'fest'; opts.mode = 'shop'; save(); setup(true); });
+  if ($('clubout')) $('clubout').onclick = askLeave;
   $('clubgo').onclick = () => { opts.mode = 'play'; leaveClub($('clubgo'), () => run ? $('resume').onclick() : $('start').onclick()); };
   const seats = [...C.querySelectorAll('.sitz')], me = $('clubme'), any = l => l[Math.floor(Math.random() * l.length)], gx = (e, x, y) => { e.style.setProperty('--gx', x + 'px'); e.style.setProperty('--gy', y + 'px'); };
   seats.forEach((s, i) => s.onclick = () => { const id = opts.picks[i]; if (C.querySelector('.sagt') && s._last) { s._last = 0; return sheet(profile(byId[id])); } seats.forEach(x => x._last = 0); s._last = 1; sfx('tap'); clubSpeak(i, Talk.social(id, any(['greet', 'idle']), purse.name || 'du')); });
@@ -1646,7 +1659,7 @@ function store() {
   if (finds && !own) $('look').innerHTML = `<span class="em">?</span><h3>Noch nicht gefunden</h3><span>${i.x === 'rare' ? 'Seltenes Teil' : 'Trash-Teil'}, nur in Tagesboxen und Level-Truhen</span>`;
   if (i.slot === 'win') { const c = $('probe'), n = c.offsetWidth, m = c.offsetHeight, go = () => { if (c.isConnected && $('look').offsetParent) Effekte.play(c, i.id, { W: n, H: m, dpr: 2, x: n / 2, y: m * .8, px: n / 2, py: m * .32, u: n / 46, end: () => setTimeout(go, 500) }); }; if (!calm) go(); const b = document.createElement('button'); b.className = 'set'; b.id = 'grossfx'; b.textContent = 'Groß ansehen'; b.onclick = () => { wake(); playFx(i.id, [50, 78], POT, 1); }; $('look').append(b); }
   $('look').classList.remove('fein'); if (fest) festShop(fest, i, own); else if (finds) $('rankline').innerHTML = `<b>${FOUND.filter(x => Money.owns(purse, x.id)).length} von ${FOUND.length}</b> gefunden. Die fünf mit lila Rand sind besonders selten.`;
-  else if (deco) $('rankline').innerHTML = i.slot === 'back' ? 'Alle am Tisch sehen deinen Kartenrücken, auch online. Ohne eigenen gilt der aus <b>Karriere, Tisch-Look</b>. Selten auch in Truhen.' : `Läuft, wenn du einen Pot ab <b>${FXMIN} Big Blinds</b> gewinnst. Alle am Tisch sehen ihn, auch online. Selten auch in Truhen.`;
+  else if (deco) $('rankline').innerHTML = i.slot === 'back' ? 'Alle am Tisch sehen deinen Kartenrücken, auch online. Ohne eigenen gilt der aus <b>Karriere, Tisch-Look</b>. Selten auch in Truhen.' : `Läuft bei <b>jedem Pot</b>, den du gewinnst. Ab ${FXMIN} Big Blinds in voller Länge, und dann sehen ihn auch alle anderen. Selten auch in Truhen.`;
   else { const s = Money.style(purse); $('rankline').innerHTML = `Dein Stil: <b>${s.name}</b>${s.next ? `, noch ${s.next} ${s.next === 1 ? 'Punkt' : 'Punkte'} bis zur nächsten Stufe` : ''}`; }
   const b = $('look').querySelector('.act'); if (b) b.onclick = () => { wake(); if (own) Money.wear(purse, item); else return sure(i.name, i.price, () => { if (!Money.buy(purse, i.id)) return; sfx('buy'); toast(i.name + ' gehört jetzt dir'); bank(); setup(true); }); bank(); setup(true); };
 }
@@ -1815,6 +1828,7 @@ async function playNet() {
     }
     if (todo.length) {
       const f = todo[0]; netN = f.n;
+      if (f.k === 'deal' && fxLeft()) { await wait(Math.min(2200, fxLeft() + 100)); if (!on()) return; } // Siegeffekt noch zu Ende zeigen
       if (f.k === 'deal' || f.k === 'wait') { put2(f.s); mine = []; played = false; log = []; $('setup').hidden = true; $('acts').innerHTML = ''; build(); draw(); moodsNet(); if (f.k === 'deal') { note('Karten gegeben'); tableLife(); await dealHands(); } }
       else if (f.k === 'act') {
         if (f.i) { if (Math.random() < .35) feel(f.i, 'think'); await wait(380 * speed()); if (!on()) return; feel(f.i, ''); } const before = S.players[f.i].bet; P.act(S, f.a); draw(); moodsNet(); if (f.i) chatAct(f.i); if (S.players[f.i] && S.players[f.i].last === 'All-in') reactAllin(f.i);
@@ -2173,7 +2187,7 @@ function careerPage() {
   if ($('trseg')) [...$('trseg').children].forEach((b, i) => b.onclick = () => { trTab = i; careerPage(); });
   if ($('lookseg')) [...$('lookseg').children].forEach((b, i) => b.onclick = () => { lookTab = i; careerPage(); });
   el.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { if (b.dataset.look === 'back') { delete purse.wear.back; if (Money.byId[b.dataset.id]) { purse.wear.back = b.dataset.id; bank(); return setup(true); } bank(); } life[b.dataset.look] = b.dataset.id; if (b.dataset.look === 'felt') life.desk = 'room'; keepLife(); setup(true); });
-  el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const s = +b.dataset.s, g = games.play; const go = () => { $('sheet').hidden = true; wide(); wake(); Money.cash(purse, onTable()); games.play = null; if (!Money.sit(purse, s)) { bank(); save(); return setup(true); } opts.mode = 'play'; const k = STAKES[s], x = byId[Career.BOSS[s].id]; S = games.play = P.createGame([ME, x].map(y => ({ id: y.id, name: y.name, stack: k.buy })), { sb: k.bb, bb: k.bb * 2 }); S.buy = k.buy; S.stake = s; S.boss = s; S.intro = x.id; bank(); log = []; save(); build(); setup(false); play(); };
+  el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const s = +b.dataset.s, g = games.play; const go = () => { $('sheet').hidden = true; wide(); wake(); Money.cash(purse, onTable()); games.play = null; if (!Money.sit(purse, s)) { bank(); save(); return setup(true); } opts.mode = 'play'; const k = STAKES[s], x = byId[Career.BOSS[s].id]; S = games.play = P.createGame([ME, x].map(y => ({ id: y.id, name: y.name, stack: k.buy })), { sb: k.bb, bb: k.bb * 2 }); S.buy = S.put = k.buy; S.stake = s; S.boss = s; S.intro = x.id; bank(); log = []; save(); build(); setup(false); play(); };
     const x = byId[Career.BOSS[s].id]; sheet(profile(x) + `<p>Duell um ${full(STAKES[s].buy)} Chips, Blinds ${fmt(STAKES[s].bb)}/${fmt(STAKES[s].bb * 2)}.${g && g.phase !== 'done' ? ' Dein laufender Tisch wird beendet, der Einsatz dieser Hand bleibt im Pot.' : ''}</p><button class="act raise" id="fight">Duell starten</button>`); $('fight').onclick = go; });
 }
 
@@ -2229,7 +2243,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798080514';
+const BUILD = '1798098954';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -2462,6 +2476,38 @@ function lesson(l, quiz) {
   };
   show();
 }
+/* ---------- Tisch verlassen: Chips zurück aufs Konto ----------
+   Ausgezahlt wird immer der Stand im Moment des Antippens, nie der angezeigte alte Wert.
+   Chips, die schon im Pot liegen, bleiben dort. Deshalb gibt es auch "Nach dieser Hand". */
+let leaveSoon = false; // nach der laufenden Hand automatisch aufstehen
+const gold = n => `<b style="color:var(--gold)">${full(n)} Chips</b>`;
+const inPot = g => { const me = g.players[0]; return g.phase !== 'done' && !me.folded ? me.total : 0; };
+const canLeave = () => !!games.play && !games.play.paid;
+function doorSign() { // Aufschrift oben links am Tisch
+  const e = $('menu'), chips = S && (S.online || S === games.play && !S.paid); e.textContent = !chips ? 'Zurück' : leaveSoon ? 'Letzte Hand' : 'Verlassen'; e.classList.toggle('last', !!chips && leaveSoon);
+}
+function toMenu() { clubOn = CLUB; if (CLUB && !['train', 'learn', 'online'].includes(opts.mode)) opts.mode = 'play'; setup(true); }
+function standUp() { // auszahlen und gehen
+  const g = games.play; if (!canLeave()) return; const n = onTable(), plus = !g.duel && g.put ? n - g.put : null;
+  run++; leaveSoon = false; Money.cash(purse, n); games.play = null; bank(); save(); if (n) sfx('buy');
+  opts.mode = 'play'; toMenu();
+  toast(g.duel ? 'Duell abgebrochen' : n ? `${full(n)} Chips ausgezahlt` + (plus ? `, ${plus > 0 ? 'Gewinn +' : 'Verlust −'}${full(Math.abs(plus))}` : '') : 'Tisch verlassen');
+  if (!n && Money.broke(purse)) comeback();
+}
+function askLeave() {
+  const net = opts.mode === 'online' && S && S.online && cur, g = net ? S : games.play; if (!g || !net && !canLeave()) return toMenu();
+  const here = $('setup').hidden, me = g.players[0], back = net ? me.stack + (cur.me.again || 0) : onTable(), pot = inPot(g), live = g.phase !== 'done' && !me.folded, all = !net && !g.duel && live && me.allIn, soon = here && !net && !g.duel && live;
+  const say = g.duel ? 'Wenn du das Duell abbrichst, gibt es keine Belohnung.' : all ? 'Du bist gerade All-in. Schau erst, wie die Hand ausgeht. Danach wirst du ausgezahlt.' : `${back ? `Du bekommst ${gold(back)} zurück auf dein Konto.` : 'Du hast keine Chips mehr am Tisch.'}${pot ? ` Die ${full(pot)} Chips, die du in dieser Hand schon gesetzt hast, bleiben im Pot.` : ''}${g.boss !== undefined ? ' Der Boss bleibt ungeschlagen.' : ''}`;
+  sheet(`<b>${g.duel ? 'Duell abbrechen?' : 'Tisch verlassen?'}</b><p>${say}</p>${all ? '' : `<button class="act go" id="outnow">${g.duel ? 'Duell abbrechen' : pot ? 'Sofort verlassen' : 'Verlassen und auszahlen'}${g.duel ? '' : `<small>${full(back)} Chips</small>`}</button>`}${soon ? `<button class="act call" id="outsoon">${leaveSoon ? 'Doch weiterspielen' : 'Nach dieser Hand'}<small>${leaveSoon ? 'nicht mehr automatisch gehen' : 'Hand noch fertig spielen'}</small></button>` : ''}${here ? '<button class="act call" id="outbreak">Nur Pause<small>Der Tisch wartet auf dich</small></button>' : ''}`);
+  const stay = $('sheet').lastChild; stay.textContent = here ? 'Weiterspielen' : 'Abbrechen'; stay.className = 'act fold'; const shut = () => { $('sheet').hidden = true; };
+  if ($('outnow')) $('outnow').onclick = () => {
+    if ((net ? S : games.play) !== g && !net) return shut(); const now = net ? S : g; if (!now) return shut();
+    if (!now.duel && inPot(now) > pot) return askLeave(); // inzwischen mehr im Pot: noch einmal ehrlich fragen
+    shut(); net ? quit() : standUp();
+  };
+  if ($('outsoon')) $('outsoon').onclick = () => { shut(); leaveSoon = !leaveSoon; doorSign(); if (leaveSoon) { if (games.play.phase === 'done') return standUp(); toast('Nach dieser Hand wirst du ausgezahlt'); } };
+  if ($('outbreak')) $('outbreak').onclick = () => { shut(); toMenu(); };
+}
 async function wide() { // Vollbild und Querformat, wo der Browser es erlaubt
   if (!matchMedia('(pointer:coarse)').matches) return;
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -2480,7 +2526,7 @@ function newTable() {
   else {
     const g = games.play, st = STAKES[opts.stake]; Money.cash(purse, onTable()); games.play = null; // alter Tisch wird ausgezahlt
     const n = Money.fit(opts.stake, opts.lot, purse.chips); if (!n || !Money.sit(purse, opts.stake, n)) { bank(); save(); if (Money.broke(purse)) { setup(true); return comeback(); } opts.stake = 0; return setup(true); }
-    S = games.play = P.createGame([ME, ...opts.picks.map(who)].map(b => ({ id: b.id, name: b.name, stack: n })), { sb: st.sb, bb: st.bb }); S.buy = n; S.stake = st.id; bank();
+    S = games.play = P.createGame([ME, ...opts.picks.map(who)].map(b => ({ id: b.id, name: b.name, stack: n })), { sb: st.sb, bb: st.bb }); S.buy = S.put = n; S.stake = st.id; bank();
   }
   S.room = room; opts.trip = ((opts.trip || 0) + 1) % 2; log = []; save(); build(); setup(false); play();
 }
@@ -2491,15 +2537,16 @@ $('start').onclick = () => {
   $('quit').onclick = () => { $('sheet').hidden = true; newTable(); };
 };
 $('resume').onclick = () => { wide(); wake(); S = games[opts.mode]; if (!train()) log = []; build(); setup(false); play(); };
-$('menu').onclick = () => { clubOn = CLUB; if (CLUB && !['train', 'learn', 'online'].includes(opts.mode)) opts.mode = 'play'; setup(true); };
+$('menu').onclick = () => S && (S.online || S === games.play) ? askLeave() : toMenu();
+$('exit').onclick = askLeave;
 
 document.body.insertAdjacentHTML('afterbegin', Faces.LIGHT); { const s = document.createElement('style'); s.textContent = Backs.css(); $('stage').append(s); } // gezeichnete Kartenrücken
-try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) { opts = Object.assign(opts, d.opts); if (opts.sound === false && d.opts.vol === undefined) opts.vol = 0; delete opts.sound; opts.vol = Number.isFinite(opts.vol) ? opts.vol : 70; opts.picks = opts.picks.filter(id => byId[id]); if (!opts.picks.length) opts.picks = ['lisa', 'karl', 'willi']; if (!STAKES[opts.stake]) opts.stake = 0; if (!Money.LOTS.includes(opts.lot)) opts.lot = 100; if (d.S && d.S.v === 1 && d.S.players.every(p => who(p.id))) games.play = d.S; } } catch (e) {}
+try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) { opts = Object.assign(opts, d.opts); if (opts.sound === false && d.opts.vol === undefined) opts.vol = 0; delete opts.sound; opts.vol = Number.isFinite(opts.vol) ? opts.vol : 70; opts.picks = opts.picks.filter(id => byId[id]); if (!opts.picks.length) opts.picks = ['lisa', 'karl', 'willi']; if (!STAKES[opts.stake]) opts.stake = 0; if (!Money.LOTS.includes(opts.lot)) opts.lot = 100; if (d.S && d.S.v === 1 && d.S.players.every(p => who(p.id))) { games.play = d.S; d.S.players.forEach(p => { if (byId[p.id]) p.name = byId[p.id].name; }); } /* Figuren können seit dem Speichern neu besetzt sein */ } } catch (e) {}
 if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.music]) opts.music = 'ruhig'; if (!Number.isFinite(opts.mvol)) opts.mvol = 40; setCalm(); Sound.volume(opts.vol); Music.like(opts.likes); Music.set(opts.music, opts.mvol); wake(); Music.start(Sound.ctx); /* Musik gleich beim Öffnen, wenn der Browser es erlaubt, sonst bei der ersten Berührung */ if (window.Net) netStart(); /* frisch geöffnet: immer in den Club. Beim Neuladen (Anmelden, neue Version) bleibt die Seite, außer am Start */ { let again = null; try { again = sessionStorage.getItem('pokertisch.da'); sessionStorage.setItem('pokertisch.da', 1); } catch (e) {} if (CLUB && !joinCode && !again) opts.mode = 'play'; } if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); /* Spielstand nicht automatisch löschen */ setup(true); if (opts.guided && purse.look) { let n = 0; const t = setInterval(() => { if (++n > 30 || (opts.seen && opts.seen.musik0)) return clearInterval(t); if (opts.mode === 'play' && $('sheet').hidden && (!CLUB || opts.seen && opts.seen.club)) tips('musik0', [[$('club').hidden ? '#gear' : '#clubopt', 'Kleiner Tipp: Tipp hier auf die <b>Einstellungen</b> und dann auf <b>Musik</b>. Dort wählst du zwischen Liedern mit Gesang (<b>Vocals</b>) und ohne Gesang (<b>Entspannt</b>), machst sie leiser oder magst Lieder, die dann öfter laufen.']]); }, 2500); } if (!purse.look && isApp() && window.Net && !Net.me && !opts.pasteSeen) pasteSave(() => maker()); else if (!purse.look) maker(); else if (opts.guided === false) guide(); else setTimeout(hello, 900); // beim ersten Start zuerst die eigene Figur
 }
 </script>
 <div id="gloss" role="dialog" hidden></div>
-<script src="install.js"></script>
+<script src="install.js?v=1798098954"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

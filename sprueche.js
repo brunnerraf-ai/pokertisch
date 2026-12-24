@@ -458,7 +458,7 @@ xmas|Durch den Kamin, Ruß am Stiefel, Rentierhaar. Der Täter kommt jedes Jahr 
 silvester|Um Mitternacht knallt es. Tatzeit bekannt, Täter: alle.
 ostern|Die Eier liegen hinter dem Vorhang, im Schirmständer und bei Ihnen in der Tasche.
 halloween|Ein Laken, zwei Löcher, Schuhgröße 42. Guten Abend, Watson.`,
-vera: `greet|Schau mich an. Nein? Schlau./Setzt euch. Die Statue links war auch mal Gast./Meine Schlangen grüßen. Alle neun.
+aylin: `greet|Schau mich an. Nein? Schlau./Setzt euch. Die Statue links war auch mal Gast./Meine Schlangen grüßen. Alle neun.
 idle|Friseurtermine sind bei mir … kompliziert./Mein Garten ist voller Statuen. Alles Exfreunde./Gisela, nicht zischen. Verzeihung, das ist die dritte von links./Ich hatte mal einen Spiegel. Nie wieder./Kein Shampoo der Welt sagt „für Schlangen geeignet“./Die Schlangen haben unterschiedliche Meinungen. Ich gewinne die Abstimmung.
 tease|Versteinert, {n}?/Du kommst neben den Springbrunnen, {n}./Ein Blick hat gereicht, {n}.
 grudge|{n}. Die Schlangen wissen jetzt, wie du riechst./Einmal, {n}. Ein einziges Mal./Du hast mich nicht angesehen. Klug, {n}. Sehr klug.
@@ -688,14 +688,50 @@ wear|{x}: eine nominalskalierte Variable, {n}. Aber eine schöne./Mit {w} liegen
 hand|{h}. Kleine Wahrscheinlichkeit, große Freude, {n}./{n}, {h} hätte ich hypergeometrisch nicht erwartet.
 check|Ich erhebe weiter Daten./Kein Eingriff, reine Beobachtung.
 myhot|Drei Erfolge bei drei Versuchen. Binomialverteilt und wunderschön.`,
-aylin: `folder|{n}, du gibst nach, bevor ich überhaupt frage./Fünfmal nein gesagt, {n}. Beim sechsten Mal sagst du ja.
-bluffed|{n}, dein linkes Auge hat gelogen. Ich hab aufs rechte geschaut./Sauber verkauft, {n}. Ich hab unterschrieben.
-rich|{n}, wer so viel hat, hat Angst, es zu verlieren. Ich seh das./Du sitzt plötzlich gerader, {n}. Das macht der Stapel.
-poor|{n}, du zählst schon wieder nach. Es werden nicht mehr./Wer wenig hat, verhandelt am besten, {n}.
-wear|{x} trägt man, wenn man gesehen werden will, {n}. Ich sehe dich./Du fasst dir an {v}, wenn du bluffst, {n}./{n}, {e} sagt mir mehr als deine Karten.
-hand|{h}. Dein Atem hat es schon am Turn verraten, {n}./{n} mit {h}. Und ganz ruhige Hände. Gelernt.
-check|Ich höre zu./Schweigen ist mein bestes Angebot.
-myhot|Drei Abschlüsse. Gute Verhandlung.`,
+vera: `greet|Der Stuhl war warm. Meiner jetzt./Fragt nicht, wo ich herkomme./Guten Abend. Den Namen könnt ihr behalten. Er stimmt sowieso nicht.
+idle|Heute bin ich Cellistin. Morgen vielleicht nicht./Mein Pass sagt etwas anderes. Alle drei./Unter der Brille? Eine längere Geschichte./Ein schwarzer Wagen wartet draußen. Er wartet gern./Ich vergesse nie eine Hand. Auch keine, die mir jemand gegeben hat./Das Telefon klingelt gleich. Nicht rangehen.
+tease|Ich habe deinen Zug gestern schon gesehen, {n}./{n}. Du hast die Karten angeschaut. Ich dich./Es war nie dein Pot, {n}. Er war nur kurz bei dir.
+grudge|{n}. Dein Name steht jetzt auf einem Zettel. Ich habe ihn verbrannt. Auswendig gelernt./Interessant, {n}. Das macht dich teurer./Ich verliere nie zweimal gegen denselben Menschen, {n}.
+praise|{n}. Du wärst brauchbar./Sauber, {n}. Keine Spuren.
+allin|{n} zeigt alles. Fast alles./Wer so laut wird, {n}, versteckt etwas.
+slow|Noch neun Sekunden. Dann weiß ich es./Du zählst. Ich höre es.
+caller|Du kommst immer mit. Gefährliche Angewohnheit./Neugier. Hat schon Bessere gekostet.
+raiser|Lärm ist auch ein Versteck./Du drückst. Ich weiche nicht. Schade für dich.
+folder|{n} verschwindet jedes Mal. Fast so gut wie ich./Fünfmal weg, {n}. Vor wem läufst du?
+bluffed|{n}. Du hattest nichts. Ich wollte sehen, ob du es wagst./Schön gelogen, {n}. Ich sammle so etwas.
+rich|{n}, so viel fällt auf. Das ist selten gut./Ein großer Stapel, {n}. Man sieht ihn von der anderen Straßenseite.
+poor|{n}, wer nichts mehr hat, wird unsichtbar. Nutz das./Ich kenne jemanden, der dir hilft, {n}. Du willst ihn nicht kennen.
+wear|{x}. Merke ich mir, {n}. Falls ich dich beschreiben muss./{n}, {e} hat ein zweites Etikett. Schau mal nach./Mit {w} findet man dich überall, {n}.
+hand|{h}. Ich wusste es am Turn, {n}./{n}: {h}. Man hat mich gewarnt.
+check|Noch nicht./Ich höre zu.
+myhot|Drei. Mehr wäre auffällig./Zufall. Schreibt das so auf.
+retort|{n}, ich kenne deine Suchanfragen./Sprich leiser, {n}. Man hört dich zwei Tische weiter.
+greetback|{n}. Du bist elf Minuten zu spät./Ah. {n}. Wie war der Umweg?
+think|Moment. Das Muster kenne ich./Hm. Lissabon. Genau so.
+morning|Ich schlafe nie dort, wo ich aufwache./Früh. Die Straßen sind leer. Gut.
+night|Meine Zeit./Nachts stellt niemand Fragen.
+hot|{n} gewinnt zu oft. Jemand sollte nachsehen./Drei Siege, {n}. Jetzt schaut nicht nur du dich um.
+cold|Es ist nichts. Fragt nicht./Auch Rosen haben schlechte Wochen.
+badbeat|So stand das nicht im Umschlag./Jemand hat die Karten gekannt.
+lucky|{n}. Glück hinterlässt Fingerabdrücke./Damit, {n}? Ich lasse das prüfen.
+monster|Dafür hätte ich dich nicht gehalten, {n}./{n}. Ich nehme die Brille ab. Kurz.
+friend|{n}. Setz dich mit dem Rücken zur Wand. Neben mich./Bei dir muss ich nicht lügen, {n}. Ungewohnt.
+rival|{n}. Ich hatte deinen Stuhl abbestellt./Dich hatte man mir beschrieben, {n}. Größer.
+cheer|Gut, {n}. Dreh dich nicht um. Lächle einfach./{n}. Wie besprochen.
+jeer|{n}. Das glaubt dir morgen keiner./Ein schöner Zufall, {n}. Zu schön.
+pal|{n}. Ich habe auf dich gewartet. Das passiert sonst nie./{n}. Du bist der einzige Name, der in meinem Buch nicht verschlüsselt ist.
+foe|{n}. Ich kenne jetzt auch deinen zweiten Vornamen./{n}. Ich habe drei Pläne. Du kommst in allen vor.
+back|{d} Tage, {n}. Ich weiß, wo du warst. Ich sage nichts.
+won|{p} Chips, {n}. Ich habe den Betrag nicht vergessen. Ich vergesse nur Gesichter, wenn man mich bezahlt.
+lost|Deine {p} Chips, {n}? Längst über der Grenze.
+du_fold|{n} gibt nach, wenn man nur ruhig genug schaut. Ich kann sehr ruhig schauen.
+du_call|{n} will immer alles wissen. Dann erzähle ich ab jetzt nur noch die Wahrheit.
+du_raise|{n} macht Lärm, damit niemand die Karten hört. Ich höre sie trotzdem.
+du_quiet|Wenn {n} die Stimme hebt, stimmt es. Ich gehe durch die Hintertür.
+xmas|Unter dem Baum liegt ein Paket ohne Absender. Es ist von mir. Nicht schütteln.
+silvester|Um Mitternacht schaut jeder nach oben. Praktisch.
+ostern|Ich verstecke Dinge. Eier auch.
+halloween|Verkleidet? Ich bin heute als ich hier.`,
 kern: `folder|{n}, wer nie investiert, hat auch keine Rendite./Präferenz für Sicherheit offenbart, {n}. Fünfmal.
 bluffed|{n}, asymmetrische Information in Reinform!/Ein Signal ohne Kosten, {n}. Und ich habe es geglaubt.
 rich|{n}, Sie nähern sich der Monopolstellung./Vermögenskonzentration bei {n}. Ein Fall für die Fiwi.
@@ -898,7 +934,7 @@ fold|{n} verlässt den Raum bei jedem Knarren. Ich werde das Dielenbrett bearbei
 call|{n} will immer die Leiche sehen. Bluffen wäre hier Zeitverschwendung.
 raise|{n} hinterlässt überall Fußspuren. Zu viele. Die meisten sind falsch.
 quiet|Der Hund bellt bei {n} fast nie. Wenn doch, ist jemand im Haus.`,
-vera: `friend|{n}. Du darfst blinzeln./{n}. Die Schlangen haben dich vermisst. Alle außer Gisela.
+aylin: `friend|{n}. Du darfst blinzeln./{n}. Die Schlangen haben dich vermisst. Alle außer Gisela.
 rival|{n}. Ich habe schon einen Sockel für dich./Du schon wieder, {n}. Ohne Spiegel. Leichtsinnig.
 cheer|Schön, {n}. Ich lasse dich weich.
 jeer|{n} gewinnt. Kies gewinnt auch manchmal gegen Marmor.
@@ -940,17 +976,25 @@ quiet|Wenn {n} donnert, such ICH mir einen Baum! Nein, keinen Baum!`
   };
   /* Gespräche zwischen zwei Figuren: 0 = erste, 1 = zweite. {a} und {b} werden durch die Namen ersetzt */
   const PAIRS = [
+    ['aylin', 'vera', ['0:{b}, warum wirst du nicht zu Stein?', '1:Sonnenbrille.'], ['1:{a}, deine Schlangen zischen meinen Namen.', '0:Welchen von den vieren, {b}?']],
+    ['viktor', 'vera', ['0:{b}, Sie sind Floristin. Nein, Pilotin. Nein …', '1:Weiter, {a}. Sie waren schon wärmer.'], ['0:Ich weiß alles über jeden an diesem Tisch. Außer über Sie, {b}.', '1:Schön, dass es auffällt.']],
+    ['vera', 'susi', ['1:{a}, erzähl mal, was machst du beruflich?', '0:Heute? Zeugin.', '1:Wovon?!', '0:Das kommt noch.']],
+    ['vera', 'yuki', ['1:{a}, ich hab dich in keinem Archiv gefunden. In KEINEM.', '0:Gern geschehen, {b}.']],
+    ['vera', 'max', ['1:{a}, Sie riechen nach gar nichts. Wie machen Sie das?', '0:Übung, Graf.']],
+    ['vera', 'clara', ['1:{a}, auf meinem Schiff war mal eine wie du!', '0:Ich weiß, {b}. Danke fürs Mitnehmen.']],
+    ['vera', 'karl', ['1:{a} schaut immer dunkel. Frank macht Licht an?', '0:Lass es aus, {b}. Es ist besser so.']],
+    ['vera', 'jonas', ['1:{a}, investierst du?', '0:Ich habe deine Firma letzte Woche gekauft, {b}. Du hast unterschrieben.']],
     ['viktor', 'leo', ['0:{b}, Ihr letzter Krimi: Ich wusste es auf Seite vier.', '1:Der Mord war auf Seite neun, {a}!', '0:Eben.'], ['1:{a}, geben Sie mir einen Tipp für mein Buch?', '0:Schreiben Sie es gut, {b}.']],
     ['viktor', 'heidi', ['1:Ich bin gestern auf einer Kanonenkugel geritten, {a}!', '0:Ihre Hose ist sauber, {b}. Sie saßen im Bus.', '1:In einem FLIEGENDEN Bus!'], ['0:{b}, Sie lügen.', '1:Woran merken Sie das?', '0:Sie haben den Mund geöffnet.']],
     ['viktor', 'sina', ['0:{b}, wo waren Sie gestern Nacht?', '1:Bei Ihnen zu Hause, {a}. Schöne Geige.']],
     ['viktor', 'susi', ['1:{a}, sag was Skandalöses über mich!', '0:Sie färben sich die Haare selbst.', '1:DAS bringen wir nicht!']],
-    ['max', 'vera', ['0:{b}, deine Augen sind … bemerkenswert.', '1:Sieh ruhig hin, {a}.', '0:Lieber nicht. Ich hab schon einen Sarg.'], ['1:{a}, warum hast du keinen Spiegel?', '0:Aus demselben Grund wie du, {b}: schlechte Erfahrungen.']],
+    ['max', 'aylin', ['0:{b}, deine Augen sind … bemerkenswert.', '1:Sieh ruhig hin, {a}.', '0:Lieber nicht. Ich hab schon einen Sarg.'], ['1:{a}, warum hast du keinen Spiegel?', '0:Aus demselben Grund wie du, {b}: schlechte Erfahrungen.']],
     ['max', 'gerda', ['1:Du bist so blass, {a}! Iss doch mal was!', '0:Ich halte mich zurück, {b}. Glauben Sie mir.'], ['1:Magst du Kuchen, {a}?', '0:Ist Knoblauch drin?', '1:Im Pflaumenkuchen? Du bist mir einer!']],
     ['max', 'bruno', ['1:HEUTE im Angebot, {a}: Pizza mit VIEL Knoblauch!', '0:Ich spüre, dass wir keine Freunde werden, {b}.']],
     ['max', 'ben', ['0:{b}, du hast gar keinen Hals.', '1:Korrekt. Bisse werden nicht unterstützt.']],
     ['max', 'karl', ['1:{a} hat kalte Hand. Frank auch. Freunde?', '0:Wir könnten uns eine Heizdecke teilen, {b}.']],
     ['ines', 'sophia', ['0:{b}! Ich bin ein GOTT!', '1:Bei uns gibt es davon zweitausend, {a}. Zieh eine Nummer.'], ['1:{a}, lass es über meinem Nil regnen.', '0:Sag bitte!', '1:Nein.', '0:… Na gut.']],
-    ['ines', 'vera', ['1:Onkel {a}. Du hast meinen Geburtstag vergessen. Seit 2.800 Jahren.', '0:Ich hatte … Wetter.']],
+    ['ines', 'aylin', ['1:Onkel {a}. Du hast meinen Geburtstag vergessen. Seit 2.800 Jahren.', '0:Ich hatte … Wetter.']],
     ['ines', 'karl', ['1:{a}! Bitte Blitz! Frank hat Hunger!', '0:ZACK! Na, {b}?', '1:Mmmh. Scharf.']],
     ['ines', 'igor', ['0:{b}, sag was Weises!', '1:Wer donnert, hört den Regen nicht.', '0:… Das war gut. Mist.']],
     ['ines', 'otto', ['0:BUMM! Hahaha, {b} ist unterm Tisch!', '1:Bin ich da unten versichert?']],
@@ -964,12 +1008,12 @@ quiet|Wenn {n} donnert, such ICH mir einen Baum! Nein, keinen Baum!`
     ['ben', 'toni', ['1:{a}, mach mal den Roboter!', '0:Ich verstehe die Aufforderung nicht, {b}. Ich stehe doch ganz normal.']],
     ['ben', 'otto', ['1:{a}, kannst du brennen?', '0:Nur einmal, {b}.']],
     ['paul', 'karl', ['1:{a} hat zwei Köpfe in einem. Frank hat einen Kopf aus zwei.', '0:Wir sollten essen gehen, {b}. ALLE VIER!']],
-    ['paul', 'aylin', ['1:{a}, einer von euch lügt.', '0:ER! Nein, ER! Nein, ich.']],
+    ['paul', 'vera', ['1:{a}, einer von euch lügt.', '0:ER! Nein, ER! Nein, ich.']],
     ['paul', 'otto', ['0:Guten Abend, {b}. BUH!', '1:Kann bitte jemand den anderen zurückholen?!']],
     ['paul', 'igor', ['1:{a}, finde deine Mitte.', '0:Da wohnt schon einer, {b}!']],
     ['heidi', 'chris', ['1:Ich hab mal in Vegas gewonnen, {a}!', '0:Ich habe Vegas gewonnen, {b}!', '1:… Lehr mich.']],
     ['heidi', 'clara', ['0:{b}, ich habe einen Wal gezähmt!', '1:Ich hab ihn gegessen, {a}.', '0:Wilhelm?! NEIN!']],
-    ['heidi', 'aylin', ['0:{b}, ich habe noch nie gelogen!', '1:{a}. Dein Bart lügt mit.']],
+    ['heidi', 'vera', ['0:{b}, ich habe noch nie gelogen!', '1:{a}. Dein Bart lügt mit.']],
     ['susi', 'jonas', ['0:{b}, heiraten wir für die Presse?', '1:Hab ich steuerlich schon geprüft, {a}. Lohnt sich!'], ['1:{a}, ich mach dich wieder berühmt!', '0:Beim letzten Mal kam die Polizei, {b}.', '1:Aber mit Kameras!']],
     ['susi', 'sophia', ['0:{b}, wer macht deine Augen? Die sind ein Traum!', '1:Ein Priester. Er schweigt, {a}. Lerne von ihm.']],
     ['susi', 'chris', ['1:{a}, kennst du mich nicht aus dem Fernsehen?', '0:Schätzchen, da war ICH.']],
@@ -986,9 +1030,9 @@ quiet|Wenn {n} donnert, such ICH mir einen Baum! Nein, keinen Baum!`
     ['yuki', 'hans', ['0:{b}, in 2184 steht hier ein Schild: „Hier saß Hans.“', '1:Und? Sitz ich da noch?', '0:Komischerweise ja.']],
     ['yuki', 'susi', ['1:{a}, bin ich in 2184 noch berühmt?', '0:Es gibt eine Straße nach dir, {b}. Eine Sackgasse.']],
     ['yuki', 'falk', ['0:{b}, in 2184 ist Statistik ein Pflichtfach.', '1:Ab welchem Alter, {a}?', '0:Ab drei.', '1:Spät, aber gut.']],
-    ['vera', 'emma', ['1:Deine Haare haben Gesichter, {a}! Schön!', '0:Du hast ein Auge zu viel zum Weggucken, {b}.']],
-    ['vera', 'blanche', ['1:{a}, wer schneidet dir die Haare?', '0:Niemand mehr.']],
-    ['vera', 'chris', ['1:{a}, schau mal, mein Bizeps! Wie aus Stein!', '0:Lässt sich einrichten, {b}.']],
+    ['aylin', 'emma', ['1:Deine Haare haben Gesichter, {a}! Schön!', '0:Du hast ein Auge zu viel zum Weggucken, {b}.']],
+    ['aylin', 'blanche', ['1:{a}, wer schneidet dir die Haare?', '0:Niemand mehr.']],
+    ['aylin', 'chris', ['1:{a}, schau mal, mein Bizeps! Wie aus Stein!', '0:Lässt sich einrichten, {b}.']],
     ['sophia', 'magnus', ['1:{a}, ich herrsche über Diamanten.', '0:Kohle, {b}. Mit Geduld.']],
     ['sophia', 'karl', ['0:{b}, du wärst eine gute Mumie.', '1:Frank hat schon viel Verband.']],
     ['karl', 'nina', ['0:{b} schlau. Hat {b} ein Gehirn übrig?', '1:Ich brauch meins noch, {a}. Montag ist Klausur.']],

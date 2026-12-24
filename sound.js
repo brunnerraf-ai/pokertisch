@@ -1,7 +1,9 @@
 /* Alle Töne entstehen im Browser, ohne Dateien. Ein Regler (0 bis 100) steuert die Gesamtlautstärke. */
 (function (root) {
   'use strict';
-  let AC = null, BUS = null, WET = null, level = 70;
+  let AC = null, BUS = null, WET = null, level = 70, AMP = 1, RATE = 1;
+  /* Verstärkung je Ton, damit ihn auch kleine Handy-Lautsprecher über der Musik hörbar machen. Gemessen mit sicht/handyton.py, Ziel dort: mindestens -33 */
+  const LOUD = { chip: 1, heart: 1.200, card: 1.700, deal: 1.350, tick: 2, tap: 2.100, lose: 2, rise: 1.700, Fold: 1.400, Check: 1.300, crate: 2, allin: 1.200, turn: 1.150, fx_cards: 1.900, fx_confetti: 1.500, fx_firework: 1.500, fx_dragon: 1.250, fx_ufo: 1.200, fx_eggs: 1.200 };
   const loud = v => Math.pow(Math.max(0, Math.min(100, v)) / 100, 1.7) * 1.15; // gleichmäßig empfundene Stufen
   function build(ctx) {
     AC = ctx; BUS = AC.createGain(); BUS.gain.value = loud(level);
@@ -9,14 +11,15 @@
     const n = Math.floor(AC.sampleRate * 1.5), b = AC.createBuffer(2, n, AC.sampleRate); for (let k = 0; k < 2; k++) { const a = b.getChannelData(k); for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
     WET = AC.createConvolver(); WET.buffer = b; const g = AC.createGain(); g.gain.value = .26; WET.connect(g).connect(c); // Raumklang
   }
-  function wake() { if (!AC) try { build(new (window.AudioContext || window.webkitAudioContext)()); } catch (e) {} if (AC && AC.state !== 'running') AC.resume(); }
+  function wake() { if (!AC) try { build(new (window.AudioContext || window.webkitAudioContext)()); AC.addEventListener('statechange', () => flush()); } catch (e) {} if (AC && AC.state !== 'running') AC.resume().then(flush, () => {}); }
+  if (root.document) { document.addEventListener('visibilitychange', () => { if (!document.hidden && AC) wake(); }); root.addEventListener('pageshow', () => { if (AC) wake(); }); root.addEventListener('focus', () => { if (AC) wake(); }); }
   let LANE = null; // eigene Spur für lange Klänge, die man abbrechen kann (Boss-Auftritt)
   const out = (g, wet) => { if (LANE) return g.connect(wet ? LANE.wet : LANE.dry); g.connect(BUS.input); if (wet) g.connect(WET); };
   let long = null; const lane = () => { const dry = AC.createGain(), wet = AC.createGain(); wet.connect(dry); wet.connect(WET); dry.connect(BUS.input); return { dry, wet }; };
   function cut() { if (!long || !AC) return; for (const g of [long.dry.gain, long.wet.gain]) { g.cancelScheduledValues(AC.currentTime); g.setValueAtTime(1, AC.currentTime); g.linearRampToValueAtTime(0, AC.currentTime + .16); } long = null; }
   // Grundton: o = {to: Zielton, a: Anschwellen, cut: [Filter von, bis], wet: Hall, hold: Halten}
   function osc(type, f, t, d, v, o = {}) {
-    const x = AC.createOscillator(), g = AC.createGain(), s = AC.currentTime + t, a = o.a || .004; x.type = type; x.frequency.setValueAtTime(f, s); if (o.to) x.frequency.exponentialRampToValueAtTime(o.to, s + d); if (o.det) x.detune.value = o.det;
+    t /= RATE; d /= RATE; v *= AMP; const x = AC.createOscillator(), g = AC.createGain(), s = AC.currentTime + t, a = Math.min((o.a || .004) / RATE, d * .97); x.type = type; x.frequency.setValueAtTime(f, s); if (o.to) x.frequency.exponentialRampToValueAtTime(o.to, s + d); if (o.det) x.detune.value = o.det;
     g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(v, s + a); if (o.hold) g.gain.setValueAtTime(v, s + Math.max(a, d * o.hold)); g.gain.exponentialRampToValueAtTime(.0001, s + d);
     if (o.cut) { const q = AC.createBiquadFilter(); q.type = 'lowpass'; q.Q.value = 1.2; q.frequency.setValueAtTime(o.cut[0], s); q.frequency.linearRampToValueAtTime(o.cut[1], s + Math.min(.09, d / 2)); q.frequency.linearRampToValueAtTime(o.cut[0] * 1.4, s + d); x.connect(q).connect(g); } else x.connect(g);
     out(g, o.wet); x.start(s); x.stop(s + d + .02);
@@ -24,8 +27,8 @@
   let hush = null;
   function noise(t, d, v, type, f, o = {}) {
     if (!hush || hush.sampleRate !== AC.sampleRate) { const n = AC.sampleRate * 2; hush = AC.createBuffer(1, n, AC.sampleRate); const a = hush.getChannelData(0); for (let i = 0; i < n; i++) a[i] = Math.random() * 2 - 1; }
-    const x = AC.createBufferSource(), q = AC.createBiquadFilter(), g = AC.createGain(), s = AC.currentTime + t; x.buffer = hush; x.loop = true; q.type = type; q.Q.value = o.q || .8; q.frequency.setValueAtTime(f, s); if (o.to) q.frequency.exponentialRampToValueAtTime(o.to, s + d);
-    g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(v, s + (o.a || .003)); g.gain.exponentialRampToValueAtTime(.0001, s + d); x.connect(q).connect(g); out(g, o.wet); x.start(s, Math.random()); x.stop(s + d + .02);
+    t /= RATE; d /= RATE; v *= AMP; const x = AC.createBufferSource(), q = AC.createBiquadFilter(), g = AC.createGain(), s = AC.currentTime + t; x.buffer = hush; x.loop = true; q.type = type; q.Q.value = o.q || .8; q.frequency.setValueAtTime(f, s); if (o.to) q.frequency.exponentialRampToValueAtTime(o.to, s + d);
+    g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(v, s + Math.min((o.a || .003) / RATE, d * .97)); g.gain.exponentialRampToValueAtTime(.0001, s + d); x.connect(q).connect(g); out(g, o.wet); x.start(s, Math.random()); x.stop(s + d + .02);
   }
   const R = Math.random;
   // Klangfarben: weich und warm, keine Rechteck- oder rohen Sägezahntöne, kaum etwas über 6 kHz
@@ -36,7 +39,7 @@
   const wood = (f, t, v) => { osc('sine', f, t, .06, v, { a: .002 }); osc('sine', f * 3, t, .035, v * .3, { a: .002 }); osc('sine', f * 5, t, .02, v * .14, { a: .002 }); };                     // Holzticken
   const bloom = (l, t, step, v) => l.forEach((f, i) => { osc('sine', f, t + i * step, 1.15 - i * .1, v, { a: .03, hold: .25, wet: 1 }); osc('triangle', f / 2, t + i * step, .9, v * .35, { a: .04, cut: [300, 800] }); osc('sine', f * 2.01, t + i * step, .4, v * .12, { a: .02 }); });   // weicher, aufblühender Akkord
   const spill = (a, b, n, v) => { for (let i = 0; i < n; i++) { const t = a + (b - a) * Math.pow(i / n, .85) + R() * .035, q = .45 + R() * .55; clack(t, v * q); glint(t + .004, v * q * .34); glint(t + .03 + R() * .05, v * q * .2); } };                     // Chips fallen auf den Stapel
-  const thud = (t, v = .5, f = 92) => { osc('sine', f, t, .42, v, { to: 44, a: .006 }); noise(t, .09, v * .35, 'lowpass', 260, { a: .004 }); };
+  const thud = (t, v = .5, f = 92) => { osc('triangle', f * 4.500, t, .13, v * .2, { to: 170, a: .004 }); osc('sine', f, t, .42, v, { to: 44, a: .006 }); noise(t, .09, v * .35, 'lowpass', 260, { a: .004 }); };
   const swish = (t, d, v, f, to) => noise(t, d, v, 'bandpass', f, { to, a: d * .35, q: .7 });
   const hands = (a, b, n, v) => { for (let i = 0; i < n; i++) { const q = i / n; noise(a + (b - a) * q + R() * .05, .05 + R() * .03, v * Math.sin(Math.min(1, q * 1.4 + .22) * 3.1) * (.5 + R() * .5) + .001, 'bandpass', 850 + R() * 850, { q: 1.2, a: .004 }); } };   // ferner Applaus
   /* Klopfen auf den Holztisch: Schwingungen einer dicken Platte [Hz, Stärke, Abklingzeit in ms], angestoßen von zwei, drei Knöcheln kurz nacheinander.
@@ -56,16 +59,16 @@
     }
     return KNOCKS;
   }
-  const knock = (t, v, pitch = 1) => { const l = knocks(), x = AC.createBufferSource(), g = AC.createGain(); x.buffer = l[Math.floor(R() * l.length)]; x.playbackRate.value = pitch * (.98 + R() * .04); g.gain.value = v; x.connect(g); out(g); x.start(AC.currentTime + t); };
+  const knock = (t, v, pitch = 1) => { const l = knocks(), x = AC.createBufferSource(), g = AC.createGain(); x.buffer = l[Math.floor(R() * l.length)]; x.playbackRate.value = pitch * (.98 + R() * .04); g.gain.value = v * AMP; x.connect(g); out(g); x.start(AC.currentTime + t / RATE); };
   const run = (l, t, step, v, d) => l.forEach((f, i) => mallet(f, t + i * step, v, d));
   const dunkel = () => { noise(.02, .03, .4, 'bandpass', 1500, { q: 1.500 }); thud(.03, .5, 88); osc('triangle', 240, .05, .6, .12, { to: 46, a: .01, cut: [500, 300] }); noise(.2, .02, .16, 'bandpass', 2600); noise(.34, .02, .12, 'bandpass', 2300); }, wumm = t => { for (let i = 0; i < 5; i++) thud(t + i * .055, .2, 96); thud(t + .3, .7, 74); }; // Licht aus, Name schlägt ein
   const SOUND = {
     card: () => { swish(0, .12, .9, 900, 2300); noise(.075, .03, .35, 'lowpass', 900); }, deal: () => { for (let i = 0; i < 6; i++) swish(i * .09, .085, .5, 950 + i * 60, 2100); },
     /* Einsatz: q = Big Blinds. Ein kleiner Einsatz klickt nur, ein großer rasselt schwer auf den Tisch */
-    chip: (q = 4) => { if (q < 2.500) { clack(0, .36); glint(.012, .045); return; } if (q < 7) { glint(.01, .07); glint(.06, .05); clack(0, .42); clack(.05, .3); clack(.11, .22); return; }
-      const n = q < 20 ? 7 : q < 60 ? 15 : 27, d = q < 20 ? .26 : q < 60 ? .46 : .78; swish(0, d * .8, .09 + n * .004, 420, 1500); spill(.02, d, n, .3 + n * .003); if (q >= 20) { thud(.05, q < 60 ? .3 : .46, q < 60 ? 108 : 92); noise(.04, d + .1, .1, 'lowpass', 420, { a: .05 }); } if (q >= 60) { thud(d * .72, .4, 84); spill(d * .85, d + .42, 9, .2); } },
+    chip: (q = 4) => { if (q < 2.500) { clack(0, .95); clack(.055, .6); glint(.012, .1); return; } if (q < 7) { glint(.01, .13); glint(.06, .1); clack(0, 1.050); clack(.05, .8); clack(.11, .6); return; }
+      const n = q < 20 ? 7 : q < 60 ? 15 : 27, d = q < 20 ? .26 : q < 60 ? .46 : .78; swish(0, d * .8, .09 + n * .004, 420, 1500); spill(.02, d, n, .46 + n * .003); if (q >= 20) { thud(.05, q < 60 ? .3 : .46, q < 60 ? 108 : 92); noise(.04, d + .1, .1, 'lowpass', 420, { a: .05 }); } if (q >= 60) { thud(d * .72, .4, 84); spill(d * .85, d + .42, 9, .2); } },
     /* Herzschlag beim All-in: v = Stärke. Mit Obertönen, damit ihn auch kleine Handy-Lautsprecher wiedergeben */
-    heart: (v = 1) => { const lub = (t, a, f) => { osc('sine', f, t, .2, .85 * a, { a: .034 }); osc('sine', f * 2, t, .19, .5 * a, { a: .034 }); osc('sine', f * 3, t, .17, .38 * a, { a: .032 }); noise(t, .19, .7 * a, 'lowpass', 300, { a: .034, q: .5 }); }; lub(0, v, 56); lub(.27, v * .6, 67); },
+    heart: (v = 1) => { const lub = (t, a, f) => { osc('sine', f, t, .2, .85 * a, { a: .034 }); osc('sine', f * 2, t, .19, .5 * a, { a: .034 }); osc('sine', f * 3, t, .17, .38 * a, { a: .032 }); noise(t, .19, .7 * a, 'lowpass', 300, { a: .034, q: .5 }); osc('sine', f * 4, t, .17, .3 * a, { a: .034 }); osc('sine', f * 5, t, .16, .24 * a, { a: .034 }); osc('sine', f * 6, t, .15, .18 * a, { a: .034 }); }; lub(0, v, 56); lub(.27, v * .6, 67); },
     /* Tischkarten: Jede Karte klingt höher, die fünfte löst die Spannung auf. o = {k: 0 bis 4, v: Stärke, all: All-in, end: 1 gewonnen, -1 verloren} */
     rise: (o = {}) => { const k = o.k || 0, v = o.v === undefined ? 1 : o.v, f = [294, 330, 392, 494, 523][k]; mallet(f, 0, .13 * v, .7); osc('sine', f * 2, .012, .5, .035 * v, { a: .02, wet: 1 });
       if (k === 3) pad([247, 294, 349], 0, .95, .024 * v); if (k < 4) return; const l = o.end === -1 ? [220, 262, 330, 440] : [262, 330, 392, 523]; if (!o.all) { l.slice(1).forEach((x, i) => mallet(x * (o.end === -1 ? 1 : 1), .05 + i * .045, .07 * v, .8)); pad(l.slice(0, 3), .02, .8, .02 * v); return; }
@@ -110,12 +113,21 @@
       thud(2.700, 1, 64); noise(2.700, 1.700, .75, 'lowpass', 5200, { to: 180, wet: 1 }); for (let i = 0; i < 46; i++) glint(2.720 + 2 * Math.pow(R(), 1.600), .1 * R() + .03); pad([87, 131, 175, 208, 262], 2.950, 1.300, .07); pad([98, 147, 196, 247, 294, 392], 4.050, 2.200, .07); wumm(3.300); thud(4.050, .8, 70); },
     lose: () => { mallet(294, 0, .17, .6); mallet(247, .2, .16, .9); }
   };
-  const play = (k, x) => { if (level && AC && AC.state !== 'suspended' && SOUND[k]) { if (k.startsWith('boss_') || k === 'swell') { cut(); LANE = long = lane(); } try { SOUND[k](x); } catch (e) {} LANE = null; } };
+  const fire = (k, x, rate = 1) => { if (k.startsWith('boss_') || k === 'swell') { cut(); LANE = long = lane(); } AMP = LOUD[k] || 1; RATE = rate; try { SOUND[k](x); } catch (e) {} LANE = null; AMP = RATE = 1; };
+  /* Nach Sperrbildschirm, Anruf oder App-Wechsel steht die Tonausgabe still. Manche Handys melden dann sogar „läuft“, obwohl die Uhr steht.
+     Deshalb: aufwecken und den Ton nachholen, wenn es schnell genug geht */
+  let late = null, fixed = 0, clock = { at: 0, t: -1 };
+  const frozen = () => { const n = Date.now(), t = AC.currentTime, f = n - clock.at > 250 && t === clock.t; if (t !== clock.t) clock = { at: n, t }; return f; };
+  const flush = () => { if (AC.state !== 'running' || !late) return; const l = late; late = null; if (Date.now() - l.at < 700) fire(l.k, l.x, l.rate); };
+  function play(k, x, rate = 1) {
+    if (!level || !AC || !SOUND[k]) return; const run = AC.state === 'running'; if (run && !frozen()) return fire(k, x, rate); const n = Date.now(); if (run && n - fixed < 4000) return fire(k, x, rate); /* gerade erst neu gestartet */ if (run) fixed = n; late = { k, x, rate, at: n };
+    try { (run ? AC.suspend().then(() => AC.resume()) : AC.resume()).then(flush, () => {}); } catch (e) {}
+  }
   /* Aufnahme zu einem langen Klang (Boss-Stimme): vorab laden, dann auf derselben Spur abspielen. ab: Sekunden nach dem Start */
   const CLIP = {}, load = url => CLIP[url] = CLIP[url] || fetch(url).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).catch(() => { delete CLIP[url]; return null; });
   async function clip(url, ab, v = 1) { if (!AC || !level) return; const my = long, t0 = AC.currentTime, raw = await load(url); if (!raw || !my) return; let b; try { b = await AC.decodeAudioData(raw.slice(0)); } catch (e) { return; } if (long !== my) return; const x = AC.createBufferSource(), g = AC.createGain(), when = t0 + ab; x.buffer = b; g.gain.value = v; x.connect(g); g.connect(my.dry); if (when > AC.currentTime) x.start(when); else if (AC.currentTime - when < .8) x.start(); }
   function volume(v) { level = v; if (BUS) BUS.gain.setTargetAtTime(loud(v), AC.currentTime, .02); }
   // Zum Testen: Ton ohne Lautsprecher berechnen
-  async function render(k, v, sec = 5, x) { const keep = [AC, BUS, WET, level]; level = v; build(new OfflineAudioContext(1, 44100 * sec, 44100)); const c = AC; SOUND[k](x); [AC, BUS, WET, level] = keep; return (await c.startRendering()).getChannelData(0); }
+  async function render(k, v, sec = 5, x) { const keep = [AC, BUS, WET, level]; level = v; build(new OfflineAudioContext(1, 44100 * sec, 44100)); const c = AC; AMP = LOUD[k] || 1; SOUND[k](x); AMP = 1; [AC, BUS, WET, level] = keep; return (await c.startRendering()).getChannelData(0); }
   root.Sound = { get ctx() { return AC; }, wake, play, cut, load, clip, volume, render, KINDS: Object.keys(SOUND) };
 })(globalThis);
