@@ -200,6 +200,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
     <div class="row"><button id="pmin">Min</button><button id="phalf">½ Pot</button><button id="pfull">Pot</button><button id="pall">All-in</button></div>
     <div class="row"><button class="pm" id="less" aria-label="Weniger">−</button><input type="range" id="amount" aria-label="Einsatz"><button class="pm" id="more" aria-label="Mehr">+</button></div>
   </div>
+  <button id="pre" class="act" aria-pressed="false" hidden><i></i>Check/Fold</button>
   <div id="acts"></div>
   <button id="tip" hidden>Tipp</button><button id="mood" aria-label="Emote zeigen">🙂</button><div id="emotes" class="box" hidden></div>
   <div id="coach" class="box" role="status" hidden></div><div id="review" class="box" hidden></div>
@@ -486,6 +487,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #guide .skip.away{right:auto!important;left:calc(var(--u)*1)!important}#learn.chk .btn2 .gold,#learn.chk .btn2 .gold *{text-shadow:none}
 
 .oddlist{gap:calc(var(--u)*.4)!important;margin:calc(var(--u)*.5) 0!important}.oddhead{display:flex;justify-content:space-between;align-items:baseline;gap:1em}.inkl{display:block;text-shadow:0 1px 4px #000,0 0 8px #000;color:#ffe28a;font-weight:600;font-size:calc(var(--u)*2.2);line-height:1.2}#sheet .inkl{font-size:calc(var(--u)*1.8)}#party .hint b{display:block;color:#ffe28a;font-size:calc(var(--u)*2.3)}#party .hint small{font-size:calc(var(--u)*2);font-weight:500;opacity:.8}
+#pre{position:absolute;right:calc(var(--u)*1);bottom:calc(var(--u)*.800);z-index:6;border-radius:99px;min-width:calc(var(--u)*14);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.8);font-size:calc(var(--u)*2.1);color:#dfe6ea;background:linear-gradient(#3a4249cc,#14181ccc);--e:#0c0f12}#pre[hidden]{display:none}
+#pre i{flex:none;width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);border-radius:calc(var(--u)*.6);box-shadow:inset 0 0 0 calc(var(--u)*.25) #ffffff80;position:relative}
+#pre[aria-pressed=true]{background:linear-gradient(#ffd97a,#c98a1c);color:#221503;text-shadow:none;--e:#7a5210}#pre[aria-pressed=true] i{background:#221503;box-shadow:none}#pre[aria-pressed=true] i::after{content:"";position:absolute;left:34%;top:12%;width:24%;height:52%;border:solid #ffd97a;border-width:0 calc(var(--u)*.35) calc(var(--u)*.35) 0;transform:rotate(42deg)}
 
 /* Lebendige Figuren. Jede Figur besteht aus Ebenen, die der Grafikchip bewegt. --q ist ein Vierundsechzigstel der Breite */
 .fg{display:block;position:relative;width:100%;height:100%;container-type:inline-size}.fg>*,.fg .lv,.lv-fig,.lv-h{position:absolute;inset:0;width:100%;height:100%;display:block;--q:1.5625cqw}.fg .lv{overflow:visible}.lv-cl{clip-path:polygon(-70% -140%,170% -140%,170% 50%,100.0% 50.0%,99.7% 55.6%,98.7% 61.1%,97.2% 66.5%,95.0% 71.7%,92.3% 76.6%,89.1% 81.2%,85.4% 85.4%,81.2% 89.1%,76.6% 92.3%,71.7% 95.0%,66.5% 97.2%,61.1% 98.7%,55.6% 99.7%,50.0% 100.0%,44.4% 99.7%,38.9% 98.7%,33.5% 97.2%,28.3% 95.0%,23.4% 92.3%,18.8% 89.1%,14.6% 85.4%,10.9% 81.2%,7.7% 76.6%,5.0% 71.7%,2.8% 66.5%,1.3% 61.1%,0.3% 55.6%,0.0% 50.0%,-70% 50%)}.lv-fig{transform-origin:50% 100%;transform:scale(1.13);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
@@ -718,37 +722,37 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 </style>
 </main>
 
-<script src="engine.js?v=1798100485"></script>
-<script src="rooms.js?v=1798100485"></script>
-<script src="sound.js?v=1798100485"></script>
-<script src="music.js?v=1798100485"></script>
-<script src="bots.js?v=1798100485"></script>
-<script src="figuren.js?v=1798100485"></script>
-<script src="faces.js?v=1798100485"></script>
-<script src="mimik.js?v=1798100485"></script>
-<script src="leben.js?v=1798100485"></script>
-<script src="foyer.js?v=1798100485"></script>
-<script src="backs.js?v=1798100485"></script>
-<script src="effekte.js?v=1798100485"></script>
-<script src="auftritt.js?v=1798100485"></script>
-<script src="festraeume.js?v=1798100485"></script>
-<script src="feste.js?v=1798100485"></script>
-<script src="coach.js?v=1798100485"></script>
-<script src="lessons.js?v=1798100485"></script>
-<script src="glossar.js?v=1798100485"></script>
-<script src="sprueche.js?v=1798100485"></script>
-<script src="sprueche2.js?v=1798100485"></script>
-<script src="persona.js?v=1798100485"></script>
-<script src="talk.js?v=1798100485"></script>
-<script src="memory.js?v=1798100485"></script>
-<script src="stats.js?v=1798100485"></script>
-<script src="check.js?v=1798100485"></script>
-<script src="money.js?v=1798100485"></script>
-<script src="career.js?v=1798100485"></script>
-<script src="daily.js?v=1798100485"></script>
-<script src="story.js?v=1798100485"></script>
-<script src="supabase.js?v=1798100485"></script>
-<script src="net.js?v=1798100485"></script>
+<script src="engine.js?v=1798101670"></script>
+<script src="rooms.js?v=1798101670"></script>
+<script src="sound.js?v=1798101670"></script>
+<script src="music.js?v=1798101670"></script>
+<script src="bots.js?v=1798101670"></script>
+<script src="figuren.js?v=1798101670"></script>
+<script src="faces.js?v=1798101670"></script>
+<script src="mimik.js?v=1798101670"></script>
+<script src="leben.js?v=1798101670"></script>
+<script src="foyer.js?v=1798101670"></script>
+<script src="backs.js?v=1798101670"></script>
+<script src="effekte.js?v=1798101670"></script>
+<script src="auftritt.js?v=1798101670"></script>
+<script src="festraeume.js?v=1798101670"></script>
+<script src="feste.js?v=1798101670"></script>
+<script src="coach.js?v=1798101670"></script>
+<script src="lessons.js?v=1798101670"></script>
+<script src="glossar.js?v=1798101670"></script>
+<script src="sprueche.js?v=1798101670"></script>
+<script src="sprueche2.js?v=1798101670"></script>
+<script src="persona.js?v=1798101670"></script>
+<script src="talk.js?v=1798101670"></script>
+<script src="memory.js?v=1798101670"></script>
+<script src="stats.js?v=1798101670"></script>
+<script src="check.js?v=1798101670"></script>
+<script src="money.js?v=1798101670"></script>
+<script src="career.js?v=1798101670"></script>
+<script src="daily.js?v=1798101670"></script>
+<script src="story.js?v=1798101670"></script>
+<script src="supabase.js?v=1798101670"></script>
+<script src="net.js?v=1798101670"></script>
 <script>
 {
 const $ = id => document.getElementById(id), stage = $('stage'), P = window.Poker;
@@ -897,7 +901,7 @@ function draw() {
   [...$('board').children].forEach((e, i) => html(e, v.board[i] === undefined ? '' : card(v.board[i], mark(v.board[i]))));
   const pot = P.potTotal(S); $('pot').hidden = !pot; html($('pot'), heap(pot) + 'Pot ' + fmt(pot));
   const d = $('dealer'); d.hidden = S.button < 0; if (S.button >= 0) { const [x, y] = DEAL[slot(S.button)]; d.style.left = x + '%'; d.style.top = y + '%'; }
-  info();
+  info(); preDraw();
   $('banner').hidden = !r;
   if (r) {
     
@@ -1132,7 +1136,7 @@ function stands() {
   const up = seatEls.filter((e, i) => i && e.classList.contains('up')); seatEls.forEach(e => { if (!up.includes(e)) e.classList.remove('seen'); }); if (!up.length) return;
   const u = Math.min(W / 100, H / 46), over = S.phase === 'done', by = H * (over ? .435 : .47), no = [{ x: W / 2 - 16 * u, y: by - 4.6 * u, w: 32 * u, h: 9 * u }], q = (e, s) => { const x = e.querySelector(s); return x && x.offsetWidth ? onStage(x) : null; };
   seatEls.forEach((e, i) => { [...e.querySelectorAll('.hand .card')].forEach(c => { if (e.classList.contains('up') || !i) no.push(Object.assign(onStage(c), { of: e })); }); const a = q(e, '.pill'), t = q(e, '.tag'); if (a) no.push(Object.assign(a, { of: e, pill: 1 })); if (t) no.push(t); if (!e.classList.contains('up')) { const [x, y] = seatXY(i), r = (i ? 3.6 : 4.5) * u; if (i) no.push({ x: x / 100 * W - r, y: y / 100 * H - 1.8 * r, w: 2 * r, h: 2 * r }); else { const v = q(e, '.ava'); if (v) no.push(v); } } });
-  ['banner', 'menu', 'mood', 'tip'].forEach(id => { const e = $(id); if (!e.hidden && e.offsetWidth) no.push(onStage(e)); });
+  ['banner', 'menu', 'mood', 'tip', 'pre'].forEach(id => { const e = $(id); if (!e.hidden && e.offsetWidth) no.push(onStage(e)); });
   up.forEach(e => {
     const i = seatEls.indexOf(e), a = e.querySelector('.ava'), c = e.querySelector('.hand'), d = DEPTH[slot(i)], z = parseFloat($('seats').style.getPropertyValue('--av')) * u * d * .95, h = onStage(c), [sx] = seatXY(i), cx = sx / 100 * W; let best = null;
     const home = () => { const r = onStage(e); return [r.x + r.w / 2, r.y + z / .95 / 2]; }, spots = [[h.x - z * .42, h.y + h.h - z * .5, 'l'], [h.x + h.w + z * .42, h.y + h.h - z * .5, 'r'], [cx, h.y - z * .26, 'o']]; if (sx > 51) spots.splice(0, 2, spots[1], spots[0]);
@@ -1186,7 +1190,7 @@ async function play() {
     save(); draw();
     if (S.phase === 'bet') {
       const i = S.toAct; let a;
-      if (i === 0) { sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a && on()) { seenAct(a.type); if (real()) Memory.seen(mem, botSeats().map(j => S.players[j].id), { toCall: P.legal(S).toCall, type: a.type }); if (S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } } else { await readFirst(); if (!on()) return; const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } if (due >= S.bb * 2 || Math.random() < .3) feel(i, 'think'); await wait((420 + Math.random() * 520) * speed()); if (!on()) return; feel(i, ''); a = S.day ? Daily.decide(S) : Bots.decide(S); }
+      if (i === 0) { if (!preOn()) sfx('turn'); const slow = setTimeout(() => { if (on() && opts.chat !== false && Math.random() < .6) slowTalk(); }, 14000); a = await ask(on); clearTimeout(slow); if (a && on()) { seenAct(a.type); if (real()) Memory.seen(mem, botSeats().map(j => S.players[j].id), { toCall: P.legal(S).toCall, type: a.type }); if (S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; } } else { await readFirst(); if (!on()) return; const pl = S.players[i], due = Math.max(0, S.currentBet - pl.bet); if (due >= S.bb * 8 && byId[pl.id] && Math.random() < .35) { say(i, 'think'); await wait(900 * speed()); } if (due >= S.bb * 2 || Math.random() < .3) feel(i, 'think'); await wait((420 + Math.random() * 520) * speed()); if (!on()) return; feel(i, ''); a = S.day ? Daily.decide(S) : Bots.decide(S); }
       if (!on()) return;
       const before = S.players[i].bet, seen = i === 0 ? (S.day ? Daily.seeded(S, () => Coach.analyse(S, a)) : Coach.analyse(S, a)) : null; if (seen && S.day) S.day.moves.push({ st: S.street, did: seen.did, best: seen.best, same: seen.same, v: seen.v }); if (seen && real()) Memory.own(mem, { toCall: seen.toCall, type: a.type, street: seen.street, pair: seen.pair }); if (seen && !S.guide) judge(seen, real(), tipAt === S.handNo + S.street); const verdict = train() ? seen : null;
       if (seen && !train()) (S.mine = S.mine || []).push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
@@ -1218,6 +1222,7 @@ async function play() {
 function buttons(list) {
   const box = $('acts'); box.innerHTML = '';
   for (const [cls, text, sub, fn] of list) { const b = document.createElement('button'); b.className = 'act ' + cls; b.innerHTML = text + (sub ? `<small>${sub}</small>` : ''); b.onclick = fn; box.append(b); }
+  preDraw();
 }
 function next(on) {
   if (S.day) return dayEnd(on);
@@ -1240,6 +1245,34 @@ function next(on) {
     const show = () => buttons([log.length > 1 && ['fold', 'Rückblick', '', async () => { clearTimeout(t); $('acts').innerHTML = ''; await review(); if (on()) { skip = end; show(); } }], low && !bye && ['call', 'Auffüllen', fmt(gap), () => refill(gap)], out && !S.paid && purse.chips >= Money.least(S.stake || 0) && ['fold', 'Verlassen', 'Tisch aufgeben', standUp], last()].filter(Boolean));
     if (!out && !won && !train()) t = setTimeout(() => { if (leaveSoon && S === games.play) return standUp(); end(); }, Math.max((S.result.shown ? 6500 : 2800) * Math.max(.6, opts.pace), fxLeft() + 350)); // Siegeffekt immer zu Ende zeigen
     skip = end; show();
+  });
+}
+/* ---------- Check/Fold vorauswählen ----------
+   An, während andere überlegen: Bist du dran, wird gratis gecheckt, sonst ausgestiegen. Gilt bis zum Ende der Hand.
+   Trifft eine neue Tischkarte deine Hand, geht es von selbst wieder aus, damit niemand aus Versehen etwas Gutes wegwirft. */
+let preHand = 0, preCat = 0, preStop = null, preSeen = 0; // preHand: Nummer der Hand, für die es gilt (0 = aus)
+const preOn = () => !!(preHand && S && preHand === S.handNo);
+const preCan = () => { const me = S && S.players[0]; return !!(me && !train() && !S.day && !S.guide && S.phase !== 'done' && !S.reveal && !me.folded && !me.allIn && (me.hole || []).length === 2 && $('setup').hidden); };
+function handCat() { const h = S.players[0].hole, b = S.board; return b.length < 3 ? (P.rank(h[0]) === P.rank(h[1]) ? 1 : 0) : P.category(P.evaluate(h.concat(b))); }
+function preDraw() { // Knopf zeigen, solange die anderen dran sind
+  const b = $('pre'); if (preHand && S && preHand !== S.handNo) preHand = 0;
+  if (veil === null && preOn() && preCan() && S.board.length >= 3) { // erst wenn die neue Karte wirklich offen liegt
+    const c = handCat(); if (c > preCat && c > P.category(P.evaluate(S.board))) { preSet(false); const t = P.describe(S.players[0].hole, S.board); later(250, () => toast('Check/Fold ist aus. Du hast jetzt: ' + t)); } }
+  const mine = S && S.phase === 'bet' && S.toAct === 0; b.hidden = !preCan() || (mine || $('acts').children.length > 0) && !preStop; // nie neben oder unter anderen Knöpfen
+  if (!b.hidden) preSeen = Date.now(); b.setAttribute('aria-pressed', preOn());
+}
+function preSet(on) {
+  preHand = on ? S.handNo : 0; if (on) preCat = handCat(); $('pre').setAttribute('aria-pressed', !!on); if (!on && preStop) preStop();
+}
+$('pre').onclick = () => {
+  if (!preCan()) return; const on = !preOn(); sfx('tap'); preSet(on);
+  if (on && (opts.preTold || 0) < 2) { opts.preTold = (opts.preTold || 0) + 1; save(); toast('Bis zum Ende der Hand: gratis weiter, sonst Fold'); }
+};
+// Ich bin dran und Check/Fold ist an: kurz zeigen, dann handeln. Ein Tipp auf den Knopf bricht ab (undefined = normal weiterfragen)
+function preTurn() {
+  return new Promise(done => {
+    const end = a => { clearTimeout(t); preStop = skip = null; $('pre').hidden = true; done(a); }, t = setTimeout(() => { const L = P.legal(S); end(L.canCheck ? { type: 'check' } : { type: 'fold' }); }, 620);
+    preStop = () => end(undefined); skip = () => end(null); $('acts').innerHTML = ''; $('pre').hidden = false;
   });
 }
 /* ---------- Trainer, Rückblick, Steckbrief ---------- */
@@ -1279,7 +1312,7 @@ function placeQuip(e) {
   const el = seatEls[+e.dataset.i]; if (!el) return e.remove(), false; const up = el.classList.contains('up'), q = t => onStage(el.querySelector(t)), a = q(up ? '.hand' : '.ava'), z = up ? q('.pill') : { ...a };
   if (up && !el.querySelector('.tag').hidden) { const t = q('.tag'); if (t.y > a.y) z.h = Math.max(z.h, t.y + t.h - z.y); else { a.h += a.y - t.y; a.y = t.y; } }
   // etwas Luft, weil Gewinnkarten sich anheben und das Brett am Ende hochrückt
-  const no = [...document.querySelectorAll('.seat.up .hand.open .card, .hero .hand .card, #board .card, .seat.up .pill, .seat.up .tag, #acts .act, #menu, #mood, #info')].filter(x => x.offsetWidth).map(x => { const r = onStage(x), up2 = x.closest('#board') ? 14 : x.matches('.card') ? 6 : 0, s = up2 ? 4 : 0; return { x: r.x - s, w: r.w + 2 * s, y: r.y - up2, h: r.h + up2 + s }; }); if (!$('banner').hidden) no.push(onStage($('banner')));
+  const no = [...document.querySelectorAll('.seat.up .hand.open .card, .hero .hand .card, #board .card, .seat.up .pill, .seat.up .tag, #acts .act, #pre, #menu, #mood, #info')].filter(x => x.offsetWidth).map(x => { const r = onStage(x), up2 = x.closest('#board') ? 14 : x.matches('.card') ? 6 : 0, s = up2 ? 4 : 0; return { x: r.x - s, w: r.w + 2 * s, y: r.y - up2, h: r.h + up2 + s }; }); if (!$('banner').hidden) no.push(onStage($('banner')));
   e.classList.remove('low', 'side', 'lft'); e.style.maxWidth = ''; let w = e.offsetWidth, h = e.offsetHeight; const m = a.x + a.w / 2, edge = 6, good = b => b.x >= edge - 1 && b.x + b.w <= W - edge + 1 && b.y >= 2 && b.y + b.h <= H - 2 && !no.some(n => touch(b, n));
   const free = low => [m - w / 2, m - w + 26, m - 26].map(x => Math.max(edge, Math.min(W - w - edge, x))).map(x => ({ x, y: low ? z.y + z.h + 8 : a.y - h - 8, w, h, low })).find(good);
   const low = a.y < H * .32; let b = free(low) || free(!low), side = '';
@@ -1471,7 +1504,11 @@ const versusHTML = (hole, board, mark) => `<div class="vs">${Coach.versus(hole, 
 function versus(hole, board) { const n = S.players.filter((p, i) => i && !p.folded).length; sheet(`<b>Gewinnchance deiner Hand in %, je nach Zahl der Gegner</b>${versusHTML(hole, board, n)}<p class="q">Gegen zufällige Karten gerechnet. Gelb: so viele Gegner sind gerade noch dabei.</p>`); }
 let tipAt = ''; // mit Tipp getroffene Entscheidungen zählen nicht für die Analyse
 $('tip').onclick = () => { if (!S || S.phase !== 'bet' || S.toAct !== 0) return; tipAt = S.handNo + S.street; const h = Coach.hint(S); sheet(`<b>${P.describe(S.players[0].hole, S.board)}</b>${bar('Deine Chance', h.eq, pc(h.eq))}${h.need === null ? '' : bar('Nötig', h.need, pc(h.need), 'n')}<p>Empfehlung: <b>${h.best}</b></p>`); };
-function ask(on) {
+async function ask(on) { // Check/Fold vorausgewählt? Sonst normal fragen
+  if (preOn() && preCan()) { const a = await preTurn(); if (a !== undefined) return a; if (!on()) return null; sfx('turn'); }
+  return askMe(on);
+}
+function askMe(on) {
   return new Promise(done => {
     const L = P.legal(S); let amount = L.minRaiseTo, timer = 0, bar = null;
     const end = a => { clearTimeout(timer); if (bar) bar.remove(); $('raise').hidden = true; $('acts').innerHTML = ''; skip = null; done(a); };
@@ -1490,7 +1527,8 @@ function ask(on) {
     $('less').onclick = () => set(amount - S.bb); $('more').onclick = () => set(amount + S.bb);
     const pot = f => set(S.currentBet + (L.pot + L.toCall) * f);
     $('pmin').onclick = () => set(L.minRaiseTo); $('phalf').onclick = () => pot(.5); $('pfull').onclick = () => pot(1); $('pall').onclick = () => set(L.maxRaiseTo);
-    show(false);
+    show(false); $('pre').hidden = true;
+    if (Date.now() - preSeen < 400) { const box = $('acts'); box.style.pointerEvents = 'none'; setTimeout(() => { box.style.pointerEvents = ''; }, 350); } // stand dort gerade noch Check/Fold: kein versehentlicher Tipp auf Erhöhen
     const clock = S.online ? Math.max(3, Math.min(30, (cur.deadline - serverNow()) / 1000)) : opts.clock;
     if (clock) {
       bar = document.createElement('span'); bar.id = 'time'; seatEls[0].querySelector('.pill').append(bar);
@@ -1514,7 +1552,7 @@ function homecoming() {
 }
 let homeT = 0;
 function setup(open) {
-  leaveSoon = false;
+  leaveSoon = false; preHand = 0; $('pre').hidden = true;
   if (open && life.away) { if (!life.away.got) life.away.got = Career.since(life, life.away); clearTimeout(homeT); homeT = setTimeout(homecoming, 450); } if (open) festGift();
   $('setup').hidden = !open; const inClub = open && CLUB && clubOn && opts.mode === 'play'; if (!inClub) clubHide(); if (!open) return; $('heim').hidden = !CLUB; $('heim').onclick = () => { sfx('tap'); clubOn = true; opts.mode = 'play'; save(); setup(true); };
   document.querySelectorAll('.fx,.fly,.quip,.one').forEach(e => e.remove()); endDrama();
@@ -1863,7 +1901,7 @@ async function playNet() {
       continue;
     }
     if (S && S.phase === 'bet' && S.toAct === 0 && S.sentN !== netN) {
-      S.asking = true; sfx('turn'); if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {} const a = await ask(on); if (!on()) return; S.asking = false; if (!a) continue; S.sentN = netN; if (a === 'late') { toast('Zeit abgelaufen'); continue; }
+      S.asking = true; if (!preOn()) sfx('turn'); if (!preOn() && navigator.vibrate) try { navigator.vibrate(60); } catch (e) {} const a = await ask(on); if (!on()) return; S.asking = false; if (!a) continue; S.sentN = netN; if (a === 'late') { toast('Zeit abgelaufen'); continue; }
       const seen = Coach.analyse(S, a); if (seen) { Memory.own(mem, { toCall: seen.toCall, type: a.type, street: seen.street, pair: seen.pair }); if (seen.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true; judge(seen, true, tipAt === S.handNo + S.street); } if (seen) mine.push({ v: seen.v, type: seen.type, street: seen.street, pair: seen.pair });
       const n = netN, send = async k => { try { await Net.call('act', { room: cur.code, a, n }); } catch (e) { if (!on() || netN !== n) return; if (k < 2) return setTimeout(() => send(k + 1), 900); toast(e.message); S.sentN = 0; ring(); } }; send(0); continue;
     }
@@ -2260,7 +2298,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798100485';
+const BUILD = '1798101670';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -2565,7 +2603,7 @@ if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.m
 }
 </script>
 <div id="gloss" role="dialog" hidden></div>
-<script src="install.js?v=1798100485"></script>
+<script src="install.js?v=1798101670"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
