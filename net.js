@@ -66,13 +66,20 @@
     if (p.rev > meta.rev && p.save) { stop = true; meta.rev = p.rev; apply(p.save); location.reload(); return true; } return false;
   }
   /* ---------- Tisch ---------- */
-  let last = null, hear = null, chan = null, poll = 0, fresh = 0, skew = Infinity; // skew: wie weit die eigene Uhr vor der Serveruhr geht
+  let last = null, hear = null, chan = null, poll = 0, fresh = 0, stamp = 0, skew = Infinity; // stamp: Zeitstempel der zuletzt geladenen Sicht. skew: wie weit die eigene Uhr vor der Serveruhr geht
   function seen(v) { if (last && last.code === v.code && (v.n < last.n || (v.n === last.n && v.now < last.now))) return; fresh = Date.now(); if (last && last.code === v.code && last.now === v.now) return; skew = Math.min(skew, fresh - v.now); last = v; if (hear) hear(v); }
-  const rows = async () => { if (FAKE) return fake('views'); const { data, error } = await slow(sb.from('views').select('data')); if (error) throw bad('Keine Verbindung zum Server'); return data.map(x => x.data); };
+  const rows = async () => { if (FAKE) return fake('views'); const { data, error } = await slow(sb.from('views').select('data,updated_at')); if (error) throw bad('Keine Verbindung zum Server'); stamp = data[0] ? +new Date(data[0].updated_at) : 0; return data.map(x => x.data); };
   async function look() { try { const l = await rows(); if (l[0]) seen(l[0]); else if (last && Date.now() - fresh > 1500) { last = null; if (hear) hear(null); } return l[0] || null; } catch (e) { return undefined; } }
-  function watch(f) { // Live-Verbindung, dazu alle paar Sekunden zur Sicherheit nachsehen
-    unwatch(); hear = f; const gap = FAKE ? 350 : 5000; poll = setInterval(() => { if (!document.hidden && Date.now() - fresh > gap * .9) look(); }, gap);
-    if (!FAKE) sb.auth.getSession().then(({ data }) => { if (!data.session || hear !== f) return; sb.realtime.setAuth(data.session.access_token); chan = sb.channel('tisch-' + meta.id).on('postgres_changes', { event: '*', schema: 'public', table: 'views', filter: 'uid=eq.' + meta.id }, m => { if (m.new && m.new.data) seen(m.new.data); else look(); }).subscribe(); });
+  /* Zur Sicherheit nachsehen: fragt nur nach dem Zeitstempel (ein paar Byte) und lädt den Tisch erst, wenn sich etwas geändert hat */
+  async function check() {
+    if (FAKE) return look();
+    try { const { data, error } = await slow(sb.from('views').select('updated_at')); if (error) return; if (data[0] ? last && +new Date(data[0].updated_at) === stamp : !last) { fresh = Date.now(); return; } } catch (e) { return; }
+    return look();
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && hear && last) check(); }); // zurück in der App: sofort den Stand holen, nicht erst nach ein paar Sekunden
+  function watch(f) { // Live-Verbindung, dazu am Tisch alle 5 Sekunden, sonst alle 30, zur Sicherheit nachsehen
+    unwatch(); hear = f; poll = setInterval(() => { if (!document.hidden && Date.now() - fresh > (FAKE ? 315 : last ? 4500 : 27000)) check(); }, FAKE ? 350 : 5000);
+    if (!FAKE) sb.auth.getSession().then(({ data }) => { if (!data.session || hear !== f) return; sb.realtime.setAuth(data.session.access_token); chan = sb.channel('tisch-' + meta.id).on('postgres_changes', { event: '*', schema: 'public', table: 'views', filter: 'uid=eq.' + meta.id }, m => { if (m.new && m.new.data) { stamp = +new Date(m.new.updated_at); seen(m.new.data); } else look(); }).subscribe(); });
   }
   function unwatch() { hear = null; clearInterval(poll); if (chan) { sb.removeChannel(chan); chan = null; } }
   const credits = async () => { if (FAKE) return fake('credits'); const { data, error } = await slow(sb.from('credits').select('id,seat,amount')); if (error) throw bad('Keine Verbindung'); return data; };

@@ -66,19 +66,21 @@
     [['Steckbrief'], 'Steckbrief', 'Tipp am Tisch auf einen Gegner. Dann siehst du, wie er spielt, was seine Schwäche ist und was gegen ihn hilft.'],
     [['Showdown'], 'Showdown', 'Am Ende werden die Karten aufgedeckt. Die beste Hand gewinnt den Pot.']
   ];
-  const BY = {}, FORMS = [];
-  G.forEach(([forms, h, t], i) => { BY[i] = { h, t }; forms.forEach(f => FORMS.push([f, i])); });
-  FORMS.sort((a, b) => b[0].length - a[0].length);
-  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), L = 'A-Za-zÄÖÜäöüß';
-  const RX = new RegExp(`(?<![${L}])(${FORMS.map(f => esc(f[0])).join('|')})(?![${L}])`, 'g'), WHO = Object.fromEntries(FORMS);
-  // Markiert jeden Begriff einmal pro Text (used: Menge schon markierter Einträge)
-  function mark(html, used = new Set()) {
-    return html.split(/(<[^>]+>)/).map((part, i, all) => {
-      if (part.startsWith('<')) return part;
-      const open = all.slice(0, i).filter(x => /^<(b|button|a)\b/.test(x)).length - all.slice(0, i).filter(x => /^<\/(b|button|a)>/.test(x)).length;
-      if (open > 0 && all.slice(0, i).reverse().find(x => x.startsWith('<')).startsWith('<a')) return part;
-      return part.replace(RX, m => { const k = WHO[m]; if (used.has(k)) return m; used.add(k); return `<span class="term" data-g="${k}" role="button" tabindex="0">${m}</span>`; });
-    }).join('');
+  /* Macht aus einer Liste ein Wörterbuch. pre steht vor jedem Schlüssel, damit sich zwei Wörterbücher nicht in die Quere kommen (Watten: „w“).
+     Ein Eintrag darf als viertes Feld Zusatzdaten haben, zum Beispiel Karten zum Zeigen. still: true = steht nur in der Liste, wird im Text nicht markiert */
+  function neu(list, pre = '') {
+    const BY = {}, WHO = {}, FORMS = []; list.forEach(([forms, h, text, x], i) => { const k = pre + i; BY[k] = Object.assign({ k, h, t: text }, x); forms.forEach(f => { WHO[f] = k; if (!(x && x.still)) FORMS.push(f); }); });
+    FORMS.sort((a, b) => b.length - a.length); const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), L = 'A-Za-zÄÖÜäöüß', RX = new RegExp(`(?<![${L}])(${FORMS.map(esc).join('|')})(?![${L}])`, 'g');
+    // Markiert jeden Begriff einmal pro Text (used: Menge schon markierter Einträge)
+    function mark(html, used = new Set()) {
+      return html.split(/(<[^>]+>)/).map((part, i, all) => {
+        if (part.startsWith('<')) return part;
+        const vor = all.slice(0, i), open = vor.filter(x => /^<(b|button|a)\b/.test(x)).length - vor.filter(x => /^<\/(b|button|a)>/.test(x)).length;
+        if (open > 0 && vor.reverse().find(x => x.startsWith('<')).startsWith('<a')) return part;
+        return part.replace(RX, m => { const k = WHO[m]; if (used.has(k)) return m; used.add(k); return `<span class="term" data-g="${k}" role="button" tabindex="0">${m}</span>`; });
+      }).join('');
+    }
+    return { mark, get: k => BY[k], who: f => WHO[f], count: list.length, all: Object.values(BY) };
   }
-  root.Glossar = { mark, get: k => BY[k], count: G.length };
+  root.Glossar = Object.assign(neu(G), { neu });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

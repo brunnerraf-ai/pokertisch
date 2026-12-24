@@ -112,10 +112,12 @@
       if (!r.nextAt) { r.nextAt = now + lead + (S.result && S.result.shown ? 9000 : 5000); r.seats.forEach(x => { x.ready = false; }); }
     }
   }
+  /* Alte Schritte der Hand weglassen, sonst wird die Nachricht an jedes Handy immer größer. Wer höchstens 10 Schritte zurückliegt, verpasst nichts. Vorne steht immer ein voller Stand */
+  function trim(r) { let j = 0; r.frames.forEach((f, i) => { if (f.s && f.n <= r.n - 10) j = i; }); if (j) r.frames = r.frames.slice(j); }
   function act(r, uid, a, n, now) {
     const i = seatOf(r, uid), S = r.S; if (i < 0) fail('Du sitzt nicht an diesem Tisch'); const x = r.seats[i]; x.away = false; x.miss = 0;
     if (!S || S.phase !== 'bet' || S.toAct !== i || (n !== undefined && n !== r.n)) return false; // zu spät: der neue Stand klärt es
-    const t = a && a.type; if (!['fold', 'check', 'call', 'raise'].includes(t)) fail('Ungültige Aktion'); const b = t === 'raise' ? { type: t, amount: a.amount } : { type: t };
+    const t = a && a.type; if (!['fold', 'check', 'call', 'raise'].includes(t)) fail('Ungültige Aktion'); const b = t === 'raise' ? { type: t, amount: a.amount } : { type: t }; trim(r);
     try { P.act(S, b); } catch (e) { fail(e.message); }
     frame(r, { k: 'act', i, a: b }); run(r, now); return true;
   }
@@ -124,7 +126,7 @@
     const S = r.S; if (!S || (r.team && r.team.over)) return false;
     if (S.phase === 'bet' && r.deadline && now >= r.deadline + SLACK) {
       const i = S.toAct, x = r.seats[i], L = P.legal(S), a = L.canCheck ? { type: 'check' } : { type: 'fold' };
-      if (++x.miss >= 2) x.away = true; P.act(S, a); frame(r, { k: 'act', i, a, late: 1 }); run(r, now); return true;
+      if (++x.miss >= 2) x.away = true; trim(r); P.act(S, a); frame(r, { k: 'act', i, a, late: 1 }); run(r, now); return true;
     }
     if (S.phase === 'done') {
       const h = r.seats.filter((x, i) => x.uid && !x.gone && !x.away && S.players[i].stack + x.again > 0), all = h.length && h.every(x => x.ready);
