@@ -135,6 +135,8 @@
   }
   function ready(r, uid, now) { const i = seatOf(r, uid); if (i < 0) return; const x = r.seats[i]; x.away = false; x.miss = 0; if (r.S && !running(r)) { x.ready = true; tick(r, now); } }
   function rebuy(r, uid, now, n) { const i = seatOf(r, uid); if (i < 0 || !r.S || r.team) return; const x = r.seats[i], p = r.S.players[i]; if (running(r) && !p.folded) fail('Erst nach der Hand'); if (p.stack + x.again > 0) return; x.again = lotOf(r, n); x.buy += x.again; ready(r, uid, now); if (r.S.phase === 'done' && !r.S.result) tick(r, now); }
+  // Umgezogen oder Level gestiegen: die anderen sehen es ab der nächsten Hand
+  function dress(r, u) { const i = seatOf(r, u.uid), x = i >= 0 ? r.seats[i] : r.queue.find(q => q.uid === u.uid); if (!x) return false; Object.assign(x, { look: plain(u.look), wear: plain(u.wear), lvl: num(u.lvl, 1, 999, 1) }); }
   function mood(r, uid, e) { const i = seatOf(r, uid); if (i < 0) return; r.moods[r.seats[i].key] = { e: [...String(e || '')].slice(0, 3).join('').replace(/[<>&"']/g, ''), n: ((r.moods[r.seats[i].key] || {}).n || 0) + 1 }; }
 
   /* ---------- Was ein Spieler sehen darf, mit ihm selbst auf Platz 0 ---------- */
@@ -158,6 +160,6 @@
   // Verlassene Tische auflösen: jeder bekommt seine Chips zurück
   function close(r, now) { for (const uid of members(r)) leave(r, uid, now); if (r.S && running(r)) run(r, now); if (r.S) r.seats.forEach((x, i) => { if (x.uid && !x.paid) settle(r, i); }); }
 
-  const api = { TEAM, TCHIPS, UPS, bigOf, help, create, join, leave, start, act, tick, ready, rebuy, mood, view, peek, members, empty, close, turn, running, buyin, TURN, SLACK, MAX };
+  const api = { TEAM, TCHIPS, UPS, bigOf, help, dress, create, join, leave, start, act, tick, ready, rebuy, mood, view, peek, members, empty, close, turn, running, buyin, TURN, SLACK, MAX };
   if (node) module.exports = api; else root.Online = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

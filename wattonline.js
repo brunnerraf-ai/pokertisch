@@ -67,6 +67,8 @@
     return false;
   }
   function ready(r, uid, now) { const i = seatOf(r, uid); if (i < 0) return; const x = r.seats[i]; x.away = false; x.miss = 0; flag(r); if (r.G && !running(r)) { x.ready = true; tick(r, now); } }
+  // Umgezogen oder Level gestiegen: die anderen sehen es ab der nächsten Hand
+  function dress(r, u) { const i = seatOf(r, u.uid), x = i >= 0 ? r.seats[i] : r.queue.find(q => q.uid === u.uid); if (!x) return false; Object.assign(x, { look: plain(u.look), wear: plain(u.wear), lvl: num(u.lvl, 1, 999, 1) }); }
   function mood(r, uid, e) { const i = seatOf(r, uid); if (i < 0) return; const k = r.seats[i].key; r.moods[k] = { e: [...String(e || '')].slice(0, 3).join('').replace(/[<>&"']/g, ''), n: ((r.moods[k] || {}).n || 0) + 1 }; }
 
   function seen(s, k) { return W.rotate(W.viewFor(s, k), k); }
@@ -81,6 +83,6 @@
   const peek = (r, uid) => ({ watt: 1, code: r.code, stake: r.stake, lot: r.lot, size: r.size, target: r.target, mine: seatOf(r, uid) >= 0 || r.queue.some(x => x.uid === uid), hostName: (r.seats.concat(r.queue).find(x => x && x.uid === r.host) || {}).name || '' });
   const members = r => [...new Set(humans(r).concat(r.queue).map(x => x.uid))];
   function close(r) { r.seats.forEach(x => { if (x && x.uid && x.in) { r.out.push({ uid: x.uid, key: x.key, amount: x.in }); x.in = 0; } }); r.seats = r.seats.map(x => x && x.uid ? null : x); r.queue = []; r.G = null; r.frames = []; } // verlassener Tisch: Einsatz der offenen Partie zurück
-  const no = () => false, api = { create, join, seat, leave, start, act, sign, tick, ready, mood, view, peek, members, empty, close, running, rebuy: no, help: no, TURN, SLACK, REMATCH };
+  const no = () => false, api = { dress, create, join, seat, leave, start, act, sign, tick, ready, mood, view, peek, members, empty, close, running, rebuy: no, help: no, TURN, SLACK, REMATCH };
   if (node) module.exports = api; else root.WattOnline = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
