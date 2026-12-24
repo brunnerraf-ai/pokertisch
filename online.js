@@ -1,6 +1,8 @@
 /* Online-Tisch: reine Logik ohne Netz und ohne Anzeige. Läuft auf dem Server (und im Test).
    Raum r: {code, stake, size, fill, strength, place, seats, queue, S, frames, n, deadline, nextAt, out}
    Platz: {uid, name, look, wear, lvl, key, buy, stack, away, miss, gone, ready, again} oder {bot: id}
+   Team gegen die Bosse (r.team = {st: Stufe, foes: [Bosse], n: Hände, over: '' | 'win' | 'lose', help: schon geteilt}): zwei Menschen gegen Bosse, gleiche Turnierchips für alle (TCHIPS), Blinds steigen.
+   Beide sehen die Karten des anderen. Sind alle Bosse pleite, bekommt jeder seinen Einkauf mal Faktor, sonst ist er weg. x.stack ist dabei nur bis zum Start echtes Guthaben.
    frames der laufenden Hand: {n, k: 'deal' | 'next', s: voller Stand} oder {n, k: 'act', i, a}. Jeder sieht nur view(r, uid). */
 (function (root) {
   'use strict';
@@ -14,18 +16,23 @@
   const plain = o => { const r = {}; if (o && typeof o === 'object') for (const k of Object.keys(o).slice(0, 14)) if (/^[a-z]{1,8}$/i.test(k) && typeof o[k] === 'string' && /^[#\w-]{0,24}$/.test(o[k])) r[k] = o[k]; return r; };
   const buyin = r => r.lot || M.STAKES[r.stake].buy, lotOf = (r, n) => M.lot(r.stake, n, buyin(r)); // Bots kaufen sich wie der Gastgeber ein, jeder Mensch wählt selbst
   function person(u, r, buy) { return { uid: u.uid, name: M.nick(u.name) || 'Gast', look: plain(u.look), wear: plain(u.wear), lvl: num(u.lvl, 1, 999, 1), key: Math.floor(P.rnd() * 1e9).toString(36) + r.n.toString(36), buy, stack: buy, away: false, miss: 0, gone: false, ready: false, again: 0 }; }
+  const TEAM = [null, { foes: ['kalle', 'sina'], pays: 2, place: 'pub' }, { foes: ['sina', 'aurelio', 'blanche'], pays: 3, place: 'casino' }, { foes: ['kalle', 'sina', 'aurelio', 'blanche', 'magnus'], pays: 5, place: 'final' }];
+  const TCHIPS = 5000, UPS = 6, BLINDS = [100, 150, 200, 300, 400, 600, 800, 1200, 1600, 2400, 3200, 5000], bigOf = n => BLINDS[Math.min(BLINDS.length - 1, Math.floor(n / UPS))]; // alle UPS Hände steigen die Blinds
   const CODE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', newCode = () => Array.from({ length: 5 }, () => pick(CODE.split(''))).join('');
 
   function create(o, u) {
     const r = { v: 1, code: newCode(), stake: num(o.stake, 0, M.STAKES.length - 1, 0), size: num(o.size, 2, MAX, 6), fill: o.fill !== false, strength: num(o.strength, 1, 5, 1), seats: [], queue: [], S: null, frames: [], n: 0, deadline: 0, nextAt: 0, out: [], moods: {} };
-    r.lot = M.lot(r.stake, o.buy); r.strength = Math.max(r.strength, M.STAKES[r.stake].min); r.place = pick(PLACES[r.strength - 1]); r.seats.push(person(u, r, buyin(r))); r.host = u.uid; return r;
+    r.lot = M.lot(r.stake, o.buy); r.strength = Math.max(r.strength, M.STAKES[r.stake].min); r.place = pick(PLACES[r.strength - 1]); r.host = u.uid;
+    const st = num(o.team, 1, TEAM.length - 1, 0); if (st) { r.team = { st, foes: TEAM[st].foes.slice(), n: 0, over: '', help: 0 }; r.fill = false; r.strength = 5; r.size = 2 + r.team.foes.length; r.place = TEAM[st].place; }
+    r.seats.push(person(u, r, buyin(r))); return r;
   }
   const humans = r => r.seats.filter(x => x.uid && !x.gone), seatOf = (r, uid) => r.seats.findIndex(x => x.uid === uid && !x.gone), running = r => r.S && r.S.phase !== 'done';
   function join(r, u) {
     const i = seatOf(r, u.uid), q = r.queue.find(x => x.uid === u.uid), old = i >= 0 ? r.seats[i] : q;
     if (old) { Object.assign(old, { name: M.nick(u.name) || old.name, look: plain(u.look), wear: plain(u.wear), lvl: num(u.lvl, 1, 999, 1), away: false, miss: 0 }); return; }
+    if (r.team && (r.S || humans(r).length >= 2)) fail(r.S ? 'Dieses Spiel läuft schon' : 'Dieses Team ist schon voll');
     if (humans(r).length + r.queue.length >= MAX) fail('Der Tisch ist voll');
-    const p = person(u, r, lotOf(r, u.buy)); if (r.S) r.queue.push(p); else r.seats.push(p);
+    const p = person(u, r, r.team ? buyin(r) : lotOf(r, u.buy)); if (r.S) r.queue.push(p); else r.seats.push(p);
     if (!humans(r).some(x => x.uid === r.host)) r.host = u.uid;
   }
   function pay(r, x) { const n = x.stack; if (n > 0) r.out.push({ uid: x.uid, key: x.key, amount: n }); x.stack = 0; }
@@ -37,9 +44,23 @@
     if (r.host === uid) r.host = (humans(r)[0] || r.queue[0] || {}).uid || null;
     if (r.S) run(r, now);
   }
-  function settle(r, i) { const x = r.seats[i], p = r.S.players[i]; x.stack = p.stack + x.again; x.again = 0; p.stack = 0; pay(r, x); x.paid = true; }
+  function settle(r, i) { const x = r.seats[i], p = r.S.players[i]; if (r.team) { if (!x.paid) { x.stack = r.team.over === 'win' ? x.buy * TEAM[r.team.st].pays : 0; p.stack = 0; pay(r, x); x.paid = true; } return; } x.stack = p.stack + x.again; x.again = 0; p.stack = 0; pay(r, x); x.paid = true; }
   const empty = r => !humans(r).length && !r.queue.length;
 
+  /* ---------- Team gegen die Bosse ---------- */
+  function seatTeam(r) { // beim Start: Menschen und Bosse abwechselnd
+    const [a, b] = r.seats, f = r.team.foes.map(id => ({ bot: id })), h = Math.ceil(f.length / 2); r.seats = [a, ...f.slice(0, h), b, ...f.slice(h)]; r.seats.forEach(x => { x.stack = 0; });
+    r.S = P.createGame(r.seats.map(x => ({ id: x.bot || 'u' + x.key, name: x.bot ? B.byId[x.bot].name : x.name, stack: TCHIPS })), { sb: BLINDS[0] / 2, bb: BLINDS[0] });
+  }
+  function judgeTeam(r) { // nach jeder Hand: ist es entschieden?
+    if (r.team.over || !r.S || r.S.phase !== 'done') return; const up = f => r.seats.some((x, i) => f(x) && !x.gone && r.S.players[i].stack > 0);
+    r.team.over = !up(x => x.bot) ? 'win' : !up(x => x.uid) ? 'lose' : ''; if (r.team.over) { r.nextAt = 0; r.deadline = 0; r.seats.forEach((x, i) => { if (x.uid && !x.paid) settle(r, i); }); }
+  }
+  // Einmal je Spiel: Wer noch Chips hat, holt den Partner mit zwei Fünfteln davon zurück
+  function help(r, uid) {
+    const i = seatOf(r, uid), T = r.team; if (i < 0 || !T || !r.S || T.over) return; if (running(r)) fail('Erst nach der Hand'); if (T.help) fail('Das geht nur einmal je Spiel');
+    const j = r.seats.findIndex((x, k) => x.uid && !x.gone && k !== i), me = r.S.players[i]; if (j < 0 || r.S.players[j].stack > 0 || me.stack < 100) return; const n = Math.floor(me.stack * .4 / 50) * 50; me.stack -= n; r.S.players[j].stack = n; T.help = 1; r.seats[j].away = false; r.seats[j].miss = 0; frame(r, { k: 'help', s: copy(r.S) });
+  }
   /* ---------- Zwischen zwei Händen: Plätze neu ordnen ---------- */
   function arrange(r) {
     const S = r.S, buy = buyin(r); let list = r.seats.map((x, i) => ({ x, p: S ? S.players[i] : null, dealer: S && i === S.button }));
@@ -68,12 +89,12 @@
   }
   const frame = (r, f) => { f.n = ++r.n; r.frames.push(f); };
   function deal(r) {
-    arrange(r); r.nextAt = 0; r.frames = []; r.moods = {};
+    if (r.team) { if (r.team.over) return false; if (!r.S) seatTeam(r); const bb = bigOf(r.team.n++); r.S.bb = bb; r.S.sb = bb / 2; r.seats.forEach(x => { x.ready = false; }); } else arrange(r); r.nextAt = 0; r.frames = []; r.moods = {};
     const ok = r.S.players.filter(p => p.stack > 0).length >= 2 && r.seats.some((x, i) => x.uid && r.S.players[i].stack > 0);
     if (!ok) { r.S.phase = 'done'; r.S.result = null; r.S.board = []; r.S.players.forEach(p => Object.assign(p, { hole: [], folded: true, bet: 0, last: '' })); frame(r, { k: 'wait', s: copy(r.S) }); return false; }
     P.startHand(r.S); frame(r, { k: 'deal', s: copy(r.S) }); return true;
   }
-  function start(r, uid, now) { if (r.S) return; if (uid !== r.host) fail('Nur der Gastgeber kann starten'); if (!r.fill && r.seats.length < 2) fail('Es fehlen noch Mitspieler'); deal(r); run(r, now); }
+  function start(r, uid, now) { if (r.S) return; if (uid !== r.host) fail('Nur der Gastgeber kann starten'); if (!r.fill && r.seats.length < 2) fail(r.team ? 'Dein Partner fehlt noch' : 'Es fehlen noch Mitspieler'); deal(r); run(r, now); }
 
   /* ---------- Weiterspielen, bis ein Mensch dran ist oder die Hand endet ---------- */
   function run(r, now) {
@@ -87,6 +108,7 @@
     }
     if (S.phase === 'done') {
       r.deadline = 0; r.seats.forEach((x, i) => { if (x.gone && !x.paid) settle(r, i); });
+      if (r.team) { judgeTeam(r); if (r.team.over) return; }
       if (!r.nextAt) { r.nextAt = now + lead + (S.result && S.result.shown ? 9000 : 5000); r.seats.forEach(x => { x.ready = false; }); }
     }
   }
@@ -99,7 +121,7 @@
   }
   // Uhr: jedes Handy darf anklopfen, entschieden wird hier
   function tick(r, now) {
-    const S = r.S; if (!S) return false;
+    const S = r.S; if (!S || (r.team && r.team.over)) return false;
     if (S.phase === 'bet' && r.deadline && now >= r.deadline + SLACK) {
       const i = S.toAct, x = r.seats[i], L = P.legal(S), a = L.canCheck ? { type: 'check' } : { type: 'fold' };
       if (++x.miss >= 2) x.away = true; P.act(S, a); frame(r, { k: 'act', i, a, late: 1 }); run(r, now); return true;
@@ -112,12 +134,12 @@
     return false;
   }
   function ready(r, uid, now) { const i = seatOf(r, uid); if (i < 0) return; const x = r.seats[i]; x.away = false; x.miss = 0; if (r.S && !running(r)) { x.ready = true; tick(r, now); } }
-  function rebuy(r, uid, now, n) { const i = seatOf(r, uid); if (i < 0 || !r.S) return; const x = r.seats[i], p = r.S.players[i]; if (running(r) && !p.folded) fail('Erst nach der Hand'); if (p.stack + x.again > 0) return; x.again = lotOf(r, n); x.buy += x.again; ready(r, uid, now); if (r.S.phase === 'done' && !r.S.result) tick(r, now); }
+  function rebuy(r, uid, now, n) { const i = seatOf(r, uid); if (i < 0 || !r.S || r.team) return; const x = r.seats[i], p = r.S.players[i]; if (running(r) && !p.folded) fail('Erst nach der Hand'); if (p.stack + x.again > 0) return; x.again = lotOf(r, n); x.buy += x.again; ready(r, uid, now); if (r.S.phase === 'done' && !r.S.result) tick(r, now); }
   function mood(r, uid, e) { const i = seatOf(r, uid); if (i < 0) return; r.moods[r.seats[i].key] = { e: [...String(e || '')].slice(0, 3).join('').replace(/[<>&"']/g, ''), n: ((r.moods[r.seats[i].key] || {}).n || 0) + 1 }; }
 
   /* ---------- Was ein Spieler sehen darf, mit ihm selbst auf Platz 0 ---------- */
-  function turn(s, k) {
-    const n = s.players.length, m = i => i < 0 || i === undefined ? -1 : (i - k + n) % n, keys = o => Object.fromEntries(Object.entries(o || {}).map(([i, v]) => [m(+i), v])), c = P.viewFor(s, k);
+  function turn(s, k, mate = -1) {
+    const n = s.players.length, m = i => i < 0 || i === undefined ? -1 : (i - k + n) % n, keys = o => Object.fromEntries(Object.entries(o || {}).map(([i, v]) => [m(+i), v])), c = P.viewFor(s, k); if (mate >= 0 && s.players[mate]) c.players[mate].hole = (s.players[mate].hole || []).slice();
     for (const p of c.players) { delete p.tilt; delete p.level; } c.players = c.players.slice(k).concat(c.players.slice(0, k)); for (const f of ['button', 'toAct', 'sbSeat', 'bbSeat']) c[f] = m(c[f]);
     if (c.result) { const q = c.result; q.winners.forEach(w => { w.seat = m(w.seat); }); q.pots.forEach(p => { p.seats = p.seats.map(m); p.winners = p.winners.map(m); }); q.scores = keys(q.scores); q.hands = keys(q.hands); }
     return c;
@@ -126,15 +148,16 @@
     const k = seatOf(r, uid), me = k >= 0 ? r.seats[k] : r.queue.find(x => x.uid === uid); if (!me) return null;
     const who = x => x.bot ? { bot: x.bot } : { name: x.name, look: x.look, wear: x.wear, lvl: x.lvl, away: x.away || x.gone, ready: x.ready, mood: r.moods[x.key] }, n = r.seats.length;
     const base = { v: 1, code: r.code, stake: r.stake, lot: buyin(r), size: r.size, fill: r.fill, strength: r.strength, place: r.place, n: r.n, now, deadline: r.deadline, nextAt: r.nextAt, turn: TURN, host: r.host === uid, hostName: (r.seats.concat(r.queue).find(x => x.uid === r.host) || {}).name || '', me: { key: me.key, buy: me.buy, again: me.again, ready: me.ready }, queue: r.queue.map(x => x.name) };
+    if (r.team) base.team = { st: r.team.st, foes: r.team.foes, pays: TEAM[r.team.st].pays, win: me.buy * TEAM[r.team.st].pays, over: r.team.over, help: r.team.help, n: r.team.n, up: UPS - (Math.max(1, r.team.n) - 1) % UPS, next: bigOf((Math.floor((Math.max(1, r.team.n) - 1) / UPS) + 1) * UPS) }; const mate = r.team && r.S ? r.seats.findIndex((x, i) => x.uid && i !== k) : -1;
     if (k < 0 || !r.S) return Object.assign(base, { state: r.S ? 'queue' : 'lobby', people: r.seats.map(who), frames: [] });
-    return Object.assign(base, { state: 'table', people: r.seats.slice(k).concat(r.seats.slice(0, k)).map(who), frames: r.frames.map(f => f.k === 'act' ? { n: f.n, k: f.k, i: (f.i - k + n) % n, a: f.a, late: f.late } : { n: f.n, k: f.k, s: turn(f.s, k) }) });
+    return Object.assign(base, { state: 'table', people: r.seats.slice(k).concat(r.seats.slice(0, k)).map(who), frames: r.frames.map(f => f.k === 'act' ? { n: f.n, k: f.k, i: (f.i - k + n) % n, a: f.a, late: f.late } : { n: f.n, k: f.k, s: turn(f.s, k, mate) }) });
   }
   // Was jemand vor dem Beitreten sieht: Stufe und Gastgeber
-  const peek = (r, uid) => ({ code: r.code, stake: r.stake, lot: buyin(r), mine: seatOf(r, uid) >= 0 || r.queue.some(x => x.uid === uid), hostName: (r.seats.concat(r.queue).find(x => x.uid === r.host) || {}).name || '' });
+  const peek = (r, uid) => ({ team: r.team ? { st: r.team.st, pays: TEAM[r.team.st].pays, foes: r.team.foes } : undefined, code: r.code, stake: r.stake, lot: buyin(r), mine: seatOf(r, uid) >= 0 || r.queue.some(x => x.uid === uid), hostName: (r.seats.concat(r.queue).find(x => x.uid === r.host) || {}).name || '' });
   const members = r => [...new Set(r.seats.filter(x => x.uid && !x.gone).concat(r.queue).map(x => x.uid))];
   // Verlassene Tische auflösen: jeder bekommt seine Chips zurück
   function close(r, now) { for (const uid of members(r)) leave(r, uid, now); if (r.S && running(r)) run(r, now); if (r.S) r.seats.forEach((x, i) => { if (x.uid && !x.paid) settle(r, i); }); }
 
-  const api = { create, join, leave, start, act, tick, ready, rebuy, mood, view, peek, members, empty, close, turn, running, buyin, TURN, SLACK, MAX };
+  const api = { TEAM, TCHIPS, UPS, bigOf, help, create, join, leave, start, act, tick, ready, rebuy, mood, view, peek, members, empty, close, turn, running, buyin, TURN, SLACK, MAX };
   if (node) module.exports = api; else root.Online = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

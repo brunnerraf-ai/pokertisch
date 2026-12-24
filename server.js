@@ -33,7 +33,7 @@
     if (op === 'create' || op === 'join') { const at = (await db.roomsOf(me.id)).filter(c => c !== code); if (at.length) no('Du sitzt noch an Tisch ' + at[0] + '. Verlass ihn zuerst.'); }
     if (op === 'create') { for (let k = 0; k < 5; k++) { const r = O.create(b.table || {}, u); if (await save(db, r, 0, now)) return done(r); } no('Tisch konnte nicht eröffnet werden'); }
     if (op === 'peek') { const x = await db.load(code); if (!x) no('Diesen Tisch gibt es nicht (mehr)'); return { table: O.peek(x.state, me.id), t: now }; }
-    const F = { join: r => O.join(r, u), leave: r => O.leave(r, me.id, now), start: r => O.start(r, me.id, now), act: r => O.act(r, me.id, b.a, b.n, now), tick: r => O.tick(r, now), ready: r => O.ready(r, me.id, now), rebuy: r => O.rebuy(r, me.id, now, b.buy), mood: r => O.mood(r, me.id, b.e), view: () => false }[op];
+    const F = { join: r => O.join(r, u), leave: r => O.leave(r, me.id, now), start: r => O.start(r, me.id, now), act: r => O.act(r, me.id, b.a, b.n, now), tick: r => O.tick(r, now), ready: r => O.ready(r, me.id, now), rebuy: r => O.rebuy(r, me.id, now, b.buy), mood: r => O.mood(r, me.id, b.e), help: r => O.help(r, me.id), view: () => false }[op];
     if (!F) no('Unbekannte Anfrage'); return done(await change(db, code, now, F));
   }
   const api = { handle }; if (node) module.exports = api; else root.PokerServer = api;
