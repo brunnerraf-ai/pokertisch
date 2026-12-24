@@ -80,6 +80,15 @@
     royal: { revenge: 'Ah, {n}. Ich vergesse nie.', gloat: 'Willkommen zurück, {n}. Bringst du wieder Tribut?', morning: 'Der Morgen gehört mir.', night: 'Die Nacht ist mein Reich.', hot: 'Genieße deinen Moment, {n}.', cold: 'Selbst ich habe schlechte Tage.', badbeat: 'Unerhört!', lucky: 'Ein Bettler mit Glück, {n}.', monster: 'Eine königliche Hand, {n}.' }
   };
   for (const k in MORE2) Object.assign(SOC[k], MORE2[k]);
+  // Feiertage (Schlüssel wie in feste.js)
+  const FESTL = {
+    warm: { xmas: 'Frohe Weihnachten, {n}! Ich hab Plätzchen dabei!/Wer hat den schönsten Baum? Meiner nadelt schon.', silvester: 'Auf ein gutes neues Jahr, {n}!/Ich hab Berliner mitgebracht. In einem ist Senf!', ostern: 'Frohe Ostern, {n}! Hast du schon alle Eier gefunden?/Nehmt euch Schokohasen, es sind genug da!', halloween: 'Huch, {n}! Hast du mich erschreckt!/Süßes oder Saures? Ich nehme beides!' },
+    cocky: { xmas: 'Mein Geschenk an euch: Ich spiele mit./Auf meinem Wunschzettel stehen deine Chips, {n}.', silvester: 'Mein Vorsatz fürs neue Jahr: noch öfter gewinnen./Das Feuerwerk mach ich heute am Tisch.', ostern: 'Deine Chips such ich nicht mal, {n}. Die find ich sofort./Ich leg heute die dicken Eier.', halloween: 'Buh! Angst vor mir, {n}?/Mein Kostüm? Gewinner.' },
+    cool: { xmas: 'Frohes Fest./Schnee. Karten. Reicht.', silvester: 'Guten Rutsch./Neues Jahr. Gleicher Tisch.', ostern: 'Frohe Ostern./Nettes Gras.', halloween: 'Schöne Nacht für Bluffs./Gruselig. Weiter.' },
+    clever: { xmas: 'Frohe Weihnachten, {n}. Dein Stapel wäre schön verpackt./Laut Statistik foldet man satt häufiger.', silvester: 'Um Mitternacht steigt die Bluffquote. Vermute ich./Vorsätze halten im Schnitt keine drei Wochen, {n}.', ostern: 'Das Osterdatum lässt sich ausrechnen. Deine Hand auch, {n}./Ein Ei im Gras, eins im Kragen. Interessant.', halloween: 'Geister gibt es nicht. Bluffs schon, {n}./Ein Kürbis besteht zu 90 Prozent aus Wasser.' },
+    royal: { xmas: 'Ein frohes Fest, {n}. Du darfst mir etwas schenken./Der Hof wünscht besinnliche Tage.', silvester: 'Das neue Jahr beginnt, wenn ich es sage./Auf mein Wohl, {n}.', ostern: 'Meine Eier sind aus Gold, {n}./Ein Fest des Frühlings. Annehmbar.', halloween: 'In meinem Schloss spukt es jede Nacht, {n}./Ich verkleide mich nicht. Ich bin prächtig genug.' }
+  };
+  for (const k in FESTL) Object.assign(SOC[k], FESTL[k]);
   /* Gespräche zwischen zwei Bots: erst feste Paare, sonst nach Typ. 0 = erster Bot ({a}), 1 = zweiter ({b}) */
   const PAIRS = [
     ['kern', 'falk', ['0:Lieber Kollege {b}, Ihre Einsätze sind nicht signifikant.', '1:Und Ihre Schätzer sind verzerrt, {a}!'], ['0:{b}, ist Ihr Glück Korrelation oder Kausalität?', '1:Randomisiert, {a}. Reiner Zufall!'], ['1:{a}, wir sollten zusammen ein Paper schreiben.', '0:Nur mit sauberer Identifikationsstrategie, {b}.', '1:Dann eben ohne Sie.'], ['0:{b}, wie groß ist Ihre Stichprobe heute?', '1:Groß genug, um Sie zu schlagen, {a}!']],

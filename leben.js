@@ -37,5 +37,5 @@
     (function step() { if (stop) return; setTimeout(step, 62); if (!seen || document.hidden) return; const now = performance.now(); t += Math.min(.1, (now - last) / 1000); last = now; c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; for (const p of parts) p(c, W, H, t); c.globalCompositeOperation = 'source-over'; })();
     return () => { stop = true; io && io.disconnect(); };
   }
-  root.Leben = { start, LIFE };
+  root.Leben = { start, LIFE, KIT: { R, many, glow, star, twinkle, flash, dust, haze, fall, inside } };
 })(globalThis);

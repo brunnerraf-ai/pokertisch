@@ -143,7 +143,7 @@
     const key = kind === 'daily' ? 'boxes' : 'chests'; if (!c[key]) return null; c[key]--;
     const rows = BOXES[kind].rows, n = c.cold.box++, odds = oddsNow(kind, n); let r = P.rnd() * 100, rank = 0; while (rank < 5 && r >= odds[rank]) r -= odds[rank++];
     if (n + 1 >= LUCK_SURE && rank !== 3) rank = 5;
-    const mine = i => w.own.includes(i.id), rest = f => M.ITEMS.filter(i => f(i) && !mine(i)), gem = kind === 'level' ? rest(i => deco(i) && i.tier < 2) : [], cloth = rest(i => i.x === 'rare'), rare = gem.length && (!cloth.length || P.rnd() * 100 < DECO_LEVEL) ? gem : cloth, sure = ++c.dry >= SURE;
+    const mine = i => w.own.includes(i.id), rest = f => M.ITEMS.filter(i => f(i) && i.x !== 'fest' && !mine(i)), gem = kind === 'level' ? rest(i => deco(i) && i.tier < 2) : [], cloth = rest(i => i.x === 'rare'), rare = gem.length && (!cloth.length || P.rnd() * 100 < DECO_LEVEL) ? gem : cloth, sure = ++c.dry >= SURE;
     if (rank === 5 && !rare.length) rank = 3; // alle seltenen Teile da: Jackpot
     if (rank === 3 || rank === 5) c.cold.box = 0;
     if (sure && rank < 3) rank = 4;
@@ -158,7 +158,7 @@
     const K = CHESTS[kind]; if (w.chips < K.price) return null; w.chips -= K.price;
     const n = c.cold[kind]++, odds = oddsNow(kind, n); let r = P.rnd() * 100, tier = 0; while (tier < 3 && r >= odds[tier]) r -= odds[tier++];
     if (n + 1 >= LUCK_SURE && tier < GOOD[kind]) tier = GOOD[kind]; if (tier >= GOOD[kind]) c.cold[kind] = 0;
-    const free = M.ITEMS.filter(i => i.tier === tier && i.price && !w.own.includes(i.id)), gems = free.filter(deco), left = gems.length && P.rnd() * 100 < DECO_ODDS ? gems : free.filter(i => !deco(i));
+    const free = M.ITEMS.filter(i => i.tier === tier && i.price && i.x !== 'fest' && !w.own.includes(i.id)), gems = free.filter(deco), left = gems.length && P.rnd() * 100 < DECO_ODDS ? gems : free.filter(i => !deco(i));
     const floor = K.price * .8; // Ist das Teil weniger wert als 80 % des Preises, kommt der Rest in Chips dazu
     if (!left.length) { const chips = Math.max(floor, INSTEAD[tier]); w.chips += chips; return { tier, chips }; }
     const item = left[Math.floor(P.rnd() * left.length)], chips = Math.max(0, floor - item.price); w.own.push(item.id); w.chips += chips; return { tier, item: item.id, chips };

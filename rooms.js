@@ -17,6 +17,7 @@
   const FELTS = { blue: ['#2c83b8', '#155580', '#0a304b'], wine: ['#b23149', '#75192e', '#400b18'], violet: ['#8248c4', '#4e2a80', '#2a144a'], black: ['#434a53', '#22272d', '#0e1114'], gold: ['#d1a440', '#8f6a1c', '#4d370a'] };
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
+  const EXTRA = {}; // Räume aus anderen Dateien (festraeume.js)
   /* ---------- Räume: Höhe immer 360 Einheiten, Breite je nach Bildschirm ---------- */
   function room(canvas, kind, W, H, dpr) {
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
@@ -117,7 +118,7 @@
     } else if (kind === 'boutique') {
       box(0, 0, w, 360, lin(0, 0, 0, 200, '#2b1a22', '#6b3a46')); box(0, 160, w, 200, lin(0, 160, 0, 360, '#8a6a62', '#1d1114')); c.strokeStyle = '#ffffff1a'; for (let i = -12; i <= 12; i++) { c.beginPath(); c.moveTo(m + i * 40, 160); c.lineTo(m + i * 150, 360); c.stroke(); }
       for (let i = 0; i < 6; i++) { const a = w / 6, x = i * a + 8; round(x, 14, a - 16, 138, 8, lin(0, 14, 0, 152, '#3d2029', '#1c0d12')); c.strokeStyle = '#e8c27a'; c.lineWidth = 1.5; c.strokeRect(x + 4, 18, a - 24, 130); glow(x + a / 2 - 8, 24, 60, '#ffe2ad', .7); const q = ['#1f3fae', '#d9a93a', '#f1ede2', '#6d1023', '#1b1d22', '#3aa6a0'][i], cx = x + a / 2 - 8; if (i % 2) { dot(cx, 58, 9, '#d9b59a'); c.fillStyle = q; c.beginPath(); c.moveTo(cx - 20, 76); c.quadraticCurveTo(cx, 62, cx + 20, 76); c.lineTo(cx + 16, 132); c.lineTo(cx - 16, 132); c.fill(); box(cx - 1.5, 132, 3, 16, '#e8c27a'); } else for (let r = 0; r < 3; r++) { box(x + 10, 62 + r * 34, a - 36, 3, '#e8c27a'); for (let j = 0; j < 3; j++) { c.fillStyle = ['#d7263d', '#f2c14e', '#e8eef2', '#2f6a8c'][(j + r + i) % 4]; c.beginPath(); c.ellipse(x + 26 + j * (a - 60) / 2, 60 + r * 34, 12, 10, 0, 3.14, 6.29); c.fill(); } } }
-    } else { // trophy
+    } else if (EXTRA[kind]) EXTRA[kind]({ c, w, m, lin, rad, box, round, poly, dot, glow, rnd }); else { // trophy
       box(0, 0, w, 360, lin(0, 0, 0, 200, '#1d0f2b', '#4a2a1a')); carpet(156, '#5c1420', '#16040a', '#c9962f'); for (let i = 0; i < 7; i++) { const a = w / 7, x = i * a + 6, cx = x + a / 2 - 6; round(x, 10, a - 12, 140, 6, lin(0, 10, 0, 150, '#2c1a12', '#120906')); glow(cx, 20, 62, '#ffd98a', .75); for (let r = 0; r < 2; r++) { const y = 76 + r * 62, s = 1 + ((i + r) % 3) * .2; box(x + 5, y, a - 22, 3, '#c9962f'); const g = lin(cx - 14, 0, cx + 14, 0, '#8a5d10', '#fff0b8', '#d79a1e', '#7a4d08'); c.strokeStyle = '#d79a1e'; c.lineWidth = 2.4 * s; c.beginPath(); c.arc(cx - 10 * s, y - 25 * s, 6 * s, 0, 6.3); c.arc(cx + 10 * s, y - 25 * s, 6 * s, 0, 6.3); c.stroke(); c.fillStyle = g; c.beginPath(); c.moveTo(cx - 12 * s, y - 34 * s); c.lineTo(cx + 12 * s, y - 34 * s); c.quadraticCurveTo(cx + 11 * s, y - 14 * s, cx, y - 12 * s); c.quadraticCurveTo(cx - 11 * s, y - 14 * s, cx - 12 * s, y - 34 * s); c.fill(); box(cx - 2 * s, y - 13 * s, 4 * s, 8 * s, g); box(cx - 8 * s, y - 6 * s, 16 * s, 6 * s, '#2a1608'); } }
     }
     // Tiefe: Ränder dunkler, oben leichter Dunst
@@ -193,7 +194,7 @@
     c.save(); path(0); c.clip(); if (st.wood) { c.globalAlpha = .28; for (let i = 0; i < 60; i++) { path(i * .0016); c.strokeStyle = i % 3 ? '#2a1204' : '#ffdca8'; c.lineWidth = (.5 + (i * 7 % 5) * .25) * dpr; c.stroke(); } c.globalAlpha = 1; } c.fillStyle = noise(c); c.globalAlpha = st.wood ? .5 : .9; c.fillRect(0, 0, w, h); c.globalAlpha = 1;
     c.filter = `blur(${h * .008}px)`; path(.02); c.strokeStyle = '#ffffff66'; c.lineWidth = h * .011; c.stroke(); path(.001); c.strokeStyle = '#000a'; c.lineWidth = h * .014; c.stroke(); c.filter = 'none'; c.restore();
     path(0); c.strokeStyle = st.trim + 'aa'; c.lineWidth = 1.3 * dpr; c.stroke();
-    if (st.studs) { for (let i = 0; i < 84; i++) { const t = i / 84 * 6.28319, a = Math.cos(t), b = Math.sin(t), X = Math.sign(a) * Math.pow(Math.abs(a), .72) * (A - .006), z = .5 + .5 * Math.sign(b) * Math.pow(Math.abs(b), .78) * (1 - .006 * asp * 1.250), [x, y] = proj(X, z), r = h * .0055 / (1 + K * z); const g = c.createRadialGradient(x * w - r * .4, y * h - r * .4, 0, x * w, y * h, r * 1.3); g.addColorStop(0, '#fff'); g.addColorStop(.5, st.studs); g.addColorStop(1, '#0008'); c.fillStyle = g; c.beginPath(); c.arc(x * w, y * h, r * 1.3, 0, 6.3); c.fill(); } }
+    if (st.studs) { for (let i = 0; i < 84; i++) { const t = i / 84 * 6.28319, a = Math.cos(t), b = Math.sin(t), X = Math.sign(a) * Math.pow(Math.abs(a), .72) * (A - .006), z = .5 + .5 * Math.sign(b) * Math.pow(Math.abs(b), .78) * (1 - .006 * asp * 1.250), [x, y] = proj(X, z), r = h * .0055 / (1 + K * z); const g = c.createRadialGradient(x * w - r * .4, y * h - r * .4, 0, x * w, y * h, r * 1.3); g.addColorStop(0, '#fff'); g.addColorStop(.5, Array.isArray(st.studs) ? st.studs[i % st.studs.length] : st.studs); g.addColorStop(1, '#0008'); c.fillStyle = g; c.beginPath(); c.arc(x * w, y * h, r * 1.3, 0, 6.3); c.fill(); } }
     const I = .047; path(I - .006); c.fillStyle = '#000c'; c.fill(); path(I - .004); c.strokeStyle = st.trim; c.lineWidth = 2 * dpr; c.stroke();     // Fuge und Zierleiste
     path(I); const g = c.createRadialGradient(w / 2, h * .46, 0, w / 2, h * .5, w * .44); g.addColorStop(0, felt[0]); g.addColorStop(.55, felt[1]); g.addColorStop(1, felt[2]); c.fillStyle = g; c.fill(); // Filz
     if (own) { c.save(); path(I); c.clip(); DRAW[desk](c, proj, A, w, h); c.restore(); }
@@ -212,5 +213,5 @@
   const place = (grade, n = 0) => PLACES[Math.max(0, Math.min(4, grade))][Math.abs(n) % 2];
   // Kleines Vorschaubild eines Tischs
   const minis = {}; const mini = (kind, felt, desk) => { const k = [kind, felt, desk].join(); if (minis[k]) return minis[k]; const c = document.createElement('canvas'); table(c, kind, 260, 118, 2, felt, '', desk); return minis[k] = c.toDataURL(); };
-  root.Rooms = { DESIGNS, mini, room, table, thumb, STYLE, PLACES, NAMES, place };
+  root.Rooms = { DESIGNS, DRAW, EXTRA, mini, room, table, thumb, STYLE, PLACES, NAMES, place };
 })(globalThis);
