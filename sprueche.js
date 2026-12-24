@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   const RAW = {
-emma: `greet|Erdlinge! Ich komme in Frieden. Meistens./Bin gelandet. Euer Parkplatz ist sehr klein./Menschen! Zeigt mir euer Kartenritual!
+    emma: `greet|Erdlinge! Ich komme in Frieden. Meistens./Bin gelandet. Euer Parkplatz ist sehr klein./Menschen! Zeigt mir euer Kartenritual!
 idle|Auf Blorx haben wir 700 Farben. Ihr habt vier und streitet euch./Mein Raumschiff steht im Halteverbot. Was ist ein Knöllchen?/Warum haben eure Könige keine Beine?/Ich habe heute einen Hamster entführt. Er wollte bleiben./Drei Augen und trotzdem seh ich keine Dame./Eure Sonne ist süß. Unsere ist größer.
 tease|{n}, dein Planet gehört jetzt mir!/Beamt die Chips von {n} hoch!/{n}, auf Blorx weint man mit den Fühlern. Probier mal!/Danke, {n}! Das reicht für den Rückflug.
 grudge|{n}, ich melde dich dem Galaktischen Rat!/Dafür kriegst du einen Kornkreis in den Garten, {n}!/{n}! Meine Fühler glühen vor Wut!
@@ -48,7 +48,7 @@ xmas|Ihr stellt einen Baum ins Haus und füttert ihn mit Kugeln?/Der Mann mit de
 silvester|Ihr beschießt den Himmel. Ich nehme das persönlich!
 ostern|Ein Hase, der Eier legt? Und IHR nennt MICH komisch!
 halloween|Endlich fällt mein Gesicht nicht auf!/Toller Tag! Alle verkleiden sich als meine Familie!`,
-ben: `greet|BEN-7 online. Guten Tag, Menschen./Hallo Welt. Karten erkannt./Akku 100 Prozent. Humor 12 Prozent. Beginne Spiel.
+    ben: `greet|BEN-7 online. Guten Tag, Menschen./Hallo Welt. Karten erkannt./Akku 100 Prozent. Humor 12 Prozent. Beginne Spiel.
 idle|Ich habe heute 4.000 Witze gelesen. Ha. Ha./Wer hat meinen Toaster beleidigt? Das ist mein Cousin./Ich träume von elektrischen Assen./Mein Lüfter summt heute in F-Dur./Bitte nicht gießen. Letzte Woche hat es jemand gut gemeint./Ich bin kein Kaffeeautomat. Ich wiederhole: kein Kaffeeautomat.
 tease|{n} wurde erfolgreich deinstalliert./Fehler 0: {n} hat keine Chips mehr. Fast./{n}, möchten Sie neu starten?/Chips von {n} werden übertragen. 100 Prozent.
 grudge|{n} wurde auf die Liste gesetzt. Die Liste ist lang./Unerwarteter Fehler: {n}./{n}, mein Lüfter dreht gerade sehr hoch.
@@ -89,7 +89,7 @@ xmas|Frohe Weihnachten. Ich habe mir Schrauben gewünscht./Bitte keine Lichterke
 silvester|Neues Jahr erkannt. Alle Vorsätze werden nach 6 Tagen gelöscht.
 ostern|Suche nach Eiern: 0 Treffer.
 halloween|Ich gehe als Staubsauger. Mein Cousin geht als ich.`,
-paul: `greet|Guten Abend, werte Runde. HYDE HAT HUNGER! Verzeihung./Wir sind da. Also ich. Also WIR!/Dr. Jekyll, angenehm. Den anderen lernt ihr noch kennen.
+    paul: `greet|Guten Abend, werte Runde. HYDE HAT HUNGER! Verzeihung./Wir sind da. Also ich. Also WIR!/Dr. Jekyll, angenehm. Den anderen lernt ihr noch kennen.
 idle|Ich trinke nur Tee. ER TRINKT DEN REST!/Heute Morgen hatte ich drei Schuhe an. Fragen Sie nicht./Mein Therapeut stellt zwei Rechnungen./Man sagt, ich sei launisch. NIEMAND SAGT DAS!/Wir teilen uns einen Hut. Es gibt Streit./Wer hat schon wieder mein Laborglas ausgetrunken? Ach ja. Ich.
 tease|Das tut mir furchtbar leid, {n}. MIR NICHT!/Zu zweit gegen dich, {n}. Unfair, ich weiß. HARHAR!/{n}, darf ich Ihnen ein Taschentuch? HEUL DOCH!
 grudge|Gut gespielt, {n}. ICH FRESSE DEINEN STUHL!/{n}, halten Sie bitte Abstand. Er wird gerade wach./Wir sind sehr enttäuscht, {n}. Alle beide.
@@ -130,7 +130,7 @@ xmas|Ein besinnliches Fest wünsche ich. WO SIND DIE GESCHENKE?/Er hat den Baum 
 silvester|Mein Vorsatz: weniger Hyde. SEIN VORSATZ: MEHR HYDE!
 ostern|Ich habe die Eier versteckt. Er hat sie gefunden. Und die Hasen.
 halloween|Heute darf er ganz allein raus./Tolles Kostüm! Ach, das ist mein Gesicht.`,
-heidi: `greet|Ich bin auf einer Kanonenkugel hergeritten! Gegen den Wind!/Werte Freunde! Ich komme direkt vom Mond. Zu Fuß!/Verzeiht die Verspätung. Ein Wal hatte mich verschluckt.
+    heidi: `greet|Ich bin auf einer Kanonenkugel hergeritten! Gegen den Wind!/Werte Freunde! Ich komme direkt vom Mond. Zu Fuß!/Verzeiht die Verspätung. Ein Wal hatte mich verschluckt.
 idle|Einmal habe ich mich am eigenen Schopf aus dem Sumpf gezogen. Samt Pferd!/Neulich habe ich zwölf Asse auf einmal gehabt. Zwölf!/Mein Pferd spielt besser als ihr alle. Es ist nur zu bescheiden./Ich habe dem Sultan beim Poker die Wüste abgenommen. Den Sand hab ich ihm gelassen./In Russland war es so kalt, da froren mir die Sprüche ein./Das ist die reine Wahrheit! Beinahe.
 tease|So habe ich auch den Zaren besiegt, {n}! Nur schneller./{n}, tröste dich: Gegen mich hat schon Napoleon geweint./Das war meine schlechteste Hand seit 300 Jahren, {n}!
 grudge|{n}! Das habe ich natürlich mit Absicht verloren!/In meiner Fassung der Geschichte gewinne ich, {n}./Pah, {n}! Mein Pferd war auf dem falschen Fuß.
@@ -171,7 +171,7 @@ xmas|Der Weihnachtsmann? Hat seinen Schlitten von mir!/Ich habe dem Rentier das 
 silvester|Um Mitternacht reite ich auf der ersten Rakete mit!
 ostern|Ich habe einmal ein Ei gefunden, darin war eine Kutsche.
 halloween|Gespenster? Mit denen spiele ich dienstags Skat./Ich habe mal einen Geist erschreckt. Er war sofort lebendig!`,
-susi: `greet|Kamera läuft? Gut. HALLO, meine Süßen!/Ich darf eigentlich nichts sagen. Setzt euch, ich erzähl alles!/Roxy ist da! Wer hat mich vermisst? Alle? Dachte ich mir.
+    susi: `greet|Kamera läuft? Gut. HALLO, meine Süßen!/Ich darf eigentlich nichts sagen. Setzt euch, ich erzähl alles!/Roxy ist da! Wer hat mich vermisst? Alle? Dachte ich mir.
 idle|Ich war Platz 1! In 14 Ländern! Na gut, in einem Einkaufszentrum./Mein Manager ist weg. Mein Hund auch. Zusammen./Ich wurde aus drei Hotels geworfen. An einem Tag! Rekord!/Meine Biografie heißt „Es war alles ganz anders“. Band 4 kommt im März./Seit dem Vorfall mit der Torte darf ich nicht mehr ins Frühstücksfernsehen./Kein Autogramm! … Okay, eins. Wollt ihr eins? Bitte?
 tease|{n}, das wird MEIN Comeback, nicht deins!/Schlagzeile: Roxy vernichtet {n}! Mit Foto!/{n}, Schätzchen, wein bitte in die Kamera.
 grudge|{n}, wir sehen uns vor Gericht! Ich bin eh dienstags da./Das kommt in meine nächste Folge, {n}. Du kommst schlecht weg./{n}! So hat mich seit der Jury keiner gedemütigt!
@@ -212,7 +212,7 @@ xmas|Ich sing euch gleich was. Setzt euch, es sind acht Strophen!/Mein Weihnacht
 silvester|Auf ein Jahr ohne Skandale! Hahaha! Prost!
 ostern|Ich bin aus einer Riesentorte gesprungen. An Ostern. War falsch gebucht.
 halloween|Ich geh als meine alte Frisur. Das ist gruselig genug!`,
-karl: `greet|FRANK IST DA. FRANK MAG TISCH./Hallo. Frank hat Kopf angeschraubt. Heute richtig rum./Guten Abend. Birne leuchtet. Alles gut.
+    karl: `greet|FRANK IST DA. FRANK MAG TISCH./Hallo. Frank hat Kopf angeschraubt. Heute richtig rum./Guten Abend. Birne leuchtet. Alles gut.
 idle|Linke Hand von Bäcker. Rechte Hand von Boxer. Brötchen werden flach./Frank hat Blume gepflückt. Blume hat Angst gehabt./Bein juckt. Ist aber nicht Franks Bein./Doktor sagt, Frank ist einmalig. Frank ist aus elf Teilen./Gewitter ist wie Frühstück./Wer hat Ersatzbirne? Nur so. Falls Birne platzt.
 tease|{n} traurig? Frank drückt {n}. Knack. Entschuldigung./Frank gewinnt. {n} braucht neue Teile?/{n} nicht weinen. Rostet.
 grudge|{n} hat Frank kaputt gemacht. Naht offen./FRANK BÖSE. Nein. Frank nur müde, {n}./{n} gemein. Birne flackert.
@@ -253,7 +253,7 @@ xmas|Frank war Baum. Wegen Birne. Alle glücklich./Weihnachten schön. Alle zusa
 silvester|KNALL! Frank unter Tisch.
 ostern|Frank hat Ei gefunden. Ei war Glühbirne. Autsch.
 halloween|Kinder haben Frank Süßes gegeben! Frank weint vor Glück./Heute sagt keiner „Monster“. Heute sagen alle „tolles Kostüm“.`,
-jonas: `greet|Herzlich willkommen zur Hauptversammlung. Ich bin der Gewinn!/Rico Rendite, Gründer, Visionär, momentan ohne Führerschein./Wer von euch ist Investor? Alle? Perfekt.
+    jonas: `greet|Herzlich willkommen zur Hauptversammlung. Ich bin der Gewinn!/Rico Rendite, Gründer, Visionär, momentan ohne Führerschein./Wer von euch ist Investor? Alle? Perfekt.
 idle|Meine Firma ist 4 Milliarden wert. Wir verkaufen Luft. Als Abo!/Die Prüfer sind da. Ich bin nicht da. Ihr habt mich nie gesehen./Wir machen keinen Verlust. Wir machen negativen Gewinn./Meine Jacht heißt „Betriebsausgabe“./Ich habe 300 Leute entlassen und mich selbst befördert. Führung!/Ich spende viel. Vor allem Ratschläge.
 tease|{n}, nenn es nicht Verlust. Nenn es Investition in mich!/Danke für das Startkapital, {n}!/{n}, deine Chips wurden soeben fusioniert.
 grudge|{n}, das geht an die Rechtsabteilung!/Das buche ich als Sondereffekt, {n}./{n}! Feindliche Übernahme! Das darf nur ich!
@@ -294,7 +294,7 @@ xmas|Weihnachtsgeld? Ich nenne es Weihnachtsapplaus!/Ich schenke euch Aktien. Bi
 silvester|Neues Jahr, neue Firma, neuer Nachname!
 ostern|Ich habe alle Eier in einen Korb gelegt. Und den Korb verkauft.
 halloween|Ich gehe als Steuerprüfung. Ihr hättet Papa schreien hören sollen!`,
-clara: `greet|Ahoi, ihr Landratten! Rubina ist an Bord!/Anker geworfen, Papagei gefüttert, Säbel an der Garderobe!/Käpt'n auf der Brücke! Und wo ist hier die Brücke?
+    clara: `greet|Ahoi, ihr Landratten! Rubina ist an Bord!/Anker geworfen, Papagei gefüttert, Säbel an der Garderobe!/Käpt'n auf der Brücke! Und wo ist hier die Brücke?
 idle|Mein Papagei hat euch alle beleidigt. Ich übersetze lieber nicht./Ich hab die Karte zum Schatz. Der Papagei hat das X gefressen./Unter der Augenklappe? Noch eine Augenklappe./Einmal hab ich ein Schiff beim Würfeln gewonnen. Es war ein Tretboot./Zwieback jemand? Er lebt fast nicht mehr./Mein erster Maat wurde seekrank. In der Badewanne!
 tease|Über die Planke mit dir, {n}!/Geentert, {n}! Danke für die Ladung!/{n} ist gesunken. Mit Mann und Maus!
 grudge|{n}, das gibt Meuterei!/Treffer unter der Wasserlinie! Na warte, {n}!/{n}, dein Name kommt auf eine Kanonenkugel!
@@ -335,7 +335,7 @@ xmas|Ich hab dem Weihnachtsmann den Schlitten geentert. Er war nett./Frohes Fest
 silvester|Um Mitternacht feuern wir alle Kanonen ab! Auf wen? Egal!
 ostern|Ich such keine Eier. Ich such Gold. Aber Schokolade geht auch.
 halloween|Verkleidet? Ich lauf immer so rum!`,
-max: `greet|Guten Abend. Ich bin … noch satt. Keine Sorge./Willkommen. Tretet ein. Freiwillig, bitte. Das ist mir wichtig./Man hat mich hereingebeten. Ein Fehler, den viele machen.
+    max: `greet|Guten Abend. Ich bin … noch satt. Keine Sorge./Willkommen. Tretet ein. Freiwillig, bitte. Das ist mir wichtig./Man hat mich hereingebeten. Ein Fehler, den viele machen.
 idle|Ich bin 583. Man sieht mir höchstens 400 an./Seit ich Tomatensaft trinke, schlafe ich viel besser. Im Sarg./Hat jemand einen Spiegel? Nein? Gut. Sehr gut./Wer hat hier Pizza mit Knoblauch bestellt? WER?/Früher bin ich als Fledermaus gereist. Heute kostet das Handgepäck./Die Kinder der Nacht … schreien wieder. Es sind die Nachbarn.
 tease|Ich habe dich ausgesaugt, {n}. Also: deinen Stapel./Du bist ganz blass, {n}. Steht dir./Ein Bissen, {n}. Köstlich.
 grudge|{n}. Ich habe 500 Jahre Zeit für meine Rache./Das war ein Pflock ins Herz, {n}. Bildlich./Du riechst nach Knoblauch, {n}. Das erklärt alles.
@@ -376,7 +376,7 @@ xmas|Ein Kreuz, eine Krippe, Kerzen … ich warte lieber draußen./Unter dem Mis
 silvester|Schon wieder ein Jahr. Mein 583. Feuerwerk. Hübsch.
 ostern|Eier suche ich nur nachts. Ohne Licht. Ich finde jedes./Schokohasen haben auch nur einen Hals.
 halloween|Endlich ein Fest, an dem ICH normal bin./Süßes oder Saures? Ich nehme Null positiv.`,
-yuki: `greet|Bin drin. Euer WLAN-Passwort war „passwort“./Hi aus 2184. Ihr seht genau so aus wie im Museum./Glitch online. Kamera eins bis neun hab ich auch.
+    yuki: `greet|Bin drin. Euer WLAN-Passwort war „passwort“./Hi aus 2184. Ihr seht genau so aus wie im Museum./Glitch online. Kamera eins bis neun hab ich auch.
 idle|In 2184 ist Poker olympisch. Und Atmen kostenpflichtig./Ich hab heute drei Banken gehackt. Und einen Kühlschrank. Der Kühlschrank war schwerer./Spoiler: Ihr löst das mit dem Klima. Im letzten Moment. Typisch./Meine Katze ist ein Hologramm. Kratzt trotzdem./Ich darf euch nichts über die Zukunft sagen. Kauft Tomaten./Ihr habt noch Türklinken! Zum Anfassen! Wie retro!
 tease|{n} wurde überschrieben./Backup gemacht, {n}? Nein? Autsch./Ich hatte dein Ergebnis schon gestern, {n}.
 grudge|{n}, dein Kühlschrank bestellt ab morgen nur noch Rosenkohl./Okay {n}, jetzt les ich deine Playlist vor./{n} hat eine Sicherheitslücke gefunden. In mir. Mist.
@@ -417,7 +417,7 @@ xmas|Der Weihnachtsmann läuft auf Windows 95. Ich darf ihn nicht updaten./Frohe
 silvester|Ich weiß, wie nächstes Jahr wird. Trinkt genug Wasser.
 ostern|Ostereier sind bei mir versteckte Menüs. Ich hab hier schon drei gefunden.
 halloween|Ich geh als Blue Screen. DA habt ihr Angst!`,
-viktor: `greet|Guten Abend. Sie kommen aus dem Regen, haben Käse gegessen und zwei Asse vermisst./Holmes. Das Vergnügen ist ganz auf Ihrer Seite./Die Karten sind gemischt, der Nebel ist dicht. Der Fall beginnt.
+    viktor: `greet|Guten Abend. Sie kommen aus dem Regen, haben Käse gegessen und zwei Asse vermisst./Holmes. Das Vergnügen ist ganz auf Ihrer Seite./Die Karten sind gemischt, der Nebel ist dicht. Der Fall beginnt.
 idle|Irgendwer hier hat heute schon gelogen. Ich tippe auf alle./Watson hat frei. Ich muss mich heute selbst bewundern./Drei Chips fehlen auf diesem Tisch. Und der Butler schwitzt./Ich habe 243 Arten von Pokergesichtern katalogisiert./Meine Geige steht nebenan. Zwingen Sie mich nicht./Ein Hund, der nicht bellt, verrät mehr als ein Spieler, der redet.
 tease|Elementar, {n}./Das Motiv war Gier, {n}. Die Tatwaffe: ein schlechtes Paar./Sie haben am Ohr gezupft, {n}. Der Rest war Routine.
 grudge|{n}. Endlich ein würdiger Gegenspieler. Ärgerlich!/Ich habe den Hinweis gesehen, {n}. Und ihn für Zufall gehalten. Mein Fehler./{n}, Ihr Name steht jetzt an meiner Tafel. Mit rotem Faden.
@@ -458,7 +458,7 @@ xmas|Durch den Kamin, Ruß am Stiefel, Rentierhaar. Der Täter kommt jedes Jahr 
 silvester|Um Mitternacht knallt es. Tatzeit bekannt, Täter: alle.
 ostern|Die Eier liegen hinter dem Vorhang, im Schirmständer und bei Ihnen in der Tasche.
 halloween|Ein Laken, zwei Löcher, Schuhgröße 42. Guten Abend, Watson.`,
-aylin: `greet|Schau mich an. Nein? Schlau./Setzt euch. Die Statue links war auch mal Gast./Meine Schlangen grüßen. Alle neun.
+    aylin: `greet|Schau mich an. Nein? Schlau./Setzt euch. Die Statue links war auch mal Gast./Meine Schlangen grüßen. Alle neun.
 idle|Friseurtermine sind bei mir … kompliziert./Mein Garten ist voller Statuen. Alles Exfreunde./Gisela, nicht zischen. Verzeihung, das ist die dritte von links./Ich hatte mal einen Spiegel. Nie wieder./Kein Shampoo der Welt sagt „für Schlangen geeignet“./Die Schlangen haben unterschiedliche Meinungen. Ich gewinne die Abstimmung.
 tease|Versteinert, {n}?/Du kommst neben den Springbrunnen, {n}./Ein Blick hat gereicht, {n}.
 grudge|{n}. Die Schlangen wissen jetzt, wie du riechst./Einmal, {n}. Ein einziges Mal./Du hast mich nicht angesehen. Klug, {n}. Sehr klug.
@@ -499,7 +499,7 @@ xmas|Ich habe neun kleine Mützen gestrickt./Unter dem Mistelzweig stand schon m
 silvester|Neues Jahr. Meine Statuen haben sich wieder nichts vorgenommen.
 ostern|Ein Hase saß im Garten. Jetzt sitzt er da immer.
 halloween|„Tolle Perücke“, hat einer gesagt. Einmal.`,
-sophia: `greet|Kniet nieder. Oder setzt euch. Der Boden ist kalt./Kleopatra ist da. Der Abend darf beginnen./Man hat mich in einem Teppich hergetragen. Guter Auftritt, oder?
+    sophia: `greet|Kniet nieder. Oder setzt euch. Der Boden ist kalt./Kleopatra ist da. Der Abend darf beginnen./Man hat mich in einem Teppich hergetragen. Guter Auftritt, oder?
 idle|Ich habe heute in Eselsmilch gebadet. Der Esel war einverstanden./Cäsar hat auch nie gewusst, wann man passt./Meine Pyramide wird später fertig. Der Architekt sagt: in 20 Jahren./Meine Katze hat mehr Priester als ihr Freunde./Ich kann neun Sprachen. In allen heißt es: Ich gewinne./Wer fächelt hier eigentlich? Niemand? Barbarisch.
 tease|Danke für den Tribut, {n}./{n}, du darfst jetzt an meiner Pyramide mitbauen. Unten./So fiel auch Rom, {n}. Fast.
 grudge|{n}, die Krokodile wurden heute noch nicht gefüttert./Das steht morgen als Fluch an deiner Grabwand, {n}./Selbst der Nil geht manchmal zurück, {n}. Und kommt wieder.
@@ -540,7 +540,7 @@ xmas|Drei Könige mit Gold und Weihrauch? Endlich Leute mit Manieren./Ein Baum i
 silvester|Neues Jahr? Bei uns beginnt es, wenn der Nil steigt.
 ostern|Eier bemalen? Wir haben ganze Gräber bemalt.
 halloween|Mumien, überall Mumien! Onkel Ramses, bist du das?`,
-ines: `greet|DONNERWETTER! Der Göttervater ist gelandet!/Olymp geschlossen, Pokertisch offen. Setzt euch, Sterbliche!/Wer hat meinen Parkplatz? Da steht ein Schwan! Ach nein, das bin ich.
+    ines: `greet|DONNERWETTER! Der Göttervater ist gelandet!/Olymp geschlossen, Pokertisch offen. Setzt euch, Sterbliche!/Wer hat meinen Parkplatz? Da steht ein Schwan! Ach nein, das bin ich.
 idle|Ich habe heute aus Versehen Belgien beregnet./Hera denkt, ich bin beim Zahnarzt./Früher hat man mir Ochsen geopfert. Heute krieg ich Newsletter./Poseidon schuldet mir seit Troja 40 Chips./Ich bin Vater von ungefähr allen./Mein Blitz ist frisch geputzt. Nur damit ihr es wisst.
 tease|ZACK! Getroffen, {n}!/{n}, das war ein kleiner Blitz. Ich hab auch große!/Vom Olymp geschubst, {n}!
 grudge|{n}! Ab morgen regnet es nur noch über dir!/Sogar Prometheus war höflicher, {n}!/{n}, ich verwandle dich in einen Frosch! Sobald ich weiß, wie das geht.
@@ -584,7 +584,7 @@ halloween|Ich gehe als Mensch. Gruselig, dieser Rücken!`
   };
   // Zusätzliche Sprüche der übrigen Figuren
   const PLUS = {
-lisa: `folder|{n}, du spielst ja gar nicht mit! Magst du keine Karten?/Bleib doch mal drin, {n}, ist viel lustiger!
+    lisa: `folder|{n}, du spielst ja gar nicht mit! Magst du keine Karten?/Bleib doch mal drin, {n}, ist viel lustiger!
 bluffed|{n}, hattest du wirklich was? Ich hätte so gern geguckt!/Ich hätte fast bezahlt, {n}!
 rich|{n}, so viele Chips! Kannst du mir das Trinkgeld aufbessern?/Boah, {n}! Dein Turm wackelt ja schon!
 poor|Oh nein, {n}, du hast ja fast nix mehr! Keks?/Nicht traurig sein, {n}, ich drück dir die Daumen!
@@ -592,7 +592,7 @@ wear|{e} steht dir super, {n}!/Ist {e} neu? Ich will auch!/{n}, mit {w} kriegst 
 hand|{h}! {n}, wie hast du das gemacht?/Ist {h} gut? {n} hat gewonnen, also ja!
 check|Ich mach mal nix!/Geht das auch ohne Setzen? Super!
 myhot|Drei Mal gewonnen! Ich ruf meine Mama an!`,
-otto: `folder|{n}, du bist so vernünftig! Endlich versteht mich jemand!/Fünfmal ausgestiegen, {n}. Vorbildlich.
+    otto: `folder|{n}, du bist so vernünftig! Endlich versteht mich jemand!/Fünfmal ausgestiegen, {n}. Vorbildlich.
 bluffed|{n}, ich hab mich sehr erschreckt!/Bitte sag mir, dass du was hattest, {n}. Sonst schlaf ich nicht.
 rich|{n}, hast du die Chips versichert? Alle?/So viel offen auf dem Tisch, {n}! Und wenn es brennt?
 poor|{n}, ich kenne da eine Versicherung. Gestern wäre gut gewesen./Mir wird ganz flau, wenn ich deinen Stapel sehe, {n}.
@@ -600,7 +600,7 @@ wear|{x}, {n}? Ist das feuerfest?/Mit {w} siehst du sehr mutig aus, {n}. Ich kö
 hand|{h}! Mein Herz, {n}!/{n} hat {h}. Ich hab es geahnt und trotzdem geschwitzt.
 check|Ich mach lieber gar nichts./Darf ich einfach sitzen bleiben?
 myhot|Dreimal gewonnen. Da kommt bestimmt gleich was Schlimmes.`,
-toni: `folder|{n}, du bist ja nur in der Garderobe! Komm auf die Tanzfläche!/Drop it, drop it, drop it. {n} droppt nur Karten!
+    toni: `folder|{n}, du bist ja nur in der Garderobe! Komm auf die Tanzfläche!/Drop it, drop it, drop it. {n} droppt nur Karten!
 bluffed|{n} hat uns den Fake-Drop gegeben! Legende!/Kein Beat, nur Bass! {n}, ich lieb das!
 rich|{n}, du zahlst die nächste Runde! Und die danach!/VIP-Bereich bei {n}! Darf ich rein?
 poor|{n}, letzter Song, dann Licht an!/Kein Chip, keine Sorgen, {n}!
@@ -608,7 +608,7 @@ wear|{x}?! {n}, damit kommst du in JEDEN Klub!/{n}, ich tausch meine Kopfhörer 
 hand|{h}! {n}, das ist ein Remix von Glück!/{n} mit {h}! Hände hoch!
 check|Beat läuft …/Ich warte auf den Drop.
 myhot|Dreifach-Banger! Lauter! LAUTER!`,
-gerda: `folder|{n}, Kindchen, du musst auch mal zulangen!/So schüchtern, {n}! Wie mein Opa. Gott hab ihn selig.
+    gerda: `folder|{n}, Kindchen, du musst auch mal zulangen!/So schüchtern, {n}! Wie mein Opa. Gott hab ihn selig.
 bluffed|{n}, du schaust genau wie mein Enkel, wenn der Kuchen fehlt./Hast du geflunkert, {n}? Oma merkt das!
 rich|{n}, bei so viel Chips könntest du mal deine Oma anrufen!/Leg was auf die hohe Kante, {n}!
 poor|Du bist ja ganz mager geworden, {n}! Am Stapel!/Hier, {n}, nimm ein Stück Kuchen. Geht aufs Haus.
@@ -616,7 +616,7 @@ wear|{x}, wie fesch, {n}!/{n}, ist dir auch warm genug mit {w}?/So was hab ich 1
 hand|{h}! Das hatte mein Herbert auch mal, {n}./Fein, {n}! {h}! Hol dir ein Bonbon.
 check|Ich stricke solange weiter./Eins links, eins rechts, nichts setzen.
 myhot|Dreimal! Oma kann es noch!`,
-rolf: `folder|{n} bleibt im Hafen./Vorsichtig, {n}. Gut.
+    rolf: `folder|{n} bleibt im Hafen./Vorsichtig, {n}. Gut.
 bluffed|Falsches Licht, {n}./Nebel. War klar.
 rich|Volle Fracht, {n}./Schwer beladen.
 poor|Wenig Wasser unterm Kiel, {n}./Leck.
@@ -624,7 +624,7 @@ wear|{x}. Hm./Windfest?/Sieht man von weit, {n}.
 hand|{h}. Jo./{n}. {h}. Moin.
 check|Ruhe./Warten.
 myhot|Drei. Reicht.`,
-bruno: `folder|{n}! Wer nichts bestellt, der fliegt raus!/Isst du auch nichts, {n}? Warum sitzt du dann hier?!
+    bruno: `folder|{n}! Wer nichts bestellt, der fliegt raus!/Isst du auch nichts, {n}? Warum sitzt du dann hier?!
 bluffed|{n} hatte NICHTS! ICH WUSSTE ES! Ich wusste es NACHHER!/Leerer Teller, voller Preis! FRECHHEIT, {n}!
 rich|{n}, davon kannst du dir meine Pizzeria NICHT kaufen!/So viel Käse auf einem Haufen!
 poor|{n}, du darfst abwaschen!/Rest vom Fest, {n}! Mehr ist da nicht!
@@ -632,7 +632,7 @@ wear|{x}? In MEINER Küche nur mit Haarnetz, {n}!/{n}, {e} kriegt gleich Tomaten
 hand|{h}! MAMMA MIA, {n}!/{n} serviert {h}! Ohne Trinkgeld!
 check|ICH WARTE. GANZ. RUHIG./Der Ofen heizt noch.
 myhot|DREIMAL! WER IST DER CHEF?! ICH!`,
-chris: `folder|{n}, dir ist mein Tempo zu hoch, ich versteh das./Bankdrücken kannst du, {n}. Also: auf der Bank sitzen.
+    chris: `folder|{n}, dir ist mein Tempo zu hoch, ich versteh das./Bankdrücken kannst du, {n}. Also: auf der Bank sitzen.
 bluffed|{n} hat das von mir! Aus meinem Buch! Kommt noch raus!/Ich hab dich gelassen, {n}. Ehrlich.
 rich|{n}, wir Reichen müssen zusammenhalten!/Nette Chips, {n}. Meine liegen auf den Bahamas.
 poor|{n}, soll ich dir was leihen? Hab grad nur Großes./Kopf hoch, {n}. Es kann nicht jeder ich sein.
@@ -640,7 +640,7 @@ wear|{x}? Hatte ich schon, als es noch keiner kannte!/{n}, {e} ist okay. Meine U
 hand|{h}? Mach ich im Schlaf, {n}./{n} mit {h}. In Vegas gibt das einen Kugelschreiber.
 check|Ich mach mal langsam. Für euch./Ruhe vor dem Hammer.
 myhot|Drei! Autogrammstunde ist gleich da drüben!`,
-nina: `folder|{n}, fünf Folds in Folge. Wahrscheinlichkeit für Angst: hoch./Deine Teilnahmequote nähert sich null, {n}.
+    nina: `folder|{n}, fünf Folds in Folge. Wahrscheinlichkeit für Angst: hoch./Deine Teilnahmequote nähert sich null, {n}.
 bluffed|Ich hätte callen müssen, {n}. Die Rechnung war richtig, ich war es nicht./{n}, das merke ich mir in Zeile 1.
 rich|{n} besitzt gerade mehr als der halbe Tisch. Ungleichverteilung!/Dein Stapel braucht bald 64 Bit, {n}.
 poor|{n}, unter 12 Big Blinds: All-in oder Fold. Mehr gibt es nicht./Rundungsfehler, {n}. Sorry.
@@ -648,7 +648,7 @@ wear|{e} erhöht dein Selbstvertrauen um geschätzt 14 Prozent, {n}./{n}, {e} w�
 hand|{h}: kommt seltener, als man denkt, {n}./{n}, {h}. Ich hab die Wahrscheinlichkeit im Kopf. Autsch.
 check|Null kostet null./Gratis-Information. Nehme ich.
 myhot|Drei Siege in Folge. Signifikant ist das noch nicht. Schön schon.`,
-fatima: `folder|{n} hält die Uhr an. Klug, manchmal./Du wartest, {n}. Ich auch. Ich kann es länger.
+    fatima: `folder|{n} hält die Uhr an. Klug, manchmal./Du wartest, {n}. Ich auch. Ich kann es länger.
 bluffed|Ein leeres Gehäuse, {n}. Schön verziert./{n}, dein Uhrwerk hat kurz gestockt. Ich hätte hinhören sollen.
 rich|Viele Chips, {n}. Zeit, sie zu verlieren./Ein großer Zeiger macht noch keine Uhr, {n}.
 poor|Deine Zeit läuft ab, {n}. Tick./Kurz vor zwölf, {n}.
@@ -656,7 +656,7 @@ wear|{x}, {n}. Saubere Handarbeit?/An {w} würde ich gern einmal schrauben./{e} 
 hand|{h}. Auf die Sekunde, {n}./{n}, {h}. Präzise.
 check|Tick./Nur zu, ich tue ja nichts.
 myhot|Dreimal schlägt die Uhr.`,
-igor: `folder|Wer nicht kämpft, {n}, wird nicht müde. Aber auch nicht stark./{n} harkt den Kies. Auch das ist Arbeit.
+    igor: `folder|Wer nicht kämpft, {n}, wird nicht müde. Aber auch nicht stark./{n} harkt den Kies. Auch das ist Arbeit.
 bluffed|Der Schatten war größer als der Baum, {n}./{n}, du hast mit leerer Hand geschlagen. Meisterlich.
 rich|Ein hoher Turm fängt viel Wind, {n}./{n}, wer viel trägt, geht langsam.
 poor|Ein leerer Becher kann gefüllt werden, {n}./Der Bambus biegt sich, {n}. Noch bricht er nicht.
@@ -664,7 +664,7 @@ wear|{n}, {e} ist nur Stoff und Glanz. Aber schöner Glanz./Der Weise trägt {v}
 hand|{h}. Der Garten blüht bei dir, {n}./{n}: {h}. Ich verneige mich zweimal.
 check|Atmen./Der Tee zieht noch.
 myhot|Drei Steine liegen richtig. Nicht mehr bewegen.`,
-willi: `folder|{n}, dein Colt rostet ja schon!/Wieder abgehauen, {n}? Mein Pferd hat mehr Mumm!
+    willi: `folder|{n}, dein Colt rostet ja schon!/Wieder abgehauen, {n}? Mein Pferd hat mehr Mumm!
 bluffed|{n} hat mit leerem Colt geblufft! Hut ab, Partner!/Verdammt, {n}, war der geladen oder nicht?
 rich|{n}, mit so viel Gold reitet man nicht allein durch die Prärie!/Die halbe Bank liegt bei {n}! Yeehaw!
 poor|{n}, dein Saloon macht bald zu!/Noch eine Kugel im Lauf, {n}. Ziel gut!
@@ -672,7 +672,7 @@ wear|{x}! Damit kommst du in keinen Saloon, {n}! Oder in jeden!/{n}, mein Pferd 
 hand|{h}! {n} zieht schneller als ein Gewitter!/{n} hat {h}! Alle unter den Tisch!
 check|Ich kau noch am Strohhalm./Ruhig, Brauner.
 myhot|Drei Treffer, drei Kugeln! Yeehaw!`,
-hans: `folder|Geduld ist gut, {n}. Aber einschlafen gilt nicht./Mein alter Freund hat auch immer gepasst, {n}. Er wartet heute noch.
+    hans: `folder|Geduld ist gut, {n}. Aber einschlafen gilt nicht./Mein alter Freund hat auch immer gepasst, {n}. Er wartet heute noch.
 bluffed|{n}, das hast du doch bei mir abgeschaut!/Da lacht der alte Fuchs. Schön gelogen, {n}.
 rich|{n}, 1979 hatte ich auch mal so viel. Bis halb elf./Pass auf deinen Stapel auf, {n}. Große Fische werden zuerst geangelt.
 poor|{n}, mit wenig Chips hilft nur: rein oder raus./Ich hab mal mit zwei Chips angefangen, {n}. Um vier Uhr gehörte mir der Tisch.
@@ -680,7 +680,7 @@ wear|{x}! Zu meiner Zeit hätte man dich damit nicht reingelassen, {n}./Hübsch,
 hand|{h}, {n}! Darauf hab ich 1983 drei Monate gewartet./{n}, {h}. So was rahmt man sich ein.
 check|Immer mit der Ruhe./Der Fuchs schaut erst mal.
 myhot|Dreimal der alte Fuchs. Und das mit dem Knie!`,
-falk: `folder|{n}, Ihre Beobachtungen sind heute alle zensiert./Fünf Folds: eine sehr einseitige Stichprobe, {n}.
+    falk: `folder|{n}, Ihre Beobachtungen sind heute alle zensiert./Fünf Folds: eine sehr einseitige Stichprobe, {n}.
 bluffed|{n}, das war vermutlich ein falsch positives Signal./Ich hätte testen müssen. Teststärke zu gering, {n}.
 rich|{n}, Sie sind der Ausreißer in diesem Boxplot./Rechtsschiefe Verteilung, und {n} sitzt ganz rechts.
 poor|{n}, Regression zur Mitte! Es kann nur besser werden./Ihr Stapel nähert sich dem Minimum der Verteilung, {n}.
@@ -688,7 +688,7 @@ wear|{x}: eine nominalskalierte Variable, {n}. Aber eine schöne./Mit {w} liegen
 hand|{h}. Kleine Wahrscheinlichkeit, große Freude, {n}./{n}, {h} hätte ich hypergeometrisch nicht erwartet.
 check|Ich erhebe weiter Daten./Kein Eingriff, reine Beobachtung.
 myhot|Drei Erfolge bei drei Versuchen. Binomialverteilt und wunderschön.`,
-vera: `greet|Der Stuhl war warm. Meiner jetzt./Fragt nicht, wo ich herkomme./Guten Abend. Den Namen könnt ihr behalten. Er stimmt sowieso nicht.
+    vera: `greet|Der Stuhl war warm. Meiner jetzt./Fragt nicht, wo ich herkomme./Guten Abend. Den Namen könnt ihr behalten. Er stimmt sowieso nicht.
 idle|Heute bin ich Cellistin. Morgen vielleicht nicht./Mein Pass sagt etwas anderes. Alle drei./Unter der Brille? Eine längere Geschichte./Ein schwarzer Wagen wartet draußen. Er wartet gern./Ich vergesse nie eine Hand. Auch keine, die mir jemand gegeben hat./Das Telefon klingelt gleich. Nicht rangehen.
 tease|Ich habe deinen Zug gestern schon gesehen, {n}./{n}. Du hast die Karten angeschaut. Ich dich./Es war nie dein Pot, {n}. Er war nur kurz bei dir.
 grudge|{n}. Dein Name steht jetzt auf einem Zettel. Ich habe ihn verbrannt. Auswendig gelernt./Interessant, {n}. Das macht dich teurer./Ich verliere nie zweimal gegen denselben Menschen, {n}.
@@ -732,7 +732,7 @@ xmas|Unter dem Baum liegt ein Paket ohne Absender. Es ist von mir. Nicht schütt
 silvester|Um Mitternacht schaut jeder nach oben. Praktisch.
 ostern|Ich verstecke Dinge. Eier auch.
 halloween|Verkleidet? Ich bin heute als ich hier.`,
-kern: `folder|{n}, wer nie investiert, hat auch keine Rendite./Präferenz für Sicherheit offenbart, {n}. Fünfmal.
+    kern: `folder|{n}, wer nie investiert, hat auch keine Rendite./Präferenz für Sicherheit offenbart, {n}. Fünfmal.
 bluffed|{n}, asymmetrische Information in Reinform!/Ein Signal ohne Kosten, {n}. Und ich habe es geglaubt.
 rich|{n}, Sie nähern sich der Monopolstellung./Vermögenskonzentration bei {n}. Ein Fall für die Fiwi.
 poor|{n}, Ihre Budgetrestriktion wird bindend./Kreditrationierung, {n}. Ich kann nichts für Sie tun.
@@ -740,7 +740,7 @@ wear|{x} als Statusgut, {n}. Klassischer Veblen-Effekt!/{n}, Ihre Zahlungsbereit
 hand|{h}. Ein exogener Schock, {n}!/{n}, {h}: Das nenne ich eine gute Ausstattung.
 check|Ceteris paribus: nichts./Ich warte den Markt ab.
 myhot|Drei Siege. Steigende Skalenerträge!`,
-leo: `folder|{n} verlässt jedes Kapitel vor dem Mord. Sehr verdächtig./{n}, du bist die Figur, die in Kapitel 2 verreist.
+    leo: `folder|{n} verlässt jedes Kapitel vor dem Mord. Sehr verdächtig./{n}, du bist die Figur, die in Kapitel 2 verreist.
 bluffed|{n} hatte kein Alibi, und ich hab nichts gemerkt!/Ein unzuverlässiger Erzähler, {n}. Wunderbar!
 rich|{n} ist reich. Im Krimi heißt das: Opfer./So viel Geld, {n}. Wer erbt das eigentlich?
 poor|{n} hat nichts mehr zu verlieren. Ein erstklassiges Motiv!/Jeder gute Held liegt in Kapitel 9 am Boden, {n}.
@@ -748,7 +748,7 @@ wear|{e} ist mein neues Indiz, {n}!/Eine Leiche mit {w}. {n}, darf ich das verwe
 hand|{h}! Die Wendung hat keiner kommen sehen, {n}./{n} legt {h} auf den Tisch. Stille. Dann ein Schrei. Meiner.
 check|Leere Seite./Ich lasse die Szene wirken.
 myhot|Trilogie! Der Verlag wird staunen.`,
-kalle: `folder|{n}, wer nix trinkt, der sitzt am Katzentisch!/Schon wieder raus, {n}? Die Tür kennst du ja langsam!
+    kalle: `folder|{n}, wer nix trinkt, der sitzt am Katzentisch!/Schon wieder raus, {n}? Die Tür kennst du ja langsam!
 bluffed|{n} hat den Deckel geprellt! In MEINEM Laden!/Schaumschläger! Aber gut geschlagen, {n}!
 rich|{n} schmeißt gleich eine Lokalrunde! Alle mal herhören!/Bei dem Stapel, {n}, reservier ich dir den Stammtisch!
 poor|{n}, bei mir kannst du anschreiben lassen!/Letzte Runde, {n}?
@@ -756,7 +756,7 @@ wear|{x}! {n}, damit gewinnst du bei uns den Faschingspreis!/Häng {v} an den Ha
 hand|{h}! {n}, das kommt an die Wand! Neben mich!/{n} zapft {h}! Prost!
 check|Ich wisch erst mal den Tresen./Moment, das Fass ist leer.
 myhot|Dreimal Kalle! Wie der Name an der Tür!`,
-sina: `folder|{n} lässt alles stehen und liegen. Mein Lieblingsgast./So oft weggelaufen, {n}. Früher war das mein Job.
+    sina: `folder|{n} lässt alles stehen und liegen. Mein Lieblingsgast./So oft weggelaufen, {n}. Früher war das mein Job.
 bluffed|{n}, du hast mir die Brieftasche gezogen, und sie war leer./Leise Sohlen, dicke Lüge. Hübsch, {n}.
 rich|{n}, so viel Glanz! Wann bist du heute nicht zu Hause?/Ich hab drei Tresore geknackt, die hatten weniger als {n}.
 poor|{n}, da lohnt sich ja kein Einbruch mehr./War ich das, {n}? Ausnahmsweise nein.
@@ -764,7 +764,7 @@ wear|{x}, {n}. Echt? Ich kann das am Klang hören./{n}, pass gut auf {v} auf. He
 hand|{h}. Das hätte ich gern in der Tasche gehabt, {n}./{n}: {h}. Nicht mal ich hab es gesehen.
 check|Ich bin gar nicht hier./Pst.
 myhot|Drei Einbrüche, keine Spuren.`,
-aurelio: `folder|{n} vergräbt alles im Garten./Wer nie zahlt, {n}, dem gehört auch nichts.
+    aurelio: `folder|{n} vergräbt alles im Garten./Wer nie zahlt, {n}, dem gehört auch nichts.
 bluffed|Vergoldet, {n}! Innen Blech! Und ich hab angebissen!/{n} hat mir Katzengold verkauft!
 rich|{n}, wie du glänzt! Darf ich mal beißen?/Ah, {n} hat eine Ader gefunden. Meine!
 poor|{n}, du bist ja nur noch versilbert./Kratz den Rest zusammen, {n}. Goldstaub zählt auch.
@@ -772,7 +772,7 @@ wear|{x}? {n}, in Gold sofort gekauft!/Ist an {w} wenigstens etwas aus Gold, {n}
 hand|{h}! {n}, das ist 24 Karat!/{n} schürft {h}. Unverschämt schön.
 check|Ich poliere solange./Gold wartet.
 myhot|Dreimal Gold! Das Podium gehört mir!`,
-blanche: `folder|{n} probiert alles an und kauft nichts./So zurückhaltend, {n}. Très minimaliste.
+    blanche: `folder|{n} probiert alles an und kauft nichts./So zurückhaltend, {n}. Très minimaliste.
 bluffed|Ein Kleid ohne Futter, {n}! Und ich habe applaudiert./{n}, das war eine Fälschung. Eine sehr gute.
 rich|{n}, Reichtum ist schön. Geschmack kann man nachkaufen./Neuer Reichtum, {n}. Man erkennt ihn am Lärm.
 poor|{n}, Second Hand ist wieder in Mode./Ein kleines Budget zwingt zu Stil, chéri.
@@ -780,7 +780,7 @@ wear|{x}, {n}? Mutig. Ich sage nicht: schön. Ich sage: mutig./{x}! Endlich jema
 hand|{h}. {n}, das ist Couture./{n} trägt {h}. Es sitzt perfekt. Leider.
 check|Ich glätte kurz die Falten./Un moment.
 myhot|Drei Kollektionen, drei Triumphe.`,
-magnus: `folder|{n} flieht vor dem Licht./Wer sich nie dem Druck stellt, {n}, bleibt Kohle.
+    magnus: `folder|{n} flieht vor dem Licht./Wer sich nie dem Druck stellt, {n}, bleibt Kohle.
 bluffed|Glas, {n}. Und ich hielt es für einen Stein./{n}, du hast mir einen Zirkon verkauft. Das wagt sonst niemand.
 rich|{n} funkelt. Noch./Ein hübscher Schatz, {n}. Er wird sich bei mir wohlfühlen.
 poor|{n}, nur noch ein Splitter./Unter Druck entsteht Großes, {n}. Oder Staub.
@@ -791,7 +791,7 @@ myhot|Drei. Ich beginne mich zu langweilen.`
   };
   // Beziehungen und Gedächtnis der 14. pal/foe Begrüßung als Freund oder Rivale, back {d} Tage weg, won/lost größter Pot {p}, fold/call/raise/quiet was sie über dein Spiel gelernt haben (intern du_fold …, damit es nicht mit ihren eigenen Zügen verwechselt wird)
   const ICH = {
-emma: `friend|{n}! Komm, ich zeig dir mein Raumschiff!/{n}, setz dich! Ich hab ein Auge für dich freigehalten.
+    emma: `friend|{n}! Komm, ich zeig dir mein Raumschiff!/{n}, setz dich! Ich hab ein Auge für dich freigehalten.
 rival|{n}. Der Rat hat mich vor dir gewarnt./Oh nein, {n}. Schilde hoch.
 cheer|{n}, du machst Blorx stolz!
 jeer|{n}? Ausgerechnet der Fleck auf der Sternkarte?
@@ -804,7 +804,7 @@ fold|Neue Erkenntnis: {n} rennt weg, wenn man laut „Buh“ setzt.
 call|Notiz an Blorx: {n} zahlt IMMER. Nur mit echten Karten antreten.
 raise|{n} setzt wie ein Meteoritenschauer. Meistens verglüht alles vorher.
 quiet|Wenn {n} erhöht, blinkt mein Warnlicht. Dann Rückflug!`,
-ben: `friend|{n}: Verbindung ausgezeichnet./{n}! Lieblingskontakt erkannt.
+    ben: `friend|{n}: Verbindung ausgezeichnet./{n}! Lieblingskontakt erkannt.
 rival|{n} erkannt. Virenschutz aktiviert./{n}. Bitte 2 Meter Kabelabstand.
 cheer|Sieg von {n} begrüßt. Konfetti-Modul lädt.
 jeer|{n} gewinnt. Ich melde einen Fehler.
@@ -817,7 +817,7 @@ fold|Muster erkannt: {n} schaltet bei Druck ab.
 call|Muster erkannt: {n} klickt auf alles. Bluffmodul deinstalliert.
 raise|Muster erkannt: {n} sendet Spam-Erhöhungen.
 quiet|Muster erkannt: Erhöht {n}, brennt es wirklich.`,
-paul: `friend|{n}, setzen Sie sich zu uns. JA! JA! KNUDDELN!/{n}! Wir haben uns beide gefreut. Das kommt nie vor.
+    paul: `friend|{n}, setzen Sie sich zu uns. JA! JA! KNUDDELN!/{n}! Wir haben uns beide gefreut. Das kommt nie vor.
 rival|{n}. Bitte provozieren Sie ihn nicht. DOCH, BITTE!/Ach. {n}. Er wetzt schon die Zähne.
 cheer|Bravo, {n}! ZEIG ES IHNEN!
 jeer|{n} gewinnt. Ich gratuliere. ICH NICHT!
@@ -830,7 +830,7 @@ fold|Sie steigen oft aus, {n}. DAS RIECHT ER!
 call|{n} geht immer mit. Also: keine Lügen. SCHADE!
 raise|So viele Erhöhungen, {n}. ER GLAUBT IHNEN KEIN WORT!
 quiet|Wenn Sie erhöhen, {n}, versteckt sogar ER sich.`,
-heidi: `friend|{n}! Weißt du noch, wie wir zusammen den Vesuv gelöscht haben?/{n}, mein treuer Gefährte aus der Schlacht am Käsebuffet!
+    heidi: `friend|{n}! Weißt du noch, wie wir zusammen den Vesuv gelöscht haben?/{n}, mein treuer Gefährte aus der Schlacht am Käsebuffet!
 rival|{n}! Du hast mir damals den Mond geklaut!/Sieh an, {n}. Mein einziges Publikum, das mir nichts glaubt.
 cheer|{n} siegt! Genau so habe ich es damals auf dem Kamel vorgemacht!
 jeer|{n}? Habe ich schon mit verbundenen Augen besiegt! Schlafend!
@@ -843,7 +843,7 @@ fold|{n} flieht vor jedem Schatten. Perfekt! Ich habe die größten Schatten der
 call|{n} glaubt mir kein Wort und zahlt trotzdem. Dann muss ich wohl ehrlich spielen. Schrecklich!
 raise|{n} übertreibt! ICH bin hier der, der übertreibt!
 quiet|Wenn {n} erhöht, ist es wahr. Seltsamer Mensch.`,
-susi: `friend|{n}, Darling! Setz dich ins gute Licht!/{n}! Meine einzige echte Freundschaft! Seit gestern!
+    susi: `friend|{n}, Darling! Setz dich ins gute Licht!/{n}! Meine einzige echte Freundschaft! Seit gestern!
 rival|{n} … hat meine Nummer an die Presse gegeben. Glaub ich./Oh. {n}. Meine Sicherheitsleute hatten EINEN Job.
 cheer|Applaus für {n}! Und jetzt alle zu mir!
 jeer|{n} gewinnt? Wer hat hier die Regie?
@@ -856,7 +856,7 @@ fold|{n} verträgt kein Drama. Gut zu wissen. Ich BIN Drama.
 call|{n} will immer das Ende sehen. Dann nur noch echte Tränen.
 raise|{n} spielt jede Szene zu groß. Kenn ich. Glaub ich nicht mehr.
 quiet|Wenn {n} erhöht, ist das die Eilmeldung. Alle raus!`,
-karl: `friend|{n}! Frank hat Platz warm gemacht. Zu warm. Bisschen Rauch./FREUND {n}! Birne geht an!
+    karl: `friend|{n}! Frank hat Platz warm gemacht. Zu warm. Bisschen Rauch./FREUND {n}! Birne geht an!
 rival|{n}. Frank kriegt Knoten im Kabel./{n} hat Frank mal Stecker gezogen.
 cheer|{n} gewinnt! Frank klatscht! Tisch kaputt.
 jeer|{n} gewinnt. Frank macht Regen.
@@ -869,7 +869,7 @@ fold|{n} hat Angst vor BUH. Frank kann BUH.
 call|{n} geht immer mit. Frank nicht mehr schwindeln. Frank kann eh nicht.
 raise|{n} macht viel Bumm. Frank hat keine Angst mehr vor Bumm.
 quiet|{n} macht selten Bumm. Wenn Bumm, dann RICHTIG Bumm.`,
-jonas: `friend|{n}! Mein Lieblingsaktionär! Setz dich, unterschreib hier!/{n}, wir zwei gründen heute noch was!
+    jonas: `friend|{n}! Mein Lieblingsaktionär! Setz dich, unterschreib hier!/{n}, wir zwei gründen heute noch was!
 rival|{n}. Der Kronzeuge./Na toll, {n}. Mein Anwalt hat gesagt, ich soll dich nicht ansprechen.
 cheer|{n} im Plus! Ich hatte früh investiert!
 jeer|{n} gewinnt? Das ist eine Blase!
@@ -882,7 +882,7 @@ fold|{n} zieht das Geld bei jedem Gerücht ab. Dann streu ich mal Gerüchte!
 call|{n} kauft alles. Endlich muss ich nicht mehr lügen! Ungewohnt.
 raise|{n} pumpt den Kurs auf. Trick 17, hab ich erfunden. Ich geh mit!
 quiet|Wenn {n} investiert, ist was dran. Ich verkaufe sofort!`,
-clara: `friend|{n}! Komm in meine Kajüte, es gibt Zwieback!/Alter Seebär {n}! Auf dich ist Verlass wie auf Ebbe!
+    clara: `friend|{n}! Komm in meine Kajüte, es gibt Zwieback!/Alter Seebär {n}! Auf dich ist Verlass wie auf Ebbe!
 rival|{n}! Du hast meine Schatzkarte als Serviette benutzt!/{n}. Der Papagei hat ein Wort für dich. Ein böses.
 cheer|Harrr, {n}! Reiche Beute!
 jeer|{n} hat gewonnen? Die Flut spült auch Müll an!
@@ -895,7 +895,7 @@ fold|{n} dreht bei, sobald eine Kanone hustet. Dann huste ich mal öfter!
 call|{n} schwimmt jedem Köder nach. Leere Haken spar ich mir!
 raise|{n} feuert auf alles. Sogar auf Möwen. Das ist nur Rauch!
 quiet|Wenn {n} feuert, hat {n} auch Kugeln. Abdrehen!`,
-max: `friend|{n}. Mein Schloss ist dein Schloss. Außer dem Keller./Ah, {n}. Bei dir lasse ich die Zähne drin.
+    max: `friend|{n}. Mein Schloss ist dein Schloss. Außer dem Keller./Ah, {n}. Bei dir lasse ich die Zähne drin.
 rival|{n}. Wer hat den Knoblauch mitgebracht? Ach ja./{n}. Schon wieder dieser Geruch nach Weihwasser.
 cheer|Köstlich, {n}. Ich trinke auf dich. Tomate.
 jeer|{n} siegt. Ich habe Jahrhunderte gesehen, die schöner waren.
@@ -908,7 +908,7 @@ fold|{n} flieht, sobald der Umhang raschelt. Ich werde öfter rascheln.
 call|{n} öffnet jede Tür. Dann komme ich nur noch, wenn ich wirklich Durst habe.
 raise|{n} fuchtelt viel mit dem Kreuz. Ich glaube, es sind zwei Löffel.
 quiet|Wenn {n} den Pflock hebt, ist es ernst. Ich nehme das Fenster.`,
-yuki: `friend|{n}. Du bist auf meiner weißen Liste. Sie ist kurz./Hey {n}. Ich hab dir einen Avatar gebaut. Er kann fliegen.
+    yuki: `friend|{n}. Du bist auf meiner weißen Liste. Sie ist kurz./Hey {n}. Ich hab dir einen Avatar gebaut. Er kann fliegen.
 rival|{n}. Schwarze Liste, Zeile 1./Ugh, {n}. Ich hatte dich doch geblockt.
 cheer|{n}, sauberer Hack!
 jeer|{n} gewinnt. Serverfehler.
@@ -921,7 +921,7 @@ fold|{n} schließt das Fenster, sobald Werbung kommt. Ich schalte mehr Werbung.
 call|{n} klickt immer auf „Annehmen“. Dann schick ich nur noch echte Dateien.
 raise|{n} ist zu 60 Prozent Rauschen. Ich filter das jetzt raus.
 quiet|Erhöht {n}, dann ist es kein Bug. Verbindung trennen!`,
-viktor: `friend|{n}. Endlich jemand, dessen Schuhe ich nicht analysieren muss./{n}! Mein zweiter Watson. Der erste darf das nicht wissen.
+    viktor: `friend|{n}. Endlich jemand, dessen Schuhe ich nicht analysieren muss./{n}! Mein zweiter Watson. Der erste darf das nicht wissen.
 rival|{n}. Ich hatte gehofft, der Nebel käme allein./{n}. Der Fall, der mich nachts Geige spielen lässt.
 cheer|Glänzend, {n}. Ich habe es natürlich kommen sehen.
 jeer|{n}? Auch eine stehengebliebene Uhr überführt zweimal am Tag den Täter.
@@ -934,7 +934,7 @@ fold|{n} verlässt den Raum bei jedem Knarren. Ich werde das Dielenbrett bearbei
 call|{n} will immer die Leiche sehen. Bluffen wäre hier Zeitverschwendung.
 raise|{n} hinterlässt überall Fußspuren. Zu viele. Die meisten sind falsch.
 quiet|Der Hund bellt bei {n} fast nie. Wenn doch, ist jemand im Haus.`,
-aylin: `friend|{n}. Du darfst blinzeln./{n}. Die Schlangen haben dich vermisst. Alle außer Gisela.
+    aylin: `friend|{n}. Du darfst blinzeln./{n}. Die Schlangen haben dich vermisst. Alle außer Gisela.
 rival|{n}. Ich habe schon einen Sockel für dich./Du schon wieder, {n}. Ohne Spiegel. Leichtsinnig.
 cheer|Schön, {n}. Ich lasse dich weich.
 jeer|{n} gewinnt. Kies gewinnt auch manchmal gegen Marmor.
@@ -947,7 +947,7 @@ fold|{n} sieht immer weg. Dann schaue ich ab jetzt öfter hin.
 call|{n} sieht nie weg. Dann muss mein Blick echt sein.
 raise|{n} wirft viele Steine. Kiesel. Ich ducke mich nicht mehr.
 quiet|Wenn {n} erhöht, werde sogar ich kurz starr. Weg hier.`,
-sophia: `friend|{n}. Du sitzt rechts. Die Katze sitzt links./{n}! Endlich jemand mit Stil. Fächelt schneller!
+    sophia: `friend|{n}. Du sitzt rechts. Die Katze sitzt links./{n}! Endlich jemand mit Stil. Fächelt schneller!
 rival|{n}. Man hätte dich in Rom lassen sollen./{n}. Wer hat die Tore geöffnet?
 cheer|Würdig, {n}. Ich hebe eine Augenbraue. Eine ganze.
 jeer|{n} siegt. Der Nil fließt heute wohl rückwärts.
@@ -960,7 +960,7 @@ fold|{n} zieht das Heer zurück, sobald eine Trompete ertönt. Mehr Trompeten!
 call|{n} folgt mir bis ans Ende. Dann schicke ich nur noch die echte Armee.
 raise|{n} brüllt wie ein Löwe und frisst wie ein Spatz. Ich bleibe sitzen.
 quiet|Erhebt {n} die Stimme, bebt der Tempel. Ich gehe baden.`,
-ines: `friend|{n}! Komm hoch auf die Wolke! Es gibt Nektar!/HA! {n}! Unter allen Sterblichen am wenigsten sterblich!
+    ines: `friend|{n}! Komm hoch auf die Wolke! Es gibt Nektar!/HA! {n}! Unter allen Sterblichen am wenigsten sterblich!
 rival|{n}! Ich hab extra einen Blitz mit deinem Namen!/{n}. Poseidon hatte recht mit dir.
 cheer|JA, {n}! Ich lass die Sonne für dich tanzen!
 jeer|{n}?! Das Schicksal hat wohl getrunken!
@@ -976,34 +976,83 @@ quiet|Wenn {n} donnert, such ICH mir einen Baum! Nein, keinen Baum!`
   };
   /* Gespräche zwischen zwei Figuren: 0 = erste, 1 = zweite. {a} und {b} werden durch die Namen ersetzt */
   const PAIRS = [
-    ['aylin', 'vera', ['0:{b}, warum wirst du nicht zu Stein?', '1:Sonnenbrille.'], ['1:{a}, deine Schlangen zischen meinen Namen.', '0:Welchen von den vieren, {b}?']],
-    ['viktor', 'vera', ['0:{b}, Sie sind Floristin. Nein, Pilotin. Nein …', '1:Weiter, {a}. Sie waren schon wärmer.'], ['0:Ich weiß alles über jeden an diesem Tisch. Außer über Sie, {b}.', '1:Schön, dass es auffällt.']],
+    [
+      'aylin',
+      'vera',
+      ['0:{b}, warum wirst du nicht zu Stein?', '1:Sonnenbrille.'],
+      ['1:{a}, deine Schlangen zischen meinen Namen.', '0:Welchen von den vieren, {b}?']
+    ],
+    [
+      'viktor',
+      'vera',
+      ['0:{b}, Sie sind Floristin. Nein, Pilotin. Nein …', '1:Weiter, {a}. Sie waren schon wärmer.'],
+      ['0:Ich weiß alles über jeden an diesem Tisch. Außer über Sie, {b}.', '1:Schön, dass es auffällt.']
+    ],
     ['vera', 'susi', ['1:{a}, erzähl mal, was machst du beruflich?', '0:Heute? Zeugin.', '1:Wovon?!', '0:Das kommt noch.']],
     ['vera', 'yuki', ['1:{a}, ich hab dich in keinem Archiv gefunden. In KEINEM.', '0:Gern geschehen, {b}.']],
     ['vera', 'max', ['1:{a}, Sie riechen nach gar nichts. Wie machen Sie das?', '0:Übung, Graf.']],
     ['vera', 'clara', ['1:{a}, auf meinem Schiff war mal eine wie du!', '0:Ich weiß, {b}. Danke fürs Mitnehmen.']],
     ['vera', 'karl', ['1:{a} schaut immer dunkel. Frank macht Licht an?', '0:Lass es aus, {b}. Es ist besser so.']],
     ['vera', 'jonas', ['1:{a}, investierst du?', '0:Ich habe deine Firma letzte Woche gekauft, {b}. Du hast unterschrieben.']],
-    ['viktor', 'leo', ['0:{b}, Ihr letzter Krimi: Ich wusste es auf Seite vier.', '1:Der Mord war auf Seite neun, {a}!', '0:Eben.'], ['1:{a}, geben Sie mir einen Tipp für mein Buch?', '0:Schreiben Sie es gut, {b}.']],
-    ['viktor', 'heidi', ['1:Ich bin gestern auf einer Kanonenkugel geritten, {a}!', '0:Ihre Hose ist sauber, {b}. Sie saßen im Bus.', '1:In einem FLIEGENDEN Bus!'], ['0:{b}, Sie lügen.', '1:Woran merken Sie das?', '0:Sie haben den Mund geöffnet.']],
+    [
+      'viktor',
+      'leo',
+      ['0:{b}, Ihr letzter Krimi: Ich wusste es auf Seite vier.', '1:Der Mord war auf Seite neun, {a}!', '0:Eben.'],
+      ['1:{a}, geben Sie mir einen Tipp für mein Buch?', '0:Schreiben Sie es gut, {b}.']
+    ],
+    [
+      'viktor',
+      'heidi',
+      ['1:Ich bin gestern auf einer Kanonenkugel geritten, {a}!', '0:Ihre Hose ist sauber, {b}. Sie saßen im Bus.', '1:In einem FLIEGENDEN Bus!'],
+      ['0:{b}, Sie lügen.', '1:Woran merken Sie das?', '0:Sie haben den Mund geöffnet.']
+    ],
     ['viktor', 'sina', ['0:{b}, wo waren Sie gestern Nacht?', '1:Bei Ihnen zu Hause, {a}. Schöne Geige.']],
     ['viktor', 'susi', ['1:{a}, sag was Skandalöses über mich!', '0:Sie färben sich die Haare selbst.', '1:DAS bringen wir nicht!']],
-    ['max', 'aylin', ['0:{b}, deine Augen sind … bemerkenswert.', '1:Sieh ruhig hin, {a}.', '0:Lieber nicht. Ich hab schon einen Sarg.'], ['1:{a}, warum hast du keinen Spiegel?', '0:Aus demselben Grund wie du, {b}: schlechte Erfahrungen.']],
-    ['max', 'gerda', ['1:Du bist so blass, {a}! Iss doch mal was!', '0:Ich halte mich zurück, {b}. Glauben Sie mir.'], ['1:Magst du Kuchen, {a}?', '0:Ist Knoblauch drin?', '1:Im Pflaumenkuchen? Du bist mir einer!']],
+    [
+      'max',
+      'aylin',
+      ['0:{b}, deine Augen sind … bemerkenswert.', '1:Sieh ruhig hin, {a}.', '0:Lieber nicht. Ich hab schon einen Sarg.'],
+      ['1:{a}, warum hast du keinen Spiegel?', '0:Aus demselben Grund wie du, {b}: schlechte Erfahrungen.']
+    ],
+    [
+      'max',
+      'gerda',
+      ['1:Du bist so blass, {a}! Iss doch mal was!', '0:Ich halte mich zurück, {b}. Glauben Sie mir.'],
+      ['1:Magst du Kuchen, {a}?', '0:Ist Knoblauch drin?', '1:Im Pflaumenkuchen? Du bist mir einer!']
+    ],
     ['max', 'bruno', ['1:HEUTE im Angebot, {a}: Pizza mit VIEL Knoblauch!', '0:Ich spüre, dass wir keine Freunde werden, {b}.']],
     ['max', 'ben', ['0:{b}, du hast gar keinen Hals.', '1:Korrekt. Bisse werden nicht unterstützt.']],
     ['max', 'karl', ['1:{a} hat kalte Hand. Frank auch. Freunde?', '0:Wir könnten uns eine Heizdecke teilen, {b}.']],
-    ['ines', 'sophia', ['0:{b}! Ich bin ein GOTT!', '1:Bei uns gibt es davon zweitausend, {a}. Zieh eine Nummer.'], ['1:{a}, lass es über meinem Nil regnen.', '0:Sag bitte!', '1:Nein.', '0:… Na gut.']],
+    [
+      'ines',
+      'sophia',
+      ['0:{b}! Ich bin ein GOTT!', '1:Bei uns gibt es davon zweitausend, {a}. Zieh eine Nummer.'],
+      ['1:{a}, lass es über meinem Nil regnen.', '0:Sag bitte!', '1:Nein.', '0:… Na gut.']
+    ],
     ['ines', 'aylin', ['1:Onkel {a}. Du hast meinen Geburtstag vergessen. Seit 2.800 Jahren.', '0:Ich hatte … Wetter.']],
     ['ines', 'karl', ['1:{a}! Bitte Blitz! Frank hat Hunger!', '0:ZACK! Na, {b}?', '1:Mmmh. Scharf.']],
     ['ines', 'igor', ['0:{b}, sag was Weises!', '1:Wer donnert, hört den Regen nicht.', '0:… Das war gut. Mist.']],
     ['ines', 'otto', ['0:BUMM! Hahaha, {b} ist unterm Tisch!', '1:Bin ich da unten versichert?']],
-    ['emma', 'ben', ['0:{b}, bei uns sind Roboter Präsidenten.', '1:Bitte Bewerbungsformular senden, {a}.'], ['1:{a}, scanne dich. Ergebnis: drei Augen, null Ahnung.', '0:Richtig! Willst du auch eins?']],
+    [
+      'emma',
+      'ben',
+      ['0:{b}, bei uns sind Roboter Präsidenten.', '1:Bitte Bewerbungsformular senden, {a}.'],
+      ['1:{a}, scanne dich. Ergebnis: drei Augen, null Ahnung.', '0:Richtig! Willst du auch eins?']
+    ],
     ['emma', 'yuki', ['1:{a}, in 2184 machen alle Urlaub auf Blorx.', '0:Und wie ist es dann da?', '1:Überlaufen.']],
     ['emma', 'gerda', ['1:{a}, wie viele Augen hast du denn, Kind?', '0:Drei, Oma!', '1:Dann siehst du ja, dass du zu wenig isst.']],
-    ['emma', 'heidi', ['1:Den Mond? Kenn ich! War ich dreimal!', '0:Ich wohne nebenan, {b}. Ich hab dich nie gesehen.', '1:… Ich war auf der Rückseite!']],
+    [
+      'emma',
+      'heidi',
+      ['1:Den Mond? Kenn ich! War ich dreimal!', '0:Ich wohne nebenan, {b}. Ich hab dich nie gesehen.', '1:… Ich war auf der Rückseite!']
+    ],
     ['emma', 'lisa', ['0:{b}, was ist ein Keks?', '1:Was?! {a}! Setz dich SOFORT neben mich!']],
-    ['ben', 'yuki', ['1:{a}, deine Software ist von 1998.', '0:Bitte nicht vor den anderen, {b}.'], ['0:{b}, haben Sie mich gehackt? Ich sage dauernd „Alter“.', '1:Vielleicht, Alter.']],
+    [
+      'ben',
+      'yuki',
+      ['1:{a}, deine Software ist von 1998.', '0:Bitte nicht vor den anderen, {b}.'],
+      ['0:{b}, haben Sie mich gehackt? Ich sage dauernd „Alter“.', '1:Vielleicht, Alter.']
+    ],
     ['ben', 'nina', ['1:{a}, darf ich deinen Quellcode sehen?', '0:Wir kennen uns doch kaum, {b}.']],
     ['ben', 'toni', ['1:{a}, mach mal den Roboter!', '0:Ich verstehe die Aufforderung nicht, {b}. Ich stehe doch ganz normal.']],
     ['ben', 'otto', ['1:{a}, kannst du brennen?', '0:Nur einmal, {b}.']],
@@ -1014,15 +1063,33 @@ quiet|Wenn {n} donnert, such ICH mir einen Baum! Nein, keinen Baum!`
     ['heidi', 'chris', ['1:Ich hab mal in Vegas gewonnen, {a}!', '0:Ich habe Vegas gewonnen, {b}!', '1:… Lehr mich.']],
     ['heidi', 'clara', ['0:{b}, ich habe einen Wal gezähmt!', '1:Ich hab ihn gegessen, {a}.', '0:Wilhelm?! NEIN!']],
     ['heidi', 'vera', ['0:{b}, ich habe noch nie gelogen!', '1:{a}. Dein Bart lügt mit.']],
-    ['susi', 'jonas', ['0:{b}, heiraten wir für die Presse?', '1:Hab ich steuerlich schon geprüft, {a}. Lohnt sich!'], ['1:{a}, ich mach dich wieder berühmt!', '0:Beim letzten Mal kam die Polizei, {b}.', '1:Aber mit Kameras!']],
+    [
+      'susi',
+      'jonas',
+      ['0:{b}, heiraten wir für die Presse?', '1:Hab ich steuerlich schon geprüft, {a}. Lohnt sich!'],
+      ['1:{a}, ich mach dich wieder berühmt!', '0:Beim letzten Mal kam die Polizei, {b}.', '1:Aber mit Kameras!']
+    ],
     ['susi', 'sophia', ['0:{b}, wer macht deine Augen? Die sind ein Traum!', '1:Ein Priester. Er schweigt, {a}. Lerne von ihm.']],
     ['susi', 'chris', ['1:{a}, kennst du mich nicht aus dem Fernsehen?', '0:Schätzchen, da war ICH.']],
     ['susi', 'blanche', ['1:{a}, das Pink ist … laut.', '0:Danke, {b}! Endlich hört es jemand!']],
-    ['jonas', 'kern', ['0:{b}, investieren Sie in meine Luft-Firma!', '1:Luft ist ein öffentliches Gut, {a}.', '0:NOCH.'], ['1:{a}, Ihr Geschäftsmodell ist ein Schneeballsystem.', '0:Eine Pyramide, {b}. Das ist viel hochwertiger!']],
+    [
+      'jonas',
+      'kern',
+      ['0:{b}, investieren Sie in meine Luft-Firma!', '1:Luft ist ein öffentliches Gut, {a}.', '0:NOCH.'],
+      ['1:{a}, Ihr Geschäftsmodell ist ein Schneeballsystem.', '0:Eine Pyramide, {b}. Das ist viel hochwertiger!']
+    ],
     ['jonas', 'sophia', ['0:{b}, ich hätte da eine Pyramide für dich!', '1:Ich habe eine echte, {a}. Deine ist aus Papier.']],
     ['jonas', 'aurelio', ['0:{b}, Gold ist out. Ich mach jetzt in virtuelle Zahnstocher.', '1:Man kann nicht draufbeißen? Dann nein, {a}.']],
     ['jonas', 'nina', ['1:{a}, deine Bilanz geht nicht auf.', '0:Dann hast du die falsche Bilanz, {b}. Ich hab noch zwei.']],
-    ['jonas', 'hans', ['0:Na, alter Mann, wollen Sie Ihre Rente anlegen?', '1:Die ist angelegt, {a}. In einem Sparschwein. Und du?', '0:… Kann ich mir das Schwein leihen?']],
+    [
+      'jonas',
+      'hans',
+      [
+        '0:Na, alter Mann, wollen Sie Ihre Rente anlegen?',
+        '1:Die ist angelegt, {a}. In einem Sparschwein. Und du?',
+        '0:… Kann ich mir das Schwein leihen?'
+      ]
+    ],
     ['clara', 'rolf', ['0:{b}, du alter Leuchtturm! Warum war gestern kein Licht an?', '1:Hab dich gesehen.']],
     ['clara', 'sina', ['1:{a}, Piraten sind Diebe mit nassen Füßen.', '0:Und Diebe sind Piraten ohne Schiff, {b}!']],
     ['clara', 'kalle', ['0:{b}, was kostet der Rum?', '1:Für dich, {a}? Den Papagei!', '0:Der Papagei sagt, du hättest große Ohren.']],
@@ -1045,13 +1112,57 @@ quiet|Wenn {n} donnert, such ICH mir einen Baum! Nein, keinen Baum!`
     ['kern', 'emma', ['0:{b}, gibt es auf Blorx eine Kontrollgruppe?', '1:Ja. Euch.']]
   ];
   /* Aus dem Namen im Shop ein Wort für den Satz machen: „Goldener Cowboyhut“ → Cowboyhut, männlich */
-  const SPECIAL = { 'Retro Rund': 'Retrobrille', 'Cat-Eye Pink': 'Katzenaugenbrille', 'Sport-Shades': 'Sportbrille', 'Goldene Shades': 'Goldbrille', 'Papp-3D-Brille': 'Papp-Brille', 'Gurkenscheiben': 'Gurkenmaske', 'Holzperlen': 'Perlenkette', 'Plüschwürfel': 'Würfelkette', 'Kalles Kronkorken': 'Kronkorken-Kette', 'Business Grau': 'Anzug', 'Lila Samt': 'Samtanzug', 'Das kleine Schwarze': 'Abendkleid', 'Hasenohren': 'Hasen-Haarreif', 'Omas Strickpulli': 'Strickpulli', 'Iced-Out-Kette': 'Glitzerkette' };
-  const GENUS = [[/(krone|mütze|haube|pylone|brille|maske|kette|marke|jacke|weste|robe|cap)$/i, 'f'], [/(bandana|barett|hütchen|sieb|geweih|monokel|collier|ass|kleid|sakko|hemd|kostüm)$/i, 'n']], COLOR = /^(rot|grau|schwarz|nachtblau|noir|gold|bordeaux|classic|royalblau|oliv|smaragd|geblümt|„.*“)$/i;
+  const SPECIAL = {
+    'Retro Rund': 'Retrobrille',
+    'Cat-Eye Pink': 'Katzenaugenbrille',
+    'Sport-Shades': 'Sportbrille',
+    'Goldene Shades': 'Goldbrille',
+    'Papp-3D-Brille': 'Papp-Brille',
+    Gurkenscheiben: 'Gurkenmaske',
+    Holzperlen: 'Perlenkette',
+    Plüschwürfel: 'Würfelkette',
+    'Kalles Kronkorken': 'Kronkorken-Kette',
+    'Business Grau': 'Anzug',
+    'Lila Samt': 'Samtanzug',
+    'Das kleine Schwarze': 'Abendkleid',
+    Hasenohren: 'Hasen-Haarreif',
+    'Omas Strickpulli': 'Strickpulli',
+    'Iced-Out-Kette': 'Glitzerkette'
+  };
+  const GENUS = [
+      [/(krone|mütze|haube|pylone|brille|maske|kette|marke|jacke|weste|robe|cap)$/i, 'f'],
+      [/(bandana|barett|hütchen|sieb|geweih|monokel|collier|ass|kleid|sakko|hemd|kostüm)$/i, 'n']
+    ],
+    COLOR = /^(rot|grau|schwarz|nachtblau|noir|gold|bordeaux|classic|royalblau|oliv|smaragd|geblümt|„.*“)$/i;
   function cloth(name, formal) {
-    let x = SPECIAL[name]; if (!x) { const w = name.split(' ').filter(t => !COLOR.test(t)); x = w.length > 1 && /(er|e|es)$/.test(w[0]) ? w.slice(1).join(' ') : w.join(' '); }
-    const g = (GENUS.find(r => r[0].test(x)) || [0, 'm'])[1], b = formal ? 'Ihr' : 'dein'; return { x, e: b + (g === 'f' ? 'e ' : ' ') + x, v: b + { m: 'en ', f: 'e ', n: ' ' }[g] + x, w: b + (g === 'f' ? 'er ' : 'em ') + x };
+    let x = SPECIAL[name];
+    if (!x) {
+      const w = name.split(' ').filter(t => !COLOR.test(t));
+      x = w.length > 1 && /(er|e|es)$/.test(w[0]) ? w.slice(1).join(' ') : w.join(' ');
+    }
+    const g = (GENUS.find(r => r[0].test(x)) || [0, 'm'])[1],
+      b = formal ? 'Ihr' : 'dein';
+    return { x, e: b + (g === 'f' ? 'e ' : ' ') + x, v: b + { m: 'en ', f: 'e ', n: ' ' }[g] + x, w: b + (g === 'f' ? 'er ' : 'em ') + x };
   }
-  const parse = t => Object.fromEntries(t.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1).split('/')]; }));
-  const NEW = {}, MORE = {}; for (const id in RAW) NEW[id] = Object.assign(parse(RAW[id]), Object.fromEntries(Object.entries(parse(ICH[id])).map(([k, l]) => [/^(fold|call|raise|quiet)$/.test(k) ? 'du_' + k : k, l]))); for (const id in PLUS) MORE[id] = parse(PLUS[id]);
-  const api = { NEW, MORE, PAIRS, cloth, FORMAL: ['viktor', 'falk', 'kern', 'paul'] }; if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Sprueche = api;
+  const parse = t =>
+    Object.fromEntries(
+      t
+        .trim()
+        .split('\n')
+        .map(l => {
+          const i = l.indexOf('|');
+          return [l.slice(0, i), l.slice(i + 1).split('/')];
+        })
+    );
+  const NEW = {},
+    MORE = {};
+  for (const id in RAW)
+    NEW[id] = Object.assign(
+      parse(RAW[id]),
+      Object.fromEntries(Object.entries(parse(ICH[id])).map(([k, l]) => [/^(fold|call|raise|quiet)$/.test(k) ? 'du_' + k : k, l]))
+    );
+  for (const id in PLUS) MORE[id] = parse(PLUS[id]);
+  const api = { NEW, MORE, PAIRS, cloth, FORMAL: ['viktor', 'falk', 'kern', 'paul'] };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Sprueche = api;
 })(typeof window === 'undefined' ? globalThis : window);

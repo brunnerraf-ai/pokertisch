@@ -5,7 +5,8 @@
    Bei den eigenen Zügen (raise shove call fold check win lose) und bei think, glad, sad, idle, cold, myhot, badbeat, ace, paired, flush3, pot, split steht nie ein Name. */
 (function (root) {
   'use strict';
-  const X = typeof module !== 'undefined' && module.exports ? require('./sprueche.js') : root.Sprueche, T = `
+  const X = typeof module !== 'undefined' && module.exports ? require('./sprueche.js') : root.Sprueche,
+    T = `
 @dg
 greet|Kommt dir mein Gesicht bekannt vor?/Ich bin {z}. Fast. Nur ohne Hunger zwischendurch./{z} schläft vielleicht. Ich nicht./Guten Abend. Ich vertrete heute {z}./Na, {n}? Ich hab {z} lange genug zugesehen.
 idle|Ich habe jede Hand von {z} studiert. Jede. Auch die peinlichen./Mein Spiegelbild und ich haben uns heute gestritten. Wer gewonnen hat, ist unklar./{z} macht manchmal Pausen. Komisches Konzept./Wenn zwei dasselbe tun, ist einer davon ich./Ich lerne nach jeder Hand dazu. Unheimlich, oder?/Bin ich das Original? Frag lieber nicht./Ich hab dieselben Macken wie {z}. Nur mehr Zeit dafür./Links ist bei mir rechts. Sonst ist alles gleich.
@@ -2495,15 +2496,40 @@ bust|{n} ist im Tartaros! Grüß Onkel Kronos!
 byewin|{n} geht mit Götterlohn! Ich hab dir einen Regenbogen als Treppe hingestellt!
 byelose|{n}! Herakles hat auch mal einen Montag gehabt! Komm wieder!
 `;
-  let id = ''; for (const l of T.trim().split('\n')) { if (l[0] === '@') { id = l.slice(1); X.MORE[id] = X.MORE[id] || {}; continue; } const i = l.indexOf('|'), k = l.slice(0, i); X.MORE[id][k] = (X.MORE[id][k] || []).concat(l.slice(i + 1).split('/')); }
+  let id = '';
+  for (const l of T.trim().split('\n')) {
+    if (l[0] === '@') {
+      id = l.slice(1);
+      X.MORE[id] = X.MORE[id] || {};
+      continue;
+    }
+    const i = l.indexOf('|'),
+      k = l.slice(0, i);
+    X.MORE[id][k] = (X.MORE[id][k] || []).concat(l.slice(i + 1).split('/'));
+  }
   // Neue Gespräche; gibt es das Paar schon, kommen sie dazu
   const P = [
-    ['chris', 'toni', ['0:{b}, wir zwei sind die Einzigen hier mit Stil.', '1:Ich hab heute zwei verschiedene Schuhe an!', '0:Genau das mein ich.'], ['1:{a}, erzähl noch mal von Vegas!', '0:Also. Es war heiß.', '1:Und dann?', '0:Dann hatte ich den Kugelschreiber.']],
-    ['chris', 'max', ['0:{b}, schau mir in die Augen, Kleiner.', '1:Das sage normalerweise ich, {a}.'], ['0:Ich seh in jedem Spiegel super aus!', '1:Ich beneide dich, {a}. Um den Spiegel.']],
+    [
+      'chris',
+      'toni',
+      ['0:{b}, wir zwei sind die Einzigen hier mit Stil.', '1:Ich hab heute zwei verschiedene Schuhe an!', '0:Genau das mein ich.'],
+      ['1:{a}, erzähl noch mal von Vegas!', '0:Also. Es war heiß.', '1:Und dann?', '0:Dann hatte ich den Kugelschreiber.']
+    ],
+    [
+      'chris',
+      'max',
+      ['0:{b}, schau mir in die Augen, Kleiner.', '1:Das sage normalerweise ich, {a}.'],
+      ['0:Ich seh in jedem Spiegel super aus!', '1:Ich beneide dich, {a}. Um den Spiegel.']
+    ],
     ['chris', 'bruno', ['0:{b}, einmal das Steak. Blutig. Wie ich spiele.', '1:Du kriegst KARTOFFELBREI, {a}!']],
     ['chris', 'hans', ['0:Na, Opa {b}, soll ich dir zeigen, wie man das heute macht?', '1:Zeig ruhig, {a}. Ich verdien gern dazu.']],
     ['chris', 'nina', ['1:{a}, du gewinnst 31 Prozent deiner Hände.', '0:Und sehe in 100 Prozent gut aus. Rechne DAS mal aus, {b}!']],
-    ['lisa', 'nina', ['1:{a}, 7-2 ist die schlechteste Hand im Spiel.', '0:Deswegen braucht sie ja jemanden, der sie mag!'], ['0:{b}, was machst du da immer?', '1:Pot Odds ausrechnen.', '0:Ich zähl die Krümel. Auch schön!']],
+    [
+      'lisa',
+      'nina',
+      ['1:{a}, 7-2 ist die schlechteste Hand im Spiel.', '0:Deswegen braucht sie ja jemanden, der sie mag!'],
+      ['0:{b}, was machst du da immer?', '1:Pot Odds ausrechnen.', '0:Ich zähl die Krümel. Auch schön!']
+    ],
     ['lisa', 'bruno', ['0:{b}, bei uns im Café sagt man bitte!', '1:BITTE! GIB! MIR! DIE! ERDNÜSSE!', '0:Siehst du? Geht doch!']],
     ['lisa', 'gerda', ['0:{b}, tauschen wir? Keks gegen Kuchen?', '1:Kind, das ist kein Tausch, das ist ein Frühstück!']],
     ['lisa', 'kern', ['0:Herr Professor, warum geh ich eigentlich immer mit?', '1:Neugier hat einen Preis, {a}. Sie zahlen ihn jede Hand.']],
@@ -2512,9 +2538,22 @@ byelose|{n}! Herakles hat auch mal einen Montag gehabt! Komm wieder!
     ['otto', 'clara', ['0:{b}, ist Ihr Säbel gesichert?', '1:Klar, {a}! Mit einem Korken! Wo ist der Korken?']],
     ['otto', 'falk', ['0:Herr Doktor, wie wahrscheinlich ist es, dass hier etwas passiert?', '1:Irgendetwas, {a}? Eins.', '0:Ich wusste es.']],
     ['otto', 'max', ['1:Guten Abend, {a}. Hübscher Schal. Sehr … hoch gewickelt.', '0:Ich bin auch gegen Fledermäuse versichert, {b}.']],
-    ['gerda', 'ines', ['0:{b}! Hör auf zu donnern, die Milch wird sauer!', '1:ICH BIN DER GÖTTERVATER!', '0:Und ich bin die Oma. Setzen!', '1:… Ja, {a}.']],
+    [
+      'gerda',
+      'ines',
+      ['0:{b}! Hör auf zu donnern, die Milch wird sauer!', '1:ICH BIN DER GÖTTERVATER!', '0:Und ich bin die Oma. Setzen!', '1:… Ja, {a}.']
+    ],
     ['gerda', 'chris', ['0:{b}, zieh den Bauch wieder raus, das ist ungesund!', '1:Welchen Bauch, {a}?!']],
-    ['gerda', 'yuki', ['1:{a}, in 2184 gibt es dein Kuchenrezept noch. Streng geheim.', '0:Und, macht ihr genug Butter rein?', '1:Butter ist da eine Währung.', '0:Recht so.']],
+    [
+      'gerda',
+      'yuki',
+      [
+        '1:{a}, in 2184 gibt es dein Kuchenrezept noch. Streng geheim.',
+        '0:Und, macht ihr genug Butter rein?',
+        '1:Butter ist da eine Währung.',
+        '0:Recht so.'
+      ]
+    ],
     ['rolf', 'toni', ['1:{a}, was hörst du so für Musik?', '0:Nebelhorn.', '1:… Hast du davon einen Remix?']],
     ['rolf', 'yuki', ['1:{a}, dein Leuchtturm läuft in 2184 immer noch.', '0:Wer macht das Licht?', '1:Du. Als Hologramm.', '0:Gut.']],
     ['rolf', 'igor', ['0:…', '1:…', '0:Schönes Gespräch, {b}.']],
@@ -2524,43 +2563,98 @@ byelose|{n}! Herakles hat auch mal einen Montag gehabt! Komm wieder!
     ['bruno', 'ben', ['0:{b}! Du BLINKST! Ist das eine BELEIDIGUNG?!', '1:Nein, {a}. Das ist die Betriebsanzeige.']],
     ['bruno', 'kalle', ['0:{b}, deine Frikadellen sind KRIMINELL!', '1:Und deine Preise, {a}! Prost!']],
     ['nina', 'yuki', ['0:{b}, mit was programmiert ihr in 2184?', '1:Mit Höflichkeit. Der Computer macht es nur, wenn man nett fragt.']],
-    ['nina', 'falk', ['0:Herr Doktor, ich hab nachgerechnet. Folie 38.', '1:Und, {a}?', '0:Ein Vorzeichen.', '1:Das war Absicht. Zur Übung.'], ['1:{a}, Sie haben in der Klausur sehr schön gerundet.', '0:Hoch oder runter?', '1:Mutig.']],
-    ['nina', 'kern', ['0:Herr Professor, Korrelation ist nicht Kausalität!', '1:{a}, Sie glauben nicht, wie oft ich das höre. Und wie selten es hilft.']],
-    ['fatima', 'hans', ['0:Dein Zug, {b}. Seit 1998.', '1:Nur keine Hektik, {a}. Ich hab den Turm fast in der Hand.'], ['1:{a}, wie lange braucht eine gute Falle?', '0:So lange, bis man sie vergisst.', '1:Ich hab meine vergessen.']],
-    ['fatima', 'susi', ['1:{a}, sag mal was in die Kamera!', '0:Nein.', '1:Das war super! Noch mal!'], ['1:Ich war Platz 1, {a}!', '0:Wie lange?', '1:Elf Tage!', '0:Ein Sekundenzeiger also.']],
+    [
+      'nina',
+      'falk',
+      ['0:Herr Doktor, ich hab nachgerechnet. Folie 38.', '1:Und, {a}?', '0:Ein Vorzeichen.', '1:Das war Absicht. Zur Übung.'],
+      ['1:{a}, Sie haben in der Klausur sehr schön gerundet.', '0:Hoch oder runter?', '1:Mutig.']
+    ],
+    [
+      'nina',
+      'kern',
+      ['0:Herr Professor, Korrelation ist nicht Kausalität!', '1:{a}, Sie glauben nicht, wie oft ich das höre. Und wie selten es hilft.']
+    ],
+    [
+      'fatima',
+      'hans',
+      ['0:Dein Zug, {b}. Seit 1998.', '1:Nur keine Hektik, {a}. Ich hab den Turm fast in der Hand.'],
+      ['1:{a}, wie lange braucht eine gute Falle?', '0:So lange, bis man sie vergisst.', '1:Ich hab meine vergessen.']
+    ],
+    [
+      'fatima',
+      'susi',
+      ['1:{a}, sag mal was in die Kamera!', '0:Nein.', '1:Das war super! Noch mal!'],
+      ['1:Ich war Platz 1, {a}!', '0:Wie lange?', '1:Elf Tage!', '0:Ein Sekundenzeiger also.']
+    ],
     ['fatima', 'igor', ['0:{b}, wie spät ist es?', '1:Jetzt.', '0:Zwei Minuten vor jetzt. Aber gut.']],
     ['igor', 'yuki', ['1:{a}, ich hab deinen Steingarten gescannt. Perfekt symmetrisch.', '0:Dann muss ich ihn ändern.']],
     ['igor', 'karl', ['1:{a} so ruhig. Hat {a} auch Ausschalter?', '0:Ja, {b}. Ich nenne ihn Atem.']],
     ['igor', 'chris', ['0:{b}, was siehst du im Spiegel?', '1:Einen Gewinner!', '0:Und dahinter?', '1:… Einen zweiten Spiegel?']],
-    ['willi', 'jonas', ['1:{a}, ich mach dein Pferd zur Marke!', '0:Das hat aber schon eine Marke. Baujahr 1994.'], ['0:{b}, in Texas hätte man dich geteert!', '1:In Texas, {a}? Oder in Bottrop?', '0:In Bottrop zweimal!']],
+    [
+      'willi',
+      'jonas',
+      ['1:{a}, ich mach dein Pferd zur Marke!', '0:Das hat aber schon eine Marke. Baujahr 1994.'],
+      ['0:{b}, in Texas hätte man dich geteert!', '1:In Texas, {a}? Oder in Bottrop?', '0:In Bottrop zweimal!']
+    ],
     ['willi', 'sina', ['0:{b}! Wo ist mein Stern?!', '1:Welcher, {a}? Der hier?', '0:… Danke.', '1:Und deine Uhr. Und deine Brieftasche.']],
     ['willi', 'max', ['0:{b}, ich hab Silberkugeln!', '1:Das ist Schokolade, {a}. Ich rieche Haselnuss.']],
     ['willi', 'hans', ['1:{a}, reitest du wirklich?', '0:Klar! Jeden Tag! Dritter Gang!']],
-    ['hans', 'gerda', ['0:{b}, kennen wir uns nicht von der Kirmes 1971?', '1:Du hast mir damals den Teddy weggespielt, {a}!', '0:Der sitzt noch bei mir im Schrank.']],
+    [
+      'hans',
+      'gerda',
+      ['0:{b}, kennen wir uns nicht von der Kirmes 1971?', '1:Du hast mir damals den Teddy weggespielt, {a}!', '0:Der sitzt noch bei mir im Schrank.']
+    ],
     ['hans', 'kalle', ['1:{a}, du hast bei mir noch Hausverbot. Von 2006.', '0:Ich weiß, {b}. Ich saß doch gestern da.']],
     ['falk', 'viktor', ['1:{a}, wenn man das Unmögliche ausschließt …', '0:… bleibt immer noch ein Restfehler von fünf Prozent, {b}.']],
     ['falk', 'heidi', ['1:Ich hatte zwölf Asse auf einmal!', '0:{b}, das übersteigt den Wertebereich.', '1:NUR den Wertebereich!']],
     ['falk', 'chris', ['1:Ich bin einer unter einer Million, {a}!', '0:Dann gibt es allein in Deutschland rund achtzig von Ihnen.']],
-    ['kern', 'leo', ['0:{b}, Ihr Roman hat ein Identifikationsproblem.', '1:Ja! Niemand weiß, wer der Mörder ist! Das ist der SINN, {a}!'], ['1:{a}, was wäre für Sie das perfekte Verbrechen?', '0:Eine Regression ohne Kontrollvariablen.']],
+    [
+      'kern',
+      'leo',
+      ['0:{b}, Ihr Roman hat ein Identifikationsproblem.', '1:Ja! Niemand weiß, wer der Mörder ist! Das ist der SINN, {a}!'],
+      ['1:{a}, was wäre für Sie das perfekte Verbrechen?', '0:Eine Regression ohne Kontrollvariablen.']
+    ],
     ['kern', 'gerda', ['1:Herr Professor, essen Sie auch genug?', '0:Der Grenznutzen des dritten Kuchenstücks ist noch deutlich positiv, {b}.']],
     ['kern', 'heidi', ['1:Ich habe den Zufall abgeschafft! 1761!', '0:{b}, dann hätte ich gern Ihre Daten.', '1:Die hat der Wal gefressen.']],
     ['kern', 'aurelio', ['0:{b}, Gold wirft keine Zinsen ab.', '1:Aber es wirft Licht ab, Professor! LICHT!']],
-    ['vera', 'magnus', ['0:{b}.', '1:{a}.', '0:Wie immer, ein schönes Gespräch.'], ['1:{a}, wer sind Sie wirklich?', '0:Die Frau, die gestern dein Klavier gestimmt hat.', '1:Ich habe kein Klavier.', '0:Eben.']],
+    [
+      'vera',
+      'magnus',
+      ['0:{b}.', '1:{a}.', '0:Wie immer, ein schönes Gespräch.'],
+      ['1:{a}, wer sind Sie wirklich?', '0:Die Frau, die gestern dein Klavier gestimmt hat.', '1:Ich habe kein Klavier.', '0:Eben.']
+    ],
     ['vera', 'otto', ['1:{a}, sind Sie gefährlich?', '0:Nicht dienstags.', '1:Was ist heute für ein Tag?!']],
     ['vera', 'gerda', ['1:Kindchen, was machst du denn nun beruflich?', '0:Heute bin ich Enkelin, {b}.', '1:Dann iss was!']],
     ['vera', 'sina', ['1:{a}, warst du 2003 in Genf?', '0:Du warst die andere auf dem Dach.', '1:Schöne Nacht.', '0:Kalt.']],
     ['viktor', 'nina', ['0:{b}, Sie haben drei Nächte nicht geschlafen, und es war ein Komma.', '1:SEMIKOLON!']],
     ['viktor', 'paul', ['0:{b}, ich höre zwei Atemzüge und sehe nur eine Nase.', '1:Wie peinlich. ER HAT UNS ERWISCHT!']],
-    ['viktor', 'emma', ['0:{b}, Sie sind nicht von hier.', '1:Woran hast du das gemerkt?!', '0:Die Schuhe.', '1:Und die drei Augen?', '0:Welche … oh.']],
+    [
+      'viktor',
+      'emma',
+      ['0:{b}, Sie sind nicht von hier.', '1:Woran hast du das gemerkt?!', '0:Die Schuhe.', '1:Und die drei Augen?', '0:Welche … oh.']
+    ],
     ['kalle', 'sina', ['0:{b}, wo ist mein Flaschenöffner?', '1:Wo ist dein Türschloss, {a}?', '0:… MEIN TÜRSCHLOSS!']],
     ['kalle', 'magnus', ['0:{b}, ein Pils?', '1:Haben Sie etwas mit Diamantstaub?', '0:Erdnüsse mit Salz. Glitzert auch.', '1:… Nehme ich.']],
     ['kalle', 'toni', ['1:{a}, darf ich hier auflegen?', '0:Du darfst AUFPASSEN, {b}! Auf die Gläser!']],
-    ['sina', 'fatima', ['1:{a}, deine Hand ist in meiner Tasche.', '0:Ach, {b}. Nur zum Aufwärmen.', '1:Links ist nichts. Rechts ist die Mausefalle.', '0:… Au.']],
+    [
+      'sina',
+      'fatima',
+      ['1:{a}, deine Hand ist in meiner Tasche.', '0:Ach, {b}. Nur zum Aufwärmen.', '1:Links ist nichts. Rechts ist die Mausefalle.', '0:… Au.']
+    ],
     ['sina', 'aurelio', ['0:{b}, dein Tresor hat einen schönen Klang.', '1:Woher weißt du das?!', '0:Vom Hörensagen.']],
     ['aurelio', 'blanche', ['0:{b}, ich schenke dir einen goldenen Hut!', '1:Er wiegt neun Kilo, {a}.', '0:JA! Ist er nicht herrlich?!']],
     ['aurelio', 'emma', ['1:{a}, bei uns ist Gold das, was man vom Schuh kratzt.', '0:Wo genau liegt dieses Blorx?']],
-    ['blanche', 'sophia', ['0:{b}, chérie, dieses Gold zu diesem Lidstrich!', '1:Du verstehst mich, {a}. Die anderen verstehen nur Karten.'], ['1:{a}, was trägt man in Paris zur Krönung?', '0:Haltung. Und flache Schuhe.']],
-    ['blanche', 'karl', ['0:{b}, diese Nähte! Wer hat das gemacht?', '1:Doktor. Mit Bindfaden.', '0:Ich habe schon Schlimmeres auf Laufstegen gesehen.']],
+    [
+      'blanche',
+      'sophia',
+      ['0:{b}, chérie, dieses Gold zu diesem Lidstrich!', '1:Du verstehst mich, {a}. Die anderen verstehen nur Karten.'],
+      ['1:{a}, was trägt man in Paris zur Krönung?', '0:Haltung. Und flache Schuhe.']
+    ],
+    [
+      'blanche',
+      'karl',
+      ['0:{b}, diese Nähte! Wer hat das gemacht?', '1:Doktor. Mit Bindfaden.', '0:Ich habe schon Schlimmeres auf Laufstegen gesehen.']
+    ],
     ['magnus', 'ines', ['1:{a}! Ich kann Berge versetzen!', '0:Versetzen Sie bitte diesen. Er steht vor meinem Balkon.']],
     ['magnus', 'lisa', ['1:{a}, möchten Sie einen Keks?', '0:Man bietet mir sonst Länder an.', '1:Der ist mit Zimt!', '0:… Geben Sie her.']],
     ['max', 'sophia', ['0:{b}, ich kannte jemanden, der dich kannte.', '1:Alle kannten jemanden, der mich kannte, {a}.']],
@@ -2569,16 +2663,28 @@ byelose|{n}! Herakles hat auch mal einen Montag gehabt! Komm wieder!
     ['karl', 'emma', ['1:{a}, wie viele Menschen bist du?', '0:Elf.', '1:Praktisch! Auf Blorx braucht man für Skat auch drei!']],
     ['ben', 'karl', ['0:{b}, Ihre Schraube sitzt locker.', '1:Alle sagen das.', '0:Nein. Die am Hals. Ich habe einen Schlüssel.', '1:FREUND!']],
     ['ben', 'bruno', ['0:{b}, Ihre Temperatur beträgt 41 Grad.', '1:DAS IST LEIDENSCHAFT!', '0:Die Datenbank sagt: Fieber.']],
-    ['susi', 'max', ['0:{b}, ich will auch 583 werden und so eine Haut haben!', '1:Kein Tageslicht, {a}. Seit 1512.', '0:Kein Tageslicht? Hab ich seit 2003!']],
+    [
+      'susi',
+      'max',
+      ['0:{b}, ich will auch 583 werden und so eine Haut haben!', '1:Kein Tageslicht, {a}. Seit 1512.', '0:Kein Tageslicht? Hab ich seit 2003!']
+    ],
     ['susi', 'gerda', ['1:Mädel, zieh dir was über, du holst dir ja den Tod!', '0:{b}, das IST mein Wintermantel!']],
     ['jonas', 'viktor', ['1:{a}, Ihre Firma hat weder Büro noch Produkt noch Kunden.', '0:Schlanke Struktur, {b}! SEHR schlank!']],
-    ['clara', 'ines', ['0:{b}, mach mal Wind! Ich will nach Hause!', '1:Dafür ist POSEIDON zuständig!', '0:Der geht nie ran!', '1:NIE! Sag ich doch!']],
+    [
+      'clara',
+      'ines',
+      ['0:{b}, mach mal Wind! Ich will nach Hause!', '1:Dafür ist POSEIDON zuständig!', '0:Der geht nie ran!', '1:NIE! Sag ich doch!']
+    ],
     ['clara', 'gerda', ['1:Der Vogel braucht einen Pullover!', '0:Der Papagei sagt … Moment. Er sagt DANKE? Das hat er noch NIE gesagt!']],
     ['toni', 'yuki', ['0:{b}, was läuft in 2184 so in den Klubs?', '1:Stille. Mit Eintritt.', '0:Alter. Genial.']],
     ['heidi', 'yuki', ['0:Ich war schon im Jahr 3000, {b}!', '1:Und, wie war es?', '0:Ähnlich! Nur mit größeren Hüten!', '1:… Das stimmt sogar.']],
     ['leo', 'susi', ['1:{a}, schreib ein Buch über mich!', '0:Das glaubt mir keiner, {b}. Zu viele Wendungen.']],
     ['leo', 'max', ['0:{b}, wie schreibt man eigentlich einen guten Vampir?', '1:Höflich, {a}. Und bitte ohne Glitzer.']]
   ];
-  for (const p of P) { const old = X.PAIRS.find(q => q[0] === p[0] && q[1] === p[1]); if (old) old.push(...p.slice(2)); else X.PAIRS.push(p); }
+  for (const p of P) {
+    const old = X.PAIRS.find(q => q[0] === p[0] && q[1] === p[1]);
+    if (old) old.push(...p.slice(2));
+    else X.PAIRS.push(p);
+  }
   if (typeof module !== 'undefined' && module.exports) module.exports = X;
 })(typeof window === 'undefined' ? globalThis : window);
