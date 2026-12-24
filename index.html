@@ -1882,6 +1882,38 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .festbar span{position:relative;display:grid;place-items:center;height:100%;font-weight:700;font-size:calc(var(--u)*1.800);text-shadow:0 1px 2px #000}
 #row .spot.fest{background:none;color:inherit;font:inherit;padding:0;width:auto;height:auto;text-align:left}
 #row .spot.fest u{color:var(--gold);text-underline-offset:.15em}
+/* Bescherung: Geschenk im Club und Auspacken */
+#club .gabe{position:absolute;background:none;border:0;padding:0;transform-origin:50% 96%;animation:gabe 3.200s steps(32,jump-none) infinite}
+#club .gabe svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 calc(var(--u)*.5) calc(var(--u)*.6) #000a)}
+@keyframes gabe{0%,62%,100%{transform:none}68%{transform:rotate(-7deg) translateY(-6%)}76%{transform:rotate(7deg) translateY(-9%)}84%{transform:rotate(-4deg)}92%{transform:rotate(2deg)}}
+#club .gabe .schild{transform:translate(-50%,-28%)}
+.calm .gabe{animation:none!important}
+.gabe .strahl,.paket .strahl{opacity:0}
+#party.besch .in{display:grid;justify-items:center}
+#party.besch h2{font-size:calc(var(--u)*5);margin:0;line-height:1.150;padding-bottom:.08em}
+#party.besch .rays{opacity:.16}
+#party.besch .paket{position:relative;width:calc(var(--u)*24);height:calc(var(--u)*24);cursor:pointer;margin-top:calc(var(--u)*1)}
+#party.besch .paket svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 calc(var(--u)*1.200) calc(var(--u)*1.600) #000)}
+.paket .schleife,.paket .deckel,.paket .band{transform-box:fill-box;transform-origin:50% 100%}
+.paket .anh{position:absolute;left:78%;top:52%;padding:calc(var(--u)*.7) calc(var(--u)*1.500) calc(var(--u)*.7) calc(var(--u)*2.400);border-radius:calc(var(--u)*2) calc(var(--u)*.6) calc(var(--u)*.6) calc(var(--u)*2);background:radial-gradient(circle at calc(var(--u)*1.200) 50%,#4a3413 0 calc(var(--u)*.35),#fff6de calc(var(--u)*.4));color:#4a2c0c;font-weight:700;font-size:calc(var(--u)*2.300);line-height:1.050;text-align:left;white-space:nowrap;rotate:7deg;box-shadow:0 calc(var(--u)*.4) calc(var(--u)*1) #0009}
+.paket .anh small{display:block;font-size:calc(var(--u)*1.700);font-weight:600;color:#8a5a20}
+#party.besch.auf .rays{opacity:.5}
+#party.besch.auf .in{grid-template-columns:calc(var(--u)*34) auto;gap:calc(var(--u)*4);align-items:center}
+.gkarte{display:grid;gap:calc(var(--u)*1);justify-items:center;padding:calc(var(--u)*2) calc(var(--u)*2.200);border-radius:calc(var(--u)*1.200);background:linear-gradient(165deg,#fffaf0,#f6e6c6);color:#3c2410;box-shadow:inset 0 0 0 calc(var(--u)*.3) #fff,inset 0 0 0 calc(var(--u)*.5) #c8202f,0 calc(var(--u)*1.200) calc(var(--u)*3) #000b;rotate:-2.500deg}
+.gkarte .koepfe{display:flex}
+.gkarte .ava{width:calc(var(--u)*8.500);height:calc(var(--u)*8.500)}
+.gkarte .ava+.ava{margin-left:calc(var(--u)*-3)}
+.gkarte q{font-size:calc(var(--u)*2.700);font-weight:600;line-height:1.150;quotes:"„" "“"}
+.gkarte small{font-size:calc(var(--u)*1.900);font-weight:600;color:#8a5a20}
+.ginhalt{display:grid;justify-items:center;gap:calc(var(--u)*.6)}
+.ginhalt b{font-size:calc(var(--u)*3.600);color:#ffe28a;text-shadow:0 2px 6px #000}
+#party.besch .ginhalt .crate{width:calc(var(--u)*17);height:calc(var(--u)*15)}
+.ginhalt .tasten{display:flex;gap:calc(var(--u)*1);margin-top:calc(var(--u)*.4)}
+/* Christbaum-Hut: die Lichter blinken */
+.lampe{animation:lampe 1.600s steps(1) infinite}
+.lampe.zwei{animation-delay:-.8s}
+@keyframes lampe{0%{opacity:1}50%{opacity:.35}}
+.calm .lampe{animation:none}
 
 /* ===== Watten: Wirtshaustisch, bayerisches Blatt, Bierdeckel, Seiten ===== */
 #watt{inset:0;z-index:4;pointer-events:none}
@@ -2427,49 +2459,49 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <div id="gloss" role="dialog" hidden></div>
 </main>
 
-<script src="engine.js?v=1798143258"></script>
-<script src="rooms.js?v=1798143258"></script>
-<script src="sound.js?v=1798143258"></script>
-<script src="music.js?v=1798143258"></script>
-<script src="bots.js?v=1798143258"></script>
-<script src="doppel.js?v=1798143258"></script>
-<script src="figuren.js?v=1798143258"></script>
-<script src="faces.js?v=1798143258"></script>
-<script src="mimik.js?v=1798143258"></script>
-<script src="leben.js?v=1798143258"></script>
-<script src="foyer.js?v=1798143258"></script>
-<script src="backs.js?v=1798143258"></script>
-<script src="effekte.js?v=1798143258"></script>
-<script src="effekte_klein.js?v=1798143258"></script>
-<script src="effekte_gross.js?v=1798143258"></script>
-<script src="effekte_feste.js?v=1798143258"></script>
-<script src="auftritt.js?v=1798143258"></script>
-<script src="festraeume.js?v=1798143258"></script>
-<script src="feste.js?v=1798143258"></script>
-<script src="coach.js?v=1798143258"></script>
-<script src="lessons.js?v=1798143258"></script>
-<script src="glossar.js?v=1798143258"></script>
-<script src="sprueche.js?v=1798143258"></script>
-<script src="sprueche2.js?v=1798143258"></script>
-<script src="persona.js?v=1798143258"></script>
-<script src="talk.js?v=1798143258"></script>
-<script src="memory.js?v=1798143258"></script>
-<script src="stats.js?v=1798143258"></script>
-<script src="check.js?v=1798143258"></script>
-<script src="money.js?v=1798143258"></script>
-<script src="career.js?v=1798143258"></script>
-<script src="daily.js?v=1798143258"></script>
-<script src="watten.js?v=1798143258"></script>
-<script src="wattbots.js?v=1798143258"></script>
-<script src="wattblatt.js?v=1798143258"></script>
-<script src="wattraum.js?v=1798143258"></script>
-<script src="wattmenu.js?v=1798143258"></script>
-<script src="wattwort.js?v=1798143258"></script>
-<script src="wattspiel.js?v=1798143258"></script>
-<script src="watttalk.js?v=1798143258"></script>
-<script src="story.js?v=1798143258"></script>
-<script src="supabase.js?v=1798143258"></script>
-<script src="net.js?v=1798143258"></script>
+<script src="engine.js?v=1798146494"></script>
+<script src="rooms.js?v=1798146494"></script>
+<script src="sound.js?v=1798146494"></script>
+<script src="music.js?v=1798146494"></script>
+<script src="bots.js?v=1798146494"></script>
+<script src="doppel.js?v=1798146494"></script>
+<script src="figuren.js?v=1798146494"></script>
+<script src="faces.js?v=1798146494"></script>
+<script src="mimik.js?v=1798146494"></script>
+<script src="leben.js?v=1798146494"></script>
+<script src="foyer.js?v=1798146494"></script>
+<script src="backs.js?v=1798146494"></script>
+<script src="effekte.js?v=1798146494"></script>
+<script src="effekte_klein.js?v=1798146494"></script>
+<script src="effekte_gross.js?v=1798146494"></script>
+<script src="effekte_feste.js?v=1798146494"></script>
+<script src="auftritt.js?v=1798146494"></script>
+<script src="festraeume.js?v=1798146494"></script>
+<script src="feste.js?v=1798146494"></script>
+<script src="coach.js?v=1798146494"></script>
+<script src="lessons.js?v=1798146494"></script>
+<script src="glossar.js?v=1798146494"></script>
+<script src="sprueche.js?v=1798146494"></script>
+<script src="sprueche2.js?v=1798146494"></script>
+<script src="persona.js?v=1798146494"></script>
+<script src="talk.js?v=1798146494"></script>
+<script src="memory.js?v=1798146494"></script>
+<script src="stats.js?v=1798146494"></script>
+<script src="check.js?v=1798146494"></script>
+<script src="money.js?v=1798146494"></script>
+<script src="career.js?v=1798146494"></script>
+<script src="daily.js?v=1798146494"></script>
+<script src="watten.js?v=1798146494"></script>
+<script src="wattbots.js?v=1798146494"></script>
+<script src="wattblatt.js?v=1798146494"></script>
+<script src="wattraum.js?v=1798146494"></script>
+<script src="wattmenu.js?v=1798146494"></script>
+<script src="wattwort.js?v=1798146494"></script>
+<script src="wattspiel.js?v=1798146494"></script>
+<script src="watttalk.js?v=1798146494"></script>
+<script src="story.js?v=1798146494"></script>
+<script src="supabase.js?v=1798146494"></script>
+<script src="net.js?v=1798146494"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -3437,7 +3469,15 @@ function draw() {
 /* ---------- Töne: siehe sound.js ---------- */
 /* Musik duckt sich: In großen Momenten wird sie leiser und kommt danach langsam zurück (18_avatar_editor.js prüft dimTill) */
 let dimTill = 0;
-const DIM = { allin: [0.4, 1800], win2: [0.4, 2400], win3: [0.25, 3800], big: [0.2, 5200], level: [0.4, 2400], bonus: [0.6, 1400] };
+const DIM = {
+  allin: [0.4, 1800],
+  win2: [0.4, 2400],
+  win3: [0.25, 3800],
+  big: [0.2, 5200],
+  level: [0.4, 2400],
+  bonus: [0.6, 1400],
+  spieluhr: [0.12, 10800]
+};
 function dim(x, ms) {
   if (!opts.vol || !window.Music || !$('guide').hidden || voiceNow || showNow) return;
   dimTill = Math.max(dimTill, Date.now() + ms);
@@ -6875,7 +6915,7 @@ function club() {
     <div class="ly nah"><span class="kegel" style="${pc({ x: L.ich.x - L.ich.w * 0.3, y: L.ich.y + L.ich.h * 0.78, w: L.ich.w * 1.6, h: L.ich.h * 0.34 })}"></span>${purse.wear.aura ? `<span class="glanz fig ${purse.wear.aura}" style="${pc(L.ich)}"><span class="ich fig">${Faces.stand(purse.wear, purse.look)}</span></span>` : ''}<button class="ich fig" data-b="ich fig" id="clubme" aria-label="Deine Figur ändern" style="${pc(L.ich)};${Mimik.temper('du')}">${Faces.stand(purse.wear, purse.look)}</button>
       <button class="namen" id="clubnm" style="left:${(L.ich.cx / L.w) * 100}%;top:${(352 - 27) / 3.6}%"><span class="rg" style="--v:${lv.need ? (lv.have / lv.need) * 100 : 100}%">${lv.level}</span><span>${purse.name || 'Du'}<small>${Career.title(lv.level)}</small></span></button>
       <button class="tafel" id="clubheute" style="${pc(L.heute)}">${heute()}</button>
-      <button class="truhe ${life.boxes ? 'voll' : ''}" id="clubbox" style="${pc(L.truhe)}" aria-label="Boxen">${chest('daily')}<span class="schild">Boxen${life.boxes ? `<span class="neu">${life.boxes}</span>` : ''}</span></button></div></div>
+      <button class="truhe ${life.boxes ? 'voll' : ''}" id="clubbox" style="${pc(L.truhe)}" aria-label="Boxen">${chest('daily')}<span class="schild">Boxen${life.boxes ? `<span class="neu">${life.boxes}</span>` : ''}</span></button>${gabenKnopf(L)}</div></div>
     <div class="oben"><span class="geld">${tower('#d9a02b', 2)}${purse.chips >= 1e9 ? fmt(purse.chips) : full(purse.chips)}</span>${isApp() ? '' : `<button class="set ${opts.appSeen ? '' : 'neuer'}" id="clubapp" aria-label="Als App aufs Handy holen">${$('getapp').innerHTML.replace('<svg', '<svg class="i"')}</button>`}<button class="set" id="clubopt" aria-label="Optionen">${$('gear').innerHTML.replace('<svg', '<svg class="i"')}</button></div>${wKnopf()}<div class="nachtl"></div>`;
   C.classList.toggle('watt', isWatt());
   C.hidden = false;
@@ -6959,6 +6999,7 @@ function club() {
     });
   };
   $('clubopt').onclick = options;
+  if ($('clubgabe')) $('clubgabe').onclick = bescherung;
   if ($('clubapp')) $('clubapp').onclick = appSheet;
   doorPals();
   if ($('festort'))
@@ -7055,6 +7096,7 @@ function club() {
       };
       return one(0);
     }
+    if (hi && $('clubgabe')) return clubSpeak(n - 1, 'Schau mal, da liegt ein Geschenk für dich!');
     clubSpeak(
       i,
       (isWatt() ? Watttalk : Talk).social(
@@ -7400,7 +7442,12 @@ const srcOf = i =>
       ? null
       : i.price
         ? ['Fest', `Gibt es nur ${FESTWORT[Feste.ofItem(i.id).id]}`]
-        : ['Geschenk', `Geschenk ${FESTWORT[Feste.ofItem(i.id).id]}: ${Feste.GOAL} Hände um Chips spielen`]
+        : [
+            'Geschenk',
+            Feste.ofItem(i.id).gabe === i.id
+              ? 'Lag an Heiligabend als Geschenk im Club'
+              : `Geschenk ${FESTWORT[Feste.ofItem(i.id).id]}: ${Feste.GOAL} Hände um Chips spielen`
+          ]
     : SOURCE[i.x]; // Festteile kann man in der Festzeit kaufen
 const cost = i => (['earn', 'prize', 'boss', 'rare'].includes(i.x) ? 1e13 + i.tier : i.price),
   cheap = l => l.slice().sort((a, b) => cost(a) - cost(b)); // billig zuerst, Verdientes ganz hinten
@@ -10081,6 +10128,170 @@ function festGift() {
     $('party').querySelector('.in').append(b);
   }, 1300);
 }
+/* Bescherung vom 24. bis 26. Dezember: ein Geschenk liegt im Club, Inhalt und Tage in feste.js. Der Schenker ist jemand, mit dem du wirklich gespielt hast */
+const PAPIER = {
+  24: ['#e2364a', '#a3122a', '#6d0a1b', '#ffe08a', '#c98a16'],
+  25: ['#35a262', '#14683a', '#0a4224', '#fff3d0', '#d9b45a'],
+  26: ['#4a8fe0', '#1d55a8', '#0f3470', '#ffffff', '#b9cdea']
+};
+function paket(tag) {
+  const [a, b, c, d, e] = PAPIER[tag],
+    k = 'pk' + tag;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient><linearGradient id="${k}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${e}"/><stop offset=".35" stop-color="${d}"/><stop offset="1" stop-color="${e}"/></linearGradient><linearGradient id="${k}s" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffe9a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs>
+    <path class="strahl" d="M20 46L-26-54h152L80 46z" fill="url(#${k}s)"/><path d="M12 46h76v44q0 6-6 6H18q-6 0-6-6z" fill="url(#${k})"/><g fill="#fff" fill-opacity=".28">${[
+      [22, 58],
+      [34, 72],
+      [22, 86],
+      [66, 58],
+      [78, 72],
+      [66, 86]
+    ]
+      .map(([x, y]) => `<path d="M${x} ${y - 4}l1.200 2.800 2.800 1.200-2.800 1.200L${x} ${y + 4}l-1.200-2.800-2.800-1.200 2.800-1.200z"/>`)
+      .join('')}</g><path d="M12 46h76v6H12z" fill="#0004"/><path class="band" d="M43 46h14v50H43z" fill="url(#${k}b)"/>
+    <g class="deckel"><path d="M10 28h80q4 0 4 4v11q0 4-4 4H10q-4 0-4-4V32q0-4 4-4z" fill="url(#${k})"/><path d="M10 28h80q4 0 4 4v2H6v-2q0-4 4-4z" fill="#fff" fill-opacity=".25"/><path class="band" d="M43 28h14v19H43z" fill="url(#${k}b)"/>
+      <g class="schleife"><path d="M50 27C38 6 14 4 15 16c1 9 22 12 35 11zM50 27C62 6 86 4 85 16c-1 9-22 12-35 11z" fill="url(#${k}b)" stroke="${e}" stroke-width="1.200"/><path d="M50 27C42 15 26 11 24 16c-1 4 14 9 26 11zM50 27C58 15 74 11 76 16c1 4-14 9-26 11z" fill="#0003"/><path d="M47 27l-13 13 8-.500 3 6 7-17zM53 27l13 13-8-.500-3 6-7-17z" fill="url(#${k}b)" stroke="${e}" stroke-width=".8"/><rect x="43.500" y="20" width="13" height="11" rx="4" fill="${d}" stroke="${e}" stroke-width="1.200"/></g></g></svg>`;
+}
+function gabenKnopf(L) {
+  const l = Feste.gaben(life),
+    s = L.s;
+  return l.length
+    ? `<button class="gabe" id="clubgabe" aria-label="Geschenk auspacken" style="left:${((L.truhe.x - 53 * s) / L.w) * 100}%;top:${(247 - 54 * s) / 3.6}%;width:${((54 * s) / L.w) * 100}%;height:${(54 * s) / 3.6}%">${paket(l[0].t)}<span class="schild">Bescherung${l.length > 1 ? `<span class="neu">${l.length}</span>` : ''}</span></button>`
+    : '';
+}
+/* Wer schenkt: am 24. der Bot, mit dem du am meisten gespielt hast, am 25. dein größter Rivale, am 26. alle am Tisch zusammen */
+function gabeVon(g) {
+  const l = Object.keys(mem.b).filter(id => byId[id] && (mem.b[id].h || 0) >= 5),
+    top = (f, sonst) => l.sort((a, b) => f(mem.b[b]) - f(mem.b[a]))[0] || sonst,
+    du = purse.name || 'dich';
+  if (g.t === 24) {
+    const id = top(b => b.h, 'lisa'),
+      n = (mem.b[id] || {}).h || 0;
+    return {
+      ids: [id],
+      name: byId[id].name,
+      text: Talk.social(id, 'xmas', du),
+      klein: n > 9 ? `${full(n)} Hände habt ihr schon zusammen gespielt.` : ''
+    };
+  }
+  if (g.t === 25) {
+    const id = top(b => -(b.f || 0), 'willi');
+    return {
+      ids: [id],
+      name: byId[id].name,
+      text: (mem.b[id] || {}).f < -1 ? 'Heute ist Waffenstillstand. Ab morgen hole ich mir alles zurück.' : Talk.social(id, 'xmas', du),
+      klein: ''
+    };
+  }
+  return { ids: clubLeute().slice(0, 5), name: 'allen am Tisch', text: 'Wir haben zusammengelegt. Auf viele gute Runden mit dir!', klein: '' };
+}
+function schneien(cv) {
+  const c = cv.getContext('2d'),
+    w = (cv.width = W),
+    h = (cv.height = H),
+    l = Array.from({ length: 70 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.2, p: Math.random() * 6 }));
+  let last = performance.now();
+  (function run(t) {
+    if (!cv.isConnected || $('party').hidden) return;
+    const dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    c.clearRect(0, 0, w, h);
+    c.fillStyle = '#fff';
+    for (const f of l) {
+      f.y += (14 + f.r * 14) * dt;
+      f.x += Math.sin(t / 900 + f.p) * 9 * dt;
+      if (f.y > h + 4) {
+        f.y = -4;
+        f.x = Math.random() * w;
+      }
+      c.globalAlpha = 0.25 + f.r * 0.2;
+      c.beginPath();
+      c.arc(f.x, f.y, f.r, 0, 6.3);
+      c.fill();
+    }
+    requestAnimationFrame(run);
+  })(last);
+}
+function bescherung() {
+  const g = Feste.gaben(life)[0];
+  if (!g) return;
+  wake();
+  const el = $('party'),
+    von = gabeVon(g),
+    du = esc(purse.name || 'dich');
+  el.classList.remove('calmly');
+  el.classList.add('dark', 'besch');
+  el.style.setProperty('--p', '#ffd24d');
+  el.innerHTML = `<div class="rays"></div><canvas></canvas><div class="in"><h2>${g.name}</h2><div class="paket">${paket(g.t)}<span class="anh">Für ${du}<small>von ${esc(von.name)}</small></span></div><p>Antippen zum Auspacken</p></div>`;
+  el.hidden = false;
+  if (!calm) schneien(el.querySelector('canvas'));
+  sfx('spieluhr');
+  const zu = () => {
+    el.hidden = true;
+    el.classList.remove('besch');
+    el.innerHTML = '';
+    setup(true);
+  };
+  const zeigen = () => {
+    const r = Feste.auspacken(life, purse, g, pay);
+    if (!r) return zu();
+    if (r.chips) Money.cash(purse, r.chips);
+    keepLife();
+    bank();
+    const i = r.item && Money.byId[r.item],
+      noch = Feste.gaben(life).length;
+    el.querySelector('.in').innerHTML =
+      `<div class="gkarte"><div class="koepfe">${von.ids.map(id => `<span class="ava">${face(id)}</span>`).join('')}</div><q>${esc(von.text)}</q><small>${von.klein || 'Frohe Weihnachten, ' + du + '!'}</small></div>
+      <div class="ginhalt">${i ? `${bigArt(i, 23)}<b>${i.name}</b>` : `${r.chests ? `<span class="crate">${chest('level')}</span>` : ''}${r.boxes ? `<span class="crate">${chest('daily')}</span>` : ''}<b>${[r.chests ? 'Level-Truhe' : '', r.boxes ? r.boxes + ' Boxen' : '', r.chips ? '+' + full(r.chips) + ' Chips' : ''].filter(Boolean).join(' und ')}</b>`}
+      <div class="tasten"><button class="act fold" id="gabezu">Danke!</button>${i ? '<button class="act go" id="gabeauf">Gleich aufsetzen</button>' : noch ? `<button class="act go" id="gabemehr">Nächstes Geschenk</button>` : ''}</div></div>`;
+    el.classList.add('auf');
+    sfx('big');
+    confetti(el.querySelector('canvas'), 'confetti', 5000);
+    const klick = (id, f) => {
+      if ($(id))
+        $(id).onclick = e => {
+          e.stopPropagation();
+          el.classList.remove('auf');
+          f();
+        };
+    };
+    klick('gabezu', () => (noch ? bescherung() : zu()));
+    klick('gabemehr', bescherung);
+    klick('gabeauf', () => {
+      purse.wear.hat = i.id;
+      bank();
+      noch ? bescherung() : zu();
+    });
+  };
+  el.onclick = () => {
+    el.onclick = null;
+    if (calm) return zeigen();
+    const k = el.querySelector('.paket'),
+      an = (s, f, o) => [...k.querySelectorAll(s)].map(e => e.animate(f, Object.assign({ fill: 'forwards', easing: 'ease-in' }, o)));
+    sfx('crate');
+    k.querySelector('.anh').animate({ opacity: [1, 0] }, { duration: 200, fill: 'forwards' });
+    k.animate(
+      [0, -1, 1, -1, 1, 0].map(x => ({ transform: `translateX(${x * 9}px) rotate(${x * 3}deg)` })),
+      { duration: 340 }
+    );
+    an('.schleife', [{ transform: 'none' }, { transform: 'scale(1.18,.9)', offset: 0.3 }, { transform: 'scale(.15) translateY(40px)', opacity: 0 }], {
+      duration: 460,
+      delay: 320
+    });
+    an('.band', { transform: ['none', 'scaleX(0)'], opacity: [1, 0] }, { duration: 300, delay: 620 });
+    setTimeout(() => sfx('open'), 760);
+    an(
+      '.deckel',
+      [
+        { transform: 'none' },
+        { transform: 'translate(8px,-46px) rotate(9deg)', opacity: 1, offset: 0.5 },
+        { transform: 'translate(64px,-30px) rotate(64deg)', opacity: 0 }
+      ],
+      { duration: 620, delay: 820, easing: 'ease-out' }
+    );
+    an('.strahl', { opacity: [0, 1] }, { duration: 320, delay: 860 });
+    setTimeout(() => !el.hidden && zeigen(), 1520);
+  };
+}
 /* ---------- Heute: Serie, Hand des Tages, Aufgaben, Wochenziele ---------- */
 const dayOpen = () => !(life.hdt && life.hdt.d === today() && life.hdt.done),
   dayDate = d => `${+d.slice(8)}.${+d.slice(5, 7)}.`;
@@ -10803,7 +11014,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798143258';
+const BUILD = '1798146494';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -16065,7 +16276,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798143258"></script>
+<script src="install.js?v=1798146494"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

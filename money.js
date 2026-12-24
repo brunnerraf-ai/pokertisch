@@ -173,6 +173,7 @@
     I('boss_aura', 'aura', 3, 0, 'Königsflammen', 'boss'),
     /* Feiertage (feste.js): nur in der Festzeit zu haben, danach behält man sie. Preis 0 = Geschenk für zehn Hände */
     I('santa', 'hat', 1, 0, 'Weihnachtsmütze', 'fest'),
+    I('baum', 'hat', 2, 0, 'Christbaum', 'fest'),
     I('antlers', 'hat', 0, 25000, 'Rentiergeweih', 'fest'),
     I('suit_xmas', 'suit', 1, 120000, 'Weihnachtspulli', 'fest'),
     I('bk_xmas', 'back', 1, 250000, 'Geschenkpapier', 'fest'),

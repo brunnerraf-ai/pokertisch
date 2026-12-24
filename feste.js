@@ -1,5 +1,5 @@
 /* Feiertage: wann welches Fest ist, was es dann gibt und die kleine Aufgabe mit Geschenk. Kennt keine Anzeige.
-   Fortschritt steht in der Karriere: life.fest = {k: 'xmas2026', n: Hände, got: 1} */
+   Fortschritt steht in der Karriere: life.fest = {k: 'xmas2026', n: Hände, got: 1}, die Bescherung in life.gaben = {y: 2026, d: [24, 25]} */
 (function (root) {
   'use strict';
   const GOAL = 10,
@@ -32,6 +32,7 @@
       from: fix(12, 18),
       to: fix(12, 27),
       gift: 'santa',
+      gabe: 'baum',
       items: ['antlers', 'suit_xmas', 'bk_xmas', 'fx_xmas'],
       hello: 'Frohe Weihnachten!'
     },
@@ -67,7 +68,7 @@
     }
   ];
   const byId = Object.fromEntries(FESTE.map(f => [f.id, f])),
-    ofItem = id => FESTE.find(f => f.gift === id || f.items.includes(id));
+    ofItem = id => FESTE.find(f => f.gift === id || f.gabe === id || f.items.includes(id));
   const one = (f, y, d) => {
     const a = f.from(y),
       b = f.to(y);
@@ -117,7 +118,34 @@
     purse.own.push(f.gift);
     return { f, item: f.gift };
   }
-  const api = { FESTE, GOAL, byId, easter, now, open, next, ofItem, state, hand };
+  /* Bescherung: an Heiligabend und den zwei Feiertagen liegt je ein Geschenk im Club. Was man verpasst, bleibt bis zum letzten Festtag liegen.
+     chips ist der Grundwert, pay() macht den Level-Bonus daraus */
+  const GABEN = [
+    { t: 24, name: 'Heiligabend', item: 'baum' },
+    { t: 25, name: 'Erster Weihnachtstag', chips: 40000, chests: 1 },
+    { t: 26, name: 'Zweiter Weihnachtstag', chips: 20000, boxes: 3 }
+  ];
+  const heut = d => d || (root.GABENTAG ? new Date(2026, 11, root.GABENTAG, 12) : new Date()); // GABENTAG: nur für Tests
+  function gaben(life, d) {
+    d = heut(d);
+    if (d.getMonth() !== 11 || d > add(byId.xmas.to(d.getFullYear()), 1)) return [];
+    const da = life.gaben && life.gaben.y === d.getFullYear() ? life.gaben.d : [];
+    return GABEN.filter(g => g.t <= d.getDate() && !da.includes(g.t));
+  }
+  // Auspacken: Boxen und Teile sind sofort gutgeschrieben, die Chips zahlt die Anzeige aus. Wer den Hut schon hat, bekommt eine Level-Truhe
+  function auspacken(life, purse, g, pay, d) {
+    d = heut(d);
+    if (!gaben(life, d).includes(g)) return null;
+    if (!life.gaben || life.gaben.y !== d.getFullYear()) life.gaben = { y: d.getFullYear(), d: [] };
+    life.gaben.d.push(g.t);
+    const neu = g.item && !purse.own.includes(g.item),
+      out = { item: neu ? g.item : '', chips: g.chips ? pay(g.chips) : 0, chests: (g.chests || 0) + (g.item && !neu ? 1 : 0), boxes: g.boxes || 0 };
+    if (neu) purse.own.push(g.item);
+    life.chests = (life.chests || 0) + out.chests;
+    life.boxes = (life.boxes || 0) + out.boxes;
+    return out;
+  }
+  const api = { FESTE, GOAL, GABEN, byId, easter, now, open, next, ofItem, state, hand, gaben, auspacken };
   root.Feste = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(globalThis);

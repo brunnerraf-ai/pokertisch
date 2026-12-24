@@ -931,6 +931,43 @@
     Object.assign(HAT, {
       santa:
         '<path d="M15.500 24C14 8 26-1 38 1.500c10 2 17 9 18.500 19-5-6-9-8-12.500-8 3 4 4.500 8 4.500 12z" fill="#d3202f"/><path d="M44 12.500c-3-5-8-8-14-8" stroke="#8f0f1c" stroke-width="1.400" fill="none" stroke-linecap="round"/><path d="M20 19C20 11 25 6 31 5" stroke="#ff7a7a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/><path d="M14.500 21q17.500-5 35 0 3 3 .5 6.500-18-4.500-36 0-2.500-3.500.5-6.500z" fill="#f2f5fb"/><g fill="#fff"><circle cx="17" cy="23.500" r="3"/><circle cx="23" cy="22" r="3.100"/><circle cx="29" cy="21.300" r="3.100"/><circle cx="35" cy="21.300" r="3.100"/><circle cx="41" cy="22" r="3.100"/><circle cx="47" cy="23.500" r="3"/><circle cx="56" cy="22.500" r="4.600"/></g><circle cx="54.500" cy="21" r="1.600" fill="#fff"/><path d="M53 26q3 1.500 6-.5" stroke="#c3cfe4" stroke-width="1" fill="none"/>',
+      baum: `<path d="M14.500 24.500q17.500-5.500 35 0l.6 3.600q-18-5-36.200 0z" fill="#c8202f"/><path d="M15 26.600q17-4.800 34 0" stroke="#fff" stroke-opacity=".35" stroke-width=".9" fill="none"/>${[
+        [11.5, 25, 19.5, '#1f7a40'],
+        [6.5, 18.2, 14.5, '#2a9350'],
+        [2, 11.6, 9.5, '#3aae62']
+      ]
+        .map(
+          ([a, b, w, f]) =>
+            `<path d="M32 ${a}L${32 + w} ${b}q${-w * 0.12} 2.200${-w * 0.33} .400q${-w * 0.14} 2.400${-w * 0.34} .300q${-w * 0.14} 2.200${-w * 0.33} .200q${-w * 0.18} 2.200${-w * 0.33} -.200q${-w * 0.18} 2.200${-w * 0.34} -.300q${-w * 0.18} 1.900${-w * 0.33} -.400z" fill="${f}" stroke="#0f4a26" stroke-width=".7" stroke-linejoin="round"/><path d="M32 ${a}L${32 - w} ${b}l${w * 0.75} .400z" fill="#fff" fill-opacity=".14"/>`
+        )
+        .join(
+          ''
+        )}<g fill="none" stroke="#ffd84a" stroke-width="1" stroke-linecap="round"><path d="M26.500 10q5.500 3.300 11-.500M21.500 16.600q10 4.600 21 0M17 23.300q15 5 30.500-.300"/></g><g class="lampe">${DOTS(
+        [
+          [27, 11],
+          [37, 16.8],
+          [22, 23.6],
+          [42, 23.6]
+        ],
+        1.5,
+        '#ff4d5a'
+      )}</g><g class="lampe zwei">${DOTS(
+        [
+          [36.5, 10.6],
+          [26, 17],
+          [32, 24.6],
+          [47, 22.6]
+        ],
+        1.5,
+        '#ffe37a'
+      )}${DOTS(
+        [
+          [32, 18.6],
+          [17.5, 22.8]
+        ],
+        1.5,
+        '#7fd4ff'
+      )}</g>${ST(32, 3.2, 4.4, '#ffd84a', 'stroke="#b27607" stroke-width=".7"')}`,
       antlers:
         '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24.500 18C22 11 16 10 12.500 2.500M19.500 11.500C15.500 12.500 11.500 11.500 8 9M17 8.500C18.500 5.500 18.500 3 18 .8M39.500 18C42 11 48 10 51.500 2.500M44.500 11.500c4 1 8 0 11.500-2.500M47 8.500C45.500 5.500 45.500 3 46 .8" stroke="#4a2a12" stroke-width="4.200"/><path d="M24.500 18C22 11 16 10 12.500 2.500M19.500 11.500C15.500 12.500 11.500 11.500 8 9M17 8.500C18.500 5.500 18.500 3 18 .8M39.500 18C42 11 48 10 51.500 2.500M44.500 11.500c4 1 8 0 11.500-2.500M47 8.500C45.500 5.500 45.500 3 46 .8" stroke="#a8703c" stroke-width="2.400"/></g><path d="M17 24C18.500 15 45.500 15 47 24" stroke="#c8202f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 18.500q-6-4.500-7 .5 3 3 7-.500zM36 18.500q6-4.500 7 .5-3 3-7-.500z" fill="#2f8f4a" stroke="#175c2c" stroke-width=".6"/><g fill="#ff3b46"><circle cx="30.300" cy="18" r="1.900"/><circle cx="33.900" cy="18" r="1.900"/><circle cx="32.100" cy="15.400" r="1.900"/></g><circle cx="29.700" cy="17.400" r=".6" fill="#fff"/>',
       glitter: `<g transform="rotate(-7 32 20)"><path d="M20.500 2h23l-1.700 20h-19.600z" fill="#b8227a"/><path d="M23 3h4.500l.6 18h-3.700z" fill="#fff" fill-opacity=".3"/>${DOTS(
