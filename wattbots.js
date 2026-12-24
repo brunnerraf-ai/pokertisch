@@ -1,0 +1,115 @@
+/* Wie die 30 Figuren watten. Dieselben Werte wie beim Poker: Macht Druck = erhöht oft, Blufft = erhöht auch mit schlechten Karten, Geht mit = hält, statt aufzugeben,
+   Stärke 1 bis 5 = rechnet genauer, merkt sich gespielte Karten und nutzt die Zeichen des Partners. Kennt keine Anzeige.
+   Gerechnet wird mit Stichproben: fremde Karten zufällig passend verteilen, das Spiel schnell zu Ende spielen, zählen, wie oft die eigene Seite gewinnt. */
+(function (root) {
+  'use strict';
+  const node = typeof module !== 'undefined' && module.exports, P = node ? require('./engine.js') : root.Poker, W = node ? require('./watten.js') : root.Watten, B = node ? require('./bots.js') : root.Bots;
+  const { power, special, krit, suit, rank, side, kind, KRIT } = W, ITER = [0, 8, 14, 28, 60, 130], NOISE = [0, .26, .18, .11, .05, 0], MID = { level: 3, aggr: .5, bluff: .15, sticky: .5 };
+  const who = p => B.byId[p.id] || MID, rnd = () => P.rnd(), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+  /* Was weiß Spieler i? gone: sicher nicht mehr im Spiel, has[j]: sicher bei j */
+  function know(g, i, lv) {
+    const gone = new Set(), has = g.players.map(() => []); const own = g.players[i].hand;
+    const past = g.tricks.flatMap(t => t.l).concat(g.trick); past.forEach((x, k) => { if (lv > 2 || k >= past.length - g.n * (lv > 1 ? 2 : 1)) gone.add(x.c); }); // schwache Figuren vergessen alte Stiche
+    for (const x of g.cut || []) if (x.by < 0) gone.add(x.c); else if (x.by !== i && g.players[x.by].hand.length && !past.some(p => p.c === x.c) && lv > 1) has[x.by].push(x.c);
+    const sg = {}; for (const j of W.mates(g, i)) { const s = g.signs[j]; if (!s || typeof s !== 'object' || lv < 2) continue; const played = past.filter(x => x.i === j).map(x => x.c), k = c => kind(c, g.schlag, g.farbe); for (const c of s.k) if (!played.includes(c) && !has[j].includes(c)) has[j].push(c); if (s.h) { const h = W.haupt(g); if (!played.includes(h) && !has[j].includes(h)) has[j].push(h); } if (s.b !== undefined) sg[j] = { b: s.b - played.filter(c => k(c) === 'blind').length, t: s.t === undefined ? -1 : s.t - played.filter(c => k(c) === 'trumpf').length }; }
+    return { i, own, gone, has, sg, size: g.players.map(p => p.hand.length), none: g.void || {} };
+  }
+  function sample(g, K, schlag, farbe) { // eine mögliche Verteilung der unbekannten Karten
+    const used = new Set(K.own); K.has.forEach(l => l.forEach(c => used.add(c))); const pool = []; for (let c = 0; c < 32; c++) if (!used.has(c) && !K.gone.has(c)) pool.push(c); P.shuffle(pool);
+    const H = K.size.map((n, j) => j === K.i ? K.own.slice() : K.has[j].slice(0, n)), take = f => { const k = pool.findIndex(f); return k < 0 ? -1 : pool.splice(k, 1)[0]; };
+    for (const j in K.sg) { const z = K.sg[j], k = c => kind(c, schlag, farbe); for (let q = 0; q < z.b; q++) { const c = take(c => k(c) === 'blind'); if (c >= 0) H[j].push(c); } for (let q = 0; q < z.t; q++) { const c = take(c => k(c) === 'trumpf'); if (c >= 0) H[j].push(c); } while (H[j].length < K.size[j]) { const c = take(c => z.t < 0 ? !krit(c) && k(c) !== 'blind' : !special(c, schlag, farbe)); if (c < 0) break; H[j].push(c); } H[j].length = Math.min(H[j].length, K.size[j]); }
+    K.size.forEach((n, j) => { while (H[j].length < n && pool.length) { let c = -1; if (K.none[j]) c = take(c => !krit(c) && suit(c) !== farbe); H[j].push(c >= 0 ? c : pool.pop()); } }); return H;
+  }
+  /* Schnelles, vernünftiges Spiel für die Stichproben. st: {n, H, trick, toAct, won: [a, b], first, schlag, farbe, seite: [...]} */
+  function pickCard(st, i) {
+    const h = st.H[i], S = st.schlag, F = st.farbe, T = st.trick; let l = h; if (h.length === 1) return h[0];
+    if (!T.length) { let b = h[0], bp = -1, z = h[0], zp = 1e9, strong = 0; for (const c of h) { const p = power(c, c, S, F); if (p >= 800) strong++; if (p > bp) { bp = p; b = c; } if (p < zp) { zp = p; z = c; } } return strong > 1 || st.won[st.seite[i]] === 2 || bp >= 998 && h.length < 4 ? b : rnd() < .5 ? b : z; }
+    const lead = T[0].c; if (st.first && !krit(lead) && rank(lead) === S && suit(lead) === F && !T.some(x => krit(x.c))) { const f = h.filter(c => krit(c) || suit(c) === F); if (f.length) l = f; }
+    let top = -1, by = -1; for (const x of T) { const p = power(x.c, lead, S, F); if (p > top) { top = p; by = x.i; } } const mine = st.seite[by] === st.seite[i], last = T.length === st.n - 1; let low = l[0], lp = 1e9, win = -1, wp = 1e9, best = -1, mp = -1;
+    for (const c of l) { const p = power(c, lead, S, F), v = power(c, c, S, F); if (v < lp) { lp = v; low = c; } if (p > top) { if (p < wp) { wp = p; win = c; } if (p > mp) { mp = p; best = c; } } }
+    if (mine && (last || top >= 800 || win < 0)) return low; if (mine) return top < 400 && rnd() < .5 ? win : low; if (win < 0) return low; if (last) return win; return wp < 750 && best >= 0 && rnd() < .5 ? best : win;
+  }
+  function playOut(st) { // bis eine Seite drei Stiche hat. Liefert die Seite
+    for (let guard = 0; guard < 24; guard++) {
+      const i = st.toAct, c = pickCard(st, i), h = st.H[i]; h.splice(h.indexOf(c), 1); st.trick.push({ i, c });
+      if (st.trick.length < st.n) { st.toAct = (i + 1) % st.n; continue; }
+      const w = st.trick[W.best(st.trick, st.schlag, st.farbe)].i, s = st.seite[w]; if (++st.won[s] >= 3) return s; st.trick = []; st.first = false; st.toAct = w; if (!st.H[w].length) return st.won[0] > st.won[1] ? 0 : 1;
+    } return 0;
+  }
+  const seats = g => g.players.map((_, i) => side(g, i));
+  const table = (g, H, o = {}) => ({ n: g.n, H, trick: g.trick.map(x => ({ i: x.i, c: x.c })), toAct: o.toAct ?? g.toAct, won: [W.took(g, 0), W.took(g, 1)], first: !g.tricks.length, schlag: o.schlag ?? g.schlag, farbe: o.farbe ?? g.farbe, seite: o.seite });
+  /* Gewinnchance der eigenen Seite von hier aus, ohne eigene Entscheidung */
+  function chance(g, i, n = 60, lv = 5) { const K = know(g, i, lv), se = seats(g); let w = 0; const from = g.phase === 'raise' ? g.ask.by : g.phase === 'leave' ? g.fore : g.toAct; for (let k = 0; k < n; k++) if (playOut(table(g, sample(g, K, g.schlag, g.farbe), { toAct: from, seite: se })) === se[i]) w++; return w / n; }
+  /* Chance je Karte. Dieselben Stichproben für jede Karte, damit der Vergleich fair ist */
+  function rate(g, i, n, lv = 5) {
+    const K = know(g, i, lv), se = seats(g), l = W.cards(g, i), w = l.map(() => 0);
+    for (let k = 0; k < n; k++) { const H = sample(g, K, g.schlag, g.farbe); l.forEach((c, j) => {
+      const st = table(g, H.map(h => h.slice()), { toAct: i, seite: se }), h = st.H[i]; h.splice(h.indexOf(c), 1); st.trick.push({ i, c }); let s = -1;
+      if (st.trick.length < st.n) st.toAct = (i + 1) % st.n; else { const a = st.trick[W.best(st.trick, st.schlag, st.farbe)].i; if (++st.won[se[a]] >= 3) s = se[a]; st.trick = []; st.first = false; st.toAct = a; }
+      if (s < 0) s = playOut(st); if (s === se[i]) w[j]++; }); }
+    return l.map((c, j) => ({ c, p: w[j] / n })).sort((a, b) => b.p - a.p);
+  }
+  // Welche Farbe würde jemand mit dieser Hand nehmen? Schnelle Faustregel für die Stichproben
+  function quickSuit(h, schlag) { let b = 0, bp = -1; for (let s = 0; s < 4; s++) { let v = 0; for (const c of h) if (!krit(c)) { if (suit(c) === s) v += 2 + rank(c) * .12; if (rank(c) === schlag && suit(c) === s) v += 5; } if (h.includes(s * 8 + schlag) && krit(s * 8 + schlag)) v -= 1; if (v > bp) { bp = v; b = s; } } return b; }
+  function rateCall(g, i, n, lv = 5) { // Schlag oder Farbe ansagen
+    const K = know(g, i, lv), se = seats(g), what = g.phase, l = what === 'schlag' ? [0, 1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3], w = l.map(() => 0);
+    for (let k = 0; k < n; k++) { const H = sample(g, K, -1, -1); l.forEach((x, j) => { const schlag = what === 'schlag' ? x : g.schlag, farbe = what === 'farbe' ? x : quickSuit(H[g.n === 3 ? g.fore : g.dealer], x); if (playOut(table(g, H.map(h => h.slice()), { toAct: g.fore, schlag, farbe, seite: se })) === se[i]) w[j]++; }); }
+    return l.map((x, j) => ({ x, p: w[j] / n })).sort((a, b) => b.p - a.p);
+  }
+  const blur = (l, z) => l.map(x => Object.assign({}, x, { q: x.p + (rnd() + rnd() - 1) * z })).sort((a, b) => b.q - a.q);
+
+  /* Entscheidung für den Spieler, der dran ist */
+  function decide(g, i = g.toAct) {
+    const b = who(g.players[i]), lv = b.level, n = ITER[lv], me = side(g, i), my = W.points(g, me), op = W.points(g, 1 - me);
+    if (g.phase === 'cut') return { type: 'cut', at: 6 + Math.floor(rnd() * 21) };
+    if (g.phase === 'schlag') { const h = g.players[i].hand, l = blur(rateCall(g, i, Math.ceil(n * .8), lv), NOISE[lv] * 1.2); if (lv < 3 && rnd() < .5) { const c = h[Math.floor(rnd() * h.length)]; return { type: 'schlag', r: rank(c) }; } return { type: 'schlag', r: l[0].x }; }
+    if (g.phase === 'farbe') { if (lv < 3 && rnd() < .5) return { type: 'farbe', s: quickSuit(g.players[i].hand, g.schlag) }; return { type: 'farbe', s: blur(rateCall(g, i, n, lv), NOISE[lv])[0].x }; }
+    if (g.phase === 'leave') { if (op + 2 >= g.target) return { type: 'stay' }; const p = chance(g, i, n * 2, lv) + (rnd() - .5) * NOISE[lv]; return { type: p < .3 - .22 * b.sticky ? 'go' : 'stay' }; }
+    if (g.phase === 'raise') {
+      if (op + g.value >= g.target) return { type: 'hold' }; // aufgeben hieße Partie verlieren
+      let p = chance(g, i, n * 2, lv) * (1 - .22 * (1 - (who(g.players[g.ask.by]).bluff || .15))) + (rnd() - .5) * NOISE[lv] * 1.5; if (my + g.ask.to >= g.target) p += .05; // gewinnt man, ist die Partie gewonnen
+      const sound = 1 / (2 * g.ask.to) + .05, mood = .5 - .45 * b.sticky, w = [0, 1, .8, .55, .32, .18][lv]; return { type: p > sound * (1 - w) + mood * w ? 'hold' : 'fold' };
+    }
+    const l = blur(rate(g, i, n, lv), NOISE[lv]), p = Math.max(...l.map(x => x.p));
+    if (W.canRaise(g, i) && !(g.tried && g.tried === g.handNo + '.' + g.tricks.length + '.' + i)) {
+      const lost = op + g.value >= g.target && my + g.value < g.target, over = my + g.value >= g.target; // lost: verlieren hieße ohnehin Partie weg, dann kostet Erhöhen nichts
+      let want = false; if (lost && lv > 2) want = p > .3; else if (!over) { const left = g.n * 5 - g.tricks.length * g.n - g.trick.length, bar = .82 - .2 * b.aggr + .05 * (g.value - 2) + (rnd() - .5) * NOISE[lv]; want = p > bar && rnd() < .1 + .34 * b.aggr + (lv > 3 && p > .8 && left < 12 ? .2 : 0); if (!want && p < .42 && p > .05 && rnd() < b.bluff * .1 / (g.value - 1)) want = true; }
+      if (want) return { type: 'raise', p };
+    }
+    return { type: 'card', c: l[0].c, p };
+  }
+  // Soll der Bot deuten? Sobald es erlaubt ist, starke zuverlässiger
+  const wantsSign = (g, i) => W.canSign(g, i) && g.players[i].bot;
+  /* ---------- Trainer: war das gut? ----------
+     Rechnet nur mit dem, was der Spieler wissen kann. v: good, close, bad; p: Gewinnchance mit seiner Wahl, pb: mit der besten; best: beste Wahl */
+  function judge(g, i, a, n = 420) {
+    const N = W.name, S = g.schlag, F = g.farbe, grade = (d, x = .035, y = .09) => d <= x ? 'good' : d <= y ? 'close' : 'bad';
+    if (a.type === 'schlag' || a.type === 'farbe') {
+      const l = rateCall(g, i, n, 5), x = l.find(q => q.x === (a.type === 'schlag' ? a.r : a.s)), b = l[0], h = g.players[i].hand, name = v => a.type === 'schlag' ? W.CALLS[v] : W.SUITS[v], v = grade(b.p - x.p, .04, .1);
+      const have = r => h.filter(c => rank(c) === r && !krit(c)).length, inS = s => h.filter(c => suit(c) === s && !krit(c)).length;
+      const why = v === 'good' ? '' : a.type === 'schlag' ? have(b.x) > 1 ? `Du hast ${have(b.x)} ${W.CALLS[b.x]}. Als Schlag werden sie alle stark.` : `${W.CALLS[b.x]} passt besser zu deiner Hand.` : h.includes(b.x * 8 + S) && !krit(b.x * 8 + S) ? `Dein ${N(b.x * 8 + S)} wird damit zum Rechten, der stärksten Karte nach den Kritischen.` : inS(b.x) > inS(x.x) ? `Von ${W.SUITS[b.x]} hast du mehr Karten. Als Trumpf stechen sie alle.` : `Mit ${W.SUITS[b.x]} werden deine Karten stärker.`;
+      return { v, p: x.p, pb: b.p, did: name(x.x), best: name(b.x), why, a: { type: a.type, [a.type === 'schlag' ? 'r' : 's']: b.x } };
+    }
+    if (a.type === 'hold' || a.type === 'fold') {
+      const p = chance(g, i, n, 5), me = side(g, i), op = W.points(g, 1 - me), to = g.ask.to, lost = op + g.value >= g.target, hold = lost ? 99 : to * (2 * p - 1), fold = -g.value, best = hold >= fold ? 'hold' : 'fold', d = Math.abs(hold - fold), v = a.type === best ? 'good' : lost ? 'bad' : d < .5 ? 'good' : d < 1.200 ? 'close' : 'bad', need = 1 / (2 * to);
+      return { v, p, need, did: a.type === 'hold' ? 'Halten' : 'Aufgeben', best: best === 'hold' ? 'Halten' : 'Aufgeben', why: lost ? 'Aufgeben hätte die ganze Partie verloren. Da musst du immer halten.' : best === 'hold' ? `Aufgeben kostet sicher ${g.value} Punkte. Halten lohnt sich schon, wenn ihr etwa ${Math.round(need * 100)} von 100 Spielen gewinnt.` : `Ihr gewinnt hier nur etwa ${Math.round(p * 100)} von 100 Spielen. Da ist Aufgeben billiger.`, a: { type: best } };
+    }
+    if (a.type === 'go' || a.type === 'stay') { const p = chance(g, i, n, 5), op = W.points(g, 1 - side(g, i)), lost = op + 2 >= g.target, hold = 3 * (2 * p - 1), best = lost || hold >= -2 ? 'stay' : 'go', d = Math.abs(hold + 2); return { v: a.type === best || d < .4 && !lost ? 'good' : d < 1 && !lost ? 'close' : 'bad', p, did: a.type === 'go' ? 'Gehen' : 'Bleiben', best: best === 'go' ? 'Gehen' : 'Bleiben', why: best === 'stay' ? 'Gehen schenkt den anderen sicher 2 Punkte. Deine Karten sind dafür zu gut.' : `Ihr gewinnt hier nur etwa ${Math.round(p * 100)} von 100 Spielen. Zwei Punkte herzugeben ist besser, als drei zu verlieren.`, a: { type: best } }; }
+    if (a.type === 'raise') { const p = chance(g, i, n, 5); return { v: p >= .54 ? 'good' : p >= .42 ? 'close' : 'bad', p, did: 'Erhöhen', best: p >= .54 ? 'Erhöhen' : 'Weiterspielen', why: p >= .54 ? '' : `Ihr gewinnt nur etwa ${Math.round(p * 100)} von 100 solchen Spielen. Erhöhen lohnt sich erst, wenn es deutlich mehr als die Hälfte sind.`, a: { type: 'raise' } }; }
+    if (a.type !== 'card') return null; const l = rate(g, i, n, 5); if (l.length < 2) return null;
+    const x = l.find(q => q.c === a.c), b = l[0], v = grade(b.p - x.p), T = g.trick, lead = T.length ? T[0].c : -1, pw = (c, q) => power(c, q < 0 ? c : q, S, F), at = T.length ? W.best(T, S, F) : -1, top = at < 0 ? -1 : pw(T[at].c, lead), my = at >= 0 && side(g, T[at].i) === side(g, i), wins = c => pw(c, lead) > top;
+    let why = ''; if (v !== 'good') {
+      if (T.length && my && pw(a.c, a.c) > pw(b.c, b.c)) why = 'Der Stich gehört schon deinem Partner. Spar dir die starke Karte.';
+      else if (T.length && wins(b.c) && !wins(a.c)) why = `Mit ${N(b.c)} holst du den Stich.`;
+      else if (T.length && wins(b.c) && wins(a.c) && pw(a.c, a.c) > pw(b.c, b.c)) why = `${N(b.c)} reicht für diesen Stich. Heb dir die stärkere Karte auf.`;
+      else if (T.length && wins(b.c) && wins(a.c)) why = `Hinter dir kommt noch jemand. ${N(b.c)} ist schwerer zu überstechen.`;
+      else if (T.length && !wins(b.c) && wins(a.c)) why = 'Dieser Stich ist die starke Karte nicht wert. Du brauchst sie später.';
+      else if (T.length) why = 'Den Stich bekommst du nicht. Wirf die schwächste Karte weg.';
+      else why = pw(b.c, b.c) > pw(a.c, a.c) ? `Komm stark heraus. ${N(b.c)} holt den Stich eher.` : 'Komm mit einer schwächeren Karte heraus und heb dir die starke auf.';
+    }
+    return { v, p: x.p, pb: b.p, did: N(a.c), best: N(b.c), why, a: { type: 'card', c: b.c }, c: a.c, cb: b.c };
+  }
+  const api = { judge, decide, chance, rate, rateCall, wantsSign, ITER, playOut, sample, know };
+  if (node) module.exports = api; else root.WattBots = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
