@@ -200,7 +200,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
     <div class="row"><button id="pmin">Min</button><button id="phalf">½ Pot</button><button id="pfull">Pot</button><button id="pall">All-in</button></div>
     <div class="row"><button class="pm" id="less" aria-label="Weniger">−</button><input type="range" id="amount" aria-label="Einsatz"><button class="pm" id="more" aria-label="Mehr">+</button></div>
   </div>
-  <button id="pre" class="act" aria-pressed="false" hidden><i></i>Check/Fold</button>
+  <div id="pre" hidden></div>
   <div id="acts"></div>
   <button id="tip" hidden>Tipp</button><button id="mood" aria-label="Emote zeigen">🙂</button><div id="emotes" class="box" hidden></div>
   <div id="coach" class="box" role="status" hidden></div><div id="review" class="box" hidden></div>
@@ -487,9 +487,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #guide .skip.away{right:auto!important;left:calc(var(--u)*1)!important}#learn.chk .btn2 .gold,#learn.chk .btn2 .gold *{text-shadow:none}
 
 .oddlist{gap:calc(var(--u)*.4)!important;margin:calc(var(--u)*.5) 0!important}.oddhead{display:flex;justify-content:space-between;align-items:baseline;gap:1em}.inkl{display:block;text-shadow:0 1px 4px #000,0 0 8px #000;color:#ffe28a;font-weight:600;font-size:calc(var(--u)*2.2);line-height:1.2}#sheet .inkl{font-size:calc(var(--u)*1.8)}#party .hint b{display:block;color:#ffe28a;font-size:calc(var(--u)*2.3)}#party .hint small{font-size:calc(var(--u)*2);font-weight:500;opacity:.8}
-#pre{position:absolute;right:calc(var(--u)*1);bottom:calc(var(--u)*.800);z-index:6;border-radius:99px;min-width:calc(var(--u)*14);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.8);font-size:calc(var(--u)*2.1);color:#dfe6ea;background:linear-gradient(#3a4249cc,#14181ccc);--e:#0c0f12}#pre[hidden]{display:none}
-#pre i{flex:none;width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);border-radius:calc(var(--u)*.6);box-shadow:inset 0 0 0 calc(var(--u)*.25) #ffffff80;position:relative}
-#pre[aria-pressed=true]{background:linear-gradient(#ffd97a,#c98a1c);color:#221503;text-shadow:none;--e:#7a5210}#pre[aria-pressed=true] i{background:#221503;box-shadow:none}#pre[aria-pressed=true] i::after{content:"";position:absolute;left:34%;top:12%;width:24%;height:52%;border:solid #ffd97a;border-width:0 calc(var(--u)*.35) calc(var(--u)*.35) 0;transform:rotate(42deg)}
+#pre{position:absolute;right:calc(var(--u)*1);bottom:calc(var(--u)*.800);z-index:6;display:flex;gap:calc(var(--u)*.9)}#pre[hidden]{display:none}
+#pre .act{border-radius:99px;min-width:calc(var(--u)*11.5);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.7);font-size:calc(var(--u)*2.1);color:#dfe6ea;background:linear-gradient(#3a4249cc,#14181ccc);--e:#0c0f12}
+#pre i{flex:none;width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:calc(var(--u)*.6);box-shadow:inset 0 0 0 calc(var(--u)*.25) #ffffff80;position:relative}
+#pre [aria-pressed=true]{background:linear-gradient(#ffd97a,#c98a1c);color:#221503;text-shadow:none;--e:#7a5210}#pre [aria-pressed=true] i{background:#221503;box-shadow:none}#pre [aria-pressed=true] i::after{content:"";position:absolute;left:34%;top:12%;width:24%;height:52%;border:solid #ffd97a;border-width:0 calc(var(--u)*.35) calc(var(--u)*.35) 0;transform:rotate(42deg)}
 
 /* Lebendige Figuren. Jede Figur besteht aus Ebenen, die der Grafikchip bewegt. --q ist ein Vierundsechzigstel der Breite */
 .fg{display:block;position:relative;width:100%;height:100%;container-type:inline-size}.fg>*,.fg .lv,.lv-fig,.lv-h{position:absolute;inset:0;width:100%;height:100%;display:block;--q:1.5625cqw}.fg .lv{overflow:visible}.lv-cl{clip-path:polygon(-70% -140%,170% -140%,170% 50%,100.0% 50.0%,99.7% 55.6%,98.7% 61.1%,97.2% 66.5%,95.0% 71.7%,92.3% 76.6%,89.1% 81.2%,85.4% 85.4%,81.2% 89.1%,76.6% 92.3%,71.7% 95.0%,66.5% 97.2%,61.1% 98.7%,55.6% 99.7%,50.0% 100.0%,44.4% 99.7%,38.9% 98.7%,33.5% 97.2%,28.3% 95.0%,23.4% 92.3%,18.8% 89.1%,14.6% 85.4%,10.9% 81.2%,7.7% 76.6%,5.0% 71.7%,2.8% 66.5%,1.3% 61.1%,0.3% 55.6%,0.0% 50.0%,-70% 50%)}.lv-fig{transform-origin:50% 100%;transform:scale(1.13);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
@@ -722,37 +723,37 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 </style>
 </main>
 
-<script src="engine.js?v=1798101670"></script>
-<script src="rooms.js?v=1798101670"></script>
-<script src="sound.js?v=1798101670"></script>
-<script src="music.js?v=1798101670"></script>
-<script src="bots.js?v=1798101670"></script>
-<script src="figuren.js?v=1798101670"></script>
-<script src="faces.js?v=1798101670"></script>
-<script src="mimik.js?v=1798101670"></script>
-<script src="leben.js?v=1798101670"></script>
-<script src="foyer.js?v=1798101670"></script>
-<script src="backs.js?v=1798101670"></script>
-<script src="effekte.js?v=1798101670"></script>
-<script src="auftritt.js?v=1798101670"></script>
-<script src="festraeume.js?v=1798101670"></script>
-<script src="feste.js?v=1798101670"></script>
-<script src="coach.js?v=1798101670"></script>
-<script src="lessons.js?v=1798101670"></script>
-<script src="glossar.js?v=1798101670"></script>
-<script src="sprueche.js?v=1798101670"></script>
-<script src="sprueche2.js?v=1798101670"></script>
-<script src="persona.js?v=1798101670"></script>
-<script src="talk.js?v=1798101670"></script>
-<script src="memory.js?v=1798101670"></script>
-<script src="stats.js?v=1798101670"></script>
-<script src="check.js?v=1798101670"></script>
-<script src="money.js?v=1798101670"></script>
-<script src="career.js?v=1798101670"></script>
-<script src="daily.js?v=1798101670"></script>
-<script src="story.js?v=1798101670"></script>
-<script src="supabase.js?v=1798101670"></script>
-<script src="net.js?v=1798101670"></script>
+<script src="engine.js?v=1798110056"></script>
+<script src="rooms.js?v=1798110056"></script>
+<script src="sound.js?v=1798110056"></script>
+<script src="music.js?v=1798110056"></script>
+<script src="bots.js?v=1798110056"></script>
+<script src="figuren.js?v=1798110056"></script>
+<script src="faces.js?v=1798110056"></script>
+<script src="mimik.js?v=1798110056"></script>
+<script src="leben.js?v=1798110056"></script>
+<script src="foyer.js?v=1798110056"></script>
+<script src="backs.js?v=1798110056"></script>
+<script src="effekte.js?v=1798110056"></script>
+<script src="auftritt.js?v=1798110056"></script>
+<script src="festraeume.js?v=1798110056"></script>
+<script src="feste.js?v=1798110056"></script>
+<script src="coach.js?v=1798110056"></script>
+<script src="lessons.js?v=1798110056"></script>
+<script src="glossar.js?v=1798110056"></script>
+<script src="sprueche.js?v=1798110056"></script>
+<script src="sprueche2.js?v=1798110056"></script>
+<script src="persona.js?v=1798110056"></script>
+<script src="talk.js?v=1798110056"></script>
+<script src="memory.js?v=1798110056"></script>
+<script src="stats.js?v=1798110056"></script>
+<script src="check.js?v=1798110056"></script>
+<script src="money.js?v=1798110056"></script>
+<script src="career.js?v=1798110056"></script>
+<script src="daily.js?v=1798110056"></script>
+<script src="story.js?v=1798110056"></script>
+<script src="supabase.js?v=1798110056"></script>
+<script src="net.js?v=1798110056"></script>
 <script>
 {
 const $ = id => document.getElementById(id), stage = $('stage'), P = window.Poker;
@@ -1247,32 +1248,30 @@ function next(on) {
     skip = end; show();
   });
 }
-/* ---------- Check/Fold vorauswählen ----------
-   An, während andere überlegen: Bist du dran, wird gratis gecheckt, sonst ausgestiegen. Gilt bis zum Ende der Hand.
-   Trifft eine neue Tischkarte deine Hand, geht es von selbst wieder aus, damit niemand aus Versehen etwas Gutes wegwirft. */
-let preHand = 0, preCat = 0, preStop = null, preSeen = 0; // preHand: Nummer der Hand, für die es gilt (0 = aus)
-const preOn = () => !!(preHand && S && preHand === S.handNo);
-const preCan = () => { const me = S && S.players[0]; return !!(me && !train() && !S.day && !S.guide && S.phase !== 'done' && !S.reveal && !me.folded && !me.allIn && (me.hole || []).length === 2 && $('setup').hidden); };
-function handCat() { const h = S.players[0].hole, b = S.board; return b.length < 3 ? (P.rank(h[0]) === P.rank(h[1]) ? 1 : 0) : P.category(P.evaluate(h.concat(b))); }
-function preDraw() { // Knopf zeigen, solange die anderen dran sind
-  const b = $('pre'); if (preHand && S && preHand !== S.handNo) preHand = 0;
-  if (veil === null && preOn() && preCan() && S.board.length >= 3) { // erst wenn die neue Karte wirklich offen liegt
-    const c = handCat(); if (c > preCat && c > P.category(P.evaluate(S.board))) { preSet(false); const t = P.describe(S.players[0].hole, S.board); later(250, () => toast('Check/Fold ist aus. Du hast jetzt: ' + t)); } }
-  const mine = S && S.phase === 'bet' && S.toAct === 0; b.hidden = !preCan() || (mine || $('acts').children.length > 0) && !preStop; // nie neben oder unter anderen Knöpfen
-  if (!b.hidden) preSeen = Date.now(); b.setAttribute('aria-pressed', preOn());
+/* ---------- Vorher entscheiden ----------
+   Solange andere dran sind, stehen rechts unten Fold und Check (oder Call mit Betrag). Angetippt heißt: Genau das passiert, sobald du dran bist, nie etwas anderes.
+   Gilt nur für die nächste Entscheidung. Kommt eine neue Karte, wird gesetzt (bei Check) oder erhöht (bei Call), ist die Auswahl weg und du wirst normal gefragt. */
+let pre = null, preStop = null, preSeen = 0; // pre: {hand, len, kind, pay}
+const prePay = () => Math.max(0, S.currentBet - S.players[0].bet);
+const preCan = () => { const me = S && S.players[0]; return !!(me && !train() && !S.day && !S.guide && S.phase === 'bet' && !S.reveal && !me.folded && !me.allIn && (me.hole || []).length === 2 && $('setup').hidden && (!me.acted || prePay() > 0)); };
+const preOn = () => !!(pre && S && pre.hand === S.handNo && pre.len === S.board.length && (pre.kind === 'fold' || pre.pay === prePay())); // noch gültig?
+function preDraw() {
+  const box = $('pre'); if (pre && !preOn()) pre = null; const mine = S && S.phase === 'bet' && S.toAct === 0;
+  box.hidden = !preCan() || (mine || $('acts').children.length > 0) && !preStop; if (box.hidden) return; preSeen = Date.now();
+  const pay = prePay(), l = [['fold', 'Fold']].concat(!pay ? [['check', 'Check']] : pay < S.players[0].stack ? [['call', 'Call ' + fmt(pay)]] : []), key = l.join('|');
+  if (box.dataset.k !== key) { box.dataset.k = key; box.innerHTML = l.map(([k, t]) => `<button class="act" data-pre="${k}" aria-pressed="false"><i></i>${t}</button>`).join(''); box.querySelectorAll('button').forEach(b => b.onclick = () => preTap(b.dataset.pre)); }
+  box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', !!pre && pre.kind === b.dataset.pre));
 }
-function preSet(on) {
-  preHand = on ? S.handNo : 0; if (on) preCat = handCat(); $('pre').setAttribute('aria-pressed', !!on); if (!on && preStop) preStop();
+function preTap(kind) {
+  if (!preCan()) return; const off = pre && pre.kind === kind; sfx('tap'); pre = off ? null : { hand: S.handNo, len: S.board.length, kind, pay: prePay() };
+  if (preStop && off) return preStop(); preDraw();
+  if (pre && (opts.preTold2 || 0) < 2) { opts.preTold2 = (opts.preTold2 || 0) + 1; save(); toast(kind === 'fold' ? 'Fold vorgemerkt' : kind === 'check' ? 'Check vorgemerkt. Setzt jemand, fragt das Spiel dich' : 'Call vorgemerkt. Erhöht jemand, fragt das Spiel dich'); }
 }
-$('pre').onclick = () => {
-  if (!preCan()) return; const on = !preOn(); sfx('tap'); preSet(on);
-  if (on && (opts.preTold || 0) < 2) { opts.preTold = (opts.preTold || 0) + 1; save(); toast('Bis zum Ende der Hand: gratis weiter, sonst Fold'); }
-};
-// Ich bin dran und Check/Fold ist an: kurz zeigen, dann handeln. Ein Tipp auf den Knopf bricht ab (undefined = normal weiterfragen)
+// Ich bin dran und habe schon entschieden: kurz zeigen, dann handeln. Ein Tipp auf den Knopf bricht ab (undefined = normal weiterfragen)
 function preTurn() {
   return new Promise(done => {
-    const end = a => { clearTimeout(t); preStop = skip = null; $('pre').hidden = true; done(a); }, t = setTimeout(() => { const L = P.legal(S); end(L.canCheck ? { type: 'check' } : { type: 'fold' }); }, 620);
-    preStop = () => end(undefined); skip = () => end(null); $('acts').innerHTML = ''; $('pre').hidden = false;
+    const end = a => { clearTimeout(t); preStop = skip = null; pre = null; $('pre').hidden = true; done(a); }, t = setTimeout(() => { const L = P.legal(S), k = pre && preOn() ? pre.kind : ''; end(k === 'fold' ? { type: 'fold' } : k === 'check' && L.canCheck ? { type: 'check' } : k === 'call' && L.toCall === pre.pay ? { type: 'call' } : undefined); }, 520);
+    preStop = () => end(undefined); skip = () => end(null); $('acts').innerHTML = ''; preDraw();
   });
 }
 /* ---------- Trainer, Rückblick, Steckbrief ---------- */
@@ -1552,7 +1551,7 @@ function homecoming() {
 }
 let homeT = 0;
 function setup(open) {
-  leaveSoon = false; preHand = 0; $('pre').hidden = true;
+  leaveSoon = false; pre = null; $('pre').hidden = true;
   if (open && life.away) { if (!life.away.got) life.away.got = Career.since(life, life.away); clearTimeout(homeT); homeT = setTimeout(homecoming, 450); } if (open) festGift();
   $('setup').hidden = !open; const inClub = open && CLUB && clubOn && opts.mode === 'play'; if (!inClub) clubHide(); if (!open) return; $('heim').hidden = !CLUB; $('heim').onclick = () => { sfx('tap'); clubOn = true; opts.mode = 'play'; save(); setup(true); };
   document.querySelectorAll('.fx,.fly,.quip,.one').forEach(e => e.remove()); endDrama();
@@ -2298,7 +2297,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798101670';
+const BUILD = '1798110056';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -2603,7 +2602,7 @@ if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.m
 }
 </script>
 <div id="gloss" role="dialog" hidden></div>
-<script src="install.js?v=1798101670"></script>
+<script src="install.js?v=1798110056"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

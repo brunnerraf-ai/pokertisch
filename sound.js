@@ -7,7 +7,12 @@
   const loud = v => Math.pow(Math.max(0, Math.min(100, v)) / 100, 1.7) * 1.15; // gleichmäßig empfundene Stufen
   function build(ctx) {
     AC = ctx; BUS = AC.createGain(); BUS.gain.value = loud(level);
-    const c = AC.createDynamicsCompressor(); c.threshold.value = -16; c.ratio.value = 6; c.attack.value = .004; c.release.value = .22; const soft = AC.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 10500; soft.Q.value = .5; c.connect(soft).connect(BUS); BUS.connect(AC.destination); BUS.input = c;
+    const c = AC.createDynamicsCompressor(); c.threshold.value = -16; c.ratio.value = 6; c.attack.value = .004; c.release.value = .22; const soft = AC.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 10500; soft.Q.value = .5; c.connect(soft).connect(BUS); BUS.input = c;
+    /* Letzte Stufe gegen Verzerren: Begrenzer ab -3 dB (lässt leise Töne unverändert, trim hebt die eingebaute Anhebung auf), dahinter eine weiche Kante für kurze Spitzen. Prüfen: sicht/spitzen.py */
+    const lim = AC.createDynamicsCompressor(); lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .001; lim.release.value = .12;
+    const trim = AC.createGain(), edge = AC.createWaveShaper(), Z = 4097, curve = new Float32Array(Z); trim.gain.value = Math.pow(10, -.6 * 2.85 / 20) / 4;
+    for (let i = 0; i < Z; i++) { const x = (i / (Z - 1) * 2 - 1) * 4, y = Math.abs(x); curve[i] = Math.sign(x) * (y < .75 ? y : .75 + .17 * Math.tanh((y - .75) / .17)); } edge.curve = curve; // bis 0,75 unverändert, höchstens 0,92
+    BUS.connect(lim).connect(trim).connect(edge).connect(AC.destination);
     const n = Math.floor(AC.sampleRate * 1.5), b = AC.createBuffer(2, n, AC.sampleRate); for (let k = 0; k < 2; k++) { const a = b.getChannelData(k); for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
     WET = AC.createConvolver(); WET.buffer = b; const g = AC.createGain(); g.gain.value = .26; WET.connect(g).connect(c); // Raumklang
   }
@@ -128,6 +133,6 @@
   async function clip(url, ab, v = 1) { if (!AC || !level) return; const my = long, t0 = AC.currentTime, raw = await load(url); if (!raw || !my) return; let b; try { b = await AC.decodeAudioData(raw.slice(0)); } catch (e) { return; } if (long !== my) return; const x = AC.createBufferSource(), g = AC.createGain(), when = t0 + ab; x.buffer = b; g.gain.value = v; x.connect(g); g.connect(my.dry); if (when > AC.currentTime) x.start(when); else if (AC.currentTime - when < .8) x.start(); }
   function volume(v) { level = v; if (BUS) BUS.gain.setTargetAtTime(loud(v), AC.currentTime, .02); }
   // Zum Testen: Ton ohne Lautsprecher berechnen
-  async function render(k, v, sec = 5, x) { const keep = [AC, BUS, WET, level]; level = v; build(new OfflineAudioContext(1, 44100 * sec, 44100)); const c = AC; AMP = LOUD[k] || 1; SOUND[k](x); AMP = 1; [AC, BUS, WET, level] = keep; return (await c.startRendering()).getChannelData(0); }
+  async function render(k, v, sec = 5, x, wait = 0) { const keep = [AC, BUS, WET, level]; level = v; build(new OfflineAudioContext(1, 44100 * sec, 44100)); const c = AC, mine = [AC, BUS, WET, level], go = () => { AMP = LOUD[k] || 1; SOUND[k](x); AMP = 1; }; if (wait) c.suspend(wait).then(() => { const other = [AC, BUS, WET, level]; [AC, BUS, WET, level] = mine; go(); [AC, BUS, WET, level] = other; c.resume(); }); else go(); [AC, BUS, WET, level] = keep; return (await c.startRendering()).getChannelData(0); } // wait: erst nach so vielen Sekunden Stille, wie im echten Spiel
   root.Sound = { get ctx() { return AC; }, wake, play, cut, load, clip, volume, render, KINDS: Object.keys(SOUND) };
 })(globalThis);

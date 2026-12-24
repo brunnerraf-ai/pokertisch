@@ -87,11 +87,20 @@
     } else if (r && r.ev > Math.max(0, ev.passive) + L.pot * .04 && (!L.toCall || eq > fair + .3 * (1 - fair))) best = 'raise';
     return { L, v, seat, opp, n, eq, need, fair, ev, r, raiseEV, best, p, width, std };
   }
+  /* Billig mitgehen (1 Big Blind) mit einer Hand außerhalb der spielbaren Hände: Was bringt das im Durchschnitt gegenüber Fold, in Big Blinds?
+     Gemessen an 187.000 Händen (werkzeug/billige_calls.js), Mittel aus fehlerfreiem Weiterspielen und einem Menschen, der jeden fünften Zug danebenliegt.
+     L = Stärke der Gegner (Mitspieler ohne Bot-Werte zählen als 3,5), x = Hand im Verhältnis zur spielbaren Grenze. Der eigene Stapel spielt keine Rolle. */
+  const levelOf = (s, seat) => { const l = s.players.filter((p, i) => i !== seat && !p.folded).map(p => (B.byId[p.id] ? bot(p, s).level : 3.5)); return l.length ? l.reduce((a, x) => a + x, 0) / l.length : 3; };
+  const CX = [1.25, 1.75, 2.5, 3.6], CALLS = [[2.7, 2.5, 1, 0], [.7, .3, -.1, -.5], [.6, .2, -.15, -.6], [.1, 0, -.5, -1.4], [.1, -.2, -.9, -1.5]]; // Zeile: Stärke 1 bis 5, Spalte: x wie in CX
+  function cheapCall(L, x, small) {
+    const row = l => { const r = CALLS[l], v = clamp(x, CX[0], CX[3]); let i = 0; while (i < 2 && v > CX[i + 1]) i++; return r[i] + (r[i + 1] - r[i]) * (v - CX[i]) / (CX[i + 1] - CX[i]); };
+    const l = clamp(L, 1, 5) - 1, a = Math.floor(l), b = Math.min(4, a + 1); return row(a) + (row(b) - row(a)) * (l - a) + (small ? .5 : 0); // Small Blind: halber Preis
+  }
   const WORD = { fold: 'Fold', check: 'Check', call: 'Call', raise: 'Erhöhen' };
   const word = (t, L) => t === 'raise' && L.isBet ? 'Setzen' : WORD[t];
 
   function analyse(s, action) {
-    const k = study(s), { L, n, eq, need, ev, best, p, width, seat } = k, t = action.type, pre = s.street === 'preflop', me = s.players[seat];
+    const k = study(s), { L, n, eq, need, ev, p, width, seat } = k; let best = k.best, cheap = null; const t = action.type, pre = s.street === 'preflop', me = s.players[seat];
     const raised = t === 'raise' ? k.raiseEV(action.amount) : null, mine = t === 'fold' ? 0 : t === 'raise' ? raised.ev : ev.passive;
     let v = 'good', why = '';
     const top = x => 'besten ' + pct(Math.min(1, x)), against = n === 1 ? 'gegen 1 Gegner' : 'gegen ' + n + ' Gegner';
@@ -102,12 +111,13 @@
       why = `Du hast nur noch ${Math.round(k.v.chips / s.bb)} Big Blinds. Dann heißt es: All-in oder aussteigen. ` + (s.currentBet <= s.bb ? `Hier sind etwa die besten ${pct(width)} der Hände gut genug, deine gehört zu den besten ${pct(Math.max(.01, p))}.` : `Deine Chance ist ${pct(eq)}, nötig sind ${pct(need)}.`);
     } else if (pre && s.currentBet <= s.bb) {
       const ok = p < width, edge = p > width * .8 && p < width * 1.25;
-      const place = `Bei ${k.v.dealt} Spielern ${k.v.position > .65 ? 'in später Position' : k.v.position < .35 ? 'in früher Position' : 'in mittlerer Position'} sind etwa die ${top(width)} der Hände spielbar. Deine gehört zu den ${top(Math.max(.01, p))}.`;
+      const place = `Bei ${k.v.dealt} Spielern ${k.v.position > .65 ? 'in später Position' : k.v.position < .35 ? 'in früher Position' : 'in mittlerer Position'} sind etwa die ${top(width)} der Hände spielbar. Deine gehört zu den ${p > .6 ? 'schlechtesten ' + pct(Math.max(.01, 1 - p)) : top(Math.max(.01, p))}.`;
       if (t === 'fold') v = ok ? (edge ? 'close' : 'bad') : 'good';
       else if (t === 'check') v = p < width * .4 ? 'close' : 'good';
-      else if (t === 'call') v = ok || p < width * 1.5 ? 'close' : 'bad';
+      else if (t === 'call' && ok) v = 'close';
+      else if (t === 'call') { cheap = cheapCall(levelOf(s, seat), p / width, L.toCall < s.bb); v = cheap >= .4 ? 'good' : cheap >= -.7 ? 'close' : 'bad'; if (v === 'good') best = 'call'; }
       else v = ok ? 'good' : p < width * 1.75 ? 'close' : 'bad'; // gemessen: knapp zu schwache Hände bringen an diesen Tischen etwa null
-      why = place + (!ok && v === 'close' && t !== 'fold' ? ' Weil hier viele mitgehen, kostet sie dich kaum etwas. An stärkeren Tischen lieber weglegen.' : '') + (t === 'call' && ok ? ' Wenn du sie spielst, dann lieber mit einer Erhöhung: So gewinnst du öfter sofort.' : '') + (t === 'check' && v === 'good' ? ' Der Check kostet nichts.' : '');
+      why = place + (cheap !== null ? (v === 'good' ? ' Gegen so schwache Gegner darfst du sie so billig trotzdem spielen. Leg sie nach dem Flop weg, wenn du nichts triffst.' : v === 'close' ? (cheap > -.25 ? ' So billig kostet sie dich gegen diese Gegner aber kaum etwas.' : ` Das kostet dich gegen diese Gegner aber nur etwa ${(-cheap).toFixed(1).replace('.', ',')} Big Blinds.`) + ' Gegen starke Gegner lieber weglegen.' : ` Gegen so starke Gegner kostet dieser Call im Durchschnitt etwa ${(-cheap).toFixed(1).replace('.', ',')} Big Blinds.`) + (v !== 'good' && me.stack > 2 * Math.max(...k.opp.map(q => q.stack + q.bet)) ? ' Dein großer Stapel ändert daran nichts: Du kannst nie mehr gewinnen, als der Gegner vor sich hat.' : '') : !ok && v === 'close' && t !== 'fold' ? ' Weil hier viele mitgehen, kostet sie dich kaum etwas. An stärkeren Tischen lieber weglegen.' : '') + (t === 'call' && ok ? ' Wenn du sie spielst, dann lieber mit einer Erhöhung: So gewinnst du öfter sofort.' : '') + (t === 'check' && v === 'good' ? ' Der Check kostet nichts.' : '');
       if (t === 'raise' && action.amount > s.bb * 8 && action.amount < L.maxRaiseTo * .99) why += ' Das 2,5- bis 4-Fache des Big Blinds hätte gereicht.';
       if (t === 'raise' && action.amount >= s.bb * 25) { v = v === 'good' && p < .03 ? 'close' : 'bad'; why += ' Viel zu groß: Nur bessere Hände gehen dann mit.'; }
     } else if (pre) {
@@ -137,7 +147,7 @@
       const bb = s.bb, gap = Math.max(0, p - width), pass = ev.passive / bb;
       if (k.short) loss = s.currentBet <= s.bb ? .3 + Math.abs(p - width) * 2.5 : Math.max(.3, Math.abs(pass) * .7);
       // Geeicht an 160.000 nachgespielten Entscheidungen: Mittel aus fehlerfreiem Weiterspielen und einem Menschen, der jeden fünften Zug danebenliegt. x = Hand im Verhältnis zur spielbaren Grenze
-      else if (pre && s.currentBet <= bb) { const x = p / width; loss = t === 'fold' ? 1.5 + 9.3 * Math.max(0, 1 - x) ** 1.2 + 10 * Math.exp(-50 * p) : t === 'check' ? .4 : t === 'call' ? (x < 1 ? .3 + 1.2 * (1 - x) : .2 * x) : action.amount >= bb * 25 ? 2 + action.amount / bb * .05 : .1 * x; }
+      else if (pre && s.currentBet <= bb) { const x = p / width; loss = t === 'fold' ? 1.5 + 9.3 * Math.max(0, 1 - x) ** 1.2 + 10 * Math.exp(-50 * p) : t === 'check' ? .4 : t === 'call' ? (x < 1 ? .3 + 1.2 * (1 - x) : Math.max(.1, -cheap)) : action.amount >= bb * 25 ? 2 + action.amount / bb * .05 : .1 * x; }
       else if (pre) { const d = eq - need; loss = t === 'fold' ? (best === 'raise' ? 20 : 1.5 + 22 * Math.max(0, d)) : t === 'call' ? (best === 'raise' ? .5 : d > -.15 ? .1 : Math.min(2, .3 + 2 * (-d - .15))) : best === 'call' ? 3 : p > .3 ? 2.5 : 1; }
       else loss = Math.max(0, Math.max(0, ev.passive, k.r ? k.r.ev : -1e9, mine) - mine) / bb * CAL[best + '-' + t][{ flop: 0, turn: 1, river: 2 }[s.street]];
       loss = Math.round(Math.min(loss, (me.stack / bb) * .6, 60) * 10) / 10;
@@ -153,6 +163,6 @@
   }
   function hint(s) { const k = study(s); return { best: k.short && k.best === 'raise' ? 'All-in' : word(k.best, k.L), eq: k.eq, need: k.L.toCall ? k.need : null, n: k.n }; }
   const versus = (hole, board, it) => [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => P.equity(hole, board, n, it || 2500));
-  const api = { analyse, hint, equity, outs, versus, openWidth, study };
+  const api = { analyse, cheapCall, hint, equity, outs, versus, openWidth, study };
   if (node) module.exports = api; else root.Coach = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
