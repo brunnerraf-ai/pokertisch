@@ -41,7 +41,7 @@
     magnus: ['Der Diamantkönig. Ihm gehört das Weltfinale, der Saal und vermutlich dein Stuhl. Gähnt nur bei All-ins.', 'Zwei Asse in Rot', 'Man sagt, er habe keine Schwäche. Man hat ihn nicht oft gefragt.', 'Druck macht Diamanten.', 'vera', 'sophia', 'Du stehst auf meinem Teppich. Bleib ruhig./Noch ein Herausforderer. Wie erfrischend.|Ich habe einen Diamanten nach mir benannt. Er ist etwas kleiner als ich./Langeweile ist der Preis der Krone./Mein Butler hat heute frei. Ich musste selbst gähnen./Kohle, Druck, Zeit. Mehr ist kein Geheimnis.|Geschliffen, {n}./Du bist noch Kohle, {n}. Übe weiter.|{n}. Ein Kratzer. Ich lasse ihn polieren./Das hat seit Jahren niemand gewagt, {n}.|Du funkelst ja, {n}.|{n} zerspringt oder glänzt. Sehen wir nach.|Lupenrein.|Glas.|Druck. Spürst du ihn?|Du hältst viel aus. Wie Kohle.|Viel Funkeln. Zeig mir die Härte.']
   };
   const KINDS = ['greet', 'idle', 'tease', 'grudge', 'praise', 'allin', 'glad', 'sad', 'slow', 'caller', 'raiser'];
-  const X = typeof module !== 'undefined' && module.exports ? require('./sprueche.js') : root.Sprueche || { NEW: {}, MORE: {} };
+  const X = typeof module !== 'undefined' && module.exports ? require('./sprueche2.js') : root.Sprueche || { NEW: {}, MORE: {} };
   const INFO = {}, OWN = {};
   for (const id in WHO) { const w = WHO[id]; INFO[id] = { bio: w[0], hand: w[1], tell: w[2], motto: w[3], friend: w[4], rival: w[5] }; OWN[id] = {}; if (w[6]) { const p = w[6].split('|'); KINDS.forEach((k, i) => OWN[id][k] = (p[i] || '').split('/')); } for (const M of [X.NEW[id], X.MORE[id]]) for (const k in M || {}) OWN[id][k] = (OWN[id][k] || []).concat(M[k]); }
   /* Zeigt eine Figur am Flop ihre echte Laune? open: ehrlich, fake: genau andersherum, mask: sagt irgendwas */

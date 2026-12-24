@@ -31,10 +31,12 @@
   const KEYS = ['raise', 'allin', 'call', 'fold', 'win', 'lose', 'nice', 'mean'];
   const LINES = {};
   for (const id in RAW) { LINES[id] = {}; RAW[id].split('|').forEach((g, k) => { LINES[id][KEYS[k]] = g.split('/'); }); }
+  // Weitere eigene Züge aus sprueche2.js dazunehmen (dort heißt das eigene All-in shove)
+  for (const id in LINES) { const M = ((root.Sprueche || {}).MORE || {})[id] || {}; KEYS.forEach(k => { const l = M[k === 'allin' ? 'shove' : k]; if (l) LINES[id][k] = (LINES[id][k] || []).concat(l); }); }
   const NICE = '👋😂😎🙌🕺🪩🎆👑👍🤔😉😍💪🚀🦄🏆💎', MEAN = '👎😭😤🤫😴🤡👀🤯💀🦈👻🤑💸';
   const mood = e => MEAN.includes(e) ? 'mean' : NICE.includes(e) ? 'nice' : 'nice';
   // Spruch für einen Bot und ein Ereignis, oder null
-  function line(id, kind) { const P = root.Persona, k = kind === 'allin' ? 'shove' : kind, l = LINES[id] && LINES[id][kind]; if (l && l.length) return P ? P.draw(id + '!' + kind, l) : pick(l); return P && P.has(id, k) ? P.own(id, k) : null; }
+  function line(id, kind, me) { const P = root.Persona, k = kind === 'allin' ? 'shove' : kind, l = LINES[id] && LINES[id][kind]; if (l && l.length) return P ? P.fill(P.draw(id + '!' + kind, l), { n: me }) : pick(l); return P && P.has(id, k) ? P.own(id, k, me) : null; }
   /* Tisch-Leben: Begrüßung, Smalltalk, Sticheleien mit Namen, Reaktionen auf andere. Je nach Typ des Bots. */
   const ARCH = {};
   'lisa emma karl gerda kalle otto'.split(' ').forEach(id => ARCH[id] = 'warm');
@@ -119,7 +121,7 @@
   };
   for (const k in MORE3) Object.assign(SOC[k], MORE3[k]);
   // Zuerst die eigenen Sprüche der Figur, sonst die ihres Typs
-  function social(id, kind, o) { const Q = root.Persona, name = o && typeof o === 'object' ? o.n : o, me = Q && Q.has(id, kind) && (((root.Sprueche || {}).NEW || {})[id] || Q.OWN[id][kind].length > 2 || Math.random() < .75 || !(SOC[ARCH[id] || 'warm'] || {})[kind]) && Q.own(id, kind, o); if (me) return me; const a = SOC[ARCH[id] || 'warm'], g = a && a[kind]; return g ? pick(g.split('/')).replace(/\{n\}/g, name || '') : null; }
+  function social(id, kind, o) { const Q = root.Persona, name = o && typeof o === 'object' ? o.n : o, me = Q && Q.has(id, kind) && (((root.Sprueche || {}).NEW || {})[id] || Q.OWN[id][kind].length > 1 || Math.random() < .75 || !(SOC[ARCH[id] || 'warm'] || {})[kind]) && Q.own(id, kind, o); if (me) return me; const a = SOC[ARCH[id] || 'warm'], g = a && a[kind]; return g ? pick(g.split('/')).replace(/\{n\}/g, name || '') : null; }
   function emoji(id, kind) { if (kind === 'look') return pick([...'👀😱🤯']); if (kind === 'bored') return pick([...'😴🥱']); const e = EMO[ARCH[id] || 'warm'][kind]; return e ? pick([...e]) : null; }
   root.Talk = { line, mood, social, emoji, dialog, LINES, ARCH };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

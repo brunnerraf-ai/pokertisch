@@ -718,36 +718,37 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 </style>
 </main>
 
-<script src="engine.js?v=1798098954"></script>
-<script src="rooms.js?v=1798098954"></script>
-<script src="sound.js?v=1798098954"></script>
-<script src="music.js?v=1798098954"></script>
-<script src="bots.js?v=1798098954"></script>
-<script src="figuren.js?v=1798098954"></script>
-<script src="faces.js?v=1798098954"></script>
-<script src="mimik.js?v=1798098954"></script>
-<script src="leben.js?v=1798098954"></script>
-<script src="foyer.js?v=1798098954"></script>
-<script src="backs.js?v=1798098954"></script>
-<script src="effekte.js?v=1798098954"></script>
-<script src="auftritt.js?v=1798098954"></script>
-<script src="festraeume.js?v=1798098954"></script>
-<script src="feste.js?v=1798098954"></script>
-<script src="coach.js?v=1798098954"></script>
-<script src="lessons.js?v=1798098954"></script>
-<script src="glossar.js?v=1798098954"></script>
-<script src="sprueche.js?v=1798098954"></script>
-<script src="persona.js?v=1798098954"></script>
-<script src="talk.js?v=1798098954"></script>
-<script src="memory.js?v=1798098954"></script>
-<script src="stats.js?v=1798098954"></script>
-<script src="check.js?v=1798098954"></script>
-<script src="money.js?v=1798098954"></script>
-<script src="career.js?v=1798098954"></script>
-<script src="daily.js?v=1798098954"></script>
-<script src="story.js?v=1798098954"></script>
-<script src="supabase.js?v=1798098954"></script>
-<script src="net.js?v=1798098954"></script>
+<script src="engine.js?v=1798100485"></script>
+<script src="rooms.js?v=1798100485"></script>
+<script src="sound.js?v=1798100485"></script>
+<script src="music.js?v=1798100485"></script>
+<script src="bots.js?v=1798100485"></script>
+<script src="figuren.js?v=1798100485"></script>
+<script src="faces.js?v=1798100485"></script>
+<script src="mimik.js?v=1798100485"></script>
+<script src="leben.js?v=1798100485"></script>
+<script src="foyer.js?v=1798100485"></script>
+<script src="backs.js?v=1798100485"></script>
+<script src="effekte.js?v=1798100485"></script>
+<script src="auftritt.js?v=1798100485"></script>
+<script src="festraeume.js?v=1798100485"></script>
+<script src="feste.js?v=1798100485"></script>
+<script src="coach.js?v=1798100485"></script>
+<script src="lessons.js?v=1798100485"></script>
+<script src="glossar.js?v=1798100485"></script>
+<script src="sprueche.js?v=1798100485"></script>
+<script src="sprueche2.js?v=1798100485"></script>
+<script src="persona.js?v=1798100485"></script>
+<script src="talk.js?v=1798100485"></script>
+<script src="memory.js?v=1798100485"></script>
+<script src="stats.js?v=1798100485"></script>
+<script src="check.js?v=1798100485"></script>
+<script src="money.js?v=1798100485"></script>
+<script src="career.js?v=1798100485"></script>
+<script src="daily.js?v=1798100485"></script>
+<script src="story.js?v=1798100485"></script>
+<script src="supabase.js?v=1798100485"></script>
+<script src="net.js?v=1798100485"></script>
 <script>
 {
 const $ = id => document.getElementById(id), stage = $('stage'), P = window.Poker;
@@ -1193,7 +1194,7 @@ async function play() {
       P.act(S, a); if (S.day) Daily.step(S); save(); draw();
       betSound(S.players[i], before);
       if (verdict && verdict.v === 'good') { verdict.coins = Money.practice(purse, today(), factor()); told(Career.track(life, purse, today(), { train: 1 })); }
-      if (i) chatAct(i); if (S.players[i].last === 'All-in') reactAllin(i);
+      if (i) chatAct(i); potTalk(); if (S.players[i].last === 'All-in') reactAllin(i);
       const pl = S.players[i]; note(`${pl.name}: ${pl.last}${pl.bet > before ? ' ' + fmt(pl.bet) : ''}`, verdict);
       await acted(i, before);
       if (verdict && on() && !(saga() && saga().help === 'end')) await explain(verdict);
@@ -1225,7 +1226,7 @@ function next(on) {
     const me = S.players[0], out = !train() && me.stack <= 0, won = (S.duel || S.boss !== undefined) && S.players[1].stack <= 0, tl = saga(), bye = leaveSoon && S === games.play && !out && !won; let t = 0;
     if (tl && tour) { tour.hands++; if (S.result.winners.some(w => !w.seat)) tour.pots++; const c = Story.check(tour, tl, S); if (c.done) { setTimeout(() => { if (on()) finale(tl, c); }, me.folded ? 300 : Math.max(1800, fxLeft() + 200)); return; } if (me.folded) { const z = setTimeout(() => { skip = null; done(); }, 500); skip = () => { clearTimeout(z); done(); }; return; } }
     const end = () => { clearTimeout(t); skip = null; $('acts').innerHTML = ''; $('review').hidden = true; done(); };
-    const refill = n => { purse.chips -= n; me.stack += n; if (S.put) S.put += n; bank(); save(); sfx('buy'); end(); };
+    const refill = n => { purse.chips -= n; me.stack += n; if (S.put) S.put += n; if (out) rebought = true; bank(); save(); sfx('buy'); end(); };
     const last = () => {
       payout(); // auch für Tische aus älteren Spielständen
       if (S.duel && S.paid) return ['go', S.paid.won ? 'Duell gewonnen' : 'Duell verloren', '+' + full(S.paid.chips), () => { const g = S.paid; games.play = null; save(); toast(g.won ? `Stark! ${full(g.chips)} Chips für dein Comeback` : `Trostpreis: ${full(g.chips)} Chips`); sfx('buy'); setup(true); }];
@@ -1291,13 +1292,13 @@ function placeQuip(e) {
 }
 function chat(i, kind, force, text) {
   const p = S && S.players[i], b = p && byId[p.id], el = seatEls[i]; if (!b || !el || !i || opts.chat === false || !$('talk').hidden || !$('setup').hidden) return;
-  const t = text || Talk.line(b.id, kind), now = Date.now(); if (!t) return;
+  const t = text || Talk.line(b.id, kind, nameOf(0)), now = Date.now(); if (!t) return;
   if (now < talkFree) { if (!force) return; /* einreihen; zu lange her oder neue Hand: dann lieber gar nicht */ const hand = S.handNo, since = force === true ? now : force; if (talkFree - since < QUEUE) setTimeout(() => { if (S && S.handNo === hand) chat(i, kind, since, t); }, talkFree - now + 30 + Math.random() * 60); return; }
   talkAt = now; talkFree = now + readMs(t) * .85 + 350;
   document.querySelectorAll('.quip[data-i="' + i + '"]').forEach(x => x.remove()); const e = document.createElement('span');
   e.className = 'quip'; e.dataset.i = i; e.textContent = t; stage.append(e); if (!placeQuip(e)) return;
   const spot = x => ({ x: parseFloat(x.style.left), y: parseFloat(x.style.top), w: x.offsetWidth, h: x.offsetHeight }); document.querySelectorAll('.quip').forEach(x => { if (x !== e && touch(spot(e), spot(x))) x.remove(); });
-  setTimeout(() => e.remove(), readMs(t) + 700); speakFace(i, t);
+  setTimeout(() => e.remove(), readMs(t) + 700); speakFace(i, t); return true;
 }
 // Bots warten mit ihrem Zug kurz, wenn gerade jemand etwas gesagt hat
 const readFirst = () => { const r = talkAt + 1900 - Date.now(); return opts.chat !== false && r > 0 && document.querySelector('.quip') ? wait(r * Math.min(1, opts.pace)) : null; };
@@ -1333,7 +1334,7 @@ const botSeats = () => S.players.map((p, i) => i && byId[p.id] && !p.out ? i : -
 const later = (ms, f) => setTimeout(() => { if (S && opts.chat !== false) f(); }, ms * Math.max(.9, opts.pace || 1));
 function emoAt(i, m) { if (!m || !seatEls[i] || opts.chat === false) return; emoji(i, m, 3200); }
 // more: {item: Kleidungsstück, h: Name der Hand}
-function say(i, kind, other, more) { const b = byId[S.players[i] && S.players[i].id]; if (b) chat(i, kind, true, Talk.social(b.id, kind, Object.assign({ n: other == null ? '' : nameOf(other) }, more))); }
+function say(i, kind, other, more) { const b = byId[S.players[i] && S.players[i].id]; if (b) chat(i, kind, true, Talk.social(b.id, kind, Object.assign({ n: nameOf(other || 0) }, more))); }
 let handsSeen = 0, seatedIds = [], foldRun = {}, streak = {}, coldRun = {};
 const MEMKEY = 'pokertisch.gedaechtnis.v1', oldRivals = (() => { try { return JSON.parse(localStorage.getItem('pokertisch.rivalen') || '{}'); } catch (e) { return {}; } })();
 const mem = (() => { let m = null; try { m = JSON.parse(localStorage.getItem(MEMKEY)); } catch (e) {} return Memory.fresh(m, oldRivals); })(), rivals = mem.b;
@@ -1378,7 +1379,21 @@ function youTalk(bots) {
 function slowTalk() { // du überlegst lange
   const bots = botSeats().filter(i => !S.players[i].folded); if (!bots.length || handsSeen - slowAt < 3) return; slowAt = handsSeen; say(bots[Math.floor(Math.random() * bots.length)], 'slow');
 }
+/* Anlässe aus sprueche2.js: Tischkarten, großer Pot, Ort, lange Sitzung, Nachkauf */
+const anyOf = l => l[Math.floor(Math.random() * l.length)];
+let potSaid = 0, rebought = false, placeSaid = '';
+function potTalk() { // sehr großer Pot, höchstens einmal je Hand
+  if (S.phase === 'done' || potSaid === S.handNo || S.players.reduce((a, p) => a + (p.total || 0), 0) < S.bb * 45) return; potSaid = S.handNo; const b = botSeats(); if (b.length && Math.random() < .55) later(1300, () => say(anyOf(b), 'pot'));
+}
+function boardKind() { const B = S.board.map(P.rank), c = S.board.map(P.suit); return c.every(x => x === c[0]) ? 'flush3' : new Set(B).size < B.length ? 'paired' : B.includes(14) ? 'ace' : ''; }
+function nowTalk(bots) { // was gerade besonders ist: neu eingekauft, viele Hände, neuer Ort
+  if (rebought) { rebought = false; later(900, () => say(anyOf(bots), 'rebuy', 0)); return true; }
+  if (!train() && [30, 60, 100, 150, 200, 300, 500].includes(S.handNo)) { const d = S.handNo; later(900, () => say(anyOf(bots), 'long', 0, { d })); return true; }
+  const o = Rooms.NAMES[S.room], at = 'at_' + S.room; if (!o || placeSaid === S.room || Math.random() > .4) return false; placeSaid = S.room;
+  const home = bots.filter(i => Persona.has(S.players[i].id, at)), i = home.length && Math.random() < .75 ? anyOf(home) : anyOf(bots); later(1000, () => say(i, Persona.has(S.players[i].id, at) ? at : 'place', 0, { o })); return true;
+}
 function flopTalk() { // ein Bot kommentiert den Flop. Anfänger sind dabei ehrlich, Fallensteller sagen das Gegenteil
+  { const k = boardKind(), all = botSeats(); if (k && all.length && Math.random() < .3) return later(700, () => say(anyOf(all), k)); }
   const bots = botSeats().filter(i => !S.players[i].folded && !S.players[i].allIn && (S.players[i].hole || []).length === 2); if (!bots.length || Math.random() > .3) return;
   const i = bots[Math.floor(Math.random() * bots.length)], p = S.players[i], B3 = S.board.map(P.rank), [a, b] = p.hole.map(P.rank), strong = B3.includes(a) || B3.includes(b) || (a === b && a > Math.min(...B3)) || S.board.concat(p.hole).some(c => S.board.concat(p.hole).filter(x => P.suit(x) === P.suit(c)).length > 3 && p.hole.some(h => P.suit(h) === P.suit(c)));
   later(700, () => say(i, Persona.face(p.id, strong)));
@@ -1392,12 +1407,12 @@ function tableLife() { // vor jeder neuen Hand
     const g = P.shuffle(bots.slice()), h = new Date().getHours(), feel = i => Math.abs((mem.b[S.players[i].id] || {}).f || 0), hi = real() ? g.slice().sort((a, b) => feel(b) - feel(a)).map(i => [i, Memory.hello(mem, S.players[i].id, today(), lastSeen[S.players[i].id] || (mem.b[S.players[i].id] || {}).t)]).find(x => x[1]) : null, rv = hi ? 0 : bots.find(i => (rivals[S.players[i].id] || {}).last), first = hi ? hi[0] : rv || g[0], k = rv ? (rivals[S.players[rv].id].last === 'l' ? 'revenge' : 'gloat') : festNow() && Math.random() < .6 ? festNow().id : h < 10 && Math.random() < .5 ? 'morning' : (h >= 23 || h < 4) && Math.random() < .6 ? 'night' : 'greet';
     later(500, () => hi ? recall(first, hi[1][0], hi[1][1]) : say(first, k, 0)); const two = g.find(i => i !== first && bond(i, first)) || g.find(i => i !== first); if (two) later(2500, () => say(two, bond(two, first) || 'greetback', first)); const more = g.find(i => i !== first && i !== two && g.some(j => j !== i && bond(i, j))); if (more) later(5000, () => { const j = g.find(j => j !== more && bond(more, j)); say(more, bond(more, j), j); }); return;
   }
-  if (youTalk(bots) || memoryTalk(bots) || (!real() && styleTalk(bots))) return; if (bots.length > 1 && Math.random() < .26) talkPair(bots); else if (Math.random() < .3) { const i = bots[Math.floor(Math.random() * bots.length)]; later(1200, () => say(i, 'idle')); }
+  if (nowTalk(bots) || youTalk(bots) || memoryTalk(bots) || (!real() && styleTalk(bots))) return; if (bots.length > 1 && Math.random() < .26) talkPair(bots); else if (Math.random() < .3) { const i = bots[Math.floor(Math.random() * bots.length)]; later(1200, () => say(i, 'idle')); }
   const tired = bots.find(i => (foldRun[S.players[i].id] || 0) >= 4); if (tired && Math.random() < .3) later(800, () => emoAt(tired, Talk.emoji(S.players[tired].id, 'bored')));
 }
 function talkPair(bots) { // zwei Bots unterhalten sich
   const d = Talk.dialog(bots.map(i => S.players[i].id)); if (!d) return; const seat = id => S.players.findIndex(p => p.id === id), sa = seat(d.a), sb = seat(d.b); if (sa < 1 || sb < 1) return;
-  const hand = S.handNo, one = k => { const l = d.lines[k]; if (!l || !S || S.handNo !== hand) return; const t = l.text.replace(/\{a\}/g, nameOf(sa)).replace(/\{b\}/g, nameOf(sb)); chat(seat(l.who), 'talk', true, t); setTimeout(() => one(k + 1), Math.max(0, talkFree - Date.now()) + 60); }; later(900, () => one(0)); // jede Antwort wartet, bis man den Satz davor lesen konnte
+  const hand = S.handNo, one = k => { const l = d.lines[k]; if (!l || !S || S.handNo !== hand) return; if (Date.now() < talkFree) return setTimeout(() => one(k), talkFree - Date.now() + 40); /* erst ausreden lassen, sonst käme die Antwort vor der Frage */ const t = l.text.replace(/\{a\}/g, nameOf(sa)).replace(/\{b\}/g, nameOf(sb)); if (chat(seat(l.who), 'talk', true, t)) setTimeout(() => one(k + 1), Math.max(0, talkFree - Date.now()) + 60); /* Frage passte nicht aufs Bild: dann auch keine Antwort */ }; later(900, () => one(0)); // jede Antwort wartet, bis man den Satz davor lesen konnte
 }
 function reactAllin(i) { // jemand anderes geht All-in
   const bots = botSeats().filter(j => j !== i && !S.players[j].folded); if (!bots.length) return; const j = bots[Math.floor(Math.random() * bots.length)];
@@ -1416,6 +1431,8 @@ function socialEnd() { // nach dem Showdown: Sticheleien, Komplimente, Sticker
     if (wc >= 3 && wc < 6 && Math.random() < .4) { const o = bots0.filter(i => i !== w.seat); if (o.length) { later(2400, () => say(o[Math.floor(Math.random() * o.length)], 'hand', w.seat, { h: HANDS[wc] })); return; } }
     if (wc >= 6 && Math.random() < .5) { const o = bots0.filter(i => i !== w.seat); if (o.length) { later(2400, () => say(o[Math.floor(Math.random() * o.length)], 'monster', w.seat)); return; } }
   }
+  { const all = S.result.winners, sc = S.result.scores || []; if (S.result.shown && all.length > 1 && all.every(x => sc[x.seat] === sc[w.seat]) && Math.random() < .6) { const b = all.map(x => x.seat).filter(i => i && byId[S.players[i].id]); if (bots0.length) { later(2300, () => say(anyOf(b.length ? b : bots0), 'split')); return; } } }
+  { const broke = S.players.map((p, i) => p.total > 0 && p.stack <= 0 && !p.out ? i : -1).filter(i => i >= 0), o = bots0.filter(i => !broke.includes(i)); if (!train() && broke.length && o.length && Math.random() < .55) { later(2500, () => say(anyOf(o), 'bust', broke[0])); return; } }
   if (w.seat && streak[w.seat] === 3 && Math.random() < .5) { later(2400, () => say(w.seat, 'myhot')); return; }
   if (!S.result.shown && !w.seat && pot >= S.bb * 8) { const o = bots0.filter(i => S.players[i].total >= S.bb * 3); if (o.length && Math.random() < .55) { later(1700, () => say(o[Math.floor(Math.random() * o.length)], 'bluffed', 0)); return; } }
   if (streak[w.seat] === 3) { const o = bots0.filter(i => i !== w.seat); if (o.length) { later(2400, () => say(o[Math.floor(Math.random() * o.length)], 'hot', w.seat)); return; } }
@@ -1831,7 +1848,7 @@ async function playNet() {
       if (f.k === 'deal' && fxLeft()) { await wait(Math.min(2200, fxLeft() + 100)); if (!on()) return; } // Siegeffekt noch zu Ende zeigen
       if (f.k === 'deal' || f.k === 'wait') { put2(f.s); mine = []; played = false; log = []; $('setup').hidden = true; $('acts').innerHTML = ''; build(); draw(); moodsNet(); if (f.k === 'deal') { note('Karten gegeben'); tableLife(); await dealHands(); } }
       else if (f.k === 'act') {
-        if (f.i) { if (Math.random() < .35) feel(f.i, 'think'); await wait(380 * speed()); if (!on()) return; feel(f.i, ''); } const before = S.players[f.i].bet; P.act(S, f.a); draw(); moodsNet(); if (f.i) chatAct(f.i); if (S.players[f.i] && S.players[f.i].last === 'All-in') reactAllin(f.i);
+        if (f.i) { if (Math.random() < .35) feel(f.i, 'think'); await wait(380 * speed()); if (!on()) return; feel(f.i, ''); } const before = S.players[f.i].bet; P.act(S, f.a); draw(); moodsNet(); if (f.i) chatAct(f.i); potTalk(); if (S.players[f.i] && S.players[f.i].last === 'All-in') reactAllin(f.i);
         const p = S.players[f.i]; betSound(p, before); note(`${p.name}: ${p.last}${p.bet > before ? ' ' + fmt(p.bet) : ''}`); await acted(f.i, before);
       } else {
         await wait(350 * speed()); if (!on()) return; const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]), had = S.board.length, people = S.people, was = S.reveal; put2(f.s); S.people = people; allIn0(had, was);
@@ -2243,7 +2260,7 @@ let makerTab = 0;
 const MAKER = [['Gesicht', [['g', 'Typ'], ['fs', 'Gesichtsform'], ['k', 'Haut'], ['mouth', 'Mund'], ['extra', 'Besonderes']]], ['Haare', [['h', 'Frisur'], ['hc', 'Haarfarbe'], ['beard', 'Bart'], ['bc', 'Bartfarbe (erstes Feld: wie die Haare)']]], ['Kleidung', [['top', 'Oberteil'], ['tc', 'Farbe'], ['b', 'Hintergrund am Tisch']]], ['Kleiderschrank', []]];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798098954';
+const BUILD = '1798100485';
 async function fresh() { if (BUILD.startsWith('__')) return; try { const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (v && v !== BUILD && !$('newver')) { const b = document.createElement('button'); b.id = 'newver'; b.textContent = 'Neue Version da – tippen zum Laden'; b.onclick = () => location.reload(); document.body.appendChild(b); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); }); setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
@@ -2491,6 +2508,8 @@ function standUp() { // auszahlen und gehen
   const g = games.play; if (!canLeave()) return; const n = onTable(), plus = !g.duel && g.put ? n - g.put : null;
   run++; leaveSoon = false; Money.cash(purse, n); games.play = null; bank(); save(); if (n) sfx('buy');
   opts.mode = 'play'; toMenu();
+  { // einer vom Tisch verabschiedet dich im Club
+    const l = plus ? g.players.map(p => opts.picks.indexOf(p.id)).filter(i => i >= 0) : [], i = l.length ? l[Math.floor(Math.random() * l.length)] : -1; if (i >= 0 && CLUB && opts.chat !== false) setTimeout(() => { if (!$('club').hidden && $('sheet').hidden) clubSpeak(i, Talk.social(opts.picks[i], plus > 0 ? 'byewin' : 'byelose', purse.name || 'du')); }, 1200); }
   toast(g.duel ? 'Duell abgebrochen' : n ? `${full(n)} Chips ausgezahlt` + (plus ? `, ${plus > 0 ? 'Gewinn +' : 'Verlust −'}${full(Math.abs(plus))}` : '') : 'Tisch verlassen');
   if (!n && Money.broke(purse)) comeback();
 }
@@ -2546,7 +2565,7 @@ if (!window.Net && opts.mode === 'online') opts.mode = 'play'; if (!MUSIC[opts.m
 }
 </script>
 <div id="gloss" role="dialog" hidden></div>
-<script src="install.js?v=1798098954"></script>
+<script src="install.js?v=1798100485"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
