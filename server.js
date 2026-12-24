@@ -6,7 +6,8 @@
   const no = t => { const e = new Error(t); e.user = true; throw e; };
   // Stand laden, ändern, in einem Zug speichern. War jemand schneller, noch einmal von vorn.
   async function change(db, code, now, f) {
-    for (let k = 0; k < 6; k++) {
+    for (let k = 0; k < 14; k++) {
+      if (k) await new Promise(ok => setTimeout(ok, 15 + Math.random() * 45 * Math.min(k, 6))); // kurz warten, jeder verschieden lang: sonst rennen acht Handys immer wieder gleichzeitig los
       const x = await db.load(code); if (!x) no('Diesen Tisch gibt es nicht (mehr)');
       const r = x.state, res = f(r); if (res === false) return r;
       if (await save(db, r, x.version, now)) return r;
