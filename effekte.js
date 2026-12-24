@@ -181,7 +181,7 @@
   };
   function play(cv, kind, o) {
     const f = FX[kind]; if (!f) return () => {}; const c = cv.getContext('2d'), d = o.dpr || 1, E = Object.assign({ u: Math.min(o.W / 100, o.H / 46) }, o); cv.width = Math.round(o.W * d); cv.height = Math.round(o.H * d); let on = true, last = 0, t = 0; const step = f.make(E);
-    (function run(now) { if (!on || !cv.isConnected) return; const dt = last ? Math.min(.05, (now - last) / 1000) * (o.rate || 1) : .001; if (last) t += dt; last = now; c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, o.W, o.H); if (t * 1000 > f.ms) { on = false; if (o.end) o.end(); return; } step(c, t, dt); requestAnimationFrame(run); })(performance.now());
+    /* Der Zeitstempel des ersten Bildes liegt auf manchen Handys VOR dem Start: nie rückwärts laufen (daran scheiterte das Ufo) */ (function run(now) { if (!on || !cv.isConnected) return; const dt = last ? Math.max(0, Math.min(.05, (now - last) / 1000)) * (o.rate || 1) : .001; if (last) t += dt; last = now; c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, o.W, o.H); if (t * 1000 > f.ms) { on = false; if (o.end) o.end(); return; } try { step(c, t, dt); } catch (e) { if (!play.told) { play.told = 1; setTimeout(() => { throw e; }); } } requestAnimationFrame(run); })(performance.now());
     return () => { on = false; };
   }
   // Standbild für den Shop: Effekt ein Stück vorspulen und das Bild behalten

@@ -34,7 +34,7 @@
     space: () => [twinkle(40, [0, 1, 0, .4], ['#fff', '#bfe0ff'], 4), shooting()] };
   function start(cv, room, W, H) { // liefert eine Funktion zum Beenden
     const c = cv.getContext('2d'), parts = (LIFE[room] || (() => []))(); cv.width = W; cv.height = H; let stop = false, last = 0, t = 0, seen = true; const io = root.IntersectionObserver && new IntersectionObserver(l => seen = l[0].isIntersecting); io && io.observe(cv);
-    (function step() { if (stop) return; setTimeout(step, 62); if (!seen || document.hidden) return; const now = performance.now(); t += Math.min(.1, (now - last) / 1000); last = now; c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; for (const p of parts) p(c, W, H, t); c.globalCompositeOperation = 'source-over'; })();
+    (function step() { if (stop) return; setTimeout(step, 62); if (!seen || document.hidden) return; const now = performance.now(); t += Math.max(0, Math.min(.1, (now - last) / 1000)); last = now; c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; for (const p of parts) p(c, W, H, t); c.globalCompositeOperation = 'source-over'; })();
     return () => { stop = true; io && io.disconnect(); };
   }
   root.Leben = { start, LIFE, KIT: { R, many, glow, star, twinkle, flash, dust, haze, fall, inside } };

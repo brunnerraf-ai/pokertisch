@@ -149,7 +149,7 @@
     const a = tool(size(hinten, w, 360, k)), b = tool(size(vorn, w, 360, k)), S = SHOW[id](E); let stop = false, last = 0, t = o.from || 0;
     const step = dt => { for (const T of [a, b]) { T.c.setTransform(k, 0, 0, k, 0, 0); T.c.globalAlpha = 1; T.c.globalCompositeOperation = 'source-over'; } S.back(a, t, dt); b.c.clearRect(0, 0, w, 360); S.front(b, t, dt); const zu = 1 - at(t, .52, .78); if (zu) for (const T of [a, b]) { T.c.globalAlpha = 1; T.c.globalCompositeOperation = T === a ? 'source-over' : 'source-atop'; T.box(0, 0, w, 360, `rgba(0,0,0,${zu * .97})`); } };
     if (o.hand) return { step(x) { const d = Math.max(0, x - t), n = Math.max(1, Math.ceil(d / .034)); for (let i = 0; i < n; i++) { t += d / n; step(d / n); } } }; // zum Prüfen: Zeit von Hand
-    requestAnimationFrame(function go(now) { if (stop) return; const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; t += dt; step(dt); if (t * 1000 >= MS[id]) { stop = true; return o.end && o.end(); } requestAnimationFrame(go); });
+    requestAnimationFrame(function go(now) { if (stop) return; const dt = last ? Math.max(0, Math.min(.05, (now - last) / 1000)) : 0; last = now; t += dt; step(dt); if (t * 1000 >= MS[id]) { stop = true; return o.end && o.end(); } requestAnimationFrame(go); });
     return () => { stop = true; };
   }
   root.Auftritt = { play, MS, STAGE, IDS: Object.keys(SHOW) };
