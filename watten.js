@@ -191,8 +191,9 @@
     }
   }
   /* Was darf Spieler i gerade tun? */
+  // „Gehn ma!“ geht nach der Ansage jederzeit, auch wenn gerade ein anderer dran ist
   function canRaise(g, i) {
-    return g.phase === 'play' && g.toAct === i && !tight(g, side(g, i)) && g.raiser !== side(g, i) && g.value < g.target && g.tricks.length < 5;
+    return g.phase === 'play' && i >= 0 && i < g.n && !tight(g, side(g, i)) && g.raiser !== side(g, i) && g.value < g.target && g.tricks.length < 5;
   }
   function forced(g) {
     // „Trumpf oder Kritisch!“: der Rechte kam beim ersten Stich heraus und ist noch nicht gestochen
@@ -214,10 +215,12 @@
     if (g.phase === 'raise') return { hold: true, fold: true, raise: !tight(g, side(g, i)) && g.ask.to < g.target }; // halten, aufgeben oder gleich weiter erhöhen
     return { cards: cards(g, i), raise: canRaise(g, i) };
   }
-  function act(g, a) {
-    const i = g.toAct,
-      L = legal(g),
-      t = a && a.type;
+  // von: wer handelt. Nur beim „Gehn ma!“ darf das jemand sein, der nicht dran ist
+  function act(g, a, von) {
+    const t = a && a.type,
+      ruf = t === 'raise' && g.phase === 'play' && Number.isInteger(von) && von !== g.toAct,
+      i = ruf ? von : g.toAct,
+      L = ruf ? { raise: canRaise(g, i) } : legal(g);
     if (i < 0) fail('Gerade ist niemand dran');
     if (g.moves) g.moves.push(Object.assign({ i }, a));
     if (t === 'cut' && L.cut) lift(g, a.at);
@@ -238,7 +241,7 @@
         g.value = q.to;
         g.raiser = q.side;
       }
-      g.ask = { by: i, side: side(g, i), to: g.value + 1, turn: q ? (q.turn ?? q.by) : i, k: q ? (q.k || 0) + 1 : 0 }; // turn: wer danach ausspielt, k: wievieltes Zurückerhöhen
+      g.ask = { by: i, side: side(g, i), to: g.value + 1, turn: q ? (q.turn ?? q.by) : g.toAct, k: q ? (q.k || 0) + 1 : 0 }; // turn: wer danach ausspielt, k: wievieltes Zurückerhöhen
       g.phase = 'raise';
       g.toAct = speaker(g, 1 - side(g, i), i);
     } else if (t === 'hold' && L.hold) {

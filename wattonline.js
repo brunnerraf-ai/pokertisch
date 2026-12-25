@@ -98,7 +98,7 @@
     if (r.G) r.queue.push(p);
     else {
       const order = r.size === 4 ? [2, 1, 3, 0] : [1, 2, 0],
-        k = order.find(k => k < r.size && !r.seats[k]);
+        k = order.find(k => k < r.size && !r.seats[k]) ?? order.find(k => k < r.size && r.seats[k].bot); // sonst macht ein ausgesuchter Bot Platz
       r.seats[k] = p;
     } // der Zweite ist erst einmal Partner des Gastgebers
     if (!humans(r).some(x => x.uid === r.host)) r.host = u.uid;
@@ -110,6 +110,21 @@
     const x = r.seats[k];
     r.seats[k] = r.seats[i];
     r.seats[i] = x;
+    return true;
+  }
+  // Vor dem Start einen Bot aussuchen. Jeder am Tisch darf, ohne id sitzt dort wieder ein zufälliger. Um Chips gilt die Mindeststärke der Stufe
+  function bot(r, uid, k, id) {
+    if (seatOf(r, uid) < 0 || r.G || !Number.isInteger(k) || k < 0 || k >= r.size || (r.seats[k] && r.seats[k].uid)) return false;
+    if (!id) {
+      r.seats[k] = null;
+      return true;
+    }
+    const b = Object.prototype.hasOwnProperty.call(B.byId, id) && B.BOTS.includes(B.byId[id]) && B.byId[id];
+    if (!b) fail('Diesen Bot gibt es nicht');
+    if (b.level < M.STAKES[r.stake].min) fail('Dieser Bot ist für die Stufe zu schwach');
+    const da = r.seats.findIndex(x => x && x.bot === id);
+    if (da >= 0) r.seats[da] = r.seats[k]; // sitzt er schon woanders, tauschen die Plätze
+    r.seats[k] = { bot: id };
     return true;
   }
   function flag(r) {
@@ -191,8 +206,10 @@
     // eine Handlung ausführen und als Bild festhalten
     const g = r.G,
       before = g.tricks.length,
-      konter = g.phase === 'raise' && (a.type === 'raise' || (a.type === 'hold' && !!g.ask.k));
-    W.act(g, a);
+      // zurückerhöht oder außer der Reihe gerufen: vollen Stand mitschicken
+      konter =
+        (a.type === 'raise' && (g.phase === 'raise' || g.toAct !== i)) || (a.type === 'hold' && !!g.ask && (!!g.ask.k || g.ask.turn !== g.ask.by));
+    W.act(g, a, i);
     const f = { k: 'act', i, a };
     if (late) f.late = 1;
     if (konter || ['cut', 'farbe'].includes(a.type) || ['done', 'over'].includes(g.phase)) f.s = copy(g);
@@ -214,6 +231,15 @@
       k = 0;
     flag(r);
     while (!['done', 'over'].includes(g.phase) && k++ < 400) {
+      const f = r.frames[r.frames.length - 1];
+      if (g.phase === 'play' && f && f.k === 'act' && f.a.type === 'card' && !f.ruf) {
+        f.ruf = 1; // nach jeder Karte einmal: ruft ein Bot „Gehn ma!“, der nicht dran ist?
+        const j = WB.ruft(g);
+        if (j >= 0) {
+          lead += step(r, j, { type: 'raise' });
+          continue;
+        }
+      }
       const i = g.toAct,
         x = r.seats[i];
       if (x.uid && !x.away) {
@@ -265,7 +291,8 @@
     x.away = false;
     x.miss = 0;
     flag(r);
-    if (!g || g.toAct !== i || (n !== undefined && n !== r.n)) return false;
+    const ruf = !!g && g.phase === 'play' && !!a && a.type === 'raise' && W.canRaise(g, i); // „Gehn ma!“ darf man auch, wenn ein anderer dran ist
+    if (!g || (g.toAct !== i && !ruf) || (n !== undefined && n !== r.n)) return false;
     try {
       step(r, i, clean(a));
     } catch (e) {
@@ -437,6 +464,7 @@
       create,
       join,
       seat,
+      bot,
       leave,
       start,
       act,
