@@ -175,10 +175,17 @@
   }; // eigene Lieder ersetzen die mitgelieferten
   const tracks = () => (kind === 'beides' ? group('ruhig').concat(group('stimme')) : kind === 'aus' ? [] : group(kind));
   let likes = new Set();
+  // Beides: ein Lied mit Gesang, eins ohne, immer im Wechsel (gemerkt auch über das Schließen hinweg)
   function next() {
-    const all = tracks();
+    if (kind !== 'beides') return ziehe(kind);
+    const k = (bags.wechsel || {}).last === 'stimme' ? 'ruhig' : 'stimme';
+    bags.wechsel = { bag: [], last: k };
+    return ziehe(k);
+  }
+  function ziehe(k) {
+    const all = k === 'aus' ? [] : group(k);
     if (!all.length) return null;
-    const bk = kind === 'stimme' || own.some(x => x.kind === 'ruhig') ? kind : kind + '/' + scene,
+    const bk = k === 'stimme' || own.some(x => x.kind === 'ruhig') ? k : k + '/' + scene,
       old = bags[bk] || {};
     let bag = (old.bag || []).filter(x => all.includes(x));
     if (!bag.length) {

@@ -5,9 +5,15 @@
   const NEUES = [
     [
       '2026-12-25',
+      'Überall spielen',
+      'Auch am PC, Laptop und iPad: <nobr>brunnerraf-ai.github.io/pokertisch</nobr> öffnen und mit deinem Namen anmelden.'
+    ],
+    [
+      '2026-12-25',
       'Filme zu jedem Level',
       'Unklar, was im Level zählt? Tipp beim Ziel auf „So geht’s“, dann zeigt Hans es dir. Level 13 zählt jetzt richtig.'
     ],
+    ['2026-12-25', 'Musik mit Gesang', 'Ab jetzt laufen Lieder mit und ohne Gesang im Wechsel. Umstellen kannst du das in den Optionen unter Musik.'],
     [
       '2026-12-25',
       'Erklärungen aus',
