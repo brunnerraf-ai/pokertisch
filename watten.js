@@ -211,7 +211,7 @@
     if (g.phase === 'schlag') return { schlag: true };
     if (g.phase === 'farbe') return { farbe: true };
     if (g.phase === 'leave') return { stay: true, go: true };
-    if (g.phase === 'raise') return { hold: true, fold: true };
+    if (g.phase === 'raise') return { hold: true, fold: true, raise: !tight(g, side(g, i)) && g.ask.to < g.target }; // halten, aufgeben oder gleich weiter erhöhen
     return { cards: cards(g, i), raise: canRaise(g, i) };
   }
   function act(g, a) {
@@ -233,14 +233,19 @@
       g.phase = 'play';
       g.toAct = g.fore;
     } else if (t === 'raise' && L.raise) {
-      g.ask = { by: i, side: side(g, i), to: g.value + 1 };
+      const q = g.ask; // Antwort auf ein „Gehn ma!“: das erste gilt, und es geht um einen Punkt mehr
+      if (q) {
+        g.value = q.to;
+        g.raiser = q.side;
+      }
+      g.ask = { by: i, side: side(g, i), to: g.value + 1, turn: q ? (q.turn ?? q.by) : i, k: q ? (q.k || 0) + 1 : 0 }; // turn: wer danach ausspielt, k: wievieltes Zurückerhöhen
       g.phase = 'raise';
       g.toAct = speaker(g, 1 - side(g, i), i);
     } else if (t === 'hold' && L.hold) {
       g.value = g.ask.to;
       g.raiser = g.ask.side;
       g.phase = 'play';
-      g.toAct = g.ask.by;
+      g.toAct = g.ask.turn ?? g.ask.by;
       g.ask = null;
     } else if (t === 'fold' && L.fold) finish(g, g.ask.side, g.value, 'aufgabe');
     else if (t === 'card' && L.cards && L.cards.includes(a.c)) {
@@ -324,7 +329,7 @@
       me: 0
     });
     g.score = n === 3 ? v.score.slice(k).concat(v.score.slice(0, k)) : odd ? [v.score[1], v.score[0]] : v.score.slice();
-    if (v.ask) g.ask = { by: m(v.ask.by), side: sd(v.ask.side), to: v.ask.to };
+    if (v.ask) g.ask = Object.assign({}, v.ask, { by: m(v.ask.by), side: sd(v.ask.side), turn: m(v.ask.turn) });
     if (v.result) g.result = Object.assign({}, v.result, { side: sd(v.result.side), win: v.result.win.map(m) });
     if (v.champs) g.champs = v.champs.map(m);
     if (v.machine !== undefined) g.machine = m(v.machine);

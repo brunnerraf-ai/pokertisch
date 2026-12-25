@@ -67,7 +67,7 @@
     [
       ['Gehn ma!', 'Gehn ma'],
       'Gehn ma!',
-      'Damit <b>erhöhst</b> du: Das Spiel soll einen Punkt mehr zählen. Die anderen müssen halten oder aufgeben. Geben sie auf, bekommt ihr sofort die Punkte, um die es bis dahin ging.<br><br>Danach dürfen nur die anderen wieder erhöhen.'
+      'Damit <b>erhöhst</b> du: Das Spiel soll einen Punkt mehr zählen. Die anderen können halten, aufgeben oder gleich noch einen Punkt drauflegen („Vier!“). Geben sie auf, bekommt ihr sofort die Punkte, um die es bis dahin ging.<br><br>Danach dürfen nur die anderen wieder erhöhen.'
     ],
     [
       ['Halten', 'halten', 'gehalten', 'Gehalten', 'Hält'],

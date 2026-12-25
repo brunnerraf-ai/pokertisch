@@ -197,7 +197,7 @@
     const K = know(g, i, lv),
       se = seats(g);
     let w = 0;
-    const from = g.phase === 'raise' ? g.ask.by : g.phase === 'leave' ? g.fore : g.toAct;
+    const from = g.phase === 'raise' ? (g.ask.turn ?? g.ask.by) : g.phase === 'leave' ? g.fore : g.toAct;
     for (let k = 0; k < n; k++) if (playOut(table(g, sample(g, K, g.schlag, g.farbe), { toAct: from, seite: se })) === se[i]) w++;
     return w / n;
   }
@@ -338,6 +338,8 @@
       const sound = 1 / (2 * g.ask.to) + 0.05,
         mood = 0.5 - 0.45 * b.sticky,
         w = [0, 1, 0.8, 0.55, 0.32, 0.18][lv];
+      if (lv > 1 && W.legal(g, i).raise && p > 0.84 - 0.16 * b.aggr + 0.04 * (g.ask.to - 3) && rnd() < 0.25 + 0.45 * b.aggr)
+        return { type: 'raise', p };
       return { type: p > sound * (1 - w) + mood * w ? 'hold' : 'fold' };
     }
     const l = blur(rate(g, i, n, lv), NOISE[lv]),
@@ -432,6 +434,21 @@
             ? 'Gehen schenkt den anderen sicher 2 Punkte. Deine Karten sind dafür zu gut.'
             : `Ihr gewinnt hier nur etwa ${Math.round(p * 100)} von 100 Spielen. Zwei Punkte herzugeben ist besser, als drei zu verlieren.`,
         a: { type: best }
+      };
+    }
+    if (a.type === 'raise' && g.phase === 'raise') {
+      // zurückerhöhen: lohnt sich nur, wenn man deutlich öfter gewinnt als verliert
+      const h = judge(g, i, { type: 'hold' }, n),
+        gut = h.p >= 0.56,
+        weg = h.a.type === 'fold';
+      return {
+        v: gut ? 'good' : weg || h.p < 0.44 ? 'bad' : 'close',
+        p: h.p,
+        need: 0.56,
+        did: `Auf ${g.ask.to + 1} erhöhen`,
+        best: gut ? 'Erhöhen' : h.best,
+        why: gut ? '' : `Ihr gewinnt hier nur etwa ${Math.round(h.p * 100)} von 100 Spielen. Dann ist ${g.ask.to + 1} zu teuer.`,
+        a: gut ? { type: 'raise' } : h.a
       };
     }
     if (a.type === 'raise') {

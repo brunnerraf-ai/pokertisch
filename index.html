@@ -2240,6 +2240,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .k-haupt>i,.k-haupt:not(.wk0){background:linear-gradient(#ff7a6b,#b3202b)!important;color:#fff!important}
 .k-blind>i,.k-blind:not(.wk0){background:linear-gradient(#7fd0ff,#1f6fb5)!important;color:#fff!important}
 .k-trumpf>i,.k-trumpf:not(.wk0){background:linear-gradient(#7fd08d,#1f7a40)!important;color:#fff!important}
+.wfertig :is(#whand,.wsitz .hand){opacity:.3}
+#whand,.wsitz .hand{transition:opacity .3s}
 /* Gespielte Karten */
 .wst{position:absolute;width:calc(var(--u)*6.3);transform:translate(-50%,-50%) rotate(var(--r))}
 .wst.vorn .blk{box-shadow:0 0 calc(var(--u)*1.3) calc(var(--u)*.3) #ffd24d,0 calc(var(--u)*.4) calc(var(--u)*.9) #000b}
@@ -2294,6 +2296,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .wgeh #shade{opacity:1;background:radial-gradient(ellipse at 50% 42%,#0000 0,#0009 46%,#000d 100%)}
 .wgeh .wkrug,.wgeh #wstich{opacity:.6}
 .wgeh #acts .go{animation:wpuls 1s infinite}
+.watten.wgeh #acts .raise{position:absolute;right:0;bottom:calc(100% + var(--u)*.9)}
 @keyframes wpuls{50%{scale:1.045}}
 .watten #banner{top:44%;font-size:calc(var(--u)*2.9);z-index:8}
 .watten #banner small{font-size:calc(var(--u)*1.95)}
@@ -2769,59 +2772,59 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798206652"></script>
-<script src="rooms.js?v=1798206652"></script>
-<script src="sound.js?v=1798206652"></script>
-<script src="music.js?v=1798206652"></script>
-<script src="bots.js?v=1798206652"></script>
-<script src="doppel.js?v=1798206652"></script>
-<script src="figuren.js?v=1798206652"></script>
-<script src="figuren_nacht.js?v=1798206652"></script>
-<script src="faces.js?v=1798206652"></script>
-<script src="mimik.js?v=1798206652"></script>
-<script src="leben.js?v=1798206652"></script>
-<script src="foyer.js?v=1798206652"></script>
-<script src="backs.js?v=1798206652"></script>
-<script src="effekte.js?v=1798206652"></script>
-<script src="effekte_watt.js?v=1798206652"></script>
-<script src="effekte_klein.js?v=1798206652"></script>
-<script src="effekte_gross.js?v=1798206652"></script>
-<script src="effekte_feste.js?v=1798206652"></script>
-<script src="auftritt.js?v=1798206652"></script>
-<script src="nachtraeume.js?v=1798206652"></script>
-<script src="auftritt_nacht.js?v=1798206652"></script>
-<script src="festraeume.js?v=1798206652"></script>
-<script src="feste.js?v=1798206652"></script>
-<script src="kurier.js?v=1798206652"></script>
-<script src="spuren.js?v=1798206652"></script>
-<script src="coach.js?v=1798206652"></script>
-<script src="lessons.js?v=1798206652"></script>
-<script src="glossar.js?v=1798206652"></script>
-<script src="sprueche.js?v=1798206652"></script>
-<script src="sprueche2.js?v=1798206652"></script>
-<script src="sprueche3.js?v=1798206652"></script>
-<script src="persona.js?v=1798206652"></script>
-<script src="talk.js?v=1798206652"></script>
-<script src="memory.js?v=1798206652"></script>
-<script src="stats.js?v=1798206652"></script>
-<script src="check.js?v=1798206652"></script>
-<script src="money.js?v=1798206652"></script>
-<script src="career.js?v=1798206652"></script>
-<script src="daily.js?v=1798206652"></script>
-<script src="watten.js?v=1798206652"></script>
-<script src="wattbots.js?v=1798206652"></script>
-<script src="wattblatt.js?v=1798206652"></script>
-<script src="wattraum.js?v=1798206652"></script>
-<script src="wattmenu.js?v=1798206652"></script>
-<script src="wattwort.js?v=1798206652"></script>
-<script src="wattspiel.js?v=1798206652"></script>
-<script src="watttalk.js?v=1798206652"></script>
-<script src="nachtregeln.js?v=1798206652"></script>
-<script src="nacht.js?v=1798206652"></script>
-<script src="nachtlevel.js?v=1798206652"></script>
-<script src="story.js?v=1798206652"></script>
-<script src="supabase.js?v=1798206652"></script>
-<script src="net.js?v=1798206652"></script>
+<script src="engine.js?v=1798207313"></script>
+<script src="rooms.js?v=1798207313"></script>
+<script src="sound.js?v=1798207313"></script>
+<script src="music.js?v=1798207313"></script>
+<script src="bots.js?v=1798207313"></script>
+<script src="doppel.js?v=1798207313"></script>
+<script src="figuren.js?v=1798207313"></script>
+<script src="figuren_nacht.js?v=1798207313"></script>
+<script src="faces.js?v=1798207313"></script>
+<script src="mimik.js?v=1798207313"></script>
+<script src="leben.js?v=1798207313"></script>
+<script src="foyer.js?v=1798207313"></script>
+<script src="backs.js?v=1798207313"></script>
+<script src="effekte.js?v=1798207313"></script>
+<script src="effekte_watt.js?v=1798207313"></script>
+<script src="effekte_klein.js?v=1798207313"></script>
+<script src="effekte_gross.js?v=1798207313"></script>
+<script src="effekte_feste.js?v=1798207313"></script>
+<script src="auftritt.js?v=1798207313"></script>
+<script src="nachtraeume.js?v=1798207313"></script>
+<script src="auftritt_nacht.js?v=1798207313"></script>
+<script src="festraeume.js?v=1798207313"></script>
+<script src="feste.js?v=1798207313"></script>
+<script src="kurier.js?v=1798207313"></script>
+<script src="spuren.js?v=1798207313"></script>
+<script src="coach.js?v=1798207313"></script>
+<script src="lessons.js?v=1798207313"></script>
+<script src="glossar.js?v=1798207313"></script>
+<script src="sprueche.js?v=1798207313"></script>
+<script src="sprueche2.js?v=1798207313"></script>
+<script src="sprueche3.js?v=1798207313"></script>
+<script src="persona.js?v=1798207313"></script>
+<script src="talk.js?v=1798207313"></script>
+<script src="memory.js?v=1798207313"></script>
+<script src="stats.js?v=1798207313"></script>
+<script src="check.js?v=1798207313"></script>
+<script src="money.js?v=1798207313"></script>
+<script src="career.js?v=1798207313"></script>
+<script src="daily.js?v=1798207313"></script>
+<script src="watten.js?v=1798207313"></script>
+<script src="wattbots.js?v=1798207313"></script>
+<script src="wattblatt.js?v=1798207313"></script>
+<script src="wattraum.js?v=1798207313"></script>
+<script src="wattmenu.js?v=1798207313"></script>
+<script src="wattwort.js?v=1798207313"></script>
+<script src="wattspiel.js?v=1798207313"></script>
+<script src="watttalk.js?v=1798207313"></script>
+<script src="nachtregeln.js?v=1798207313"></script>
+<script src="nacht.js?v=1798207313"></script>
+<script src="nachtlevel.js?v=1798207313"></script>
+<script src="story.js?v=1798207313"></script>
+<script src="supabase.js?v=1798207313"></script>
+<script src="net.js?v=1798207313"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -11839,7 +11842,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798206652';
+const BUILD = '1798207313';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -14747,16 +14750,19 @@ function wDraw() {
   const g = wg,
     n = g.n,
     done = g.phase === 'done' || g.phase === 'over';
+  stage.classList.toggle('wfertig', done); // drei Stiche: die restlichen Karten zählen nicht mehr
   g.players.forEach((p, i) => {
     const e = seatEls[i];
     if (!e) return;
     e.classList.toggle('turn', g.toAct === i && !done);
+    e.classList.toggle('wir', wUs(i)); // zu dritt wechseln die Partner mit jedem Spiel
+    e.classList.toggle('die', !wUs(i));
     e.classList.toggle('win', done && g.result && g.result.win.includes(i) && !wHush.win);
     e.querySelector('.geber').hidden = g.dealer !== i || g.phase === 'start';
     if (i) html(e.querySelector('.hand'), p.hand.map(() => wBack(i)).join(''));
     const sub =
       n === 3
-        ? wPl(g.score[i], 'Punkt', 'Punkte')
+        ? `${g.phase === 'start' ? '' : wUs(i) ? (i ? 'Partner, ' : Wa.mates(g, 0).length ? '' : 'allein, ') : 'Gegner, '}${wPl(g.score[i], 'Punkt', 'Punkte')}`
         : i === 2
           ? 'Partner'
           : i
@@ -14923,7 +14929,7 @@ function wDeckel() {
     nm =
       n === 3 ? col.map(i => (i ? wName(i).split(' ')[0].slice(0, 5) : 'Du')) : n === 2 ? ['Du', wName(1).split(' ')[0].slice(0, 5)] : ['Wir', 'Die'],
     w = 116 / col.length,
-    stich = s => g.tricks.filter(t => (n === 3 ? t.w : Wa.side(g, t.w)) === s).length,
+    stich = s => Wa.took(g, n === 3 ? Wa.side(g, s) : s), // zu dritt zählen die Stiche der zwei Partner zusammen
     ser = wm.serie || [0, 0];
   html(
     $('wdeckel'),
@@ -15259,23 +15265,26 @@ function wHeart(on, gap = 900) {
     wHeartT = setTimeout(beat, g);
   })();
 }
+let wRufNr = 0;
 function wRuf(i, big, small) {
   // großer Ruf quer über den Tisch
   const e = $('wruf');
+  wRufNr++;
   e.hidden = false;
   e.className = i === undefined ? '' : wUs(i) ? 'wir' : 'die';
   e.innerHTML = `<b>${big}</b>${small ? `<small>${small}</small>` : ''}`;
   if (!calm) e.animate([{ scale: 2.2, opacity: 0 }, { scale: 0.95, opacity: 1, offset: 0.7 }, { scale: 1 }], { duration: 260, easing: 'ease-out' });
 }
 const wRufWeg = () => {
-  const e = $('wruf');
+  const e = $('wruf'),
+    nr = wRufNr;
   if (e.hidden) return;
   if (calm) {
     e.hidden = true;
     return;
   }
   done1(e.animate([{ opacity: 1 }, { opacity: 0, scale: 0.9 }], { duration: 160 })).then(() => {
-    e.hidden = true;
+    if (nr === wRufNr) e.hidden = true; // inzwischen steht dort schon der nächste Ruf
   });
 };
 const wDirndl =
@@ -15711,6 +15720,14 @@ async function wCalled(i, a, on) {
   if (!on()) return;
   if (!schlag && ['play', 'leave'].includes(g.phase)) {
     if (g.value > 2 && [0, 1].some(s => Wa.tight(g, s))) wSay(`Gespannt! Dieses Spiel zählt ${g.value}.`, 2600);
+    else if (g.n === 3)
+      wSay(
+        `${g.fore ? wName(g.fore) + ' spielt' : 'Du spielst'} allein gegen ${[0, 1, 2]
+          .filter(j => j !== g.fore)
+          .map(j => (j ? wName(j) : 'dich'))
+          .join(' und ')}.`,
+        3000
+      );
     await wSignTurn(on);
   }
 }
@@ -15967,14 +15984,18 @@ async function wRaised(i, on) {
   talkFree = 0;
   wHeart(true);
   sfx('allin');
-  wRuf(i, 'Gehn ma?', `${esc(i ? wName(i) : 'Du')} ${i ? 'will' : 'willst'} um ${g.ask.to} Punkte spielen`);
+  const zahl =
+    ['', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn'][
+      g.ask.to
+    ] || String(g.ask.to);
+  wRuf(
+    i,
+    g.ask.k ? zahl[0].toUpperCase() + zahl.slice(1) + '!' : 'Gehn ma?',
+    `${esc(i ? wName(i) : 'Du')} ${g.ask.k ? (i ? 'erhöht auf' : 'erhöhst auf') : i ? 'will um' : 'willst um'} ${g.ask.to} Punkte${g.ask.k ? '' : ' spielen'}`
+  );
   if (i) {
     feel(i, 'raise', 1600);
-    wSaid(i, 'geh', {
-      p:
-        ['', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn'][g.ask.to]
-        || g.ask.to
-    });
+    wSaid(i, 'geh', { p: zahl });
   }
   g.players.forEach((p, j) => {
     if (j !== i) look(j, seatXY(i));
@@ -15987,7 +16008,8 @@ const wAskRaise = on => {
   return wAsk(on, end =>
     buttons([
       ['fold', 'Aufgeben', `${wPl(g.value, 'Punkt', 'Punkte')} weg`, () => end({ type: 'fold' })],
-      ['go', 'Halten', `um ${g.ask.to} Punkte`, () => end({ type: 'hold' })]
+      ['go', 'Halten', `um ${g.ask.to} Punkte`, () => end({ type: 'hold' })],
+      ...(Wa.legal(g, 0).raise ? [['raise', `Auf ${g.ask.to + 1}!`, 'zurück erhöhen', () => end({ type: 'raise' })]] : [])
     ])
   );
 };
@@ -16020,6 +16042,7 @@ async function wRaiseTurn(on) {
   if (before) wLog.push({ g: before, a });
   Wa.act(g, a);
   keepWatt();
+  if (a.type === 'raise') return wRaised(i, on);
   await wAnswer(i, by, a, to, old, on);
 }
 async function wAnswer(i, by, a, to, old, on) {
@@ -16065,7 +16088,7 @@ const wWhy = r => {
   if (r.why === 'gangen') return me ? 'Die anderen sind gegangen' : n === 4 ? 'Ihr seid gegangen' : 'Gegangen';
   const a = Wa.took(g, r.side),
     b = Wa.took(g, 1 - r.side);
-  return `${a} zu ${b} Stiche`;
+  return `Drei Stiche, das Spiel ist vorbei (${a} zu ${b})`;
 };
 async function wHandEnd(on) {
   const g = wg,
@@ -16092,7 +16115,8 @@ async function wHandEnd(on) {
           ? r.win.map(wName).join(' und ') + ' gewinnen'
           : wName(r.win[0]) + ' gewinnt';
   $('banner').className = '';
-  $('banner').innerHTML = `${who} ${wPl(r.pts, 'Punkt', 'Punkte')}<small>${wWhy(r)}</small>`;
+  $('banner').innerHTML =
+    `${who} ${wPl(r.pts, 'Punkt', 'Punkte')}<small>${wWhy(r)}${g.phase === 'done' && wm.mode !== 'tag' ? `. Die Partie geht bis ${g.target}` : ''}</small>`;
   $('banner').hidden = false;
   sfx(me ? (r.pts > 3 ? 'win2' : 'win') : 'lose');
   const d = $('wdeckel');
@@ -16946,7 +16970,7 @@ const WREGEL = [
   ['Kritische:', 'Maxi (Herz-König), Belli (Schellen-Sieben) und Spitz (Eichel-Sieben) stechen immer alles.'],
   ['Farbe bedienen:', 'musst du nicht. Du darfst jede Karte spielen.'],
   ['Trumpf oder Kritisch:', 'Kommt der Rechte beim ersten Stich heraus, müssen alle Trumpf oder einen Kritischen zugeben, wenn sie können.'],
-  ['Gehn ma:', 'Du erhöhst um einen Punkt. Die anderen halten oder geben auf. Danach dürfen nur sie wieder erhöhen.'],
+  ['Gehn ma:', 'Du erhöhst um einen Punkt. Die anderen halten, geben auf oder erhöhen gleich zurück. Danach dürfen nur sie wieder erhöhen.'],
   [
     'Gespannt:',
     'Fehlen dir höchstens 2 Punkte, darfst du nicht mehr erhöhen und jedes Spiel zählt 3. Wer gespannt ist, darf nach der Ansage für 2 Punkte gehen.'
@@ -17967,7 +17991,7 @@ function wRegeln() {
     ],
     [
       'Gehn ma?',
-      'Gute Karten? Sag <b>„Gehn ma!“</b>. Dann zählt das Spiel einen Punkt mehr. Die anderen halten oder geben auf.',
+      'Gute Karten? Sag <b>„Gehn ma!“</b>. Dann zählt das Spiel einen Punkt mehr. Die anderen halten, geben auf oder erhöhen zurück.',
       '<span class="gm">Gehn ma!</span>'
     ],
     ['Deuten', 'Partner zeigen sich mit dem Gesicht, was sie haben. Das ist beim Watten erlaubt!', '<span class="emo2">😘 😉 😜</span>']
@@ -18862,7 +18886,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798206652"></script>
+<script src="install.js?v=1798207313"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
