@@ -471,7 +471,14 @@
     saal: ['Wir haben die gleichen Karten. Oder?', 'Der Spiegel hat gezwinkert.'],
     dunkel: ['Wer hat das Licht ausgemacht?', 'Ich seh nichts!', 'Was lag da noch mal?']
   };
-  const api = { LISTE, RUF };
+  // Die Szene am Anfang der geheimen Runde
+  const GRUSS = [
+    ['hans', 'Halt. Noch nicht aufstehen. Es gibt da etwas, das ich dir nie erzählt habe.'],
+    ['magnus', 'Nachts kommen andere Gäste. Solche, gegen die nicht einmal ich spiele.'],
+    ['vera', 'Sechs. Einer davon kennt dich schon sehr lange.'],
+    ['schatten', 'Guten Abend. … Dreh dich ruhig nicht um.']
+  ];
+  const api = { LISTE, RUF, GRUSS };
   if (node) module.exports = api;
   else root.Nachtlevel = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

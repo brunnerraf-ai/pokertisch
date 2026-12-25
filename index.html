@@ -7,12 +7,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#05070b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Pokertisch">
+<meta name="color-scheme" content="only dark">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=overlays-content">
 <style>/* Schrift Barlow Condensed (OFL) liegt bei, damit sie auch offline da ist */
 @font-face{font-family:'Barlow Condensed';font-weight:500;font-display:swap;src:url(schrift-500.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(schrift-600.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(schrift-700.woff2) format('woff2')}
-:root{color-scheme:dark;--ink:#f4f1ea;--dim:#a9b0b0;--gold:#f2c14e;--ice:#8fd6ea;--red:#c8202f;--panel:#181c1f}
+:root{color-scheme:dark;color-scheme:only dark;-webkit-text-size-adjust:100%;text-size-adjust:none;--ink:#f4f1ea;--dim:#a9b0b0;--gold:#f2c14e;--ice:#8fd6ea;--red:#c8202f;--panel:#181c1f}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:#08090a;color:var(--ink);font:500 16px/1.25 "Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
@@ -211,6 +212,8 @@ svg{display:block}
 #talk .say::before{content:"";position:absolute;left:calc(var(--u)*-1.6);top:45%;border:calc(var(--u)*1) solid #0000;border-right-color:#f6f1e6;border-left:0}
 #talk footer{display:flex;justify-content:space-between;align-items:center;color:#d9c7ac;font-size:calc(var(--u)*1.9)}
 #talk .act{min-width:calc(var(--u)*18)}
+#talk .vbtn{width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:50%;background:#ffffff1a;color:#f6e3b4;display:grid;place-items:center;margin:0 auto 0 calc(var(--u)*1.500)}
+#talk .vbtn svg{width:58%;height:58%}
 #talk .res{text-align:center}
 #talk .res h2{margin:0;font-size:calc(var(--u)*4.6);line-height:1}
 #talk .res .star{font-size:calc(var(--u)*8);line-height:1;display:inline-block;margin:0 calc(var(--u)*.6)}
@@ -726,7 +729,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #stage{background:#08090a}
 #roomc,#tablec{inset:0;width:100%;height:100%;display:block}
 /* Menüs und Gespräche liegen direkt im Raum, der Tisch ist dann verdeckt */
-#stage#stage.ist-setup:not(.ist-voll)>:not(#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#auftritt,#demo,.fx),#stage#stage.ist-voll>:not(#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
+#stage#stage.ist-setup:not(.ist-voll)>:not(#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#auftritt,#demo,#vorschau,.fx),#stage#stage.ist-voll>:not(#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
 #stage#stage.ist-gate>#club{visibility:visible}
 #stage#stage.ist-gate>#club :is(.oben,.los,.schild,.tafel,.ich,.namen,.kegel){visibility:hidden}
 /* Poker-Menüs: ruhiger Filz statt Raum. So bleibt alles lesbar, und das Handy malt den Raum dahinter nicht mit */
@@ -2090,6 +2093,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 /* Vorschau */
 #demo{position:absolute;right:calc(var(--u)*1);top:calc(var(--u)*8);z-index:30;height:calc(var(--u)*4);padding:0 calc(var(--u)*1.500);border-radius:99px;background:#0a0718e6;box-shadow:0 0 0 1px #8f7bff88;color:#d9cfff;font-weight:600;font-size:calc(var(--u)*1.700)}
 #demo[hidden]{display:none}
+#vorschau{position:absolute;left:50%;bottom:calc(var(--u)*.8);transform:translateX(-50%);z-index:33;display:flex;align-items:center;gap:calc(var(--u)*1.400);padding:calc(var(--u)*.5) calc(var(--u)*.6) calc(var(--u)*.5) calc(var(--u)*2);border-radius:99px;background:#2b1a63f2;color:#fff;font-weight:600;font-size:calc(var(--u)*1.900);white-space:nowrap;box-shadow:0 0 0 1px #a99bff}
+#vorschau[hidden]{display:none}
+#vorschau .set{height:calc(var(--u)*4.200);padding:0 calc(var(--u)*1.800);border-radius:99px;background:#f2c14e;color:#1a1205;font-weight:700}
 /* ---------- Spuren ---------- */
 #club .spurding{position:absolute;padding:0;background:none;border:0;animation:nda .8s ease-out 2.500s both}
 #club .spurding svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 calc(var(--u)*.3) calc(var(--u)*.4) #000c)}
@@ -2114,6 +2120,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .nonl>div{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8)}
 .nonl .ava{flex:none;width:calc(var(--u)*5);height:calc(var(--u)*5);padding:0;opacity:.45;box-shadow:none}
 .nonl .ava[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px #b9a0ff,0 0 calc(var(--u)*1.200) #7a4dff}
+.week .vorr{margin-top:calc(var(--u)*1.2);display:flex;align-items:center;gap:calc(var(--u)*2)}
+.week .vorr p{flex:1;margin:0}
+.week .vorr .act{flex:none;width:auto;padding:0 calc(var(--u)*3)}
 
 /* Feiertage: Hängeschild im Club, Reiter und Fortschritt im Shop */
 #club .festort{position:absolute;display:grid;grid-template-columns:calc(var(--u)*3.200) auto;gap:calc(var(--u)*.3) calc(var(--u)*.6);align-items:center;justify-content:center;text-align:left;padding:calc(var(--u)*.7) calc(var(--u)*.5) calc(var(--u)*.6);border-radius:calc(var(--u)*.9);line-height:1.050;color:#fff6e0;background:linear-gradient(160deg,var(--f1),var(--f2));box-shadow:0 0 0 calc(var(--u)*.18) #ffe08a,0 0 calc(var(--u)*2.200) var(--f3),0 calc(var(--u)*.7) calc(var(--u)*1.400) #000a;transform-origin:50% -60%;animation:pendel 4.500s steps(30,jump-none) infinite alternate;z-index:3}
@@ -2720,6 +2729,21 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #wfrage .stempel .term{border:0}
 @keyframes stempel{0%{transform:scale(2.6);opacity:0}78%{transform:scale(.94);opacity:1}100%{transform:none;opacity:.9}}
 .calm #wfrage .stempel{animation:none}
+
+/* Farbschutz (20_zy_farbschutz.js): gemalte Fassung über der Zeichnung. Klasse schutz am html-Element */
+canvas.kk{display:none}
+.schutz canvas.kk{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.schutz .card:not(.back){background:none}
+.schutz .card:not(.back)>:not(.kk){visibility:hidden}
+.schutz .mc{position:relative;display:inline-block;color:#0000!important;background:none!important;border:0!important}
+.schutz .sw button{position:relative}
+.schutz svg:not(.lass)>:not(.ffx){visibility:hidden}
+.schutz svg svg:not(.lass)>:not(.ffx){visibility:inherit}
+.schutz .ffx canvas{display:block;width:100%;height:100%}
+.schutz #guide{background:#04060a9e}
+#tochrome{display:grid;place-items:center;text-decoration:none}
+.schutz #sheet{background:#141b26}
+#sheet a.act,#sheet a.act:visited{color:#fff;text-decoration:none}
 </style>
   <div id="gloss" role="dialog" hidden></div>
 </main>
@@ -2736,59 +2760,59 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798195861"></script>
-<script src="rooms.js?v=1798195861"></script>
-<script src="sound.js?v=1798195861"></script>
-<script src="music.js?v=1798195861"></script>
-<script src="bots.js?v=1798195861"></script>
-<script src="doppel.js?v=1798195861"></script>
-<script src="figuren.js?v=1798195861"></script>
-<script src="figuren_nacht.js?v=1798195861"></script>
-<script src="faces.js?v=1798195861"></script>
-<script src="mimik.js?v=1798195861"></script>
-<script src="leben.js?v=1798195861"></script>
-<script src="foyer.js?v=1798195861"></script>
-<script src="backs.js?v=1798195861"></script>
-<script src="effekte.js?v=1798195861"></script>
-<script src="effekte_watt.js?v=1798195861"></script>
-<script src="effekte_klein.js?v=1798195861"></script>
-<script src="effekte_gross.js?v=1798195861"></script>
-<script src="effekte_feste.js?v=1798195861"></script>
-<script src="auftritt.js?v=1798195861"></script>
-<script src="nachtraeume.js?v=1798195861"></script>
-<script src="auftritt_nacht.js?v=1798195861"></script>
-<script src="festraeume.js?v=1798195861"></script>
-<script src="feste.js?v=1798195861"></script>
-<script src="kurier.js?v=1798195861"></script>
-<script src="spuren.js?v=1798195861"></script>
-<script src="coach.js?v=1798195861"></script>
-<script src="lessons.js?v=1798195861"></script>
-<script src="glossar.js?v=1798195861"></script>
-<script src="sprueche.js?v=1798195861"></script>
-<script src="sprueche2.js?v=1798195861"></script>
-<script src="sprueche3.js?v=1798195861"></script>
-<script src="persona.js?v=1798195861"></script>
-<script src="talk.js?v=1798195861"></script>
-<script src="memory.js?v=1798195861"></script>
-<script src="stats.js?v=1798195861"></script>
-<script src="check.js?v=1798195861"></script>
-<script src="money.js?v=1798195861"></script>
-<script src="career.js?v=1798195861"></script>
-<script src="daily.js?v=1798195861"></script>
-<script src="watten.js?v=1798195861"></script>
-<script src="wattbots.js?v=1798195861"></script>
-<script src="wattblatt.js?v=1798195861"></script>
-<script src="wattraum.js?v=1798195861"></script>
-<script src="wattmenu.js?v=1798195861"></script>
-<script src="wattwort.js?v=1798195861"></script>
-<script src="wattspiel.js?v=1798195861"></script>
-<script src="watttalk.js?v=1798195861"></script>
-<script src="nachtregeln.js?v=1798195861"></script>
-<script src="nacht.js?v=1798195861"></script>
-<script src="nachtlevel.js?v=1798195861"></script>
-<script src="story.js?v=1798195861"></script>
-<script src="supabase.js?v=1798195861"></script>
-<script src="net.js?v=1798195861"></script>
+<script src="engine.js?v=1798205262"></script>
+<script src="rooms.js?v=1798205262"></script>
+<script src="sound.js?v=1798205262"></script>
+<script src="music.js?v=1798205262"></script>
+<script src="bots.js?v=1798205262"></script>
+<script src="doppel.js?v=1798205262"></script>
+<script src="figuren.js?v=1798205262"></script>
+<script src="figuren_nacht.js?v=1798205262"></script>
+<script src="faces.js?v=1798205262"></script>
+<script src="mimik.js?v=1798205262"></script>
+<script src="leben.js?v=1798205262"></script>
+<script src="foyer.js?v=1798205262"></script>
+<script src="backs.js?v=1798205262"></script>
+<script src="effekte.js?v=1798205262"></script>
+<script src="effekte_watt.js?v=1798205262"></script>
+<script src="effekte_klein.js?v=1798205262"></script>
+<script src="effekte_gross.js?v=1798205262"></script>
+<script src="effekte_feste.js?v=1798205262"></script>
+<script src="auftritt.js?v=1798205262"></script>
+<script src="nachtraeume.js?v=1798205262"></script>
+<script src="auftritt_nacht.js?v=1798205262"></script>
+<script src="festraeume.js?v=1798205262"></script>
+<script src="feste.js?v=1798205262"></script>
+<script src="kurier.js?v=1798205262"></script>
+<script src="spuren.js?v=1798205262"></script>
+<script src="coach.js?v=1798205262"></script>
+<script src="lessons.js?v=1798205262"></script>
+<script src="glossar.js?v=1798205262"></script>
+<script src="sprueche.js?v=1798205262"></script>
+<script src="sprueche2.js?v=1798205262"></script>
+<script src="sprueche3.js?v=1798205262"></script>
+<script src="persona.js?v=1798205262"></script>
+<script src="talk.js?v=1798205262"></script>
+<script src="memory.js?v=1798205262"></script>
+<script src="stats.js?v=1798205262"></script>
+<script src="check.js?v=1798205262"></script>
+<script src="money.js?v=1798205262"></script>
+<script src="career.js?v=1798205262"></script>
+<script src="daily.js?v=1798205262"></script>
+<script src="watten.js?v=1798205262"></script>
+<script src="wattbots.js?v=1798205262"></script>
+<script src="wattblatt.js?v=1798205262"></script>
+<script src="wattraum.js?v=1798205262"></script>
+<script src="wattmenu.js?v=1798205262"></script>
+<script src="wattwort.js?v=1798205262"></script>
+<script src="wattspiel.js?v=1798205262"></script>
+<script src="watttalk.js?v=1798205262"></script>
+<script src="nachtregeln.js?v=1798205262"></script>
+<script src="nacht.js?v=1798205262"></script>
+<script src="nachtlevel.js?v=1798205262"></script>
+<script src="story.js?v=1798205262"></script>
+<script src="supabase.js?v=1798205262"></script>
+<script src="net.js?v=1798205262"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -3122,6 +3146,14 @@ function weekPrize() {
   };
   setTimeout(show, 1800);
 }
+// „Montag, 21.12. bis Sonntag, 27.12.“
+const weekDates = k => {
+  const d = new Date(k + 'T12:00:00Z'),
+    t = () => `${d.getUTCDate()}.${d.getUTCMonth() + 1}.`,
+    a = t();
+  d.setUTCDate(d.getUTCDate() + 6);
+  return `Montag, ${a} bis Sonntag, ${t()}`;
+};
 const weekLeft = () => {
   const n = new Date(),
     e = new Date(n);
@@ -3167,7 +3199,7 @@ function weekPage() {
     return `<div role="button" tabindex="0" class="wrow ${on ? 'wf' : ''} ${x.f.self ? 'me' : ''} ${x.p ? '' : 'nul'}" ${x.f.self ? '' : `data-pal="${esc(x.f.name)}"`}><em class="r${x.p ? i + 1 : 0}">${x.p ? i + 1 : '–'}</em><span class="ava">${Faces.me(x.f.wear || {}, x.f.look || {})}</span><span class="wn"><b>${esc(x.f.name)}${c && c === x.f.name ? ' 👑' : ''}${x.f.on && !x.f.self ? '<i class="dot on"></i>' : ''}</b><small>Level ${lv}${total ? `, ${Career.title(lv)}` : x.h ? `, ${full(x.h)} ${x.h === 1 ? 'Hand' : 'Hände'}${x.t ? `, größter Pot ${fmt(x.t)}` : ''}` : x.p ? '' : last ? ', nicht dabei' : ', diese Woche noch nicht dabei'}</small><i class="wb" style="width:${Math.round((x.p / top) * 100)}%"></i></span><strong>${full(x.p)}</strong>${on ? weekFriend(x.f) : ''}</div>`;
   };
   const rows = l.slice(0, weekMore).map(row).join('') + (mine >= weekMore ? row(l[mine], mine) : '');
-  return `<div class="week"><div class="wl"><div class="seg" id="wkseg">${['Diese Woche', 'Letzte Woche', 'Insgesamt'].map((t, i) => `<button aria-pressed="${i === weekTab}">${t}</button>`).join('')}</div>${rows}${l.length > weekMore ? '<button class="act call" id="wkmore">Mehr anzeigen</button>' : ''}</div><div class="wr"><div class="pan">${on ? `<p class="wc"><b>${full(l.length)}</b> Spieler${now > 1 ? `, <i class="dot on"></i><b>${now}</b> gerade online` : ''}</p>` : ''}<h3>${total ? 'Seit Beginn' : last ? 'Vorbei' : weekLeft()}</h3><p>${total ? 'Alle Punkte (EP), die jemand je gesammelt hat. Daraus entsteht auch das Level.' : 'Es zählen alle Punkte (EP) seit Montag: gute Entscheidungen, gewonnene Hände, Aufgaben, Lernen und Boxen. Wer viel <b>und</b> gut spielt, liegt vorn.'}</p>${total ? '' : `<p>🥇 ${full(pay(PRIZES[0]))} Chips und die Krone 👑<br>🥈 ${full(pay(PRIZES[1]))} Chips<br>🥉 ${full(pay(PRIZES[2]))} Chips</p><p class="q">Preise gibt es am Montag, wenn mindestens zwei Leute Punkte haben.</p>`}${on ? '<p class="q">Hier stehen alle, die ein Konto haben und schon gespielt haben. Mit <b>+ Freund</b> schickst du eine Anfrage. Tipp auf jemanden, um mehr zu sehen.</p>' : '<p><b>Melde dich unter Online an</b>, dann siehst du hier alle Spieler.</p>'}${boardErr ? `<p class="err">${esc(boardErr)}</p>` : ''}${on ? '' : '<button class="act go" id="wkon">Zu Online</button>'}</div></div></div>`;
+  return `<div class="week"><div class="wl"><div class="seg" id="wkseg">${['Diese Woche', 'Letzte Woche', 'Insgesamt'].map((t, i) => `<button aria-pressed="${i === weekTab}">${t}</button>`).join('')}</div>${rows}${DEMO ? '<div class="pan vorr"><p><b>Das ist die Vorschau.</b> Alle anderen Spieler stehen in der Rangliste vom echten Spiel.</p><button class="act go echt">Zum echten Spiel</button></div>' : ''}${l.length > weekMore ? '<button class="act call" id="wkmore">Mehr anzeigen</button>' : ''}</div><div class="wr"><div class="pan">${on ? `<p class="wc"><b>${full(l.length)}</b> Spieler${now > 1 ? `, <i class="dot on"></i><b>${now}</b> gerade online` : ''}</p>` : ''}<h3>${total ? 'Seit Beginn' : last ? 'Vorbei' : weekLeft()}</h3>${total ? '' : `<p><b>${weekDates(last ? lastMonday() : monday())}</b></p>`}<p>${total ? 'Alle Punkte (EP), die jemand je gesammelt hat. Daraus entsteht auch das Level.' : 'Es zählen alle Punkte (EP) seit Montag: gute Entscheidungen, gewonnene Hände, Aufgaben, Lernen und Boxen. Wer viel <b>und</b> gut spielt, liegt vorn.'}</p>${total ? '' : `<p>🥇 ${full(pay(PRIZES[0]))} Chips und die Krone 👑<br>🥈 ${full(pay(PRIZES[1]))} Chips<br>🥉 ${full(pay(PRIZES[2]))} Chips</p><p class="q">Preise gibt es am Montag, wenn mindestens zwei Leute Punkte haben.</p>`}${on ? '<p class="q">Hier stehen alle, die ein Konto haben und schon gespielt haben. Mit <b>+ Freund</b> schickst du eine Anfrage. Tipp auf jemanden, um mehr zu sehen.</p>' : DEMO ? '' : '<p><b>Melde dich unter Online an</b>, dann siehst du hier alle Spieler.</p>'}${boardErr ? `<p class="err">${esc(boardErr)}</p>` : ''}${on || DEMO ? '' : '<button class="act go" id="wkon">Zu Online</button>'}</div></div></div>`;
 }
 function weekWire(el) {
   if ($('wkseg'))
@@ -3501,7 +3533,10 @@ const refit = () =>
       paint();
     }, t)
   );
-addEventListener('orientationchange', refit);
+addEventListener('orientationchange', () => {
+  if (typing()) document.activeElement.blur(); // Tastatur zu, damit das gedrehte Bild neu passt
+  refit();
+});
 if (window.visualViewport)
   visualViewport.addEventListener('resize', () => {
     clearTimeout(fitT);
@@ -7091,6 +7126,16 @@ const EINST = () =>
     ['Sprüche der Bots', 'Sie reden am Tisch', opts.chat !== false, () => (opts.chat = opts.chat === false)],
     ['Publikum', 'Zuschauer am Tisch', opts.crowd, () => (opts.crowd = !opts.crowd)],
     ['Vier Kartenfarben', 'Karo blau, Kreuz grün', opts.four, () => (opts.four = !opts.four)],
+    /Android/.test(navigator.userAgent) && [
+      'Farben schützen',
+      'Falls Karten schwarz sind',
+      schutz(),
+      () => {
+        opts.schutz = !schutz();
+        save();
+        setTimeout(() => location.reload(), 250);
+      }
+    ],
     navigator.vibrate && ['Handy brummt', 'Bei großen Momenten', opts.vibr !== false, () => (opts.vibr = opts.vibr === false)],
     kippGeht() && ['Raum kippt mit', 'Handy im Club neigen', opts.kipp !== false, () => (opts.kipp = opts.kipp === false)]
   ].filter(Boolean);
@@ -8329,11 +8374,12 @@ async function guide() {
   const say = (sel, text, list = [['go', 'Weiter']], pad = 0.8) =>
     new Promise((ok, no) => {
       live();
+      const art = 'bub' + (text.includes('class="ranks"') ? ' ist-ranks' : ''); // die Liste der Hände braucht mehr Platz
       step++;
       el.hidden = false;
       sfx('turn');
       speak(text);
-      el.innerHTML = `<div class="spot2"></div><div class="bub"><i class="tail"></i>${voiceBtn()}<span class="ava ${Mimik.state(host.id, 'talk')}">${Faces.lively(host.id)}</span><p>${text}</p>${list.length ? `<div class="row2">${total ? `<span class="step">${step} von ${total}</span>` : ''}${list.map(([c, t], i) => `<button class="act ${c}" data-i="${i}">${t}</button>`).join('')}</div>` : ''}</div><button class="skip">Überspringen</button>`;
+      el.innerHTML = `<div class="spot2"></div><div class="${art}"><i class="tail"></i>${voiceBtn()}<span class="ava ${Mimik.state(host.id, 'talk')}">${Faces.lively(host.id)}</span><p>${text}</p>${list.length ? `<div class="row2">${total ? `<span class="step">${step} von ${total}</span>` : ''}${list.map(([c, t], i) => `<button class="act ${c}" data-i="${i}">${t}</button>`).join('')}</div>` : ''}</div><button class="skip">Überspringen</button>`;
       const bub = el.querySelector('.bub'),
         spot = el.querySelector('.spot2'),
         tail = el.querySelector('.tail');
@@ -8346,7 +8392,7 @@ async function guide() {
         spot.classList.toggle('none', !q);
         if (!q) {
           Object.assign(spot.style, { left: W / 2 + 'px', top: H / 2 + 'px', width: 0, height: 0 });
-          bub.className = 'bub mid';
+          bub.className = art + ' mid';
           bub.style.left = (W - w) / 2 + 'px';
           bub.style.top = (H - h) / 2 + 'px';
           return;
@@ -8360,13 +8406,13 @@ async function guide() {
         const cover = y < q.b && y + h > q.y && x < q.r && x + w > q.x,
           right = q.r + p + 1.6 * u;
         if (cover && W - right > 36 * u) {
-          bub.className = 'bub mid';
+          bub.className = art + ' mid';
           bub.style.width = Math.min(47 * u, W - right - u) + 'px';
           bub.style.left = right + 'px';
           bub.style.top = Math.max(7 * u, Math.min(H - bub.offsetHeight - u, (q.y + q.b - bub.offsetHeight) / 2)) + 'px';
           return;
         } // oben und unten kein Platz: daneben
-        bub.className = 'bub ' + (below ? 'up' : 'down');
+        bub.className = art + ' ' + (below ? 'up' : 'down');
         bub.style.left = x + 'px';
         bub.style.top = y + 'px';
         tail.style.left = Math.max(2 * u, Math.min(w - 4 * u, cx - x - 1.2 * u)) + 'px';
@@ -11547,22 +11593,28 @@ function storyMap() {
     startLevel(l);
   };
 }
-// Gespräch: Zeile für Zeile antippen
+// Gespräch: Zeile für Zeile antippen. Zeilen mit Aufnahme (stimme/voice.json) werden gesprochen
 function talk(lines, last, done) {
   const el = $('talk');
   let i = 0;
+  if (opts.voice !== false) lines.forEach(([, t]) => hasVoice(t) && fetch('stimme/' + voiceMap[t]).catch(() => {})); // schon mal laden
   const show = () => {
     const [w, t] = lines[i],
-      b = byId[w];
-    el.innerHTML = `<div class="line"><div><span class="ava ${Mimik.state(w, 'talk')}" style="display:block;margin:auto;${Mimik.temper(w)}">${Faces.lively(w)}</span><div class="who">${b.name}</div></div><div class="say">${t}</div></div><footer><button class="set" id="skipit" style="flex:none;padding:0 1em">Überspringen</button><button class="act go">${i === lines.length - 1 ? last : 'Weiter'}</button></footer>`;
+      b = byId[w],
+      laut = hasVoice(t);
+    if (voiceNow) hush2();
+    el.innerHTML = `<div class="line"><div><span class="ava ${Mimik.state(w, 'talk')}" style="display:block;margin:auto;${Mimik.temper(w)}">${Faces.lively(w)}</span><div class="who">${b.name}</div></div><div class="say">${t}</div></div><footer><button class="set" id="skipit" style="flex:none;padding:0 1em">Überspringen</button>${laut ? voiceBtn() : ''}<button class="act go">${i === lines.length - 1 ? last : 'Weiter'}</button></footer>`;
     el.hidden = false;
     $('skipit').onclick = e => {
       e.stopPropagation();
       end();
     };
-    sfx('card');
+    if (laut) voiceWire(el, t);
+    if (laut && opts.voice !== false) speak(t);
+    else sfx('card');
   };
   const end = () => {
+    if (voiceNow) hush2();
     el.hidden = true;
     el.onclick = null;
     done();
@@ -11734,7 +11786,7 @@ function reveal(l, won, next) {
   stage.classList.add('dark');
   life.nachtda = 1;
   keepLife();
-  talk(NACHTGRUSS, 'Zeig her', show);
+  talk(Nachtlevel.GRUSS, 'Zeig her', show);
 }
 /* ---------- Avatar-Editor ---------- */
 let makerTab = 0;
@@ -11770,7 +11822,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798195861';
+const BUILD = '1798205262';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -12480,18 +12532,12 @@ const nachtWissen = () => {
 };
 
 /* ---------- Seite der geheimen Runde ---------- */
-const NACHTGRUSS = [
-  ['hans', 'Halt. Noch nicht aufstehen. Es gibt da etwas, das ich dir nie erzählt habe.'],
-  ['magnus', 'Nachts kommen andere Gäste. Solche, gegen die nicht einmal ich spiele.'],
-  ['vera', 'Sechs. Einer davon kennt dich schon sehr lange.'],
-  ['schatten', 'Guten Abend. … Dreh dich ruhig nicht um.']
-];
 /* Wer Level 30 schon früher geschafft hat, bekommt die Begrüßung beim ersten Besuch */
 function nachtGruss() {
   if (life.nachtda || DEMO || !$('talk').hidden) return;
   life.nachtda = 1;
   keepLife();
-  talk(NACHTGRUSS, 'Zeig her', () => sfx('n_frei'));
+  talk(Nachtlevel.GRUSS, 'Zeig her', () => sfx('n_frei'));
 }
 const nachtBild = (id, zu) => `<span class="numriss ${zu ? 'zu' : ''}">${Faces.umriss(id)}</span>`;
 function nachtSeite(l, busy) {
@@ -12505,7 +12551,7 @@ function nachtSeite(l, busy) {
     b = l.nacht && byId[l.nacht],
     el = $('tale');
   el.className = 'nachts';
-  el.innerHTML = `<div class="nkopf"><b>Die Nachtgäste</b><span>${frei.length} von 6 gehören zu deiner Runde</span><span>★ ${sum} von ${RUN.length * 3}</span><i class="weit"></i>${DEMO ? '<button class="set" id="dszene">Szene am Anfang</button><button class="set" id="dneu">Von vorn</button>' : ''}<button class="set" id="round">Zurück zu Runde 1</button></div>
+  el.innerHTML = `<div class="nkopf"><b>Die Nachtgäste</b>${DEMO ? '<span>Vorschau</span>' : `<span>${frei.length} von 6 gehören zu deiner Runde</span>`}<span>★ ${sum} von ${RUN.length * 3}</span><i class="weit"></i>${DEMO ? '<button class="set echt">Zum echten Spiel</button><button class="set" id="dszene">Szene am Anfang</button><button class="set" id="dneu">Von vorn</button>' : ''}<button class="set" id="round">Zurück zu Runde 1</button></div>
   <div class="nreihe">${KAP.map((x, i) => {
     const g = byId[x.nacht],
       hab = frei.includes(x.nacht),
@@ -12607,6 +12653,12 @@ function demoStart() {
   keepTale();
   save();
   document.body.classList.add('demo');
+  // Überall in den Menüs sagen, dass das hier nicht der eigene Spielstand ist
+  const w = document.createElement('div');
+  w.id = 'vorschau';
+  w.innerHTML = '<span>Vorschau, eigener Spielstand</span><button class="set echt">Zum echten Spiel</button>';
+  stage.append(w);
+  stage.addEventListener('click', x => x.target.closest('.echt') && location.assign(location.pathname));
   const e = document.createElement('button');
   e.id = 'demo';
   e.hidden = true;
@@ -12620,6 +12672,11 @@ function demoStart() {
     finale(l, { done: true, win: true, unlucky: false, stars: 3 });
   };
   setInterval(() => {
+    w.hidden =
+      !!$('setup').hidden
+      || !$('talk').hidden
+      || !$('sheet').hidden
+      || (!$('tale').hidden && $('tale').className === 'nachts' && opts.mode === 'train');
     e.textContent = nachtStufe() ? 'Vorschau: Level schaffen' : 'Vorschau: Boss besiegen';
     e.hidden = !(S && S.nacht && $('setup').hidden && $('talk').hidden && !showNow && tour);
   }, 300);
@@ -18080,6 +18137,400 @@ const wListe = () =>
     .sort((a, b) => a.h.replace(/^(Der|Die) /, '').localeCompare(b.h.replace(/^(Der|Die) /, ''), 'de'))
     .map(g => `<span class="wtipp" data-g="${g.k}" role="button" tabindex="0">${g.h}</span>`)
     .join('')}</div>`;
+/* ---------- Farbschutz: Browser, die im Dunkelmodus jede Seite selbst umfärben ----------
+   Samsung Internet dreht helle Flächen ins Dunkle, dunkle Zeichnungen und Schatten ins Helle und hört nicht auf color-scheme. Karten werden schwarz,
+   Figuren blass, jede Abdunklung wird weißer Nebel. Nur gemalte Bilder (canvas) lässt er in Ruhe. Darum gibt es hier eine zweite Fassung der Farben:
+   1. Karten, Figuren und Farbfelder werden als canvas gemalt, über der eigentlichen Zeichnung (die bleibt unsichtbar liegen, damit alles andere weiter geht).
+   2. Alle Regeln der Gestaltung bekommen Farben, die der Browser nicht mehr anfasst: dunkle Flächen, helle Schrift, keine Schatten.
+   Chrome, Edge und Opera richten sich nach color-scheme: only dark (0_grundfarben.css, seite.html) und brauchen das alles nicht.
+   Schalter: Optionen, „Farben schützen“. Prüfen: sicht/samsung.py */
+const SAMSUNG = /SamsungBrowser/i.test(navigator.userAgent),
+  nachts = matchMedia('(prefers-color-scheme: dark)'),
+  schutz = () => (opts.schutz === undefined ? SAMSUNG && nachts.matches : opts.schutz);
+let schutzLaeuft = false;
+
+/* ---------- Farben umrechnen ---------- */
+const farbe = document.createElement('canvas').getContext('2d');
+// beliebige CSS-Farbe -> [r, g, b, a]
+function rgba(c) {
+  farbe.fillStyle = '#000';
+  farbe.fillStyle = c;
+  const f = farbe.fillStyle;
+  if (f[0] === '#') return [1, 3, 5].map(i => parseInt(f.slice(i, i + 2), 16)).concat(1);
+  return f.match(/[\d.]+/g).map(Number);
+}
+function hsl([r, g, b, a]) {
+  r /= 255;
+  g /= 255;
+  b /= 255;
+  const x = Math.max(r, g, b),
+    n = Math.min(r, g, b),
+    d = x - n,
+    l = (x + n) / 2,
+    s = d ? d / (1 - Math.abs(2 * l - 1)) : 0,
+    h = !d ? 0 : x === r ? ((g - b) / d + 6) % 6 : x === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s * 100, l * 100, a];
+}
+const alsText = (h, s, l, a) => `hsla(${Math.round(h)},${Math.round(s)}%,${Math.round(l)}%,${+a.toFixed(2)})`,
+  // Fläche: hell und blass wird Schiefer, hell und bunt wird satt. Durchsichtiger Schimmer bleibt
+  flaeche = c => {
+    const [h, s, l, a] = hsl(rgba(c));
+    if (l < 45 || a < 0.35) return c;
+    return s < 38 || l > 80 ? alsText(h, Math.min(s, 16), 17 + (100 - l) * 0.12, a) : alsText(h, Math.min(88, s), 34 + (100 - l) * 0.06, a);
+  },
+  schrift = c => {
+    const [h, s, l, a] = hsl(rgba(c));
+    return l >= 62 || a < 0.2 ? c : alsText(h, s, l < 25 ? 95 : 80, Math.max(a, 0.8));
+  },
+  FARBE = /#[0-9a-f]{3,8}\b|(?:rgb|hsl)a?\([^)]*\)|\b(?:white|black)\b/gi,
+  // Verweise auf feste Farben auflösen, sonst sieht man den Wert nicht
+  fest = v =>
+    v.replace(/var\((--(?:ink|dim|gold|ice|red|panel))\)/g, (_, k) => getComputedStyle(document.documentElement).getPropertyValue(k).trim());
+function regeln(liste) {
+  for (const r of liste) {
+    if (r.cssRules && r.type !== 7) regeln(r.cssRules);
+    const s = r.style;
+    if (!s || r.type !== 1) continue;
+    const setz = (k, v) => s.setProperty(k, v, s.getPropertyPriority(k)),
+      geklebt = /text/.test(s.webkitBackgroundClip || s.backgroundClip || '');
+    if (geklebt) {
+      // Schrift mit Verlauf: der Verlauf würde dunkel
+      s.background = 'none';
+      s.color = '#ffe08a';
+      s.filter = 'none';
+      continue;
+    }
+    for (const k of ['background', 'background-color', 'background-image']) {
+      const v = s.getPropertyValue(k);
+      if (v && !/url\(/.test(v)) {
+        const n = fest(v).replace(FARBE, flaeche);
+        if (n !== v) setz(k, n);
+      }
+    }
+    const c = s.getPropertyValue('color');
+    if (c && c !== 'transparent' && !/^var\(--(?!ink|dim|gold|ice|red|panel)/.test(c)) {
+      const n = fest(c).replace(FARBE, schrift);
+      if (n !== c) setz('color', n);
+    }
+    // Schatten: aus Schwarz würde ein weißer Schein. Ringe aus heller Farbe bleiben
+    for (const k of ['box-shadow', 'text-shadow']) {
+      const v = s.getPropertyValue(k);
+      if (!v || v === 'none') continue;
+      const n = teile(v).filter(t => (fest(t).match(FARBE) || []).every(x => hsl(rgba(x))[2] > 45));
+      setz(k, n.length ? n.join(',') : 'none');
+    }
+    const f = s.getPropertyValue('filter');
+    if (/drop-shadow/.test(f)) setz('filter', f.replace(/drop-shadow\((?:[^()]|\([^()]*(?:\([^()]*\)[^()]*)*\))*\)/g, '').trim() || 'none');
+  }
+}
+// an Kommas trennen, die nicht in Klammern stehen
+function teile(v) {
+  const l = [''];
+  let t = 0;
+  for (const c of v) {
+    if (c === '(') t++;
+    if (c === ')') t--;
+    if (c === ',' && !t) l.push('');
+    else l[l.length - 1] += c;
+  }
+  return l.map(x => x.trim());
+}
+
+/* ---------- Karten ---------- */
+const SYMBOL = [0, 1, 2, 3].map(i => new Path2D(document.querySelector(`#s${i} path`).getAttribute('d'))),
+  SCHARF = Math.min(3, window.devicePixelRatio || 1) * 1.25;
+function leinwand(el, k, w, h) {
+  let c = el.querySelector(':scope>canvas.' + k);
+  if (!c) {
+    c = document.createElement('canvas');
+    c.className = k;
+    el.append(c);
+  }
+  c.width = Math.max(1, Math.round(w * SCHARF));
+  c.height = Math.max(1, Math.round(h * SCHARF));
+  const x = c.getContext('2d');
+  x.scale(c.width / w, c.height / h);
+  return x;
+}
+const papier = (x, w, h, r) => {
+  const g = x.createLinearGradient(0, 0, w * 0.4, h);
+  g.addColorStop(0, '#ffffff');
+  g.addColorStop(1, '#e9e7e1');
+  x.fillStyle = g;
+  x.beginPath();
+  x.roundRect(0, 0, w, h, r);
+  x.fill();
+};
+const TINTE = ['#15181a', '#c8202f', '#c8202f', '#15181a'],
+  VIER = ['#15181a', '#c8202f', '#1767c0', '#14803f'];
+function malKarte(el) {
+  const w = el.clientWidth,
+    h = el.clientHeight,
+    f = /\bc([0-3])\b/.exec(el.className),
+    b = el.querySelector('b');
+  if (!w || !f || !b) return !!w;
+  const x = leinwand(el, 'kk', w, h),
+    i = +f[1];
+  papier(x, w, h, w * 0.11);
+  x.fillStyle = (opts.four ? VIER : TINTE)[i];
+  x.font = `700 ${w * 0.54}px "Barlow Condensed"`;
+  x.textBaseline = 'alphabetic';
+  if ('letterSpacing' in x) x.letterSpacing = -w * 0.02 + 'px';
+  x.fillText(b.textContent, w * 0.08, h * 0.01 + w * 0.47);
+  const zeichen = (l, t, g) => {
+    x.save();
+    x.translate(l, t);
+    x.scale(g / 32, g / 32);
+    x.fill(SYMBOL[i]);
+    x.restore();
+  };
+  zeichen(w * 0.09, h * 0.42, w * 0.27);
+  zeichen(w * 0.39, h * 0.95 - w * 0.56, w * 0.56);
+  return true;
+}
+// kleine Karten im Text („A♥“)
+function malKaertchen(el) {
+  const w = el.clientWidth,
+    h = el.clientHeight;
+  if (!w) return false;
+  const x = leinwand(el, 'kk', w, h),
+    s = getComputedStyle(el);
+  papier(x, w, h, 4);
+  x.fillStyle = el.classList.contains('r') ? '#c8202f' : '#15181a';
+  x.font = `700 ${s.fontSize} "Barlow Condensed"`;
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillText(el.textContent, w / 2, h * 0.54);
+  return true;
+}
+// Farbfeld in der Figur-Auswahl
+function malFeld(el) {
+  const w = el.clientWidth,
+    h = el.clientHeight,
+    c = /background:\s*(#[0-9a-f]{3,8}|rgba?\([^)]*\))/i.exec(el.getAttribute('style') || '');
+  if (!w || !c) return !!w;
+  const x = leinwand(el, 'kk', w, h);
+  x.fillStyle = c[1];
+  x.beginPath();
+  x.arc(w / 2, h / 2, Math.min(w, h) / 2, 0, 7);
+  x.fill();
+  return true;
+}
+
+/* ---------- Zeichnungen ---------- */
+const NS = 'http://www.w3.org/2000/svg',
+  gemaltes = new Map(); // fertige Bilder: Text der Zeichnung -> canvas
+const WERTE = [
+  'display',
+  'opacity',
+  'transform',
+  'transformOrigin',
+  'transformBox',
+  'fill',
+  'stroke',
+  'strokeWidth',
+  'strokeDasharray',
+  'strokeDashoffset',
+  'clipPath'
+];
+// Bunte Zeichnung? Einfarbige Zeichen (currentColor) laufen mit der Schrift mit
+const bunt = s =>
+  !s.closest('.card,.vbtn')
+  && s.getAttribute('width') !== '0'
+  && !(s.parentNode && s.parentNode.closest && s.parentNode.closest('svg'))
+  && !/currentColor/.test(s.outerHTML)
+  && /#[0-9a-f]{3}/i.test(s.innerHTML);
+// Text der Zeichnung mit allen gerade geltenden Werten, für den sichtbaren Ausschnitt
+function abschrift(svg) {
+  const w = svg.clientWidth,
+    h = svg.clientHeight,
+    v = svg.viewBox.baseVal,
+    [vx, vy, vw, vh] = v && v.width ? [v.x, v.y, v.width, v.height] : [0, 0, w, h],
+    slice = /slice/.test(svg.getAttribute('preserveAspectRatio') || ''),
+    k = Math[slice ? 'max' : 'min'](w / vw, h / vh); // Pixel je Einheit
+  let q = { x: vx, y: vy, width: vw, height: vh };
+  try {
+    q = svg.getBBox();
+  } catch (e) {}
+  const lim = (a, lo, hi) => Math.max(lo, Math.min(hi, a)),
+    x0 = lim(q.x - 4, vx - vw * 0.7, vx),
+    y0 = lim(q.y - 4, vy - vh * 0.7, vy),
+    x1 = lim(q.x + q.width + 4, vx + vw, vx + vw * 1.7),
+    y1 = lim(q.y + q.height + 4, vy + vh, vy + vh * 1.7);
+  const alt = svg.querySelector(':scope>.ffx'),
+    copy = svg.cloneNode(true),
+    ein = [...svg.querySelectorAll('*')].filter(e => !alt || !alt.contains(e)),
+    aus = copy.querySelector(':scope>.ffx');
+  if (aus) aus.remove();
+  const ziel = copy.querySelectorAll('*');
+  ein.forEach((e, i) => {
+    if (!ziel[i] || !(e.hasAttribute('class') || e.hasAttribute('style'))) return;
+    const c = getComputedStyle(e);
+    ziel[i].setAttribute(
+      'style',
+      WERTE.map(p => `${p.replace(/[A-Z]/g, m => '-' + m.toLowerCase())}:${c[p]}`)
+        .join(';')
+        .replace(/"/g, "'")
+    );
+  });
+  // Verläufe und Zeichen, die woanders auf der Seite stehen
+  const da = new Set([...copy.querySelectorAll('[id]')].map(e => e.id)),
+    holen = [...copy.outerHTML.matchAll(/url\((?:&quot;|["'])?#([\w-]+)|href="#([\w-]+)"/g)].map(m => m[1] || m[2]);
+  let defs = '';
+  for (let i = 0; i < holen.length; i++) {
+    if (da.has(holen[i])) continue;
+    da.add(holen[i]);
+    const e = document.getElementById(holen[i]);
+    if (!e) continue;
+    defs += new XMLSerializer().serializeToString(e);
+    holen.push(...[...e.outerHTML.matchAll(/url\(#([\w-]+)|href="#([\w-]+)"/g)].map(m => m[1] || m[2]));
+  }
+  copy.removeAttribute('style');
+  copy.removeAttribute('class');
+  copy.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
+  copy.setAttribute('preserveAspectRatio', 'none');
+  for (const [n, z] of [
+    ['x', vx],
+    ['y', vy],
+    ['width', vw],
+    ['height', vh],
+    ['overflow', 'visible']
+  ])
+    copy.setAttribute(n, z);
+  const bw = Math.min(1500, Math.ceil((x1 - x0) * k * SCHARF)),
+    bh = Math.max(1, Math.round((bw * (y1 - y0)) / (x1 - x0)));
+  return {
+    box: [x0, y0, x1 - x0, y1 - y0],
+    bw,
+    bh,
+    text: `<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink" width="${bw}" height="${bh}" viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}"><defs>${defs}</defs>${new XMLSerializer().serializeToString(copy)}</svg>`
+  };
+}
+function zeigen(svg, a, bild) {
+  let f = svg.querySelector(':scope>.ffx');
+  if (!f) {
+    f = document.createElementNS(NS, 'foreignObject');
+    f.setAttribute('class', 'ffx');
+    f.append(document.createElement('canvas'));
+    svg.append(f);
+  }
+  ['x', 'y', 'width', 'height'].forEach((n, i) => f.setAttribute(n, a.box[i]));
+  const c = f.firstChild;
+  c.width = a.bw;
+  c.height = a.bh;
+  c.getContext('2d').drawImage(bild, 0, 0);
+  svg._abschrift = a.text;
+}
+function malen(svg) {
+  if (!svg.isConnected || !svg.clientWidth) return false;
+  const a = abschrift(svg);
+  if (svg._abschrift === a.text && svg.querySelector(':scope>.ffx')) return true;
+  if (svg._will === a.text) return true; // wird gerade geladen
+  const da = gemaltes.get(a.text);
+  if (da) {
+    svg._da = svg._nr = (svg._nr || 0) + 1;
+    zeigen(svg, a, da);
+    return true;
+  }
+  const nr = (svg._nr = (svg._nr || 0) + 1); // wer redet, wird schneller neu gemalt als geladen: jedes Bild zeigen, das neuer ist
+  const i = new Image();
+  svg._will = a.text;
+  i.onload = () => {
+    if (svg._will === a.text) svg._will = '';
+    const c = document.createElement('canvas');
+    c.width = a.bw;
+    c.height = a.bh;
+    c.getContext('2d').drawImage(i, 0, 0, a.bw, a.bh);
+    gemaltes.set(a.text, c);
+    if (gemaltes.size > 140) gemaltes.delete(gemaltes.keys().next().value);
+    if (nr > (svg._da || 0) && svg.isConnected) {
+      svg._da = nr;
+      zeigen(svg, a, c);
+    }
+  };
+  i.onerror = () => svg.classList.add('lass'); // lieber die umgefärbte Zeichnung als gar keine
+  i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(a.text);
+  return true;
+}
+
+/* ---------- Aufpassen: alles Neue malen, bei neuem Gesicht nachmalen ---------- */
+const ARTEN = [
+  ['.card:not(.back)', malKarte],
+  ['.mc', malKaertchen],
+  ['.sw button[style]', malFeld]
+];
+let groesse = null;
+function neuDa(n) {
+  if (n.nodeType !== 1 || n.classList.contains('kk') || n.classList.contains('ffx')) return;
+  const alle = q => (n.matches(q) ? [n] : []).concat([...n.querySelectorAll(q)]);
+  for (const [q, f] of ARTEN)
+    for (const e of alle(q)) {
+      e._malen = f;
+      f(e);
+      groesse.observe(e);
+    }
+  for (const s of alle('svg')) {
+    if (!bunt(s)) {
+      s.classList.add('lass');
+      continue;
+    }
+    s._malen = malen;
+    malen(s);
+    groesse.observe(s);
+  }
+}
+function schutzStart() {
+  if (schutzLaeuft || !schutz()) return;
+  schutzLaeuft = true;
+  document.documentElement.classList.add('schutz');
+  for (const s of document.styleSheets) regeln(s.cssRules);
+  groesse = new ResizeObserver(l => l.forEach(x => x.target._malen && x.target._malen(x.target)));
+  const warten = new Map();
+  const nachmalen = (e, ms) => {
+    clearTimeout(warten.get(e));
+    warten.set(
+      e,
+      setTimeout(() => {
+        warten.delete(e);
+        if (e.isConnected) e.querySelectorAll('svg').forEach(s => s._malen && s._malen(s));
+      }, ms)
+    );
+  };
+  new MutationObserver(l => {
+    const anders = new Set(); // jede Figur je Schub nur einmal
+    for (const m of l)
+      if (m.type === 'childList') m.addedNodes.forEach(neuDa);
+      else if (m.target.className !== m.oldValue && m.target.matches && m.target.matches('.fg,.ava,.fig,.held')) anders.add(m.target);
+    for (const e of anders) {
+      e.querySelectorAll('svg').forEach(s => s._malen && s._malen(s));
+      nachmalen(e, 260); // nach den Übergängen noch einmal
+    }
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['class'] });
+  neuDa(document.body);
+  // Wer redet, bewegt den Mund
+  setInterval(() => {
+    if (document.hidden || calm) return;
+    [...document.querySelectorAll('.m-talk,.m-laugh')].slice(0, 3).forEach(e => e.querySelectorAll('svg').forEach(s => s._malen && s._malen(s)));
+  }, 180);
+  document.fonts && document.fonts.ready.then(() => document.querySelectorAll('.card,.mc').forEach(e => e._malen && e._malen(e)));
+}
+nachts.addEventListener
+  && nachts.addEventListener('change', () => schutz() !== schutzLaeuft && (S && $('setup').hidden ? schutzStart() : location.reload()));
+
+/* Samsung Internet: einmal den Weg zu Chrome zeigen, dort gibt es alle Farben und Bewegungen. Nur im Browser, nicht als App */
+const chromeWeg = () =>
+  `intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`;
+function schutzHinweis() {
+  if (!schutzLaeuft || !SAMSUNG || opts.schutzda || isApp() || DEMO) return;
+  if (document.getElementById('install') || !$('sheet').hidden || !$('guide').hidden) return setTimeout(schutzHinweis, 900); // nie zwei Fenster übereinander
+  opts.schutzda = 1;
+  save();
+  const neu = !purse.look;
+  sheet(
+    `<b>Dunkelmodus erkannt</b><p>Dein Browser färbt im dunklen Modus jede Seite um. Das Spiel zeigt dir deshalb eigene Farben, die immer passen.</p><p>In Chrome sieht alles genau so aus wie gedacht.${neu ? '' : ' Dein Spielstand hier bleibt aber in diesem Browser, außer du hast ein Konto.'}</p><a class="act call" id="tochrome" href="${chromeWeg()}">In Chrome öffnen</a>`
+  );
+  $('sheet').lastChild.textContent = 'Hier weiterspielen';
+}
 /* ---------- Lage: welche Fenster sind offen? ----------
    Statt :has() in der Gestaltung. Mit :has() rechnete der Browser bei JEDER eingefügten Karte und jeder Sprechblase die ganze Seite neu (11 ms, am Handy 50 ms).
    Klassen: ist-sheet, ist-voll, ist-gate, ist-wende an #stage, die anderen am Fenster selbst. Bitte kein :has() mehr in die CSS-Dateien schreiben (tests/test_tempo.js passt auf) */
@@ -18102,21 +18553,19 @@ const wListe = () =>
     setz($('sheet'), 'spseg', hat('sheet', '#spseg'));
     setz($('sheet'), 'two2', hat('sheet', '.two2'));
     setz($('six'), 'pick', hat('six', '.pick'));
-    const b = $('guide').querySelector('.bub');
-    setz(b, 'ranks', b && b.querySelector('.ranks'));
   };
   const a = new MutationObserver(lage),
     b = new MutationObserver(inhalt);
   for (const id of ['sheet', 'talk', 'lesson', 'maker', 'gate', 'wfrage', 'wset', 'lots', 'setup'])
     if ($(id)) a.observe($(id), { attributes: true, attributeFilter: ['hidden', 'class'] });
-  for (const id of ['lounge', 'sheet', 'six', 'guide']) b.observe($(id), { childList: true });
+  for (const id of ['lounge', 'sheet', 'six']) b.observe($(id), { childList: true });
   lage();
   inhalt();
 }
+const iOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 async function wide() {
   // Vollbild und Querformat, wo der Browser es erlaubt
   if (!matchMedia('(pointer:coarse)').matches) return;
-  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (isApp()) {
     try {
       await screen.orientation.lock('landscape');
@@ -18130,11 +18579,24 @@ async function wide() {
     await screen.orientation.lock('landscape');
   } catch (e) {}
   // iPhone erlaubt im Browser kein Vollbild: einmal pro Sitzung zeigen, wie es als App geht
-  if (ios && !document.fullscreenElement && !document.webkitFullscreenElement && !sessionStorage.getItem('pokertisch.vollbild')) {
+  if (iOS() && !document.fullscreenElement && !document.webkitFullscreenElement && !sessionStorage.getItem('pokertisch.vollbild')) {
     sessionStorage.setItem('pokertisch.vollbild', 1);
     toast('Vollbild auf dem iPhone: Spiel als App auf den Home-Bildschirm legen. Tipp oben auf das Handy-Symbol.');
   }
 }
+/* Berührung irgendwo: Vollbild und Querformat, auch wenn das Handy im Hochformat gesperrt ist. Gilt schon bei Konto und Figur und wieder nach dem
+   Zurückkommen aus einer anderen App. Nach den Knöpfen dran, damit Teilen und Installieren ihre Erlaubnis behalten */
+let feldVersuch = false;
+addEventListener('click', e => {
+  const hoch = innerHeight > innerWidth;
+  if (DEMO || iOS() || document.fullscreenElement || (isApp() && !hoch)) return;
+  if (e.target.closest && e.target.closest('input,textarea,select,a,label')) {
+    if (!hoch || feldVersuch) return; // ins Textfeld getippt: nur einmal drehen, sonst käme man nie zum Schreiben
+    feldVersuch = true;
+  }
+  wide();
+});
+addEventListener('fullscreenchange', refit);
 function newTable() {
   wide();
   wake();
@@ -18245,6 +18707,8 @@ if (!window.Net && opts.mode === 'online') opts.mode = 'play';
 if (!MUSIC[opts.music]) opts.music = 'ruhig';
 if (!Number.isFinite(opts.mvol)) opts.mvol = 40;
 setCalm();
+schutzStart();
+setTimeout(schutzHinweis, 1800);
 Sound.volume(opts.vol);
 Music.like(opts.likes);
 Music.set(opts.music, opts.mvol);
@@ -18289,7 +18753,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798195861"></script>
+<script src="install.js?v=1798205262"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

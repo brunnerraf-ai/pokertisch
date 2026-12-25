@@ -8,6 +8,7 @@
       'Erklärungen aus',
       'Du kennst dich schon aus? Tipp bei Lisa auf „Nie mehr zeigen“ oder schalte sie oben rechts in den Optionen ab.'
     ],
+    ['2026-12-25', 'Farben für jedes Handy', 'Karten sind jetzt immer weiß und alle Farben stimmen, auch wenn dein Browser im Dunkelmodus läuft.'],
     ['2026-12-25', 'Story mit Pause', 'App zu, mitten im Level? Kein Problem, unter Lernen spielst du genau dort weiter.'],
     ['2026-12-25', 'Alle Truhen auf einmal', 'Mehrere Boxen gesammelt? Mit „Alle aufmachen“ geht es ruckzuck.'],
     ['2026-12-24', 'Bescherung', 'Vom 24. bis 26. Dezember liegt im Club jeden Tag ein Geschenk für dich.'],
