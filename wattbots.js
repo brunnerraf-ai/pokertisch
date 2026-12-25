@@ -263,7 +263,7 @@
       const H = sample(g, K, -1, -1);
       l.forEach((x, j) => {
         const schlag = what === 'schlag' ? x : g.schlag,
-          farbe = what === 'farbe' ? x : quickSuit(H[g.n === 3 ? g.fore : g.dealer], x);
+          farbe = what === 'farbe' ? x : quickSuit(H[W.farbeVon(g)], x);
         if (
           playOut(
             table(

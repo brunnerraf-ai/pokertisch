@@ -2,7 +2,8 @@
    Karte = Farbe * 8 + Rang. Farben: 0 Eichel, 1 Gras, 2 Herz, 3 Schellen. Ränge: 0 Sieben bis 7 Ass.
    Partie g: {n: Spieler, target: 11 | 15, rules: {heben, maschine, deuten}, players: [{id, name, bot, hand}], dealer, fore, phase, toAct, schlag, farbe, value, raiser, ask, trick, tricks, score, signs, result}
    phase: cut (abheben) → schlag → farbe → [leave: gespannt, gehen oder bleiben] → play ⇄ raise (Gegner halten oder geben auf) → done (Spiel vorbei) → over (Partie vorbei)
-   Zu viert spielen 0+2 gegen 1+3, zu zweit jeder für sich, zu dritt der Ansager allein gegen die anderen beiden (jeder hat eigene Punkte).
+   Zu viert spielen 0+2 gegen 1+3, zu zweit jeder für sich, zu dritt der Schlag-Ansager (links vom Geber) allein gegen den Geber und den Dritten (jeder hat eigene Punkte).
+   Den Schlag sagt immer der Nächste nach dem Geber an, die Farbe immer der Geber.
    Regeln nach pagat.com (Bayerisch) und den gängigen Wirtshausregeln: gespannt ab 2 Punkten vor dem Ziel, dann zählt jedes Spiel 3. */
 (function (root) {
   'use strict';
@@ -56,6 +57,8 @@
     mates = (g, i) => members(g, side(g, i)).filter(j => j !== i);
   const points = (g, s) => (g.n === 3 ? Math.max(...members(g, s).map(i => g.score[i])) : g.score[s]),
     tight = (g, s) => points(g, s) >= g.target - 2;
+  // Wer sagt die Farbe an? Der Geber. Nur ein zu dritt schon laufendes Spiel von vor dem 25.12.2026 geht nach der alten Regel zu Ende
+  const farbeVon = g => (g.n === 3 && !g.rules.geteilt ? g.fore : g.dealer);
   // Wer antwortet für eine Seite? Der erste Mensch in Spielrichtung, sonst der erste Bot
   const speaker = (g, s, from) => {
     const l = Array.from({ length: g.n }, (_, k) => (from + 1 + k) % g.n).filter(i => side(g, i) === s);
@@ -96,6 +99,7 @@
     if (!['start', 'done'].includes(g.phase)) fail('Das Spiel läuft noch');
     if (g.handNo) g.dealer = (g.dealer + 1) % g.n;
     g.handNo++;
+    g.rules.geteilt = true;
     g.fore = (g.dealer + 1) % g.n;
     Object.assign(g, {
       schlag: -1,
@@ -220,7 +224,7 @@
     else if (t === 'schlag' && L.schlag && Number.isInteger(a.r) && a.r >= 0 && a.r < 8) {
       g.schlag = a.r;
       g.phase = 'farbe';
-      g.toAct = g.n === 3 ? g.fore : g.dealer;
+      g.toAct = farbeVon(g);
     } else if (t === 'farbe' && L.farbe && Number.isInteger(a.s) && a.s >= 0 && a.s < 4) {
       g.farbe = a.s;
       opened(g);
@@ -359,6 +363,7 @@
     krit,
     name,
     power,
+    farbeVon,
     special,
     haupt,
     best,
