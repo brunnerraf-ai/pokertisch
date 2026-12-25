@@ -169,7 +169,7 @@ svg{display:block}
 .emowahl button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px #f2c14e;background:#ffffff2e}
 #mood{left:calc(var(--u)*.8);bottom:calc(var(--u)*6.2);width:calc(var(--u)*5);height:calc(var(--u)*5);font-size:calc(var(--u)*3);line-height:1;border-radius:50%;background:#ffffff14;z-index:5}
 .emo.me{left:calc(var(--u)*-3.4);top:calc(var(--u)*-.6);font-size:calc(var(--u)*5.5)}
-.fig.boss_aura{filter:drop-shadow(0 0 4px #bff3ff) drop-shadow(0 0 13px #8f6bff)}
+.fig.boss_aura{filter:drop-shadow(var(--weg,0px) 0 4px #bff3ff) drop-shadow(0 0 13px #8f6bff)}
 #stage[data-felt=blue] .felt{background:radial-gradient(ellipse at 50% 40%,#2a7fb8 0,#155580 45%,#0a304b 100%)}
 #stage[data-felt=wine] .felt{background:radial-gradient(ellipse at 50% 40%,#a8324a 0,#75192e 45%,#400b18 100%)}
 #stage[data-felt=violet] .felt{background:radial-gradient(ellipse at 50% 40%,#7a4bb5 0,#4e2a80 45%,#2a144a 100%)}
@@ -450,21 +450,21 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #rankline b{color:var(--gold)}
 .fig{display:block;height:calc(var(--u)*17);margin-bottom:calc(var(--u)*.5)}
 .fig svg{height:100%;width:auto;margin:auto;overflow:visible}
-.fig.aura_spark{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #bfe9ff) drop-shadow(0 0 18px #bfe9ff)}
-.fig.aura_fire{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #ff5a1f) drop-shadow(0 0 18px #ff5a1f)}
-.fig.aura_gold{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #f2c14e) drop-shadow(0 0 18px #f2c14e)}
-.fig.aura_money{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #2ee07a) drop-shadow(0 0 18px #2ee07a)}
-.fig.aura_ice{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #8fe0ff) drop-shadow(0 0 18px #8fe0ff)}
-.fig.aura_jade{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #2ee09a) drop-shadow(0 0 18px #2ee09a)}
-.fig.aura_neon{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #ff2fd0) drop-shadow(0 0 18px #ff2fd0)}
-.fig.aura_void{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #7a3cff) drop-shadow(0 0 18px #7a3cff)}
-.fig.aura_rainbow{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #ffb02e) drop-shadow(0 0 12px #3aa0ff) drop-shadow(0 0 20px #ff3b3b)}
-.fig.aura_storm{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #59c8ff) drop-shadow(0 0 18px #59c8ff)}
-.fig.aura_royal{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #ffd24d) drop-shadow(0 0 18px #ffd24d)}
-.fig.aura_legend{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #fff3c4) drop-shadow(0 0 18px #fff3c4)}
-.fig.aura_fire{filter:drop-shadow(0 0 4px #ffb02e) drop-shadow(0 0 12px #ff3b1f)}
-.fig.aura_gold{filter:drop-shadow(0 0 4px #fff3c4) drop-shadow(0 0 12px #f2c14e)}
-.fig.aura_money{filter:drop-shadow(0 0 4px #f2c14e) drop-shadow(0 0 12px #2ee07a)}
+.fig.aura_spark{filter:drop-shadow(var(--weg,0px) 0 3px #fff) drop-shadow(0 0 8px #bfe9ff) drop-shadow(0 0 18px #bfe9ff)}
+.fig.aura_fire{filter:drop-shadow(var(--weg,0px) 0 3px #fff) drop-shadow(0 0 8px #ff5a1f) drop-shadow(0 0 18px #ff5a1f)}
+.fig.aura_gold{filter:drop-shadow(var(--weg,0px) 0 3px #fff) drop-shadow(0 0 8px #f2c14e) drop-shadow(0 0 18px #f2c14e)}
+.fig.aura_money{filter:drop-shadow(var(--weg,0px) 0 3px #fff) drop-shadow(0 0 8px #2ee07a) drop-shadow(0 0 18px #2ee07a)}
+.fig.aura_ice{filter:drop-shadow(var(--weg,0px) 0 3px #fff) drop-shadow(0 0 8px #8fe0ff) drop-shadow(0 0 18px #8fe0ff)}
+.fig.aura_jade{filter:drop-shadow(var(--weg,0px) 0 3px #fff) drop-shadow(0 0 8px #2ee09a) drop-shadow(0 0 18px #2ee09a)}
+.fig.aura_neon{filter:drop-shadow(var(--weg,0px) 0 3px #fff) drop-shadow(0 0 8px #ff2fd0) drop-shadow(0 0 18px #ff2fd0)}
+.fig.aura_void{filter:drop-shadow(var(--weg,0px) 0 3px #fff) drop-shadow(0 0 8px #7a3cff) drop-shadow(0 0 18px #7a3cff)}
+.fig.aura_rainbow{filter:drop-shadow(var(--weg,0px) 0 3px #fff) drop-shadow(0 0 6px #ffb02e) drop-shadow(0 0 12px #3aa0ff) drop-shadow(0 0 20px #ff3b3b)}
+.fig.aura_storm{filter:drop-shadow(var(--weg,0px) 0 3px #fff) drop-shadow(0 0 8px #59c8ff) drop-shadow(0 0 18px #59c8ff)}
+.fig.aura_royal{filter:drop-shadow(var(--weg,0px) 0 3px #fff) drop-shadow(0 0 8px #ffd24d) drop-shadow(0 0 18px #ffd24d)}
+.fig.aura_legend{filter:drop-shadow(var(--weg,0px) 0 3px #fff) drop-shadow(0 0 8px #fff3c4) drop-shadow(0 0 18px #fff3c4)}
+.fig.aura_fire{filter:drop-shadow(var(--weg,0px) 0 4px #ffb02e) drop-shadow(0 0 12px #ff3b1f)}
+.fig.aura_gold{filter:drop-shadow(var(--weg,0px) 0 4px #fff3c4) drop-shadow(0 0 12px #f2c14e)}
+.fig.aura_money{filter:drop-shadow(var(--weg,0px) 0 4px #f2c14e) drop-shadow(0 0 12px #2ee07a)}
 #lounge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*1.6);flex:1;align-items:start}
 #lounge[hidden]{display:none}
 #lounge .box{display:flex;flex-direction:column;gap:calc(var(--u)*.9)}
@@ -1841,7 +1841,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #club .oben svg.i{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6)}
 /* Sprechblase */
 #club .sagt{position:absolute;transform:translate(-50%,-100%);max-width:calc(var(--u)*25);background:linear-gradient(#fffdf6,#e9dfc8);color:#1b1410;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*.6) calc(var(--u)*1.2);font-weight:600;font-size:calc(var(--u)*1.9);line-height:1.12;text-align:center;box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.6) #000a;animation:popp .28s cubic-bezier(.3,1.6,.5,1);z-index:4;pointer-events:none!important}
-#club .sagt::after{content:"";position:absolute;left:50%;top:98%;margin-left:calc(var(--u)*-.8);border:calc(var(--u)*.8) solid #0000;border-top-color:#e9dfc8}
+#club .sagt::after{content:"";position:absolute;left:calc(50% + var(--z,0px));top:98%;margin-left:calc(var(--u)*-.8);border:calc(var(--u)*.8) solid #0000;border-top-color:#e9dfc8}
 @keyframes popp{from{transform:translate(-50%,-90%) scale(.6);opacity:0}}
 /* Licht an: beim Öffnen gehen die Lampen nacheinander an */
 #club .nachtl{position:absolute;inset:0;background:#040203;pointer-events:none;opacity:0;z-index:5}
@@ -1866,9 +1866,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #club .reihe{display:flex;gap:calc(var(--u)*1)}
 #club .reihe #clubset{padding-left:calc(var(--u)*.4)}
 #club .raus span{color:#ffe9c7}
-/* Leuchten der eigenen Figur: ruhiges Doppel dahinter, wird nur einmal gemalt */
-#club .glanz{position:absolute;pointer-events:none!important}
-#club .glanz .ich{inset:0;width:100%;height:100%}
+/* Leuchten der eigenen Figur: ruhiges Doppel dahinter, wird nur einmal je Haltung gemalt. Das Doppel selbst steht weit links außerhalb, zu sehen ist nur sein Leuchten (--weg schiebt es zurück).
+   Sonst schauen Arm und Ohr des Doppels heraus, sobald sich die Figur bewegt */
+#club .glanz{position:absolute;pointer-events:none!important;--weg:calc(var(--u)*70)}
+#club .glanz .ich{inset:0;width:100%;height:100%;transform:translateX(calc(var(--u)*-70))}
 #club .glanz *{animation:none!important;transition:none!important}
 
 /* Siegeffekte liegen über dem Filz, aber unter Spielern, Tischkarten und Sieg-Banner: Karten bleiben immer lesbar */
@@ -2894,60 +2895,60 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798225727"></script>
-<script src="rooms.js?v=1798225727"></script>
-<script src="sound.js?v=1798225727"></script>
-<script src="music.js?v=1798225727"></script>
-<script src="bots.js?v=1798225727"></script>
-<script src="doppel.js?v=1798225727"></script>
-<script src="figuren.js?v=1798225727"></script>
-<script src="figuren_nacht.js?v=1798225727"></script>
-<script src="faces.js?v=1798225727"></script>
-<script src="mimik.js?v=1798225727"></script>
-<script src="leben.js?v=1798225727"></script>
-<script src="foyer.js?v=1798225727"></script>
-<script src="backs.js?v=1798225727"></script>
-<script src="effekte.js?v=1798225727"></script>
-<script src="effekte_watt.js?v=1798225727"></script>
-<script src="effekte_klein.js?v=1798225727"></script>
-<script src="effekte_gross.js?v=1798225727"></script>
-<script src="effekte_feste.js?v=1798225727"></script>
-<script src="auftritt.js?v=1798225727"></script>
-<script src="nachtraeume.js?v=1798225727"></script>
-<script src="auftritt_nacht.js?v=1798225727"></script>
-<script src="festraeume.js?v=1798225727"></script>
-<script src="feste.js?v=1798225727"></script>
-<script src="kurier.js?v=1798225727"></script>
-<script src="spuren.js?v=1798225727"></script>
-<script src="coach.js?v=1798225727"></script>
-<script src="lessons.js?v=1798225727"></script>
-<script src="glossar.js?v=1798225727"></script>
-<script src="sprueche.js?v=1798225727"></script>
-<script src="sprueche2.js?v=1798225727"></script>
-<script src="sprueche3.js?v=1798225727"></script>
-<script src="persona.js?v=1798225727"></script>
-<script src="talk.js?v=1798225727"></script>
-<script src="memory.js?v=1798225727"></script>
-<script src="stats.js?v=1798225727"></script>
-<script src="check.js?v=1798225727"></script>
-<script src="money.js?v=1798225727"></script>
-<script src="career.js?v=1798225727"></script>
-<script src="daily.js?v=1798225727"></script>
-<script src="watten.js?v=1798225727"></script>
-<script src="wattbots.js?v=1798225727"></script>
-<script src="wattblatt.js?v=1798225727"></script>
-<script src="wattraum.js?v=1798225727"></script>
-<script src="wattmenu.js?v=1798225727"></script>
-<script src="wattwort.js?v=1798225727"></script>
-<script src="wattspiel.js?v=1798225727"></script>
-<script src="watttalk.js?v=1798225727"></script>
-<script src="nachtregeln.js?v=1798225727"></script>
-<script src="nacht.js?v=1798225727"></script>
-<script src="nachtlevel.js?v=1798225727"></script>
-<script src="story.js?v=1798225727"></script>
-<script src="supabase.js?v=1798225727"></script>
-<script src="net.js?v=1798225727"></script>
-<script src="storyfilm.js?v=1798225727"></script>
+<script src="engine.js?v=1798226057"></script>
+<script src="rooms.js?v=1798226057"></script>
+<script src="sound.js?v=1798226057"></script>
+<script src="music.js?v=1798226057"></script>
+<script src="bots.js?v=1798226057"></script>
+<script src="doppel.js?v=1798226057"></script>
+<script src="figuren.js?v=1798226057"></script>
+<script src="figuren_nacht.js?v=1798226057"></script>
+<script src="faces.js?v=1798226057"></script>
+<script src="mimik.js?v=1798226057"></script>
+<script src="leben.js?v=1798226057"></script>
+<script src="foyer.js?v=1798226057"></script>
+<script src="backs.js?v=1798226057"></script>
+<script src="effekte.js?v=1798226057"></script>
+<script src="effekte_watt.js?v=1798226057"></script>
+<script src="effekte_klein.js?v=1798226057"></script>
+<script src="effekte_gross.js?v=1798226057"></script>
+<script src="effekte_feste.js?v=1798226057"></script>
+<script src="auftritt.js?v=1798226057"></script>
+<script src="nachtraeume.js?v=1798226057"></script>
+<script src="auftritt_nacht.js?v=1798226057"></script>
+<script src="festraeume.js?v=1798226057"></script>
+<script src="feste.js?v=1798226057"></script>
+<script src="kurier.js?v=1798226057"></script>
+<script src="spuren.js?v=1798226057"></script>
+<script src="coach.js?v=1798226057"></script>
+<script src="lessons.js?v=1798226057"></script>
+<script src="glossar.js?v=1798226057"></script>
+<script src="sprueche.js?v=1798226057"></script>
+<script src="sprueche2.js?v=1798226057"></script>
+<script src="sprueche3.js?v=1798226057"></script>
+<script src="persona.js?v=1798226057"></script>
+<script src="talk.js?v=1798226057"></script>
+<script src="memory.js?v=1798226057"></script>
+<script src="stats.js?v=1798226057"></script>
+<script src="check.js?v=1798226057"></script>
+<script src="money.js?v=1798226057"></script>
+<script src="career.js?v=1798226057"></script>
+<script src="daily.js?v=1798226057"></script>
+<script src="watten.js?v=1798226057"></script>
+<script src="wattbots.js?v=1798226057"></script>
+<script src="wattblatt.js?v=1798226057"></script>
+<script src="wattraum.js?v=1798226057"></script>
+<script src="wattmenu.js?v=1798226057"></script>
+<script src="wattwort.js?v=1798226057"></script>
+<script src="wattspiel.js?v=1798226057"></script>
+<script src="watttalk.js?v=1798226057"></script>
+<script src="nachtregeln.js?v=1798226057"></script>
+<script src="nacht.js?v=1798226057"></script>
+<script src="nachtlevel.js?v=1798226057"></script>
+<script src="story.js?v=1798226057"></script>
+<script src="supabase.js?v=1798226057"></script>
+<script src="net.js?v=1798226057"></script>
+<script src="storyfilm.js?v=1798226057"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -7454,14 +7455,36 @@ function leaveClub(el, go) {
 function clubMood(e, id, what, ms) {
   const m = /^[a-z]/.test(what) ? Mimik.state(id, what) : Mimik.face(what);
   clearTimeout(e._m);
-  e.className = e.dataset.b + ' ' + m;
+  const setz = c => {
+    e.className = c;
+    const g = e.id === 'clubme' && $('club').querySelector('.glanz .ich'); // das Leuchten nimmt dieselbe Haltung ein
+    if (g) g.className = c;
+  };
+  setz(e.dataset.b + ' ' + m);
   const pr = / p-(\w+)/.exec(' ' + m),
     g = pr && e.querySelector('.prs');
   if (g) g.innerHTML = `<g class="pr ${pr[1]}">${Faces.PROP[pr[1]] || ''}</g>`;
   if (ms)
     e._m = setTimeout(() => {
-      e.className = e.dataset.b;
+      setz(e.dataset.b);
     }, ms);
+}
+/* Die Blase rückt zur Seite, wenn sie ein Schild oder die Kopfzeile verdeckt. Ihr Zipfel bleibt über dem Gast */
+function sagtFrei(e) {
+  schmal(e);
+  const w = e.offsetWidth,
+    h = e.offsetHeight, // nicht die gemessene Fläche: die Blase wächst gerade erst
+    b = { x: parseFloat(e.style.left) - w / 2, y: parseFloat(e.style.top) - h, w, h },
+    im = [...$('club').querySelectorAll('.schild,.oben')].map(onStage).filter(r => r.w && r.y < b.y + b.h && r.y + r.h > b.y),
+    frei = d => b.x + d > 4 && b.x + b.w + d < W - 4 && im.every(r => r.x > b.x + b.w + d + 4 || r.x + r.w < b.x + d - 4),
+    weit = b.w * 0.4;
+  for (let d = 0; d <= weit; d += 6)
+    for (const x of [-d, d])
+      if (frei(x)) {
+        e.style.marginLeft = x + 'px';
+        e.style.setProperty('--z', -x + 'px');
+        return;
+      }
 }
 function clubSpeak(i, text) {
   // ein Gast sagt etwas
@@ -7478,6 +7501,7 @@ function clubSpeak(i, text) {
   e.style.left = clamp2(r.x + r.w / 2, 14 * u, W - 14 * u) + 'px';
   e.style.top = Math.max(7.5 * u, r.y + r.h * 0.02) + 'px';
   C.querySelector('.kam').append(e);
+  sagtFrei(e);
   clubMood(s, id, 'talk', Math.min(2600, 700 + text.length * 32));
   clubFree = Date.now() + readMs(text) + 700;
   setTimeout(() => e.remove(), readMs(text) + 700);
@@ -12295,7 +12319,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798225727';
+const BUILD = '1798226057';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -19487,7 +19511,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798225727"></script>
+<script src="install.js?v=1798226057"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
