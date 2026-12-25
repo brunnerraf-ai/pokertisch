@@ -183,6 +183,7 @@
         sidepart: cover + P('M17 29c-1-17 27-20 30-4-8-3-17-4-24-2-2 1-4 3-6 6z', H) + L('M25.500 16.500q1.500 3 1.500 6.500', '#0003', 1),
         cowboy:
           P('M20 21c0-18 6-15 12-13 6-2 12-5 12 13z', H)
+          + P('M20 20q12 5 24 0v5H20z', '#2a1608') // Band bis unter die Krempe, sonst schaut dazwischen die Stirn heraus
           + P('M6 19c9 7 43 7 52 0-3 11-49 11-52 0z', '#85532b')
           + P('M20 19q12 5 24 0v3q-12 4-24 0z', '#2a1608'),
         hood: P('M16 34c-1-21 33-21 32 0-3-11-8-14-16-14s-13 3-16 14z', '#3d444a')
@@ -588,7 +589,7 @@
       '<path d="M10 23L32 3l22 20q-22 7-44 0z" fill="#efeadd" stroke="#a79f8b"/><path d="M32 3v23" stroke="#a79f8b"/><path d="M22 17h8M19 20h11M36 14h6M36 17h9M36 20h11" stroke="#6a6557" stroke-width="1.200"/><path d="M10 23q22 7 44 0l-2-4q-20 6-40 0z" fill="#d9d2bf" stroke="#a79f8b" stroke-width=".7"/>',
     pot: '<path d="M15 8h34v13q-17 6-34 0z" fill="#8f9aa3"/><path d="M15 8h7v15q-4-.6-7-2z" fill="#fff" fill-opacity=".45"/><ellipse cx="32" cy="8" rx="17" ry="3" fill="#c4ccd2"/><path d="M49 12h12" stroke="#2a2f33" stroke-width="4" stroke-linecap="round"/><path d="M13 22q19 7 38 0" stroke="#5d676f" stroke-width="2" fill="none"/>',
     boss_hat:
-      '<path d="M20 21c0-18 6-15 12-13 6-2 12-5 12 13z" fill="#f2c14e"/><path d="M6 19c9 7 43 7 52 0-3 11-49 11-52 0z" fill="#d79a1e"/><path d="M20 19q12 5 24 0v3q-12 4-24 0z" fill="#5a3305"/><path d="M32 9l1.500 3.500 3.500.5-2.500 2.500.5 3.500-3-2-3 2 .5-3.500L27 13l3.500-.5z" fill="#fff6cf"/>',
+      '<path d="M20 21c0-18 6-15 12-13 6-2 12-5 12 13z" fill="#f2c14e"/><path d="M20 20q12 5 24 0v5H20z" fill="#5a3305"/><path d="M6 19c9 7 43 7 52 0-3 11-49 11-52 0z" fill="#d79a1e"/><path d="M20 19q12 5 24 0v3q-12 4-24 0z" fill="#5a3305"/><path d="M32 9l1.500 3.500 3.500.5-2.500 2.500.5 3.500-3-2-3 2 .5-3.500L27 13l3.500-.5z" fill="#fff6cf"/>',
     beanie_grey:
       '<path d="M15 24C14 2 50 2 49 24z" fill="#7d858c"/><path d="M14 20h36v5H14z" fill="#5f666c"/><path d="M19 9v12M24 6v15M29 5v16M35 5v16M40 6v15M45 9v12" stroke="#0002" stroke-width="1.300"/><circle cx="32" cy="3" r="3.200" fill="#c9ced2"/>',
     bandana:
@@ -597,7 +598,7 @@
       '<ellipse cx="29" cy="17" rx="19" ry="8" fill="#141518"/><path d="M15 21q17 6 34 0v3q-17 5-34 0z" fill="#0b0b0d"/><path d="M29 9l1-4" stroke="#141518" stroke-width="2"/><path d="M15 15q8-6 18-6" stroke="#fff" stroke-opacity=".15" stroke-width="2" fill="none"/>',
     cap_blue: CAP('#1b2c5c', '#0e1838', '<path d="M27 18l5-6 5 6" stroke="#f2c14e" stroke-width="2" fill="none"/>'),
     cowboy:
-      '<path d="M20 21c0-16 6-13 12-11 6-2 12-5 12 11z" fill="#8a5a2b"/><path d="M5 18c10 8 44 8 54 0-3 11-51 11-54 0z" fill="#6d4420"/><path d="M20 18q12 4 24 0v3q-12 4-24 0z" fill="#2b1a0c"/>',
+      '<path d="M20 21c0-16 6-13 12-11 6-2 12-5 12 11z" fill="#8a5a2b"/><path d="M20 19q12 4 24 0v5H20z" fill="#2b1a0c"/><path d="M5 18c10 8 44 8 54 0-3 11-51 11-54 0z" fill="#6d4420"/><path d="M20 18q12 4 24 0v3q-12 4-24 0z" fill="#2b1a0c"/>',
     panama:
       '<path d="M20 21c0-13 6-12 12-11 6-1 12-2 12 11z" fill="#efe3c2"/><path d="M20 17.500h24v4H20z" fill="#1d1d1f"/><ellipse cx="32" cy="22.500" rx="21" ry="3.800" fill="#e2d3ab"/><path d="M22 14h20M21 11h22" stroke="#cdbb8a" stroke-width=".6"/>',
     fedora_red:
