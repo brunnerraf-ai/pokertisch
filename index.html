@@ -237,8 +237,8 @@ svg{display:block}
 .album{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:calc(var(--u)*.5)}
 .album button{display:flex;flex-direction:column;align-items:center;font-size:calc(var(--u)*1.6);font-weight:600;line-height:1.15}
 .album .ava{width:calc(var(--u)*5.4);height:calc(var(--u)*5.4)}
-.album .no{opacity:.35}
-.album .no .ava{filter:grayscale(1) brightness(.45)}
+.album .no{opacity:.6}
+.album .no .ava{filter:grayscale(1) brightness(.5)}
 .five5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--u)*.8)}
 .five5>*{background:#0000004d;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*1) calc(var(--u)*.6);display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--u)*.4);font-size:calc(var(--u)*1.7);line-height:1.15}
 .five5 b{font-size:calc(var(--u)*2.1)}
@@ -2013,15 +2013,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .nzeile b{font-size:calc(var(--u)*4);line-height:1;background:var(--f);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em 0 .16em}
 .nzeile span{font-size:calc(var(--u)*2.200);font-weight:600;color:#fff}
 /* ---------- Seite der geheimen Runde ---------- */
-#tale.nachts{display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
+#tale.nachts{display:flex;flex-direction:column;gap:calc(var(--u)*.55)}
 #tale.nachts[hidden]{display:none}
 #tale.nachts>.nkopf{display:flex;flex-direction:row;align-items:center;gap:calc(var(--u)*1.600);white-space:nowrap;font-size:calc(var(--u)*1.800)}
 .nkopf b{font-size:calc(var(--u)*2.900);line-height:1;color:#e6dcff}
 .nkopf span{color:#c9bff0}
 .nkopf .weit{margin-left:auto}
-#tale .nkopf .set{flex:none;width:auto;height:calc(var(--u)*3.600);min-height:0;padding:0 calc(var(--u)*1.300);font-size:calc(var(--u)*1.700)}
+#tale .nkopf .set{flex:none;width:auto;height:calc(var(--u)*3.200);min-height:0;padding:0 calc(var(--u)*1.300);font-size:calc(var(--u)*1.700)}
 #tale.nachts>.nreihe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--u)*.8)}
-.ngast{position:relative;height:calc(var(--u)*11);border-radius:calc(var(--u)*1.200);background-size:cover;background-position:50% 20%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(var(--u)*.6);box-shadow:inset 0 0 0 1.500px #8f7bff55,0 calc(var(--u)*.4) calc(var(--u)*1) #0008;color:#fff;line-height:1.050}
+.ngast{position:relative;height:calc(var(--u)*10);border-radius:calc(var(--u)*1.200);background-size:cover;background-position:50% 20%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(var(--u)*.6);box-shadow:inset 0 0 0 1.500px #8f7bff55,0 calc(var(--u)*.4) calc(var(--u)*1) #0008;color:#fff;line-height:1.050}
 .ngast[aria-pressed=true]{box-shadow:inset 0 0 0 calc(var(--u)*.35) #b9a0ff,0 0 calc(var(--u)*2) #7a4dff99}
 .ngast.hab{box-shadow:inset 0 0 0 1.500px #f2c14e}
 .ngast.hab[aria-pressed=true]{box-shadow:inset 0 0 0 calc(var(--u)*.35) #f2c14e,0 0 calc(var(--u)*2) #f2c14e88}
@@ -2032,8 +2032,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .numriss{display:block}
 .numriss svg{display:block;width:100%;height:100%;overflow:visible}
 .numriss.zu svg{filter:brightness(0) drop-shadow(0 0 2px #b9a0ff)}
-.ngast .numriss{position:absolute;left:50%;top:calc(var(--u)*.2);width:calc(var(--u)*7.400);height:calc(var(--u)*9.300);transform:translateX(-50%)}
-#tale.nachts>.nunten{display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
+.ngast .numriss{position:absolute;left:50%;top:calc(var(--u)*.2);width:calc(var(--u)*6.900);height:calc(var(--u)*8.600);transform:translateX(-50%)}
+#tale.nachts>.nunten{display:flex;flex-direction:column;gap:calc(var(--u)*.55)}
 .nachts #lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--u)*.8)}
 .nachts #lv button{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:calc(var(--u)*.7);height:calc(var(--u)*4.700);min-height:0;aspect-ratio:auto;padding:0 calc(var(--u)*.7);background:#1a133499;box-shadow:inset 0 0 0 1px #8f7bff44}
 .nachts #lv .ava{flex:none;width:calc(var(--u)*3.700);height:calc(var(--u)*3.700)}
@@ -2043,10 +2043,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .nachts #lv .nboss .nt b{font-size:calc(var(--u)*1.900);font-weight:700}
 .nachts #lv button[aria-pressed=true]{background:linear-gradient(#efe9ff,#c9bcff);color:#1a0f38}
 .nachts #lv .q{display:grid;place-items:center;height:100%;color:#fff}
-#tale.nachts #brief{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*23);gap:calc(var(--u)*1.800);align-items:center;background:linear-gradient(160deg,#241a44f5,#0f0a20f8);padding:calc(var(--u)*.8) calc(var(--u)*1.300);font-size:calc(var(--u)*1.750);line-height:1.150}
+#tale.nachts #brief{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*23);gap:calc(var(--u)*1.800);align-items:center;background:linear-gradient(160deg,#241a44f5,#0f0a20f8);padding:calc(var(--u)*.55) calc(var(--u)*1.300);font-size:calc(var(--u)*1.700);line-height:1.100}
 .nachts #brief h3{font-size:calc(var(--u)*2.500);line-height:1;margin:0;color:#fff}
 .nachts #brief h3 small{margin-left:.4em;font-size:.68em;font-weight:600;color:#c9bcff}
-.nachts #brief p{margin:calc(var(--u)*.5) 0 0}
+.nachts #brief p{margin:calc(var(--u)*.35) 0 0}
 .nstart{text-align:center}
 .nachts #brief .act{width:100%;height:calc(var(--u)*4.800);margin:0}
 .nart{color:#c9bcff;font-weight:600}
@@ -2563,6 +2563,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #stage.wirts #setup .box .seg button small{color:inherit!important}
 #stage.wirts #setup .box .seg button[aria-pressed=true]{background:#2f6a3a;color:#fff6dc;box-shadow:none}
 #stage.wirts #setup .field{background:#fffdf4;color:#33200f;border-color:#2f6a3a88}
+#stage.wirts #setup .field::placeholder{color:#3a2a18a0}
 #stage.wirts #setup .bigcode{color:#8f1d25;text-shadow:none}
 #stage.wirts #setup .err{color:#b3202b!important}
 #stage.wirts .onc{color:#f7e6c4}
@@ -2717,57 +2718,57 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798190259"></script>
-<script src="rooms.js?v=1798190259"></script>
-<script src="sound.js?v=1798190259"></script>
-<script src="music.js?v=1798190259"></script>
-<script src="bots.js?v=1798190259"></script>
-<script src="doppel.js?v=1798190259"></script>
-<script src="figuren.js?v=1798190259"></script>
-<script src="figuren_nacht.js?v=1798190259"></script>
-<script src="faces.js?v=1798190259"></script>
-<script src="mimik.js?v=1798190259"></script>
-<script src="leben.js?v=1798190259"></script>
-<script src="foyer.js?v=1798190259"></script>
-<script src="backs.js?v=1798190259"></script>
-<script src="effekte.js?v=1798190259"></script>
-<script src="effekte_watt.js?v=1798190259"></script>
-<script src="effekte_klein.js?v=1798190259"></script>
-<script src="effekte_gross.js?v=1798190259"></script>
-<script src="effekte_feste.js?v=1798190259"></script>
-<script src="auftritt.js?v=1798190259"></script>
-<script src="nachtraeume.js?v=1798190259"></script>
-<script src="auftritt_nacht.js?v=1798190259"></script>
-<script src="festraeume.js?v=1798190259"></script>
-<script src="feste.js?v=1798190259"></script>
-<script src="kurier.js?v=1798190259"></script>
-<script src="spuren.js?v=1798190259"></script>
-<script src="coach.js?v=1798190259"></script>
-<script src="lessons.js?v=1798190259"></script>
-<script src="glossar.js?v=1798190259"></script>
-<script src="sprueche.js?v=1798190259"></script>
-<script src="sprueche2.js?v=1798190259"></script>
-<script src="sprueche3.js?v=1798190259"></script>
-<script src="persona.js?v=1798190259"></script>
-<script src="talk.js?v=1798190259"></script>
-<script src="memory.js?v=1798190259"></script>
-<script src="stats.js?v=1798190259"></script>
-<script src="check.js?v=1798190259"></script>
-<script src="money.js?v=1798190259"></script>
-<script src="career.js?v=1798190259"></script>
-<script src="daily.js?v=1798190259"></script>
-<script src="watten.js?v=1798190259"></script>
-<script src="wattbots.js?v=1798190259"></script>
-<script src="wattblatt.js?v=1798190259"></script>
-<script src="wattraum.js?v=1798190259"></script>
-<script src="wattmenu.js?v=1798190259"></script>
-<script src="wattwort.js?v=1798190259"></script>
-<script src="wattspiel.js?v=1798190259"></script>
-<script src="watttalk.js?v=1798190259"></script>
-<script src="nacht.js?v=1798190259"></script>
-<script src="story.js?v=1798190259"></script>
-<script src="supabase.js?v=1798190259"></script>
-<script src="net.js?v=1798190259"></script>
+<script src="engine.js?v=1798191552"></script>
+<script src="rooms.js?v=1798191552"></script>
+<script src="sound.js?v=1798191552"></script>
+<script src="music.js?v=1798191552"></script>
+<script src="bots.js?v=1798191552"></script>
+<script src="doppel.js?v=1798191552"></script>
+<script src="figuren.js?v=1798191552"></script>
+<script src="figuren_nacht.js?v=1798191552"></script>
+<script src="faces.js?v=1798191552"></script>
+<script src="mimik.js?v=1798191552"></script>
+<script src="leben.js?v=1798191552"></script>
+<script src="foyer.js?v=1798191552"></script>
+<script src="backs.js?v=1798191552"></script>
+<script src="effekte.js?v=1798191552"></script>
+<script src="effekte_watt.js?v=1798191552"></script>
+<script src="effekte_klein.js?v=1798191552"></script>
+<script src="effekte_gross.js?v=1798191552"></script>
+<script src="effekte_feste.js?v=1798191552"></script>
+<script src="auftritt.js?v=1798191552"></script>
+<script src="nachtraeume.js?v=1798191552"></script>
+<script src="auftritt_nacht.js?v=1798191552"></script>
+<script src="festraeume.js?v=1798191552"></script>
+<script src="feste.js?v=1798191552"></script>
+<script src="kurier.js?v=1798191552"></script>
+<script src="spuren.js?v=1798191552"></script>
+<script src="coach.js?v=1798191552"></script>
+<script src="lessons.js?v=1798191552"></script>
+<script src="glossar.js?v=1798191552"></script>
+<script src="sprueche.js?v=1798191552"></script>
+<script src="sprueche2.js?v=1798191552"></script>
+<script src="sprueche3.js?v=1798191552"></script>
+<script src="persona.js?v=1798191552"></script>
+<script src="talk.js?v=1798191552"></script>
+<script src="memory.js?v=1798191552"></script>
+<script src="stats.js?v=1798191552"></script>
+<script src="check.js?v=1798191552"></script>
+<script src="money.js?v=1798191552"></script>
+<script src="career.js?v=1798191552"></script>
+<script src="daily.js?v=1798191552"></script>
+<script src="watten.js?v=1798191552"></script>
+<script src="wattbots.js?v=1798191552"></script>
+<script src="wattblatt.js?v=1798191552"></script>
+<script src="wattraum.js?v=1798191552"></script>
+<script src="wattmenu.js?v=1798191552"></script>
+<script src="wattwort.js?v=1798191552"></script>
+<script src="wattspiel.js?v=1798191552"></script>
+<script src="watttalk.js?v=1798191552"></script>
+<script src="nacht.js?v=1798191552"></script>
+<script src="story.js?v=1798191552"></script>
+<script src="supabase.js?v=1798191552"></script>
+<script src="net.js?v=1798191552"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -3382,7 +3383,7 @@ const LEVELROOM = ['pub', 'hall', 'casino', 'penthouse', 'final']; // Tisch je E
 // Ort je Schwierigkeit: in der Story nach Kapitel und Level, sonst nach der mittleren Stärke der Gegner, mit jedem neuen Tisch im Wechsel
 const taleRoom = l => (l.nacht ? 'n_' + l.nacht : l.chapter > 4 ? Rooms.place(4, 1) : Rooms.place(l.chapter, (l.id - 1) % 5)),
   gradeOf = ids => Math.round(ids.reduce((a, id) => a + byId[id].level, 0) / ids.length) - 1,
-  nextRoom = () => festRoom() || Rooms.place(gradeOf(opts.picks), opts.trip || 0);
+  nextRoom = () => festRoom() || nachtOrt() || Rooms.place(gradeOf(opts.picks), opts.trip || 0);
 /* Feiertag: Fest-Tisch statt des normalen Orts, abschaltbar (opts.festOff). Er bringt eigene Farben und ein eigenes Muster mit */
 const festNow = () => Feste.now(),
   festRoom = () => {
@@ -5314,7 +5315,7 @@ function save() {
     keepLife();
   }
   try {
-    localStorage.setItem(KEY, JSON.stringify({ v: 1, S: games.play, opts }));
+    localStorage.setItem(KEY, JSON.stringify({ v: 1, S: games.play, opts, story: games.story && tour ? { S: games.story, tour } : undefined }));
   } catch (e) {}
 }
 // Sicherheitsnetz: Bricht die Schleife mit einem Fehler ab, geht es nach einem Moment mit dem letzten Stand weiter statt stehen zu bleiben
@@ -5829,13 +5830,31 @@ const onStage = el => {
 };
 const touch = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 // Sprechblase über oder unter den Sitz setzen, nie auf offene Karten, Schilder oder das Ergebnis
+/* So schmal wie möglich, ohne dass eine Zeile dazukommt: keine einzelnen Wörter in der letzten Zeile, weniger verdeckt */
+function schmal(e) {
+  const h = e.offsetHeight;
+  let hi = e.offsetWidth,
+    lo = hi * 0.45;
+  for (let i = 0; i < 5; i++) {
+    const w = (lo + hi) / 2;
+    e.style.maxWidth = w + 'px';
+    if (e.offsetHeight > h || e.scrollWidth > e.clientWidth) lo = w;
+    else hi = w;
+  }
+  return Math.ceil(hi) + 1 + 'px'; // offsetWidth ist gerundet, ein Punkt Luft
+}
 function placeQuip(e) {
   const el = seatEls[+e.dataset.i];
   if (!el) return (e.remove(), false);
   const up = el.classList.contains('up'),
     q = t => onStage(el.querySelector(t)),
     a = q(up ? '.hand' : '.ava'),
-    z = up ? q('.pill') : { ...a };
+    z = up ? q('.pill') : { ...a },
+    low = a.y < H * 0.32;
+  if (low && !up) {
+    const p = q('.pill'); // unter dem Namensschild, damit man sieht, wer redet
+    if (p.h) z.h = Math.max(z.h, p.y + p.h - z.y);
+  }
   if (up && !el.querySelector('.tag').hidden) {
     const t = q('.tag');
     if (t.y > a.y) z.h = Math.max(z.h, t.y + t.h - z.y);
@@ -5860,19 +5879,27 @@ function placeQuip(e) {
   if (!$('banner').hidden) no.push(onStage($('banner')));
   e.classList.remove('low', 'side', 'lft');
   e.style.maxWidth = '';
+  e.dataset.w = e.dataset.w || schmal(e);
+  e.style.maxWidth = e.dataset.w;
   let w = e.offsetWidth,
     h = e.offsetHeight;
   const m = a.x + a.w / 2,
     edge = 6,
     good = b => b.x >= edge - 1 && b.x + b.w <= W - edge + 1 && b.y >= 2 && b.y + b.h <= H - 2 && !no.some(n => touch(b, n));
-  const free = low =>
-    [m - w / 2, m - w + 26, m - 26]
+  // Pot und Namen der anderen bleiben frei, wenn es irgendwie geht
+  const lieber = [...document.querySelectorAll('#pot, .seat:not(.hero) .pill')].filter(x => x.offsetWidth && !el.contains(x)).map(onStage),
+    frei = b => !lieber.some(n => touch(b, n));
+  const free = low => {
+    const l = [m - w / 2, m - w + 26, m - 26, m - w * 0.75, m - w * 0.25]
       .map(x => Math.max(edge, Math.min(W - w - edge, x)))
       .map(x => ({ x, y: low ? z.y + z.h + 8 : a.y - h - 8, w, h, low }))
-      .find(good);
-  const low = a.y < H * 0.32;
-  const duell = low && !up && S && S.players.length === 2 && !isWatt(); // im Duell ist neben dem Gegner Platz, dann bleiben sein Name und der Pot frei
-  let b = duell ? null : free(low) || free(!low),
+      .filter(good);
+    return l.find(frei) || l[0];
+  };
+  // Wer oben in der Mitte sitzt, redet zur Seite, sonst wäre der Pot verdeckt. Nur, wenn daneben niemand sitzt
+  const mitte = low && !up && S && !isWatt() && Math.abs(m - W / 2) < W * 0.12,
+    andere = mitte ? seatEls.filter(x => x && x !== el && x.offsetWidth).flatMap(x => [...x.querySelectorAll('.ava, .pill')].map(onStage)) : [];
+  let b = mitte ? null : free(low) || free(!low),
     side = '';
   if (!b) {
     // daneben, zur Tischmitte hin zuerst, schmaler
@@ -5880,17 +5907,17 @@ function placeQuip(e) {
     w = e.offsetWidth;
     h = e.offsetHeight;
     const mid = a.y + a.h / 2,
-      L = duell ? !el.querySelector('.hand .card') : m < W / 2,
+      L = mitte ? !el.querySelector('.hand .card') : m < W / 2,
       put = r => {
         for (const y of [mid - h / 2, a.y - 4, a.y + a.h - h]) {
           const c = { x: r ? a.x + a.w + 10 : a.x - w - 10, y, w, h };
-          if (good(c)) {
+          if (good(c) && !andere.some(n => touch(c, n))) {
             side = r ? 'side' : 'side lft';
             return c;
           }
         }
       };
-    b = put(L) || put(!L) || (duell && free(low));
+    b = put(L) || put(!L) || (mitte && (free(low) || free(!low)));
     if (!b) return (e.remove(), false);
   }
   if (side) e.classList.add(...side.split(' '));
@@ -7261,7 +7288,16 @@ function club() {
   const offen = () => (isWatt() ? watt.day.d !== today() : open),
     heute = () =>
       `<b>Heute</b>${offen() || !S7.today ? '<i class="punkt"></i>' : ''}<span class="${offen() ? '' : 'ok'}">${isWatt() ? 'Tagesblatt' : 'Tageshand'}</span><span class="${S7.today ? 'ok' : ''}">Serie Tag ${Math.max(1, S7.n)}</span><span class="${done > 4 ? 'ok' : ''}">Aufgaben ${done}/5</span>`;
-  const lern = () => (isWatt() ? 'Regeln, Üben' : nachtAuf() ? 'Die Nachtgäste' : story ? `Story: Level ${Math.min(30, story + 1)}` : 'Story, Üben');
+  const lern = () =>
+    isWatt()
+      ? 'Regeln, Üben'
+      : games.story
+        ? 'Weiterspielen'
+        : nachtAuf()
+          ? 'Die Nachtgäste'
+          : story
+            ? `Story: Level ${Math.min(30, story + 1)}`
+            : 'Story, Üben';
   const paare = () =>
     clubLeute()
       .map((id, i) => {
@@ -7355,6 +7391,7 @@ function club() {
         leaveClub(b, () => {
           if (b.dataset.page) page = +b.dataset.page;
           opts.mode = b.dataset.go;
+          if (train() && games.story) opts.sub = 'story'; // angefangenes Level zuerst
           if (opts.mode === 'online' && !window.Net) {
             opts.mode = 'play';
             toast('In der Vorschau ist Online ausgeschaltet.');
@@ -11500,20 +11537,22 @@ function talk(lines, last, done) {
   };
   show();
 }
-function startLevel(l) {
+/* nochmal: gleich an den Tisch, ohne Gespräch und Auftritt */
+function startLevel(l, nochmal) {
   scene(taleRoom(l), false, '', '', l.dark);
-  talk(l.talk, 'An den Tisch', () => {
+  const los = () => {
     opts.mode = 'train';
     opts.sub = 'story';
     S = games.story = Story.create(l);
     tour = Story.begin(l);
     {
       const f = S.players[1].id;
-      if (l.goal.duel && Auftritt.IDS.includes(f)) S.intro = f;
+      if (!nochmal && l.goal.duel && Auftritt.IDS.includes(f)) S.intro = f;
     }
     log = [];
     build();
     setup(false);
+    save();
     if (!l.dark)
       setTimeout(
         () => {
@@ -11522,13 +11561,16 @@ function startLevel(l) {
         S.intro && !calm ? Auftritt.MS[S.intro] + 700 : 0
       );
     play();
-  });
+  };
+  if (nochmal) los();
+  else talk(l.talk, 'An den Tisch', los);
 }
 function finale(l, c) {
   document.querySelectorAll('.quip').forEach(x => x.remove());
   run++;
   skip = null;
   games.story = null;
+  save();
   const first = !tale.stars[l.id],
     before = tale.stars[l.id] || 0,
     rw = Story.reward(l, factor()),
@@ -11582,7 +11624,7 @@ function finale(l, c) {
       };
       b[1].onclick = () => {
         el.hidden = true;
-        startLevel(l);
+        startLevel(l, true);
       };
       if (won.length) b[2].onclick = () => reveal(l, won, next);
       else if (b[2])
@@ -11689,7 +11731,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798190259';
+const BUILD = '1798191552';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -12154,6 +12196,11 @@ const ROEM = n => {
   return t;
 }; // Cäsar rechnet römisch
 
+/* Sitzt ein Nachtgast mit am Tisch, spielt ihr bei ihm. Bei mehreren reihum */
+const nachtOrt = () => {
+  const l = opts.picks.filter(id => nachtFreie().includes(id));
+  return l.length ? 'n_' + l[(opts.trip || 0) % l.length] : '';
+};
 /* ---------- Schild mit der Sonderregel am Tisch ---------- */
 function nachtSchild() {
   let e = $('nregel');
@@ -12448,7 +12495,7 @@ function nachtFrei(id, weiter, dazu = []) {
   const b = byId[id],
     el = $('talk');
   el.onclick = null;
-  el.innerHTML = `<div class="nfrei n-${id}" style="background-image:linear-gradient(90deg,#0a071800 20%,#0a0718e8 52%),${Rooms.thumb('n_' + id)}"><div class="nstrahl"></div><span class="nfigur ${Mimik.face(b.mood[0])}" style="${Mimik.temper(id)}">${Faces.boss(id)}</span><div class="ntext"><small>Neuer Bot freigeschaltet</small><h2>${b.name}</h2><p class="nart">${b.type}</p><p>${Persona.INFO[id].bio}</p><p class="q">Du findest ${id === 'baba' ? 'sie' : 'ihn'} ab jetzt beim Tisch unter <b>Nacht</b>.</p><div class="btns"><button class="act fold" id="nweiter">Weiter</button><button class="act go" id="nholen">An den Tisch holen</button></div></div></div>`;
+  el.innerHTML = `<div class="nfrei n-${id}" style="background-image:linear-gradient(90deg,#0a071800 20%,#0a0718e8 52%),${Rooms.thumb('n_' + id)}"><div class="nstrahl"></div><span class="nfigur ${Mimik.face(b.mood[0])}" style="${Mimik.temper(id)}">${Faces.boss(id)}</span><div class="ntext"><small>Neuer Bot freigeschaltet</small><h2>${b.name}</h2><p class="nart">${b.type}</p><p>${Persona.INFO[id].bio}</p><p class="q">Du findest ${id === 'baba' ? 'sie' : 'ihn'} ab jetzt beim Tisch unter <b>Nacht</b>. Spielt ${id === 'baba' ? 'sie' : 'er'} mit, sitzt ihr hier: <b>${Rooms.NAMES['n_' + id]}</b>.</p><div class="btns"><button class="act fold" id="nweiter">Weiter</button><button class="act go" id="nholen">An den Tisch holen</button></div></div></div>`;
   el.hidden = false;
   sfx('n_frei');
   effect('fireworks');
@@ -17631,7 +17678,7 @@ function newTable() {
   }
   dgSeat(S);
   S.room = room;
-  opts.trip = ((opts.trip || 0) + 1) % 2;
+  opts.trip = ((opts.trip || 0) + 1) % 12;
   log = [];
   save();
   build();
@@ -17688,6 +17735,13 @@ try {
         if (byId[p.id]) p.name = byId[p.id].name;
       });
     } /* Figuren können seit dem Speichern neu besetzt sein */
+    // Ein angefangenes Story-Level überlebt das Schließen der App
+    const x = d.story && d.story.S && Story.LEVELS[d.story.S.story - 1];
+    if (x && d.story.tour && d.story.S.v === 1 && !d.story.S.nacht === !x.nacht && d.story.S.players.every(p => p.id === ME.id || byId[p.id])) {
+      games.story = d.story.S;
+      tour = d.story.tour;
+      lvNow = x.id;
+    }
   }
 } catch (e) {}
 if (!window.Net && opts.mode === 'online') opts.mode = 'play';
@@ -17738,7 +17792,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798190259"></script>
+<script src="install.js?v=1798191552"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
