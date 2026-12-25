@@ -1481,8 +1481,29 @@
   const LIGHT =
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="lvRund"><circle cx="32" cy="32" r="32"/></clipPath><linearGradient id="lvSkin" x1=".15" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a1f10" stop-opacity=".38"/></linearGradient><linearGradient id="lvBody" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient><radialGradient id="lvBg" cx=".4" cy=".25" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs></svg>';
   Object.assign(PROP, (root.Sonder || {}).PROP);
+  /* Ganze Figur als ein einziges Bild zum Weitermalen (geheimfilm.js): Bot-Kennung oder { wear, look }. Ausschnitt 76 x 133 Einheiten */
+  function bild(wer) {
+    let innen;
+    if (typeof wer === 'object') {
+      const { f, over, front } = parts(wer.wear, wer.look);
+      innen = draw(f, 'me', { full: true, live: 1, still: 1, body: whole(wer.wear, wer.look), cloth: front, over });
+    } else {
+      const f = FACES[wer],
+        [u, hinten = ''] = GALA[wer];
+      innen = draw(Object.assign({}, f, { c: u[0] }), wer, {
+        full: true,
+        live: 1,
+        still: 1,
+        sp: SP[wer],
+        body: limbs({ k: f.k, top: '' }, u, f).replace(/(<ellipse[^>]*>)/, '$1' + hinten),
+        cloth: LAPEL(u, f.k)
+      });
+    }
+    const defs = LIGHT.replace(/^<svg[^>]*>|<\/svg>$/g, '');
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="380" height="665" viewBox="-6 -10 76 133">${defs}${innen.replace('<ellipse cx="32" cy="117" rx="21" ry="3" fill="#0005"/>', '')}</svg>`;
+  }
   // nur Kopf und Schultern ohne Hintergrund, für Schattenrisse
   const umriss = id =>
     `<svg viewBox="4 -4 56 70" aria-hidden="true">${id === 'schatten' ? dunkel(schattenbild(0, 1)).replace(/^<svg[^>]*><rect[^>]*><rect[^>]*>|<\/svg>$/g, '') : draw(FACES[id] || FACES.du, id, { live: 1, still: 1, full: 1, sp: SP[id] })}</svg>`;
-  root.Faces = { umriss, spiegel: f => (selbst = f), PROP, stand, boss, lively, meLive, LIGHT, face, me, figure, CHOICE, clean, randomLook };
+  root.Faces = { umriss, bild, spiegel: f => (selbst = f), PROP, stand, boss, lively, meLive, LIGHT, face, me, figure, CHOICE, clean, randomLook };
 })(globalThis);

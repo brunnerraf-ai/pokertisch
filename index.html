@@ -729,7 +729,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #stage{background:#08090a}
 #roomc,#tablec{inset:0;width:100%;height:100%;display:block}
 /* Menüs und Gespräche liegen direkt im Raum, der Tisch ist dann verdeckt */
-#stage#stage.ist-setup:not(.ist-voll)>:not(#film,#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#auftritt,#demo,#vorschau,.fx),#stage#stage.ist-voll>:not(#film,#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
+#stage#stage.ist-setup:not(.ist-voll)>:not(#film,#gfilm,#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#auftritt,#demo,#vorschau,.fx),#stage#stage.ist-voll>:not(#film,#gfilm,#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
 #stage#stage.ist-gate>#club{visibility:visible}
 #stage#stage.ist-gate>#club :is(.oben,.los,.schild,.tafel,.ich,.namen,.kegel){visibility:hidden}
 /* Poker-Menüs: ruhiger Filz statt Raum. So bleibt alles lesbar, und das Handy malt den Raum dahinter nicht mit */
@@ -2281,6 +2281,32 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .week .vorr p{flex:1;margin:0}
 .week .vorr .act{flex:none;width:auto;padding:0 calc(var(--u)*3)}
 
+/* Film zur geheimen Runde: volle Bühne, gemalt in geheimfilm.js. Darüber nur Untertitel und am Ende Preise und Knöpfe */
+#gfilm{position:absolute;inset:0;z-index:310;overflow:hidden;background:#000;cursor:pointer;animation:gf-auf .35s linear both}
+@keyframes gf-auf{from{opacity:0}}
+#gfilm.weg{opacity:0;transition:opacity .4s;pointer-events:none}
+#gfilm canvas{position:absolute;inset:0;width:100%;height:100%}
+#gfilm [hidden]{display:none!important}
+.gf-satz{position:absolute;left:0;right:0;bottom:calc(var(--u)*2.200);width:fit-content;max-width:calc(var(--u)*86);margin:0 auto;padding:calc(var(--u)*.7) calc(var(--u)*2);border-radius:calc(var(--u)*1.200);background:#04020cc4;color:#f4efff;font-size:calc(var(--u)*2.300);font-weight:500;line-height:1.15;text-align:center;animation:gf-auf .25s both}
+.gf-satz b{display:block;color:#c9a6ff;font-size:.74em;letter-spacing:.08em;text-transform:uppercase}
+.gf-hin{position:absolute;right:calc(var(--u)*2);top:calc(var(--u)*1.500);color:#ffffff90;font-size:calc(var(--u)*1.600)}
+.gf-ende{position:absolute;left:0;right:0;bottom:calc(var(--u)*2);display:grid;justify-items:center;gap:calc(var(--u)*1.300);cursor:default}
+.gf-preise{display:flex;justify-content:center;gap:calc(var(--u)*1.200)}
+.gf-preise>div{display:flex;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.7) calc(var(--u)*1.200);border-radius:calc(var(--u)*1.200);background:#0a0318e0;box-shadow:inset 0 0 0 calc(var(--u)*.14) #9d7bff;line-height:1.1;animation:gf-karte .5s cubic-bezier(.2,1.5,.4,1) both}
+.gf-preise>div:nth-child(2){animation-delay:.12s}
+.gf-preise>div:nth-child(3){animation-delay:.24s}
+@keyframes gf-karte{from{transform:translateY(calc(var(--u)*6)) scale(.7);opacity:0}}
+.gf-preise .card{--w:calc(var(--u)*3)}
+.gf-preise .two{display:flex;gap:calc(var(--u)*.3)}
+.gf-preise .tb{width:calc(var(--u)*8);height:calc(var(--u)*4.200);background:center/contain no-repeat}
+.gf-preise b{display:block;font-size:calc(var(--u)*1.900)}
+.gf-preise small{color:#c9b8f2;font-size:calc(var(--u)*1.500)}
+.gf-preise .set{padding:0 calc(var(--u)*1.200);font-size:calc(var(--u)*1.700)}
+#gfilm .btns{display:flex;gap:calc(var(--u)*1.500);align-items:center;animation:gf-karte .5s .3s cubic-bezier(.2,1.5,.4,1) both}
+#gfilm .btns .go{min-width:calc(var(--u)*30);height:calc(var(--u)*7);font-size:calc(var(--u)*3);background:linear-gradient(#c79bff,#6a2be0);--e:#35107e;color:#fff;text-shadow:0 1px 3px #0008;animation:gf-puls 1.6s ease-in-out infinite}
+@keyframes gf-puls{50%{transform:scale(1.045)}}
+.calm #gfilm *,.calm #gfilm{animation:none!important}
+
 /* Feiertage: Hängeschild im Club, Reiter und Fortschritt im Shop */
 #club .festort{position:absolute;display:grid;grid-template-columns:calc(var(--u)*3.200) auto;gap:calc(var(--u)*.3) calc(var(--u)*.6);align-items:center;justify-content:center;text-align:left;padding:calc(var(--u)*.7) calc(var(--u)*.5) calc(var(--u)*.6);border-radius:calc(var(--u)*.9);line-height:1.050;color:#fff6e0;background:linear-gradient(160deg,var(--f1),var(--f2));box-shadow:0 0 0 calc(var(--u)*.18) #ffe08a,0 0 calc(var(--u)*2.200) var(--f3),0 calc(var(--u)*.7) calc(var(--u)*1.400) #000a;transform-origin:50% -60%;animation:pendel 4.500s steps(30,jump-none) infinite alternate;z-index:3}
 @keyframes pendel{from{transform:rotate(-1.300deg)}to{transform:rotate(1.300deg)}}
@@ -3041,60 +3067,61 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798226390"></script>
-<script src="rooms.js?v=1798226390"></script>
-<script src="sound.js?v=1798226390"></script>
-<script src="music.js?v=1798226390"></script>
-<script src="bots.js?v=1798226390"></script>
-<script src="doppel.js?v=1798226390"></script>
-<script src="figuren.js?v=1798226390"></script>
-<script src="figuren_nacht.js?v=1798226390"></script>
-<script src="faces.js?v=1798226390"></script>
-<script src="mimik.js?v=1798226390"></script>
-<script src="leben.js?v=1798226390"></script>
-<script src="foyer.js?v=1798226390"></script>
-<script src="backs.js?v=1798226390"></script>
-<script src="effekte.js?v=1798226390"></script>
-<script src="effekte_watt.js?v=1798226390"></script>
-<script src="effekte_klein.js?v=1798226390"></script>
-<script src="effekte_gross.js?v=1798226390"></script>
-<script src="effekte_feste.js?v=1798226390"></script>
-<script src="auftritt.js?v=1798226390"></script>
-<script src="nachtraeume.js?v=1798226390"></script>
-<script src="auftritt_nacht.js?v=1798226390"></script>
-<script src="festraeume.js?v=1798226390"></script>
-<script src="feste.js?v=1798226390"></script>
-<script src="kurier.js?v=1798226390"></script>
-<script src="spuren.js?v=1798226390"></script>
-<script src="coach.js?v=1798226390"></script>
-<script src="lessons.js?v=1798226390"></script>
-<script src="glossar.js?v=1798226390"></script>
-<script src="sprueche.js?v=1798226390"></script>
-<script src="sprueche2.js?v=1798226390"></script>
-<script src="sprueche3.js?v=1798226390"></script>
-<script src="persona.js?v=1798226390"></script>
-<script src="talk.js?v=1798226390"></script>
-<script src="memory.js?v=1798226390"></script>
-<script src="stats.js?v=1798226390"></script>
-<script src="check.js?v=1798226390"></script>
-<script src="money.js?v=1798226390"></script>
-<script src="career.js?v=1798226390"></script>
-<script src="daily.js?v=1798226390"></script>
-<script src="watten.js?v=1798226390"></script>
-<script src="wattbots.js?v=1798226390"></script>
-<script src="wattblatt.js?v=1798226390"></script>
-<script src="wattraum.js?v=1798226390"></script>
-<script src="wattmenu.js?v=1798226390"></script>
-<script src="wattwort.js?v=1798226390"></script>
-<script src="wattspiel.js?v=1798226390"></script>
-<script src="watttalk.js?v=1798226390"></script>
-<script src="nachtregeln.js?v=1798226390"></script>
-<script src="nacht.js?v=1798226390"></script>
-<script src="nachtlevel.js?v=1798226390"></script>
-<script src="story.js?v=1798226390"></script>
-<script src="supabase.js?v=1798226390"></script>
-<script src="net.js?v=1798226390"></script>
-<script src="storyfilm.js?v=1798226390"></script>
+<script src="engine.js?v=1798227544"></script>
+<script src="rooms.js?v=1798227544"></script>
+<script src="sound.js?v=1798227544"></script>
+<script src="music.js?v=1798227544"></script>
+<script src="bots.js?v=1798227544"></script>
+<script src="doppel.js?v=1798227544"></script>
+<script src="figuren.js?v=1798227544"></script>
+<script src="figuren_nacht.js?v=1798227544"></script>
+<script src="faces.js?v=1798227544"></script>
+<script src="mimik.js?v=1798227544"></script>
+<script src="leben.js?v=1798227544"></script>
+<script src="foyer.js?v=1798227544"></script>
+<script src="backs.js?v=1798227544"></script>
+<script src="effekte.js?v=1798227544"></script>
+<script src="effekte_watt.js?v=1798227544"></script>
+<script src="effekte_klein.js?v=1798227544"></script>
+<script src="effekte_gross.js?v=1798227544"></script>
+<script src="effekte_feste.js?v=1798227544"></script>
+<script src="auftritt.js?v=1798227544"></script>
+<script src="nachtraeume.js?v=1798227544"></script>
+<script src="auftritt_nacht.js?v=1798227544"></script>
+<script src="festraeume.js?v=1798227544"></script>
+<script src="feste.js?v=1798227544"></script>
+<script src="kurier.js?v=1798227544"></script>
+<script src="spuren.js?v=1798227544"></script>
+<script src="coach.js?v=1798227544"></script>
+<script src="lessons.js?v=1798227544"></script>
+<script src="glossar.js?v=1798227544"></script>
+<script src="sprueche.js?v=1798227544"></script>
+<script src="sprueche2.js?v=1798227544"></script>
+<script src="sprueche3.js?v=1798227544"></script>
+<script src="persona.js?v=1798227544"></script>
+<script src="talk.js?v=1798227544"></script>
+<script src="memory.js?v=1798227544"></script>
+<script src="stats.js?v=1798227544"></script>
+<script src="check.js?v=1798227544"></script>
+<script src="money.js?v=1798227544"></script>
+<script src="career.js?v=1798227544"></script>
+<script src="daily.js?v=1798227544"></script>
+<script src="watten.js?v=1798227544"></script>
+<script src="wattbots.js?v=1798227544"></script>
+<script src="wattblatt.js?v=1798227544"></script>
+<script src="wattraum.js?v=1798227544"></script>
+<script src="wattmenu.js?v=1798227544"></script>
+<script src="wattwort.js?v=1798227544"></script>
+<script src="wattspiel.js?v=1798227544"></script>
+<script src="watttalk.js?v=1798227544"></script>
+<script src="nachtregeln.js?v=1798227544"></script>
+<script src="nacht.js?v=1798227544"></script>
+<script src="nachtlevel.js?v=1798227544"></script>
+<script src="geheimfilm.js?v=1798227544"></script>
+<script src="story.js?v=1798227544"></script>
+<script src="supabase.js?v=1798227544"></script>
+<script src="net.js?v=1798227544"></script>
+<script src="storyfilm.js?v=1798227544"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -12368,6 +12395,7 @@ function finale(l, c) {
           startLevel(next);
         };
     };
+  if (won.some(x => x.need === 30)) gfVorher();
   if (c.win && !c.unlucky && l.win) talk(l.win, 'Ergebnis', result);
   else result();
 }
@@ -12399,7 +12427,7 @@ function reveal(l, won, next) {
   const el = $('talk'),
     show = () => {
       el.onclick = null;
-      el.innerHTML = `<div class="res"><h2>${l.id === 30 ? 'Geheime Runde freigeschaltet' : l.id === 60 ? 'Meister der Schatten' : 'Geheimer Preis'}</h2><div style="font-size:calc(var(--u)*2.1)">${l.id === 30 ? 'Alle Gegner haben dazugelernt. Und am Ende jedes Kapitels wartet ein Nachtgast. Besiegst du ihn, spielt er ab dann an deinem Tisch mit.' : l.id === 60 ? 'Du hast alles geschafft, was es hier zu schaffen gibt.' : 'Du findest ihn auch unter Karriere, Tisch-Look.'}</div></div><div id="prize">${won.map((x, i) => `<div>${sample(x.kind, x.id)}<span>${x.name}</span><small>${LOOKNAME[x.kind]}</small><button class="set" data-i="${i}">Benutzen</button></div>`).join('')}</div><div class="btns"><button class="act fold">Übersicht</button>${next ? `<button class="act go">${l.id === 30 ? 'Geheime Runde starten' : 'Nächstes Level'}</button>` : ''}</div>`;
+      el.innerHTML = `<div class="res"><h2>${l.id === 60 ? 'Meister der Schatten' : 'Geheimer Preis'}</h2><div style="font-size:calc(var(--u)*2.1)">${l.id === 60 ? 'Du hast alles geschafft, was es hier zu schaffen gibt.' : 'Du findest ihn auch unter Karriere, Tisch-Look.'}</div></div><div id="prize">${won.map((x, i) => `<div>${sample(x.kind, x.id)}<span>${x.name}</span><small>${LOOKNAME[x.kind]}</small><button class="set" data-i="${i}">Benutzen</button></div>`).join('')}</div><div class="btns"><button class="act fold">Übersicht</button>${next ? `<button class="act go">Nächstes Level</button>` : ''}</div>`;
       el.hidden = false;
       sfx('win3');
       effect('fireworks');
@@ -12426,10 +12454,28 @@ function reveal(l, won, next) {
         };
     };
   if (l.id !== 30) return show();
-  stage.classList.add('dark');
+  // Level 30 geschafft: der große Film, an seinem Ende stehen Preise und Knöpfe
   life.nachtda = 1;
   keepLife();
-  talk(Nachtlevel.GRUSS, 'Zeig her', show);
+  el.hidden = true;
+  const zur = () => {
+    lvNow = next.id;
+    setup(true);
+  };
+  geheimFilm(
+    [
+      ['fold', 'Übersicht', zur],
+      [
+        'go',
+        'Runde 2 starten',
+        () => {
+          lvNow = next.id;
+          startLevel(next);
+        }
+      ]
+    ],
+    won
+  );
 }
 /* ---------- Avatar-Editor ---------- */
 let makerTab = 0;
@@ -12465,7 +12511,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798226390';
+const BUILD = '1798227544';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -12910,6 +12956,161 @@ function pawnShop() {
         })
     );
 }
+/* ---------- Der Film zur geheimen Runde ----------
+   Läuft einmal, wenn Level 30 geschafft ist (reveal in 17_lernstory.js) oder beim ersten Besuch der geheimen Seite. Gemalt wird in geheimfilm.js, die Musik liegt
+   in stimme/geheim.m4a, die vier Sätze sind dieselben wie in Nachtlevel.GRUSS. Antippen springt zum Ende, dort stehen Preise und Knöpfe */
+const GF_TON = [['stimme/geheim.m4a', 0, 0.95]],
+  gfStimmen = () => {
+    const Z = Geheimfilm.Z,
+      ab = [Z.hans, Z.magnus, Z.vera, Z.schatten],
+      lang = [5.05, 3.95, 3.05, 2.7]; // so lange steht der Untertitel
+    return Nachtlevel.GRUSS.map(([id, t], i) => ({
+      id,
+      t,
+      ab: ab[i],
+      bis: ab[i] + lang[i],
+      url: voiceMap && voiceMap[t] ? 'stimme/' + voiceMap[t] : ''
+    }));
+  };
+let gfBilder = null;
+/* Figuren als Bilder holen, sobald klar ist, dass der Film gleich kommt */
+function gfVorher() {
+  if (opts.vol) [...GF_TON.map(x => x[0]), ...gfStimmen().map(x => x.url)].forEach(u => u && Sound.vorab(u));
+  const eins = svg =>
+    new Promise(ok => {
+      const b = new Image();
+      b.onload = () => ok(b);
+      b.onerror = () => ok(null);
+      b.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    });
+  return (gfBilder = Promise.all([
+    ...Geheimfilm.IDS.map(id => eins(Faces.bild(id === 'schatten' ? { wear: purse.wear, look: purse.look } : id))),
+    eins(Faces.bild({ wear: purse.wear, look: purse.look })),
+    document.fonts && document.fonts.load ? document.fonts.load("700 40px 'Barlow Condensed'").catch(() => 0) : 0
+  ]).then(l => {
+    const f = { ich: l[6] };
+    Geheimfilm.IDS.forEach((id, i) => (f[id] = l[i]));
+    return f;
+  }));
+}
+/* knoepfe: [[Klasse, Text, Funktion]], dazu: Preise wie in reveal. Ohne Bewegungen gibt es gleich das Schlussbild */
+async function geheimFilm(knoepfe, dazu = []) {
+  if ($('gfilm')) return;
+  const el = document.createElement('div'),
+    Z = Geheimfilm.Z,
+    saetze = gfStimmen();
+  el.id = 'gfilm';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-label', 'Die geheime Runde');
+  el.innerHTML = `<canvas></canvas><p class="gf-satz" hidden></p><small class="gf-hin">Antippen überspringt</small><div class="gf-ende" hidden>${
+    dazu.length
+      ? `<div class="gf-preise">${dazu.map((x, i) => `<div>${sample(x.kind, x.id)}<span><b>${x.name}</b><small>${LOOKNAME[x.kind]}</small></span><button class="set" data-i="${i}">Benutzen</button></div>`).join('')}</div>`
+      : ''
+  }<div class="btns">${knoepfe.map(([k, t], i) => `<button class="act ${k}" data-k="${i}">${t}</button>`).join('')}</div></div>`;
+  stage.append(el);
+  document.querySelectorAll('.quip').forEach(e => e.remove());
+  if (window.Music && Music.duck) Music.duck(0, 0.6);
+  let zu = false,
+    fertig = false,
+    ton = null,
+    t = 0,
+    letzt = 0;
+  const alt = showNow,
+    ende = () => {
+      if (zu) return;
+      zu = true;
+      if (ton) ton.stop(0.7);
+      showNow = alt;
+      if (window.Music && Music.duck) Music.duck(1, 2);
+      el.classList.add('weg');
+      setTimeout(() => el.remove(), 420);
+    },
+    schluss = () => {
+      if (fertig) return;
+      fertig = true;
+      el.classList.add('fertig');
+      el.querySelector('.gf-satz').hidden = el.querySelector('.gf-hin').hidden = true;
+      el.querySelector('.gf-ende').hidden = false;
+      vibr([40, 40, 40, 40, 160]);
+    };
+  showNow = schluss; // hält die Musik leise, bis der Film vorbei ist
+  el.onclick = e => {
+    const b = e.target.closest('button');
+    if (b && b.dataset.k) {
+      const f = knoepfe[+b.dataset.k][2];
+      sfx('tap');
+      ende();
+      return f();
+    }
+    if (b && b.dataset.i) {
+      const x = dazu[+b.dataset.i];
+      useLook(x.kind, x.id);
+      b.textContent = 'Benutzt ✓';
+      b.disabled = true;
+      return sfx('card');
+    }
+    if (fertig || t < 0.6) return;
+    // überspringen: gleich zum Titel, die Musik klingt aus
+    if (ton) ton.stop(0.35);
+    ton = null;
+    t = Z.ende - 0.02;
+    sfx('n_frei');
+  };
+  const figuren = await (gfBilder || gfVorher()).catch(() => ({}));
+  if (zu) return;
+  const film = Geheimfilm.play(el.querySelector('canvas'), {
+    W,
+    H,
+    dpr: Math.min(sparsam() ? 1 : 1.75, DPR, 860 / H),
+    figuren,
+    schrift: "'Barlow Condensed',sans-serif",
+    sparsam: sparsam()
+  });
+  if (calm) {
+    film.zeit((t = Z.ende + 3));
+    return schluss();
+  }
+  // Die Kulissen der sechs vorab malen, eine nach der anderen, solange der Ton lädt
+  const malen = (async () => {
+    for (const id of Geheimfilm.IDS) {
+      film.vorher(id);
+      await new Promise(r => setTimeout(r));
+    }
+  })();
+  // Ton und Bild starten zusammen. Braucht der Ton zu lange, geht es ohne ihn los
+  const spur = [...GF_TON, ...(opts.voice === false ? [] : saetze.filter(x => x.url).map(x => [x.url, x.ab, 1.1]))];
+  await malen;
+  ton = await Promise.race([Sound.spur(spur).catch(() => null), new Promise(r => setTimeout(() => r(null), 2500))]);
+  if (zu) return ton && ton.stop(0.05);
+  let hieb = 0;
+  const RUCK = [...Z.schlag, ...Z.hieb, Z.drop, Z.drop + 1.2, Z.drop + 2.4, Z.drop + 3.6, Z.ende],
+    lauf = jetzt => {
+      if (zu || !document.contains(el)) return;
+      requestAnimationFrame(lauf);
+      const dt = letzt ? Math.min(0.1, (jetzt - letzt) / 1000) : 0;
+      if (fertig && t > Z.ende + 2 && jetzt - letzt < 30) return; // Schlussbild: 30 Bilder je Sekunde reichen
+      letzt = jetzt;
+      t += dt;
+      if (ton) {
+        const d = ton.zeit() - t; // dem Ton folgen, kleine Abweichungen sanft
+        t += Math.abs(d) > 0.25 && d > -2 ? d : d * 0.08;
+      }
+      t = Math.max(0, t);
+      film.zeit(t);
+      while (hieb < RUCK.length && t >= RUCK[hieb]) if (t - RUCK[hieb++] < 0.2) vibr(hieb === 10 ? [30, 30, 120] : 26);
+      const s = !fertig && saetze.find(x => t >= x.ab && t < x.bis),
+        p = el.querySelector('.gf-satz');
+      if (s ? p.dataset.id !== s.id || p.hidden : !p.hidden) {
+        p.hidden = !s;
+        if (s) {
+          p.dataset.id = s.id;
+          p.innerHTML = `<b>${s.id === 'schatten' ? '???' : byId[s.id].name}</b>${s.t}`;
+        }
+      }
+      if (t >= Z.ende + 0.3) schluss();
+    };
+  requestAnimationFrame(lauf);
+}
 /* ---------- Die Nachtgäste: Anzeige der sechs Bossduelle, Seite der geheimen Runde, Freischalten ----------
    Regeln stehen in nacht.js, Figuren in figuren_nacht.js, Orte in nachtraeume.js, Auftritte in auftritt_nacht.js, Sprüche in sprueche3.js */
 const istNacht = id => !!(byId[id] && byId[id].nacht),
@@ -13191,8 +13392,10 @@ function nachtGruss() {
   if (life.nachtda || DEMO || !$('talk').hidden) return;
   life.nachtda = 1;
   keepLife();
-  talk(Nachtlevel.GRUSS, 'Zeig her', () => sfx('n_frei'));
+  nachtFilm();
 }
+// Der Film noch einmal, zum Beispiel für Freunde, die danebensitzen
+const nachtFilm = () => geheimFilm([['go', 'Zu den Nachtgästen', () => sfx('card')]]);
 const nachtBild = (id, zu) => `<span class="numriss ${zu ? 'zu' : ''}">${Faces.umriss(id)}</span>`;
 function nachtSeite(l, busy) {
   const LV = Story.LEVELS,
@@ -13205,7 +13408,7 @@ function nachtSeite(l, busy) {
     b = l.nacht && byId[l.nacht],
     el = $('tale');
   el.className = 'nachts';
-  el.innerHTML = `<div class="nkopf"><b>Die Nachtgäste</b>${DEMO ? '<span>Vorschau</span>' : `<span>${frei.length} von 6 gehören zu deiner Runde</span>`}<span>★ ${sum} von ${RUN.length * 3}</span><i class="weit"></i>${DEMO ? '<button class="set echt">Zum echten Spiel</button><button class="set" id="dszene">Szene am Anfang</button><button class="set" id="dneu">Von vorn</button>' : ''}<button class="set" id="round">Zurück zu Runde 1</button></div>
+  el.innerHTML = `<div class="nkopf"><b>Die Nachtgäste</b>${DEMO ? '<span>Vorschau</span>' : `<span>${frei.length} von 6 gehören zu deiner Runde</span>`}<span>★ ${sum} von ${RUN.length * 3}</span><i class="weit"></i>${DEMO ? '<button class="set echt">Zum echten Spiel</button><button class="set" id="dszene">▶ Film</button><button class="set" id="dneu">Von vorn</button>' : '<button class="set" id="nfilm">▶ Film</button>'}<button class="set" id="round">Zurück zu Runde 1</button></div>
   <div class="nreihe">${KAP.map((x, i) => {
     const g = byId[x.nacht],
       hab = frei.includes(x.nacht),
@@ -13240,6 +13443,7 @@ function nachtSeite(l, busy) {
   $('lv')
     .querySelectorAll('button')
     .forEach(q => (q.onclick = () => zu(LV[+q.dataset.l - 1])));
+  if ($('nfilm')) $('nfilm').onclick = nachtFilm;
   if (DEMO) demoKnoepfe();
   else nachtGruss();
 }
@@ -13343,13 +13547,28 @@ function demoKnoepfe() {
     keepTale();
     location.reload();
   };
-  $('dszene').onclick = () =>
-    reveal(
-      Story.LEVELS[29],
-      Story.SECRETS.filter(x => x.need === 30),
-      nachtLevel('casanova')
-    );
+  $('dszene').onclick = demoFilm;
 }
+/* ?demo=geheim#film: gleich zum Moment nach Level 30. Der Knopf ist nötig, ohne Berührung erlaubt kein Handy Ton */
+function demoErgebnis() {
+  const el = $('talk');
+  el.onclick = null;
+  el.innerHTML = `<div class="res"><h2>Geschafft!</h2><div>${starRow(3, true)}</div><div style="font-size:calc(var(--u)*2.2)">Level 30 gewonnen, das letzte Level der Story</div></div><div class="btns"><button class="act go">Moment … was ist das?</button></div>`;
+  el.hidden = false;
+  gfVorher();
+  el.querySelector('.act').onclick = () => {
+    wake();
+    wide();
+    demoFilm();
+  };
+}
+/* So läuft es im echten Spiel: Ergebnis von Level 30, Knopf, Film, Runde 2 */
+const demoFilm = () =>
+  reveal(
+    Story.LEVELS[29],
+    Story.SECRETS.filter(x => x.need === 30),
+    Story.LEVELS[30]
+  );
 
 /* Online-Tisch aufmachen: Wer dir gehört, kann sich dazusetzen */
 const nachtOnline = () => {
@@ -19646,6 +19865,7 @@ if (opts.guided && purse.look) {
 if (DEMO) {
   demoStart();
   setup(true);
+  if (location.hash === '#film') demoErgebnis();
 } else if (PROBE === 'siege') probe();
 else if (gateNeeded()) gate();
 else afterGate();
@@ -19657,7 +19877,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798226390"></script>
+<script src="install.js?v=1798227544"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

@@ -1644,6 +1644,46 @@
     if (when > AC.currentTime) x.start(when);
     else if (AC.currentTime - when < 0.8) x.start();
   }
+  /* Mehrere Aufnahmen auf einer gemeinsamen Uhr (Film der geheimen Runde): liste = [[url, Sekunde, Lautstärke]]. Liefert { zeit(), stop(s) } oder null ohne Ton */
+  async function spur(liste) {
+    if (!AC || !level) return null;
+    const roh = await Promise.all(liste.map(x => load(x[0]))),
+      buf = await Promise.all(roh.map(r => (r ? AC.decodeAudioData(r.slice(0)).catch(() => null) : null)));
+    if (!buf[0]) return null;
+    if (AC.state !== 'running') {
+      try {
+        await Promise.race([AC.resume(), new Promise(r => setTimeout(r, 300))]);
+      } catch (e) {}
+      if (AC.state !== 'running') return null;
+    }
+    cut();
+    const my = (long = lane()),
+      t0 = AC.currentTime + 0.08,
+      alle = [];
+    buf.forEach((b, i) => {
+      if (!b) return;
+      const x = AC.createBufferSource(),
+        g = AC.createGain();
+      x.buffer = b;
+      g.gain.value = liste[i][2] === undefined ? 1 : liste[i][2];
+      x.connect(g).connect(my.dry);
+      x.start(t0 + liste[i][1]);
+      alle.push(x);
+    });
+    return {
+      zeit: () => AC.currentTime - t0,
+      stop: (s = 0.5) => {
+        if (long === my) long = null;
+        my.dry.gain.setValueAtTime(1, AC.currentTime);
+        my.dry.gain.linearRampToValueAtTime(0.0001, AC.currentTime + s);
+        alle.forEach(x => {
+          try {
+            x.stop(AC.currentTime + s + 0.05);
+          } catch (e) {}
+        });
+      }
+    };
+  }
   /* Kurze Aufnahme (Publikum): ohne v nur vorab laden, mit v abspielen. Gibt eine Funktion zum Ausblenden zurück */
   const SAMP = {};
   function sample(url, v) {
@@ -1720,6 +1760,8 @@
     cut,
     load,
     clip,
+    spur,
+    vorab: load,
     sample,
     volume,
     render,
