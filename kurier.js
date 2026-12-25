@@ -3,6 +3,8 @@
 (function (root) {
   'use strict';
   const NEUES = [
+    ['2026-12-25', 'Hans hat eine neue Stimme', 'Er klingt jetzt wie der alte Kartenfuchs, der er ist. Anhören: Lernen, Story, „So geht’s“.'],
+    ['2026-12-25', 'Siegeffekte', 'Dein Siegeffekt läuft jetzt nur noch bei großen Gewinnen, ab 10 Big Blinds.'],
     [
       '2026-12-25',
       'Überall spielen',

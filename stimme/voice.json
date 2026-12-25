@@ -166,7 +166,6 @@
 "Merk dir, was du siehst. Es bleibt nicht lange.": "s58t2.m4a",
 "Dein Schatten kennt jede deiner Gewohnheiten. Also gewöhn sie dir ab.": "s59t0.m4a",
 "Sie checken immer am Turn. Wussten Sie das? Er weiß es.": "s59t1.m4a",
-"Tu nie zweimal das Gleiche. Dann läuft er ins Leere.": "s59t2.m4a",
 "Endlich. Ich sitze schon die ganze Zeit hinter dir.": "s60t0.m4a",
 "Jede Hand. Jeder Fehler. Ich habe mitgeschrieben.": "s60t1.m4a",
 "Den kannst du nicht durchschauen. Nur überraschen.": "s60t2.m4a",
@@ -234,7 +233,6 @@
 "Die Chance ist höher als der Preis. Mitgehen ist richtig.": "s0fbc8827c.m4a",
 "Jetzt hast du nichts getroffen, und Rubina setzt 700.": "s0f0e1d3fd.m4a",
 "Der Preis ist wieder 25 %, deine Chance aber nur 11 %.": "s0fb88904b.m4a",
-"Zu teuer. Auch der Fold zählt.": "s0f2224f6a.m4a",
 "Kannst du umsonst checken, kostet es nichts. Dann zählt es hier nicht.": "s0f536866d.m4a",
 "Nötig sind 65 %. Von 8 dürfen 2 falsch sein. Knapp daneben zählt halb.": "s0fec9833e.m4a",
 "Sobald drei Karten daliegen, zählt jede deiner Entscheidungen.": "s0fa63c863.m4a",
@@ -307,5 +305,7 @@
 "Nötig sind 70 %. Von 10 dürfen 3 falsch sein. Knapp daneben zählt halb.": "s0fc5cd418.m4a",
 "Nötig sind 75 %. Von 10 dürfen 2 falsch sein. Knapp daneben zählt halb.": "s0f1c981a0.m4a",
 "Nötig sind 82 %. Von 15 dürfen 2 falsch sein. Knapp daneben zählt halb.": "s0fb171279.m4a",
-"Nötig sind 75 %. Von 12 dürfen 3 falsch sein. Knapp daneben zählt halb.": "s0fb9d4557.m4a"
+"Nötig sind 75 %. Von 12 dürfen 3 falsch sein. Knapp daneben zählt halb.": "s0fb9d4557.m4a",
+"Das ist zu teuer. Auch der Fold zählt.": "s0f8b8ef1d.m4a",
+"Mach nie zweimal das Gleiche. Dann läuft er ins Leere.": "s59t2.m4a"
 }

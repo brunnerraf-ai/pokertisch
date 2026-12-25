@@ -418,7 +418,7 @@
           talk: [
             ['hans', 'Dein Schatten kennt jede deiner Gewohnheiten. Also gewöhn sie dir ab.'],
             ['viktor', 'Sie checken immer am Turn. Wussten Sie das? Er weiß es.'],
-            ['hans', 'Tu nie zweimal das Gleiche. Dann läuft er ins Leere.']
+            ['hans', 'Mach nie zweimal das Gleiche. Dann läuft er ins Leere.']
           ]
         }
       ],

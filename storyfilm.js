@@ -197,7 +197,7 @@
         S('Ad Jc', '9d 7s 5h Kh 3c', 2050, 700, [['clara', 'Bet', 700]], ['fold'], 11, 25, [
           ['karten', 'Jetzt hast du nichts getroffen, und Rubina setzt 700.'],
           ['preis', 'Der Preis ist wieder 25 %, deine Chance aber nur 11 %.'],
-          ['knopf', 'Zu teuer. Auch der Fold zählt.']
+          ['knopf', 'Das ist zu teuer. Auch der Fold zählt.']
         ])
       ],
       nicht: [
