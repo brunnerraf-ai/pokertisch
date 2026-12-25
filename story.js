@@ -35,6 +35,8 @@
     sized: r => post(r) && (r.type === 'raise' || r.want === 'raise')
   };
   const flopEq = (h, b, n) => P.equity(h, b.slice(0, 3), n || 1, 120);
+  // Hat ein Gegner mit diesem Board mindestens ein Paar, an dem seine eigenen Karten beteiligt sind?
+  const trifft = (s, b) => s.players.some((p, i) => i && P.category(P.evaluate(p.hole.concat(b))) > P.category(P.evaluate(b)));
   const DEAL = {
     any: all,
     start: (h, b, o) => (o.coin ? B.percentile(h) < 0.25 : true),
@@ -43,6 +45,8 @@
       const e = flopEq(h, b);
       return B.percentile(h) < 0.4 && e > 0.2 && e < 0.6;
     },
+    // wie weak, aber ein Gegner hat am Flop etwas getroffen und setzt deshalb auch
+    druck: (h, b, o) => DEAL.weak(h, b) && trifft(o.s, b.slice(0, 3)),
     draw: (h, b) => {
       const f = b.slice(0, 3);
       return B.percentile(h) < 0.45 && P.category(P.evaluate(h.concat(f))) === 0 && C.outs(h, f).length >= 8;
@@ -51,9 +55,9 @@
     air: (h, b) => B.percentile(h) < 0.5 && flopEq(h, b) < 0.42,
     premium: (h, b, o) => B.percentile(h) < (o.coin ? 0.05 : 0.16),
     defend: h => B.percentile(h) < 0.6,
-    river: (h, b) => {
+    river: (h, b, o) => {
       const c = P.category(P.evaluate(h.concat(b)));
-      return B.percentile(h) < 0.4 && c >= 1 && c <= 3;
+      return B.percentile(h) < 0.4 && c >= 1 && c <= 3 && trifft(o.s, b.slice(0, 3)); // trifft auch ein Gegner, geht es öfter bis zum River
     },
     reraise: (h, b, o) => {
       const p = B.percentile(h);
@@ -114,7 +118,7 @@
         ['hans', 'Auch ein Paar kann zu wenig sein. Wer rechtzeitig aussteigt, spart mehr, als er mit Glück gewinnt.']
       ],
       'Vergleiche deine Chance mit dem Preis. Ist sie kleiner: Fold.',
-      { foes: ['rolf', 'karl', 'igor'], goal: { count: 6 }, count: 'price', deal: 'weak', pass: 0.6 }
+      { foes: ['rolf', 'chris', 'igor'], goal: { count: 5 }, count: 'price', deal: 'druck', pass: 0.6 }
     ),
     L(
       'Duell mit dem Angeber',
@@ -288,7 +292,7 @@
         ['hans', 'Setz, wenn schlechtere Hände bezahlen. Geh mit, wenn der Preis stimmt. Sonst lass los.']
       ],
       'Am River zählen nur noch Value, Bluff und Preis.',
-      { foes: ['yuki', 'clara'], goal: { count: 7 }, count: 'river', deal: 'river', pass: 0.65, help: 'after' }
+      { foes: ['yuki', 'clara'], goal: { count: 5 }, count: 'river', deal: 'river', pass: 0.65, help: 'after' }
     ),
     L(
       'Mit dem Rücken zur Wand',
@@ -516,7 +520,7 @@
     }
     return b;
   };
-  // Nächste Hand mit Karten, die zum Thema passen. Nur die Auswahl ist gelenkt, die Gegner bekommen zufällige Karten.
+  // Nächste Hand mit Karten, die zum Thema passen. Nur die Auswahl ist gelenkt. Die Gegner bekommen zufällige Karten, außer bei druck und river: dort hat einer etwas getroffen.
   function nextHand(s, l) {
     const keep = JSON.stringify(s),
       coin = P.rnd() < 0.6;

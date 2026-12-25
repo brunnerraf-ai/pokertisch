@@ -5,6 +5,11 @@
   const NEUES = [
     [
       '2026-12-25',
+      'Filme zu jedem Level',
+      'Unklar, was im Level zählt? Tipp beim Ziel auf „So geht’s“, dann zeigt Hans es dir. Level 13 zählt jetzt richtig.'
+    ],
+    [
+      '2026-12-25',
       'Erklärungen aus',
       'Du kennst dich schon aus? Tipp bei Lisa auf „Nie mehr zeigen“ oder schalte sie oben rechts in den Optionen ab.'
     ],

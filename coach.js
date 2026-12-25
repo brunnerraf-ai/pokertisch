@@ -389,9 +389,9 @@
           * CAL[best + '-' + t][{ flop: 0, turn: 1, river: 2 }[s.street]];
       loss = Math.round(Math.min(loss, (me.stack / bb) * 0.6, 60) * 10) / 10;
     }
-    const o = L.toCall && !pre ? outs(me.hole, s.board) : [];
+    const o = pre ? [] : outs(me.hole, s.board); // auch ohne Einsatz davor: wer mit Outs selbst setzt, spielt einen Semi-Bluff
     let extra = '';
-    if (o.length && o.length < 18 && P.category(P.evaluate(me.hole.concat(s.board))) < 2) {
+    if (L.toCall && o.length && o.length < 18 && P.category(P.evaluate(me.hole.concat(s.board))) < 2) {
       const u = 52 - 2 - s.board.length,
         two = 1 - ((u - o.length) / u) * ((u - 1 - o.length) / (u - 1));
       extra =

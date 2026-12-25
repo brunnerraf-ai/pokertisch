@@ -729,7 +729,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #stage{background:#08090a}
 #roomc,#tablec{inset:0;width:100%;height:100%;display:block}
 /* Menüs und Gespräche liegen direkt im Raum, der Tisch ist dann verdeckt */
-#stage#stage.ist-setup:not(.ist-voll)>:not(#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#auftritt,#demo,#vorschau,.fx),#stage#stage.ist-voll>:not(#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
+#stage#stage.ist-setup:not(.ist-voll)>:not(#film,#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#auftritt,#demo,#vorschau,.fx),#stage#stage.ist-voll>:not(#film,#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
 #stage#stage.ist-gate>#club{visibility:visible}
 #stage#stage.ist-gate>#club :is(.oben,.los,.schild,.tafel,.ich,.namen,.kegel){visibility:hidden}
 /* Poker-Menüs: ruhiger Filz statt Raum. So bleibt alles lesbar, und das Handy malt den Raum dahinter nicht mit */
@@ -2193,6 +2193,113 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 @keyframes lampe{0%{opacity:1}50%{opacity:.35}}
 .calm .lampe{animation:none}
 
+/* ===== Film zum Level-Ziel und das Fragezeichen davor ===== */
+.lf-frage{display:inline-flex;align-items:center;gap:.4em;position:relative;margin-left:.3em;padding:.12em .7em .12em .2em;border-radius:99px;background:linear-gradient(#ffe28a,#e09a1c);color:#241803;font-weight:700;font-size:1em;line-height:1.2;text-shadow:none;white-space:nowrap;box-shadow:0 calc(var(--u)*.2) 0 #8a5a08}
+.lf-frage::after{content:"";position:absolute;inset:calc(var(--u)*-1.3) calc(var(--u)*-1)}
+.lf-frage i{display:grid;place-items:center;width:1.35em;height:1.35em;border-radius:50%;background:#241803;color:#ffd76a;font-style:normal;font-weight:800}
+#info .lf-frage{pointer-events:auto;font-size:calc(var(--u)*1.9);margin:calc(var(--u)*-.9) 0 calc(var(--u)*-.9) .7em;vertical-align:middle}
+#stage#stage.ist-film>:not(#film,#toast){visibility:hidden}
+#film{position:absolute;inset:0;z-index:44;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) calc(var(--u)*30);gap:calc(var(--u)*.9) calc(var(--u)*1.4);padding:calc(var(--u)*1) calc(var(--u)*1.6) calc(var(--u)*1.2);background:radial-gradient(ellipse at 34% 30%,#1c3f52 0,#0d212d 48%,#060f15 100%);color:#eef4f6;touch-action:manipulation}
+#film[hidden]{display:none}
+#film header{grid-column:1/3;display:flex;align-items:center;gap:calc(var(--u)*.9);font-size:calc(var(--u)*2.500);line-height:1.1}
+#film header b{color:#ffd76a}
+#film header span{flex:1;font-weight:600}
+#film header .vbtn{position:static;flex:none;width:calc(var(--u)*5);height:calc(var(--u)*4.400);display:grid;place-items:center;color:#eef4f6}
+#film header .vbtn svg{width:calc(var(--u)*2.800);height:calc(var(--u)*2.800)}
+#film .lf-zu{flex:none;min-width:calc(var(--u)*5.400);height:calc(var(--u)*4.400);min-height:0;display:grid;place-items:center;font-size:calc(var(--u)*2.200)}
+.lf-tisch{position:relative;min-height:0}
+.lf-filz{position:absolute;inset:calc(var(--u)*3.600) 0 calc(var(--u)*3) 0;border-radius:calc(var(--u)*12);background:radial-gradient(ellipse at 50% 40%,#2a8a5c 0,#17603d 55%,#0d4129 100%);box-shadow:0 0 0 calc(var(--u)*.7) #3a2415,0 0 0 calc(var(--u)*.95) #c79a45,0 calc(var(--u)*1) calc(var(--u)*2) #000a}
+.lf-geg{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:center;gap:calc(var(--u)*1.600)}
+.lf-geg>div{display:grid;justify-items:center;position:relative;min-width:calc(var(--u)*8);line-height:1}
+.lf-geg .ava{width:calc(var(--u)*6);height:calc(var(--u)*6)}
+.lf-geg b{margin-top:calc(var(--u)*-.6);position:relative;background:#0a1218;border-radius:99px;padding:calc(var(--u)*.25) calc(var(--u)*1);font-size:calc(var(--u)*1.600);font-weight:600}
+.lf-geg em{margin-top:calc(var(--u)*.35);background:#ffd76a;color:#241803;border-radius:99px;padding:calc(var(--u)*.3) calc(var(--u)*1);font-size:calc(var(--u)*1.800);font-style:normal;font-weight:700;white-space:nowrap}
+.lf-geg .lf-raus{opacity:.5}
+.lf-geg .lf-raus em{background:#5b6164;color:#fff}
+.lf-mitte{position:absolute;left:0;right:0;top:calc(var(--u)*10.800);display:grid;justify-items:center;gap:calc(var(--u)*.5)}
+.lf-pot{background:#04140ccc;border-radius:99px;padding:calc(var(--u)*.3) calc(var(--u)*1.300);font-size:calc(var(--u)*1.900);font-weight:700;line-height:1.1}
+.lf-brett{display:flex;gap:calc(var(--u)*.7)}
+#film .lf-brett .card{--w:calc(var(--u)*4.800)}
+.lf-leer{width:calc(var(--u)*4.800);height:calc(var(--u)*6.720);border-radius:calc(var(--u)*.5);box-shadow:inset 0 0 0 calc(var(--u)*.15) #ffffff2e}
+.lf-ich{position:absolute;left:calc(var(--u)*5);bottom:0;display:grid;justify-items:center;line-height:1}
+.lf-ich small{margin-top:calc(var(--u)*.4);font-size:calc(var(--u)*1.500);background:#0a1218;border-radius:99px;padding:calc(var(--u)*.2) calc(var(--u)*.9)}
+.lf-hand{display:flex;gap:calc(var(--u)*.5)}
+#film .lf-hand .card{--w:calc(var(--u)*5.800)}
+.lf-gesetzt{position:absolute;left:calc(100% + var(--u)*.9);top:calc(var(--u)*4.300);display:flex;align-items:center;gap:calc(var(--u)*.4);white-space:nowrap;font-weight:700;font-size:calc(var(--u)*1.900)}
+.lf-gesetzt svg{width:calc(var(--u)*3);height:calc(var(--u)*2)}
+.lf-knopf{position:absolute;right:calc(var(--u)*3.500);bottom:calc(var(--u)*.4);display:flex;gap:calc(var(--u)*.8)}
+#film .lf-knopf .act{display:grid;place-content:center;text-align:center;position:relative;overflow:visible;min-width:calc(var(--u)*8.500);height:calc(var(--u)*5.400);min-height:0;font-size:calc(var(--u)*2);transition:opacity .25s,transform .15s}
+#film .lf-knopf small{font-size:.9em}
+.lf-tat{align-self:center;background:#0a1218;border-radius:99px;padding:calc(var(--u)*.7) calc(var(--u)*1.600);font-style:normal;font-weight:700;font-size:calc(var(--u)*2)}
+#film .lf-karte{animation:lf-da .3s calc(var(--i)*.090s) both}
+/* Was gerade erklärt wird, leuchtet */
+#film .lf-gut{transition:translate .3s,box-shadow .3s}
+#film .lf-tisch:is([data-art=hand],[data-art=outs]) .lf-gut{translate:0 calc(var(--u)*-.5);box-shadow:0 0 0 calc(var(--u)*.4) #ffd76a,0 calc(var(--u)*.8) calc(var(--u)*1.2) #000a}
+.lf-tisch[data-art=karten] :is(.lf-brett .card,.lf-pot){box-shadow:0 0 0 calc(var(--u)*.3) #ffd76a}
+.lf-tisch[data-art=gegner] .lf-geg>div:not(.lf-raus) .ava{box-shadow:0 0 0 2px #2a1c03,0 0 0 calc(var(--u)*.5) #ffd76a}
+.lf-tisch[data-art=preis] .lf-pot{box-shadow:0 0 0 calc(var(--u)*.3) #ffd76a}
+.lf-tisch[data-art=preis] .lf-knopf .call{box-shadow:0 0 0 calc(var(--u)*.4) #ffd76a}
+.lf-zug .lf-knopf .act{opacity:.35}
+#film .lf-raise .lf-knopf .raise,#film .lf-call .lf-knopf .call,#film .lf-check .lf-knopf .call,#film .lf-fold .lf-knopf .fold{opacity:1;transform:scale(.94)}
+.lf-fold .lf-hand{opacity:.4;transform:translateY(calc(var(--u)*1));transition:transform .3s,opacity .3s}
+#film .lf-finger{position:absolute;left:55%;top:55%;width:calc(var(--u)*4.200);height:calc(var(--u)*5.400);z-index:3;animation:lf-tipp 1.250s ease-out both;pointer-events:none}
+@keyframes lf-tipp{0%{transform:translate(calc(var(--u)*7),calc(var(--u)*7));opacity:0}45%{transform:translate(calc(var(--u)*1),calc(var(--u)*1.500));opacity:1}70%{transform:translate(calc(var(--u)*1),calc(var(--u)*1.500))}85%{transform:translate(0,0) scale(.86)}100%{transform:translate(0,calc(var(--u)*.4))}}
+.lf-stempel{position:absolute;left:82%;top:calc(var(--u)*13);z-index:4;transform:translateX(-50%) rotate(-6deg);border-radius:calc(var(--u)*1);padding:calc(var(--u)*.6) calc(var(--u)*1.700);font-size:calc(var(--u)*3.200);font-weight:800;line-height:1.1;white-space:nowrap;color:#fff;box-shadow:0 0 0 calc(var(--u)*.4) #fff,0 calc(var(--u)*1) calc(var(--u)*1.800) #000a;animation:lf-stempel .3s cubic-bezier(.2,1.5,.5,1) both}
+.lf-stempel.ja{background:#1f8a4c}
+.lf-stempel.nein{background:#4a5258}
+.lf-stempel.halb{background:#a86a12}
+@keyframes lf-stempel{from{transform:translateX(-50%) rotate(-14deg) scale(1.900);opacity:0}}
+/* Rechte Seite: Zähler, Outs, Preis, Größe */
+.lf-seite{min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.lf-zahl,.lf-mehr:not(:empty){background:#0a171fd9;border-radius:calc(var(--u)*1.400);padding:calc(var(--u)*1) calc(var(--u)*1.400);box-shadow:inset 0 0 0 calc(var(--u)*.15) #ffffff22}
+.lf-zahl{transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.lf-zahl.lf-plus{transform:scale(1.070);box-shadow:inset 0 0 0 calc(var(--u)*.35) #5fe08f}
+.lf-stand{font-size:calc(var(--u)*2.600);font-weight:600;line-height:1}
+.lf-stand b{font-size:calc(var(--u)*5.600);color:#ffd76a;font-variant-numeric:tabular-nums}
+.lf-punkte{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5);margin-top:calc(var(--u)*.7)}
+.lf-punkte i{width:calc(var(--u)*1.500);height:calc(var(--u)*1.500);border-radius:50%;box-shadow:inset 0 0 0 calc(var(--u)*.2) #ffffff66}
+.lf-punkte .an{background:#3fc878;box-shadow:none}
+.lf-outs>b{font-size:calc(var(--u)*2.200);line-height:1.1}
+.lf-outs>b span{color:#ffd76a;font-size:1.400em;font-variant-numeric:tabular-nums}
+.lf-outs>div{display:grid;grid-template-columns:repeat(8,1fr);gap:calc(var(--u)*.4);margin-top:calc(var(--u)*.5)}
+#film .lf-outs .card{--w:100%;width:100%;height:auto;aspect-ratio:5/7;box-shadow:none;animation:lf-da .25s calc(var(--i)*.170s + .250s) both}
+#film .lf-outs .card b{font-size:calc(var(--u)*1.700);position:absolute;inset:4% 0 auto;text-align:center;line-height:1}
+#film .lf-outs .card svg:not(:last-child){display:none}
+#film .lf-outs .card svg:last-child{position:absolute;left:18%;top:auto;right:auto;bottom:8%;width:64%;height:auto}
+@keyframes lf-da{from{transform:translateY(calc(var(--u)*-2));opacity:0}}
+.lf-preis p,.lf-duell p{display:grid;grid-template-columns:1fr auto;gap:calc(var(--u)*.3) calc(var(--u)*1);margin:0 0 calc(var(--u)*.7);font-size:calc(var(--u)*1.900);line-height:1.1}
+.lf-preis u,.lf-duell u{grid-column:1/3;grid-row:2;display:block;height:calc(var(--u)*1.500);border-radius:99px;background:#ffffff22;overflow:hidden;text-decoration:none}
+.lf-preis u i,.lf-duell u i{display:block;height:100%;border-radius:99px;background:#5fc9e8;transform-origin:0 50%;animation:lf-voll .7s ease-out both;transition:width .7s}
+@keyframes lf-voll{from{transform:scaleX(0)}}
+.lf-preis .gut i{background:#3fc878}
+.lf-preis .schlecht i{background:#ef5866}
+.lf-preis .ziel i{background:#ffd76a}
+.lf-duell .er i{background:#ef5866}
+.lf-duell u i{animation:none}
+.lf-duell p:last-child{margin:0}
+.lf-preis span,.lf-duell span{font-weight:700;font-variant-numeric:tabular-nums}
+.lf-preis small{font-size:calc(var(--u)*1.700);opacity:.9}
+.lf-groesse u{display:block;position:relative;height:calc(var(--u)*2);margin-top:calc(var(--u)*3.200);border-radius:99px;text-decoration:none;background:linear-gradient(90deg,#c23a48 0 20%,#3fc878 20% 74%,#c23a48 74%)}
+.lf-groesse em{position:absolute;bottom:calc(var(--u)*-.6);transform:translateX(-50%);font-style:normal;font-weight:800;font-size:calc(var(--u)*2);line-height:1;padding-bottom:calc(var(--u)*3.200)}
+.lf-groesse em::after{content:"";position:absolute;left:50%;bottom:0;width:calc(var(--u)*.7);height:calc(var(--u)*3);margin-left:calc(var(--u)*-.35);border-radius:99px;background:#fff}
+.lf-groesse div{display:grid;grid-template-columns:20fr 54fr 26fr;gap:calc(var(--u)*.4);margin-top:calc(var(--u)*1);font-size:calc(var(--u)*1.500);line-height:1.15;text-align:center}
+/* Letzte Tafel */
+.lf-regel{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:calc(var(--u)*1.300);text-align:center;font-size:calc(var(--u)*2.600);line-height:1.1}
+.lf-regel small{font-size:calc(var(--u)*2.200)}
+.lf-gross{font-size:calc(var(--u)*7);font-weight:800;color:#ffd76a;line-height:1}
+.lf-reihe{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*.8);max-width:calc(var(--u)*58)}
+.lf-reihe i{display:grid;place-items:center;width:calc(var(--u)*4.600);height:calc(var(--u)*4.600);border-radius:50%;font-style:normal;font-weight:800;font-size:calc(var(--u)*2.600);color:#fff;background:#1f8a4c}
+.lf-reihe .nein{background:#b32436}
+/* Fuß: Hans erzählt */
+#film footer{grid-column:1/3;display:flex;align-items:center;gap:calc(var(--u)*1.300);min-height:calc(var(--u)*8)}
+#film footer .ava{width:calc(var(--u)*6.600);height:calc(var(--u)*6.600);flex:none}
+#film footer p{flex:1;margin:0;font-size:calc(var(--u)*2.300);line-height:1.22;font-weight:500}
+.lf-los{display:flex;gap:calc(var(--u)*.8);flex:none}
+#film .lf-los .act{height:calc(var(--u)*5.800);font-size:calc(var(--u)*2.200)}
+.lf-lauf{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*.5);background:#ffffff1c}
+.lf-lauf i{display:block;height:100%;background:#ffd76a;transition:width .3s}
+.calm #film *,.spar #film .lf-outs .card{animation:none!important;transition:none!important}
+
 /* ===== Watten: Wirtshaustisch, bayerisches Blatt, Bierdeckel, Seiten ===== */
 #watt{inset:0;z-index:4;pointer-events:none}
 #watt[hidden]{display:none}
@@ -2780,59 +2887,60 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798214116"></script>
-<script src="rooms.js?v=1798214116"></script>
-<script src="sound.js?v=1798214116"></script>
-<script src="music.js?v=1798214116"></script>
-<script src="bots.js?v=1798214116"></script>
-<script src="doppel.js?v=1798214116"></script>
-<script src="figuren.js?v=1798214116"></script>
-<script src="figuren_nacht.js?v=1798214116"></script>
-<script src="faces.js?v=1798214116"></script>
-<script src="mimik.js?v=1798214116"></script>
-<script src="leben.js?v=1798214116"></script>
-<script src="foyer.js?v=1798214116"></script>
-<script src="backs.js?v=1798214116"></script>
-<script src="effekte.js?v=1798214116"></script>
-<script src="effekte_watt.js?v=1798214116"></script>
-<script src="effekte_klein.js?v=1798214116"></script>
-<script src="effekte_gross.js?v=1798214116"></script>
-<script src="effekte_feste.js?v=1798214116"></script>
-<script src="auftritt.js?v=1798214116"></script>
-<script src="nachtraeume.js?v=1798214116"></script>
-<script src="auftritt_nacht.js?v=1798214116"></script>
-<script src="festraeume.js?v=1798214116"></script>
-<script src="feste.js?v=1798214116"></script>
-<script src="kurier.js?v=1798214116"></script>
-<script src="spuren.js?v=1798214116"></script>
-<script src="coach.js?v=1798214116"></script>
-<script src="lessons.js?v=1798214116"></script>
-<script src="glossar.js?v=1798214116"></script>
-<script src="sprueche.js?v=1798214116"></script>
-<script src="sprueche2.js?v=1798214116"></script>
-<script src="sprueche3.js?v=1798214116"></script>
-<script src="persona.js?v=1798214116"></script>
-<script src="talk.js?v=1798214116"></script>
-<script src="memory.js?v=1798214116"></script>
-<script src="stats.js?v=1798214116"></script>
-<script src="check.js?v=1798214116"></script>
-<script src="money.js?v=1798214116"></script>
-<script src="career.js?v=1798214116"></script>
-<script src="daily.js?v=1798214116"></script>
-<script src="watten.js?v=1798214116"></script>
-<script src="wattbots.js?v=1798214116"></script>
-<script src="wattblatt.js?v=1798214116"></script>
-<script src="wattraum.js?v=1798214116"></script>
-<script src="wattmenu.js?v=1798214116"></script>
-<script src="wattwort.js?v=1798214116"></script>
-<script src="wattspiel.js?v=1798214116"></script>
-<script src="watttalk.js?v=1798214116"></script>
-<script src="nachtregeln.js?v=1798214116"></script>
-<script src="nacht.js?v=1798214116"></script>
-<script src="nachtlevel.js?v=1798214116"></script>
-<script src="story.js?v=1798214116"></script>
-<script src="supabase.js?v=1798214116"></script>
-<script src="net.js?v=1798214116"></script>
+<script src="engine.js?v=1798223820"></script>
+<script src="rooms.js?v=1798223820"></script>
+<script src="sound.js?v=1798223820"></script>
+<script src="music.js?v=1798223820"></script>
+<script src="bots.js?v=1798223820"></script>
+<script src="doppel.js?v=1798223820"></script>
+<script src="figuren.js?v=1798223820"></script>
+<script src="figuren_nacht.js?v=1798223820"></script>
+<script src="faces.js?v=1798223820"></script>
+<script src="mimik.js?v=1798223820"></script>
+<script src="leben.js?v=1798223820"></script>
+<script src="foyer.js?v=1798223820"></script>
+<script src="backs.js?v=1798223820"></script>
+<script src="effekte.js?v=1798223820"></script>
+<script src="effekte_watt.js?v=1798223820"></script>
+<script src="effekte_klein.js?v=1798223820"></script>
+<script src="effekte_gross.js?v=1798223820"></script>
+<script src="effekte_feste.js?v=1798223820"></script>
+<script src="auftritt.js?v=1798223820"></script>
+<script src="nachtraeume.js?v=1798223820"></script>
+<script src="auftritt_nacht.js?v=1798223820"></script>
+<script src="festraeume.js?v=1798223820"></script>
+<script src="feste.js?v=1798223820"></script>
+<script src="kurier.js?v=1798223820"></script>
+<script src="spuren.js?v=1798223820"></script>
+<script src="coach.js?v=1798223820"></script>
+<script src="lessons.js?v=1798223820"></script>
+<script src="glossar.js?v=1798223820"></script>
+<script src="sprueche.js?v=1798223820"></script>
+<script src="sprueche2.js?v=1798223820"></script>
+<script src="sprueche3.js?v=1798223820"></script>
+<script src="persona.js?v=1798223820"></script>
+<script src="talk.js?v=1798223820"></script>
+<script src="memory.js?v=1798223820"></script>
+<script src="stats.js?v=1798223820"></script>
+<script src="check.js?v=1798223820"></script>
+<script src="money.js?v=1798223820"></script>
+<script src="career.js?v=1798223820"></script>
+<script src="daily.js?v=1798223820"></script>
+<script src="watten.js?v=1798223820"></script>
+<script src="wattbots.js?v=1798223820"></script>
+<script src="wattblatt.js?v=1798223820"></script>
+<script src="wattraum.js?v=1798223820"></script>
+<script src="wattmenu.js?v=1798223820"></script>
+<script src="wattwort.js?v=1798223820"></script>
+<script src="wattspiel.js?v=1798223820"></script>
+<script src="watttalk.js?v=1798223820"></script>
+<script src="nachtregeln.js?v=1798223820"></script>
+<script src="nacht.js?v=1798223820"></script>
+<script src="nachtlevel.js?v=1798223820"></script>
+<script src="story.js?v=1798223820"></script>
+<script src="supabase.js?v=1798223820"></script>
+<script src="net.js?v=1798223820"></script>
+<script src="storyfilm.js?v=1798223820"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -3774,7 +3882,7 @@ const info = () => {
   html(
     $('info'),
     me.hole.length
-      ? `<b>${me.folded ? 'Du bist ausgestiegen' : nachtInfo() || P.describe(me.hole, veil === null ? S.board : S.board.slice(0, veil))}</b>${hud()}`
+      ? `<b>${me.folded ? 'Du bist ausgestiegen' : nachtInfo() || P.describe(me.hole, veil === null ? S.board : S.board.slice(0, veil))}</b>${hud()}${S.online || S.probe !== undefined || !tour ? '' : filmFrage(saga())}`
       : ''
   );
 };
@@ -5636,6 +5744,7 @@ function next(on) {
         );
         return;
       }
+      filmHinweis();
       if (me.folded) {
         const z = setTimeout(() => {
           skip = null;
@@ -6817,7 +6926,13 @@ function askMe(on) {
             clock * 1000 * q
           );
       }
-      timer = setTimeout(() => end(S.online ? 'late' : L.canCheck ? { type: 'check' } : { type: 'fold' }), clock * 1000);
+      // solange der Film zum Level-Ziel läuft, steht die Uhr
+      const um = pause => {
+        if (filmDa()) timer = setTimeout(um, 500, true);
+        else if (pause) timer = setTimeout(um, clock * 1000);
+        else end(S.online ? 'late' : L.canCheck ? { type: 'check' } : { type: 'fold' });
+      };
+      timer = setTimeout(um, clock * 1000);
     }
   });
 }
@@ -11538,6 +11653,283 @@ function careerPage() {
       })
   );
 }
+/* ---------- Film zum Level-Ziel ----------
+   Das Fragezeichen neben jedem Ziel (Level 1 bis 30): ein kleiner Tisch spielt vor, welcher Zug zählt, und der Zähler springt auf „1 von 7“.
+   Inhalt und Ablauf stehen in storyfilm.js, hier ist nur die Anzeige. Hans erzählt (stimme/), ohne Ton läuft der Film nach Lesezeit weiter. Tippen heißt weiter */
+let film = null, // {l, z: Schritte, i, n: gezählt, uhr, ende, knopf}
+  filmHaende = 0; // seit so vielen Händen hat im laufenden Level nichts gezählt
+const filmDa = () => !!film,
+  FILM_HAND =
+    '<svg class="lf-finger" viewBox="0 0 40 52" aria-hidden="true"><path d="M13 25V7a4 4 0 018 0v13l11 3c3 1 5 3 4 7l-2 11c-1 5-4 8-9 8h-7c-4 0-6-2-8-5L3 33c-2-4 2-7 5-5z" fill="#ffe3c4" stroke="#3a2415" stroke-width="2.400" stroke-linejoin="round"/><path d="M21 20v6M27 22v5" stroke="#3a2415" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
+  filmFrage = l =>
+    l && !l.dark && Storyfilm.name(l)
+      ? '<button class="lf-frage" data-l="' + l.id + '" aria-label="So geht’s, kurzer Film"><i>?</i>So geht’s</button>'
+      : '';
+
+function filmStart(l, knopf, zu) {
+  film = { l, z: Storyfilm.schritte(l), i: -1, n: 0, uhr: [], knopf: knopf || 'Alles klar', zu };
+  if (!film.z) return (film = null);
+  let el = $('film');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'film';
+    stage.append(el);
+  }
+  const f = Storyfilm.FILME[Storyfilm.name(l)];
+  el.innerHTML = `<header><b>So geht’s:</b><span>${f.was}</span>${voiceBtn()}<button class="set lf-zu" aria-label="Film schließen">✕</button></header>
+    <div class="lf-tisch"></div><aside class="lf-seite"><div class="lf-zahl"></div><div class="lf-mehr"></div></aside>
+    <footer><span class="ava">${Faces.lively('hans')}</span><p></p><div class="lf-los"></div></footer><div class="lf-lauf"><i></i></div>`;
+  el.hidden = false;
+  stage.classList.add('ist-film');
+  sfx('open');
+  el.onclick = e => {
+    const b = e.target.closest('button');
+    if (!film) return;
+    if (!b) return filmWeiter();
+    if (b.classList.contains('lf-zu')) filmEnde();
+    else if (b.classList.contains('vbtn')) {
+      opts.voice = opts.voice === false;
+      save();
+      b.outerHTML = voiceBtn();
+      filmTon();
+    } else if (b.classList.contains('lf-fertig')) {
+      const z = film.zu;
+      filmEnde();
+      if (z) z();
+    } else if (b.classList.contains('lf-neu')) filmVonVorn();
+    else filmWeiter();
+  };
+  filmWeiter();
+}
+function filmVonVorn() {
+  film.i = -1;
+  film.n = 0;
+  filmWeiter();
+}
+function filmEnde() {
+  if (!film) return;
+  film.uhr.forEach(clearTimeout);
+  film = null;
+  hush2();
+  $('film').hidden = true;
+  $('film').innerHTML = '';
+  stage.classList.remove('ist-film');
+  sfx('tap');
+}
+const filmNach = (ms, f) => film.uhr.push(setTimeout(() => film && f(), ms));
+
+/* Ein Schritt weiter. Wer beim Fingertipp schon weiter tippt, sieht sofort das Ergebnis */
+function filmWeiter() {
+  const m = film;
+  if (m.offen) return filmZug();
+  if (m.i >= m.z.length - 1) return;
+  m.uhr.forEach(clearTimeout);
+  m.uhr = [];
+  m.i++;
+  const x = m.z[m.i],
+    el = $('film');
+  el.querySelector('.lf-zahl').classList.remove('lf-plus');
+  const o = el.querySelector('.lf-outs span');
+  if (o) o.textContent = el.querySelectorAll('.lf-out').length;
+  if (x.neu) filmTisch(x);
+  filmZahl(x);
+  filmZeigen(x);
+  const p = el.querySelector('footer p');
+  p.textContent = x.text;
+  el.querySelector('.lf-lauf i').style.width = ((m.i + 1) / m.z.length) * 100 + '%';
+  const letzter = m.i === m.z.length - 1;
+  el.querySelector('.lf-los').innerHTML = letzter
+    ? `<button class="act fold lf-neu">Film nochmal</button><button class="act go lf-fertig">${m.knopf}</button>`
+    : '<button class="act call lf-vor">Weiter</button>';
+  if (x.art === 'knopf') {
+    m.offen = true;
+    filmNach(calm ? 500 : 1150, filmZug);
+  }
+  filmTon();
+}
+/* Vorlesen, danach von selbst weiter. Ohne Ton nach Lesezeit */
+function filmTon() {
+  const m = film,
+    x = m.z[m.i],
+    lesen = Math.max(2800, 1300 + 58 * x.text.length),
+    dann = ms => {
+      clearTimeout(m.weiter);
+      if (m.i < m.z.length - 1) {
+        m.weiter = setTimeout(() => {
+          if (film !== m || m.z[m.i] !== x) return;
+          if (m.offen) filmZug();
+          filmWeiter();
+        }, ms);
+        m.uhr.push(m.weiter);
+      }
+    };
+  speak(x.text, ok => dann(ok ? 900 : lesen));
+  dann(voiceNow ? lesen + 6000 : lesen);
+}
+
+/* ---------- Der kleine Tisch ---------- */
+const filmBetrag = z => (z[1] ? fmt(z[1]) : ''),
+  filmKnoepfe = sz => {
+    const [art, wert] = sz.zug,
+      setzen = !sz.geg.some(g => g[2]);
+    return [
+      sz.zahl ? ['fold', 'Fold', ''] : null,
+      sz.zahl ? ['call', 'Call', fmt(sz.zahl)] : ['check', 'Check', ''],
+      sz.ganz
+        ? null
+        : [
+            'raise',
+            wert === 1000 ? 'All-in' : setzen ? 'Setzen' : 'Erhöhen',
+            art === 'raise' ? (setzen || wert === 1000 ? '' : 'auf ') + filmBetrag(sz.zug) : ''
+          ]
+    ].filter(Boolean);
+  },
+  FARBKNOPF = { fold: 'fold', check: 'call', call: 'call', raise: 'raise' };
+function filmTisch(x) {
+  const t = $('film').querySelector('.lf-tisch'),
+    sz = x.sz,
+    m = film;
+  t.className = 'lf-tisch';
+  if (!sz) {
+    t.innerHTML = filmRegel(m.l);
+    return;
+  }
+  const b = Storyfilm.karten(sz.b),
+    gut = new Set(Storyfilm.wichtig(sz)),
+    k = (c, i) => card(c, (gut.has(c) ? 'lf-gut' : '') + ' lf-karte').replace('class="card', `style="--i:${i}" class="card`),
+    wer = id => (Storyfilm.name(m.l) === 'duell' ? m.l.foes[0] : id);
+  t.innerHTML = `<div class="lf-filz"></div>
+    <div class="lf-geg">${sz.geg
+      .map(
+        ([id, tat, bet]) =>
+          `<div class="${tat === 'Fold' ? 'lf-raus' : ''}"><span class="ava">${face(wer(id))}</span><b>${byId[wer(id)].name}</b>${tat ? `<em>${tat}${bet && !/Blind/.test(tat) ? ' ' + fmt(bet) : ''}</em>` : ''}</div>`
+      )
+      .join('')}</div>
+    <div class="lf-mitte">${sz.pot ? `<span class="lf-pot">Pot ${fmt(sz.pot)}</span>` : ''}<div class="lf-brett">${[0, 1, 2, 3, 4].map(i => (i < b.length ? k(b[i], i) : '<div class="lf-leer"></div>')).join('')}</div></div>
+    <div class="lf-ich"><div class="lf-hand">${Storyfilm.karten(sz.h)
+      .map((c, i) => k(c, i))
+      .join('')}</div><small>Deine Karten</small></div>
+    <div class="lf-knopf">${
+      sz.zug
+        ? filmKnoepfe(sz)
+            .map(([a, w, s]) => `<span class="act ${FARBKNOPF[a]}" data-a="${a}">${w}${s ? `<small>${s}</small>` : ''}</span>`)
+            .join('')
+        : sz.tat
+          ? `<em class="lf-tat">Du: ${sz.tat}</em>`
+          : ''
+    }</div>`;
+  if (!calm) sfx('card');
+}
+/* Letzte Tafel: So viele dürfen falsch sein */
+function filmRegel(l) {
+  const n = l.goal.count;
+  if (!n)
+    return `<div class="lf-regel"><span class="lf-gross">${l.goal.pots ? `${l.goal.pots} Pots` : `${l.goal.duel} Hände`}</span><b>${l.goal.pots ? 'in 25 Händen' : 'mehr Chips als dein Gegner'}</b></div>`;
+  const k = Storyfilm.luft(l);
+  return `<div class="lf-regel"><b>So schaffst du das Level</b><div class="lf-reihe">${Array.from({ length: n }, (_, i) => `<i class="${i < n - k ? 'ja' : 'nein'}">${i < n - k ? '✓' : '✕'}</i>`).join('')}</div><small>${n - k} von ${n} richtig reichen</small></div>`;
+}
+
+/* ---------- Rechte Seite ---------- */
+function filmZahl(x) {
+  const l = film.l,
+    z = $('film').querySelector('.lf-zahl'),
+    g = l.goal;
+  if (g.duel) {
+    const [du, er] = [
+      [3500, 3500],
+      [4250, 2750],
+      [4100, 2900]
+    ][film.n];
+    z.innerHTML = `<div class="lf-duell"><p><b>Du</b><u><i style="width:${du / 70}%"></i></u><span>${fmt(du)}</span></p><p class="er"><b>Gegner</b><u><i style="width:${er / 70}%"></i></u><span>${fmt(er)}</span></p></div>`;
+    return;
+  }
+  const n = g.pots || g.count;
+  z.innerHTML = `<div class="lf-stand"><b>${film.n}</b> von ${n}${g.pots ? ' Pots' : ''}</div><div class="lf-punkte">${Array.from({ length: n }, (_, i) => `<i class="${i < film.n ? 'an' : ''}"></i>`).join('')}</div>`;
+}
+const filmBalken = (name, wert, art) => `<p class="${art}"><b>${name}</b><u><i style="width:${wert}%"></i></u><span>${wert} %</span></p>`;
+function filmZeigen(x) {
+  const el = $('film'),
+    t = el.querySelector('.lf-tisch'),
+    s = el.querySelector('.lf-mehr'),
+    sz = x.sz;
+  t.dataset.art = x.art;
+  if (x.neu) s.innerHTML = '';
+  if (x.art === 'outs') {
+    // jede Karte, die hilft, einzeln hinlegen und mitzählen
+    const h = Storyfilm.karten(sz.h),
+      o = Coach.outs(h, Storyfilm.karten(sz.b)),
+      f = Storyfilm.wichtig(sz)[0] & 3,
+      reihe = [...o.filter(c => (c & 3) === f), ...o.filter(c => (c & 3) !== f)];
+    s.innerHTML = `<div class="lf-outs"><b><span>${calm ? reihe.length : 0}</span> Outs</b><div>${reihe.map((c, i) => card(c, 'lf-out').replace('class="card', `style="--i:${i}" class="card`)).join('')}</div></div>`;
+    if (!calm)
+      reihe.forEach((_, i) =>
+        filmNach(250 + i * 170, () => {
+          s.querySelector('.lf-outs span').textContent = i + 1;
+          if (i % 2 === 0) sfx('tick');
+        })
+      );
+  }
+  if (x.art === 'preis')
+    s.innerHTML = `<div class="lf-preis">${filmBalken('Deine Chance', sz.eq, sz.eq >= sz.need ? 'gut' : 'schlecht')}${filmBalken('Nötig', sz.need, 'ziel')}<small>${fmt(sz.zahl)} von ${fmt(sz.pot + sz.zahl)} im Pot = ${sz.need} %</small></div>`;
+  if (x.art === 'groesse')
+    s.innerHTML = `<div class="lf-groesse"><u><i></i><em style="left:${(sz.zug[1] / sz.pot) * 62}%">${fmt(sz.zug[1])}</em></u><div><span>zu klein</span><span>halber bis ganzer Pot</span><span>zu groß</span></div></div>`;
+  if (x.art === 'knopf') t.querySelector(`[data-a="${sz.zug[0]}"]`).insertAdjacentHTML('beforeend', FILM_HAND);
+  if (sz && sz.halb) (film.n++, filmZahl(x)); // halb zählt im Spiel als Entscheidung, nur nicht ganz als richtig
+  if (x.art === 'nicht')
+    t.insertAdjacentHTML('beforeend', `<div class="lf-stempel ${sz.halb ? 'halb' : 'nein'}">${sz.halb ? 'Halber Punkt' : 'Zählt nicht'}</div>`);
+}
+/* Der Finger hat getippt: Zug ausführen, Stempel, Zähler */
+function filmZug() {
+  const m = film,
+    x = m.z[m.i],
+    t = $('film').querySelector('.lf-tisch'),
+    a = x.sz.zug[0];
+  m.offen = false;
+  t.classList.add('lf-zug', 'lf-' + a);
+  sfx({ fold: 'Fold', check: 'Check' }[a] || 'chip', 4);
+  if (a === 'call' || a === 'raise') {
+    const p = t.querySelector('.lf-pot');
+    p.textContent = `Pot ${fmt(x.sz.pot + (a === 'call' ? x.sz.zahl : x.sz.zug[1]))}`;
+    t.querySelector('.lf-ich').insertAdjacentHTML(
+      'beforeend',
+      `<span class="lf-gesetzt">${disc2Bild(a === 'call' ? x.sz.zahl : x.sz.zug[1])}${fmt(a === 'call' ? x.sz.zahl : x.sz.zug[1])}</span>`
+    );
+  }
+  const duell = !!m.l.goal.duel;
+  if (Storyfilm.name(m.l) === 'pots') {
+    const g = t.querySelector('.lf-geg>div');
+    g.classList.add('lf-raus');
+    g.querySelector('em').textContent = 'Fold';
+  }
+  if (x.plus || duell) m.n++;
+  filmNach(calm ? 0 : 280, () => {
+    t.insertAdjacentHTML('beforeend', `<div class="lf-stempel ja">${duell ? 'Richtig!' : 'Zählt!'}</div>`);
+    filmZahl(x);
+    $('film').querySelector('.lf-zahl').classList.toggle('lf-plus', true);
+    filmNach(700, () => $('film').querySelector('.lf-zahl').classList.remove('lf-plus'));
+    sfx('bonus');
+  });
+}
+const disc2Bild = v => `<svg viewBox="0 0 32 21">${disc2(chipColor(v))}</svg>`;
+
+/* ---------- Die Fragezeichen: am Ziel, am Tisch und nach einem verpassten Level ---------- */
+document.addEventListener(
+  'click',
+  e => {
+    const b = e.target.closest && e.target.closest('.lf-frage');
+    if (!b) return;
+    e.stopPropagation();
+    const los = b.closest('#brief') ? $('go') : b.closest('#talk') ? $('talk').querySelector('.btns .call') : null;
+    filmStart(Story.LEVELS[b.dataset.l - 1], los ? (los.id ? 'Level starten' : 'Level nochmal') : 'Weiterspielen', los && (() => los.click()));
+  },
+  true
+);
+/* Drei Hände vorbei und noch nichts gezählt: auf das Fragezeichen hinweisen, je Level einmal */
+function filmHinweis() {
+  const l = saga();
+  if (!l || !tour || l.dark || !l.goal.count) return;
+  if (tour.hands === 3 && !tour.n && !filmDa()) toast('Noch nichts gezählt? Tipp unten links auf „So geht’s“');
+}
 /* ---------- Lern-Story ---------- */
 const starRow = (n, d) =>
   [1, 2, 3].map(i => `<span class="star ${i <= n ? 'on' : ''}" ${d ? `style="animation-delay:${i * 0.25}s"` : ''}>★</span>`).join('');
@@ -11573,7 +11965,7 @@ function storyMap() {
         )
         .join('')}</div>
     <div id="skill"><b>Deine Stärken</b> <span style="color:#b9cdc0">${sum} von ${RUN.length * 3} Sternen</span><div>${T.map(t => bar(t.n, t.q || 0, t.q === null ? '–' : pc(t.q), weak && t === weak && t.q < 0.85 ? 'n' : '')).join('')}</div></div><div class="duo">${weak && weak.q < 0.85 && Story.unlocked(tale, weak.go) ? `<button class="set" id="weak">Schwäche üben: ${weak.n}</button>` : ''}</div></div>
-    <div><div id="brief" class="box"><h3>${num(l)}. ${l.title}</h3><p>${l.rule}</p><p><b>Ziel:</b> ${Story.goalText(l)}</p>${l.lesson && Lessons.LESSONS[l.lesson - 1] ? `<p class="q">Dazu passt Lektion ${l.lesson}: <button id="tolearn" style="text-decoration:underline;color:var(--gold);font-weight:600">${Lessons.LESSONS[l.lesson - 1].title}${know.done[l.lesson] ? ' ✓' : ''}</button></p>` : ''}<p class="q">${{ tipp: 'Mit Tipps und Erklärungen.', after: 'Ohne Tipps, mit Erklärung nach jeder Entscheidung.', end: 'Ohne Hilfe. Auswertung erst am Ende.' }[l.help]} ${tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern: ${full(rw.star)} Chips.` : '') : `Belohnung: ${full(rw.chips)} Chips, ${rw.xp} Erfahrung.`}</p><button class="act go" id="go">${busy ? 'Weiterspielen' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button></div></div>`;
+    <div><div id="brief" class="box"><h3>${num(l)}. ${l.title}</h3><p>${l.rule}</p><p><b>Ziel:</b> ${Story.goalText(l)} ${filmFrage(l)}</p>${l.lesson && Lessons.LESSONS[l.lesson - 1] ? `<p class="q">Dazu passt Lektion ${l.lesson}: <button id="tolearn" style="text-decoration:underline;color:var(--gold);font-weight:600">${Lessons.LESSONS[l.lesson - 1].title}${know.done[l.lesson] ? ' ✓' : ''}</button></p>` : ''}<p class="q">${{ tipp: 'Mit Tipps und Erklärungen.', after: 'Ohne Tipps, mit Erklärung nach jeder Entscheidung.', end: 'Ohne Hilfe. Auswertung erst am Ende.' }[l.help]} ${tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern: ${full(rw.star)} Chips.` : '') : `Belohnung: ${full(rw.chips)} Chips, ${rw.xp} Erfahrung.`}</p><button class="act go" id="go">${busy ? 'Weiterspielen' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button></div></div>`;
   if ($('chap'))
     [...$('chap').children].forEach((b, i) => {
       if (i < Story.CHAPTERS.length)
@@ -11726,7 +12118,7 @@ function finale(l, c) {
     stand = l.goal.art ? Nachtregeln.stand(tour, l, S) : '',
     result = () => {
       el.onclick = null;
-      el.innerHTML = `<div class="res"><h2>${c.win ? (c.unlucky ? 'Pech gehabt, stark gespielt' : 'Geschafft!') : 'Noch nicht ganz'}</h2><div>${starRow(c.stars, true)}</div><div style="font-size:calc(var(--u)*2.2)">${l.goal.art ? nachtErgebnis(l, c, stand) : tour.n ? pc(a) + ' richtige Entscheidungen' : ''}${c.win && first ? ` · +${full(rw.chips)} Chips · +${rw.xp} Erfahrung · 1 ${l.goal.duel ? 'Level-Truhe' : 'Box'}` : ''}${!c.win && l.goal.count ? `, nötig sind ${pc(l.pass)}` : ''}${offen && !neu ? `<br>${byId[l.nacht].name} kommt erst an deinen Tisch, wenn du ${l.nacht === 'baba' ? 'sie' : 'ihn'} schlägst.` : ''}</div></div>${bad.length ? `<div class="err"><b>${c.win && c.stars === 3 ? 'Kleinigkeiten' : 'Das kannst du besser machen'}</b>${bad.map(b => `<p><b>${b.hand}:</b> ${b.did}${b.same ? '' : ', besser ' + b.best}. ${b.why}</p>`).join('')}</div>` : ''}<div class="btns">${neu ? `<button class="act go">${byId[l.nacht].name} freischalten</button>` : '<button class="act fold">Übersicht</button><button class="act call">Noch einmal</button>'}${neu ? '' : won.length ? `<button class="act go">${l.id === 30 ? 'Moment … was ist das?' : 'Geheimer Preis!'}</button>` : c.win && next ? '<button class="act go">Nächstes Level</button>' : ''}</div>`;
+      el.innerHTML = `<div class="res"><h2>${c.win ? (c.unlucky ? 'Pech gehabt, stark gespielt' : 'Geschafft!') : 'Noch nicht ganz'}</h2><div>${starRow(c.stars, true)}</div><div style="font-size:calc(var(--u)*2.2)">${l.goal.art ? nachtErgebnis(l, c, stand) : tour.n ? pc(a) + ' richtige Entscheidungen' : ''}${c.win && first ? ` · +${full(rw.chips)} Chips · +${rw.xp} Erfahrung · 1 ${l.goal.duel ? 'Level-Truhe' : 'Box'}` : ''}${!c.win && l.goal.count ? `, nötig sind ${pc(l.pass)}` : ''}${c.win ? '' : ' ' + filmFrage(l)}${offen && !neu ? `<br>${byId[l.nacht].name} kommt erst an deinen Tisch, wenn du ${l.nacht === 'baba' ? 'sie' : 'ihn'} schlägst.` : ''}</div></div>${bad.length ? `<div class="err"><b>${c.win && c.stars === 3 ? 'Kleinigkeiten' : 'Das kannst du besser machen'}</b>${bad.map(b => `<p><b>${b.hand}:</b> ${b.did}${b.same ? '' : ', besser ' + b.best}. ${b.why}</p>`).join('')}</div>` : ''}<div class="btns">${neu ? `<button class="act go">${byId[l.nacht].name} freischalten</button>` : '<button class="act fold">Übersicht</button><button class="act call">Noch einmal</button>'}${neu ? '' : won.length ? `<button class="act go">${l.id === 30 ? 'Moment … was ist das?' : 'Geheimer Preis!'}</button>` : c.win && next ? '<button class="act go">Nächstes Level</button>' : ''}</div>`;
       el.hidden = false;
       sfx(c.win ? (c.stars === 3 ? 'win3' : 'win2') : 'lose');
       if (c.win && c.stars === 3) effect('confetti');
@@ -11850,7 +12242,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798214116';
+const BUILD = '1798223820';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -11870,7 +12262,9 @@ document.addEventListener('visibilitychange', () => {
 setTimeout(fresh, 4000);
 /* Lisas Stimme in der Einführung: jede Sprechblase hat ihre Aufnahme, ein Knopf in der Blase schaltet sie ab */
 let voiceMap = null,
-  voiceNow = null;
+  voiceNow = null, // läuft gerade
+  voiceEl = null, // ein Abspieler für alles: iPhones erlauben Ton ohne neuen Tipp nur beim selben
+  voiceNr = 0;
 fetch('stimme/voice.json')
   .then(r => r.json())
   .then(m => {
@@ -11878,6 +12272,7 @@ fetch('stimme/voice.json')
   })
   .catch(() => {});
 const hush2 = () => {
+  voiceNr++;
   if (voiceNow) {
     voiceNow.pause();
     voiceNow = null;
@@ -11887,7 +12282,8 @@ const hush2 = () => {
 setInterval(() => {
   if ($('guide').hidden && !voiceNow && !showNow && Date.now() > dimTill) Music.duck(1, 1.8);
 }, 700); // Erklärung vorbei: Musik wieder normal
-function speak(html) {
+// ende(true), wenn alles gesagt ist, ende(false), wenn das Handy den Ton nicht abspielt
+function speak(html, ende) {
   hush2();
   if (!voiceMap || opts.voice === false) return;
   const t = html
@@ -11904,19 +12300,26 @@ function speak(html) {
   }
   const files = list.map(k => voiceMap[k]).filter(Boolean);
   if (!files.length) return;
+  const nr = voiceNr;
   const go = i => {
     if (i >= files.length) {
       Music.duck(0.45);
+      if (ende) ende(true);
       return;
     }
-    const a = new Audio('stimme/' + files[i]);
+    const a = voiceEl || (voiceEl = new Audio());
+    a.src = 'stimme/' + files[i];
     a.volume = 1;
     voiceNow = a;
     Music.duck(0.22);
     a.onended = () => {
-      if (voiceNow === a) go(i + 1);
+      if (nr === voiceNr) go(i + 1);
     };
-    a.play().catch(() => Music.duck(0.45));
+    a.play().catch(() => {
+      if (nr !== voiceNr) return;
+      Music.duck(0.45);
+      if (ende) ende(false);
+    });
   };
   go(0);
 }
@@ -19036,7 +19439,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798214116"></script>
+<script src="install.js?v=1798223820"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
