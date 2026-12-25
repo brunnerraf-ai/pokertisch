@@ -8,6 +8,7 @@
       'Erklärungen aus',
       'Du kennst dich schon aus? Tipp bei Lisa auf „Nie mehr zeigen“ oder schalte sie oben rechts in den Optionen ab.'
     ],
+    ['2026-12-25', 'Watten zu dritt', 'Den Schlag sagt der Nächste nach dem Geber, die Farbe der Geber selbst.'],
     ['2026-12-25', 'Farben für jedes Handy', 'Karten sind jetzt immer weiß und alle Farben stimmen, auch wenn dein Browser im Dunkelmodus läuft.'],
     ['2026-12-25', 'Story mit Pause', 'App zu, mitten im Level? Kein Problem, unter Lernen spielst du genau dort weiter.'],
     ['2026-12-25', 'Alle Truhen auf einmal', 'Mehrere Boxen gesammelt? Mit „Alle aufmachen“ geht es ruckzuck.'],

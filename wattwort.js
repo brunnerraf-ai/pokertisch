@@ -88,7 +88,7 @@
     [
       ['Ansagen', 'ansagen', 'Ansage', 'angesagt', 'Ansager', 'sagst du an'],
       'Ansagen',
-      'Vor jedem Spiel wird laut gesagt, was gilt: zuerst der <b>Schlag</b>, dann der <b>Trumpf</b>.<br><br>Zu dritt sagt einer beides an und spielt allein gegen die anderen zwei.'
+      'Vor jedem Spiel wird laut gesagt, was gilt: zuerst der <b>Schlag</b>, dann der <b>Trumpf</b>.<br><br>Den Schlag sagt der Nächste nach dem Geber an, den Trumpf der Geber. Zu dritt spielt der mit dem Schlag allein gegen die anderen zwei.'
     ],
     [
       ['Abheben', 'abheben', 'Heb ab', 'hebt ab'],

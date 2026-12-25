@@ -287,7 +287,7 @@
     L('Ohne Netz', ['igor', 'paul'], 'gerda', { rules: { deuten: false } }, 'Wieder ohne Zeichen und mit Gerda, die sich nicht alles merkt.'),
     L('Die Geschäftsleute', ['sina', 'jonas'], 'nina', { boss: 2 }, 'Sina rechnet, Rico macht Druck. Halt dagegen, wenn deine Karten es hergeben.'),
     L('Hüttengaudi', ['clara', 'igor'], 'hans', {}, 'Bis 11 gegen Käpt’n Rubina und Meister Takeo.'),
-    L('Drei am Berg', ['willi', 'yuki'], '', { n: 3 }, 'Zu dritt: Der Ansager spielt allein gegen die anderen beiden. Jeder zählt für sich.'),
+    L('Drei am Berg', ['willi', 'yuki'], '', { n: 3 }, 'Zu dritt: Wer den Schlag ansagt, spielt allein. Der Geber sagt die Farbe an und hält mit dem Dritten dagegen. Jeder zählt für sich.'),
     L('Lange Nacht', ['max', 'ines'], 'hans', { target: 15 }, 'Heute geht es bis 15.'),
     L('Steiler Anstieg', ['willi', 'falk'], 'toni', { score: [0, 5] }, 'Ihr fangt mit 0 zu 5 an.'),
     L('Das Traumpaar', ['aurelio', 'blanche'], 'hans', { boss: 3 }, 'Aurelio und Blanche spielen seit Jahren zusammen. Sie verstehen sich blind.'),
