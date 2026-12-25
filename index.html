@@ -1804,9 +1804,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .tall .fg{overflow:visible}
 .tall .lv-fig{transform:none}
 .tall .lv-body{transform-origin:50% 183%;--amp:.35}
-.tall .wv{display:none}
-.h-wave .tall .wv,.h-thumb .tall .wv{display:inline}
-.h-wave .tall .ar{display:none}
 .kegel{position:absolute;pointer-events:none!important;background:radial-gradient(closest-side,#ffe9b055,#ffe9b000)}
 .namen{position:absolute;transform:translate(-50%,0);display:flex;align-items:center;gap:calc(var(--u)*.8);white-space:nowrap;border-radius:99px;padding:calc(var(--u)*.3) calc(var(--u)*1.4) calc(var(--u)*.3) calc(var(--u)*.4);background:linear-gradient(#2b1a10,#140a05);box-shadow:0 0 0 calc(var(--u)*.13) #d8ad5c,0 calc(var(--u)*.6) calc(var(--u)*1.2) #000b;font-weight:700;font-size:calc(var(--u)*1.95);line-height:1.05;text-align:left}
 .namen .rg{--v:0%;width:calc(var(--u)*4);height:calc(var(--u)*4);flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#1d2a4a 58%,#0000 60%),conic-gradient(#ffd860 var(--v),#ffffff2b 0);font-size:calc(var(--u)*1.9);color:#ffe08a}
@@ -1871,6 +1868,159 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #club .glanz{position:absolute;pointer-events:none!important;--weg:calc(var(--u)*70)}
 #club .glanz .ich{inset:0;width:100%;height:100%;transform:translateX(calc(var(--u)*-70))}
 #club .glanz *{animation:none!important;transition:none!important}
+
+/* Erzeugt von werkzeug/arme.js, bitte nicht von Hand ändern. Arme der stehenden Figuren: Oberarm (.oa) von der Schulter zum Ellbogen, Unterarm mit Hand (.lv-h) */
+.tall .oa{display:none;transform-box:view-box;transition:transform .42s cubic-bezier(.3,1.25,.5,1)}
+.tall .oa.r{transform-origin:44.5px 57px}
+.tall .oa.l{transform-origin:19.5px 57px}
+.tall .hw{transform-origin:0 calc(20*var(--q))}
+.h-cross .tall :is(.al,.ar){display:none}
+.h-clap .tall .hw{animation-name:tClap}
+@keyframes tClap{from{transform:rotate(9deg)}to{transform:rotate(-1deg)}}
+.h-push .tall .hw{animation-name:tPush}
+@keyframes tPush{0%{transform:scale(.9)}100%{transform:scale(1.14)}}
+.h-kiss .tall .lv-h.r .hw{animation-name:tKiss}
+@keyframes tKiss{0%,30%{transform:none}60%,100%{transform:rotate(38deg)}}
+.h-up .tall :is(.al,.ar){display:none}
+.h-up .tall .oa{display:inline}
+.h-up .tall .oa.r{transform:rotate(-149.2deg)}
+.h-up .tall .lv-h.r{transform:translate(calc(56.8*var(--q)),calc(24.6*var(--q))) rotate(13.2deg)}
+.h-up .tall .oa.l{transform:rotate(149.2deg)}
+.h-up .tall .lv-h.l{transform:translate(calc(7.2*var(--q)),calc(24.6*var(--q))) rotate(-13.2deg) scaleX(-1)}
+.h-cheeks .tall :is(.al,.ar){display:none}
+.h-cheeks .tall .oa{display:inline}
+.h-cheeks .tall .oa.r{transform:rotate(-78.9deg)}
+.h-cheeks .tall .lv-h.r{transform:translate(calc(48.5*var(--q)),calc(43*var(--q))) rotate(-32.4deg)}
+.h-cheeks .tall .oa.l{transform:rotate(78.9deg)}
+.h-cheeks .tall .lv-h.l{transform:translate(calc(15.5*var(--q)),calc(43*var(--q))) rotate(32.4deg) scaleX(-1)}
+.h-eyes .tall :is(.al,.ar){display:none}
+.h-eyes .tall .oa{display:inline}
+.h-eyes .tall .oa.r{transform:rotate(-121.6deg)}
+.h-eyes .tall .lv-h.r{transform:translate(calc(41*var(--q)),calc(37.5*var(--q))) rotate(-54.4deg)}
+.h-eyes .tall .oa.l{transform:rotate(121.6deg)}
+.h-eyes .tall .lv-h.l{transform:translate(calc(23*var(--q)),calc(37.5*var(--q))) rotate(54.4deg) scaleX(-1)}
+.h-chest .tall :is(.al,.ar){display:none}
+.h-chest .tall .oa{display:inline}
+.h-chest .tall .oa.r{transform:rotate(-53deg)}
+.h-chest .tall .lv-h.r{transform:translate(calc(36.5*var(--q)),calc(65*var(--q))) rotate(-87deg)}
+.h-chest .tall .oa.l{transform:rotate(53deg)}
+.h-chest .tall .lv-h.l{transform:translate(calc(27.5*var(--q)),calc(65*var(--q))) rotate(87deg) scaleX(-1)}
+.h-clap .tall :is(.al,.ar){display:none}
+.h-clap .tall .oa{display:inline}
+.h-clap .tall .oa.r{transform:rotate(-14.6deg)}
+.h-clap .tall .lv-h.r{transform:translate(calc(37*var(--q)),calc(55*var(--q))) rotate(-34.3deg)}
+.h-clap .tall .oa.l{transform:rotate(14.6deg)}
+.h-clap .tall .lv-h.l{transform:translate(calc(27*var(--q)),calc(55*var(--q))) rotate(34.3deg) scaleX(-1)}
+.h-push .tall :is(.al,.ar){display:none}
+.h-push .tall .oa{display:inline}
+.h-push .tall .oa.r{transform:rotate(-63.1deg)}
+.h-push .tall .lv-h.r{transform:translate(calc(51*var(--q)),calc(45*var(--q))) rotate(-20.1deg)}
+.h-push .tall .oa.l{transform:rotate(63.1deg)}
+.h-push .tall .lv-h.l{transform:translate(calc(13*var(--q)),calc(45*var(--q))) rotate(20.1deg) scaleX(-1)}
+.h-fists .tall :is(.al,.ar){display:none}
+.h-fists .tall .oa{display:inline}
+.h-fists .tall .oa.r{transform:rotate(-54.8deg)}
+.h-fists .tall .lv-h.r{transform:translate(calc(53*var(--q)),calc(46*var(--q))) rotate(-10.8deg)}
+.h-fists .tall .oa.l{transform:rotate(54.8deg)}
+.h-fists .tall .lv-h.l{transform:translate(calc(11*var(--q)),calc(46*var(--q))) rotate(10.8deg) scaleX(-1)}
+.h-head .tall :is(.al,.ar){display:none}
+.h-head .tall .oa{display:inline}
+.h-head .tall .oa.r{transform:rotate(-166deg)}
+.h-head .tall .lv-h.r{transform:translate(calc(46.9*var(--q)),calc(22.5*var(--q))) rotate(-3.5deg)}
+.h-head .tall .oa.l{transform:rotate(166deg)}
+.h-head .tall .lv-h.l{transform:translate(calc(17.1*var(--q)),calc(22.5*var(--q))) rotate(3.5deg) scaleX(-1)}
+.h-ears .tall :is(.al,.ar){display:none}
+.h-ears .tall .oa{display:inline}
+.h-ears .tall .oa.r{transform:rotate(-99.8deg)}
+.h-ears .tall .lv-h.r{transform:translate(calc(49.5*var(--q)),calc(37*var(--q))) rotate(-29.3deg)}
+.h-ears .tall .oa.l{transform:rotate(99.8deg)}
+.h-ears .tall .lv-h.l{transform:translate(calc(14.5*var(--q)),calc(37*var(--q))) rotate(29.3deg) scaleX(-1)}
+.h-shrug .tall :is(.al,.ar){display:none}
+.h-shrug .tall .oa{display:inline}
+.h-shrug .tall .oa.r{transform:rotate(-45.9deg)}
+.h-shrug .tall .lv-h.r{transform:translate(calc(60*var(--q)),calc(48*var(--q))) rotate(13.7deg)}
+.h-shrug .tall .oa.l{transform:rotate(45.9deg)}
+.h-shrug .tall .lv-h.l{transform:translate(calc(4*var(--q)),calc(48*var(--q))) rotate(-13.7deg) scaleX(-1)}
+.h-pray .tall :is(.al,.ar){display:none}
+.h-pray .tall .oa{display:inline}
+.h-pray .tall .oa.r{transform:rotate(-20.6deg)}
+.h-pray .tall .lv-h.r{transform:translate(calc(36.6*var(--q)),calc(56*var(--q))) rotate(-41.2deg)}
+.h-pray .tall .oa.l{transform:rotate(20.6deg)}
+.h-pray .tall .lv-h.l{transform:translate(calc(27.4*var(--q)),calc(56*var(--q))) rotate(41.2deg) scaleX(-1)}
+.h-wave .tall :is(.ar){display:none}
+.h-wave .tall .oa.r{display:inline}
+.h-wave .tall .oa.r{transform:rotate(-147.7deg)}
+.h-wave .tall .lv-h.r{transform:translate(calc(57.6*var(--q)),calc(25*var(--q))) rotate(14.7deg)}
+.h-mouth .tall :is(.ar){display:none}
+.h-mouth .tall .oa.r{display:inline}
+.h-mouth .tall .oa.r{transform:rotate(-125.4deg)}
+.h-mouth .tall .lv-h.r{transform:translate(calc(37*var(--q)),calc(45*var(--q))) rotate(-80.5deg)}
+.h-chin .tall :is(.ar){display:none}
+.h-chin .tall .oa.r{display:inline}
+.h-chin .tall .oa.r{transform:rotate(-26.6deg)}
+.h-chin .tall .lv-h.r{transform:translate(calc(43*var(--q)),calc(54*var(--q))) rotate(-26.6deg)}
+.h-shh .tall :is(.ar){display:none}
+.h-shh .tall .oa.r{display:inline}
+.h-shh .tall .oa.r{transform:rotate(20.2deg)}
+.h-shh .tall .lv-h.r{transform:translate(calc(35.2*var(--q)),calc(51.5*var(--q))) rotate(-11.9deg)}
+.h-one .tall :is(.ar){display:none}
+.h-one .tall .oa.r{display:inline}
+.h-one .tall .oa.r{transform:rotate(-95deg)}
+.h-one .tall .lv-h.r{transform:translate(calc(56*var(--q)),calc(36*var(--q))) rotate(-9.9deg)}
+.h-thumb .tall :is(.ar){display:none}
+.h-thumb .tall .oa.r{display:inline}
+.h-thumb .tall .oa.r{transform:rotate(-117.9deg)}
+.h-thumb .tall .lv-h.r{transform:translate(calc(57*var(--q)),calc(30*var(--q))) rotate(-2.2deg)}
+.h-fist .tall :is(.ar){display:none}
+.h-fist .tall .oa.r{display:inline}
+.h-fist .tall .oa.r{transform:rotate(-72.9deg)}
+.h-fist .tall .lv-h.r{transform:translate(calc(54*var(--q)),calc(42*var(--q))) rotate(-14deg)}
+.h-flex .tall :is(.ar){display:none}
+.h-flex .tall .oa.r{display:inline}
+.h-flex .tall .oa.r{transform:rotate(-109.7deg)}
+.h-flex .tall .lv-h.r{transform:translate(calc(57*var(--q)),calc(32*var(--q))) rotate(-4.6deg)}
+.h-palm .tall :is(.ar){display:none}
+.h-palm .tall .oa.r{display:inline}
+.h-palm .tall .oa.r{transform:rotate(-146.5deg)}
+.h-palm .tall .lv-h.r{transform:translate(calc(38*var(--q)),calc(31*var(--q))) rotate(-47.6deg)}
+.h-knock .tall :is(.ar){display:none}
+.h-knock .tall .oa.r{display:inline}
+.h-knock .tall .oa.r{transform:rotate(26.6deg)}
+.h-knock .tall .lv-h.r{transform:translate(calc(45*var(--q)),calc(56*var(--q))) rotate(26.6deg)}
+.h-drum .tall :is(.ar){display:none}
+.h-drum .tall .oa.r{display:inline}
+.h-drum .tall .oa.r{transform:rotate(-61.2deg)}
+.h-drum .tall .lv-h.r{transform:translate(calc(38*var(--q)),calc(68*var(--q))) rotate(-100.9deg)}
+.h-hold .tall :is(.ar){display:none}
+.h-hold .tall .oa.r{display:inline}
+.h-hold .tall .oa.r{transform:rotate(-30.6deg)}
+.h-hold .tall .lv-h.r{transform:translate(calc(54*var(--q)),calc(50*var(--q))) rotate(5.4deg)}
+.h-read .tall :is(.al,.ar){display:none}
+.h-read .tall .oa{display:inline}
+.h-read .tall .oa.r{transform:rotate(-49.7deg)}
+.h-read .tall .lv-h.r{transform:translate(calc(36.5*var(--q)),calc(62*var(--q))) rotate(-76.4deg)}
+.h-read .tall .oa.l{transform:rotate(49.7deg)}
+.h-read .tall .lv-h.l{transform:translate(calc(27.5*var(--q)),calc(62*var(--q))) rotate(76.4deg) scaleX(-1)}
+.h-kiss .tall :is(.ar){display:none}
+.h-kiss .tall .oa.r{display:inline}
+.h-kiss .tall .oa.r{transform:rotate(-88.8deg)}
+.h-kiss .tall .lv-h.r{transform:translate(calc(43*var(--q)),calc(46*var(--q))) rotate(-55.6deg)}
+.h-nose .tall :is(.ar){display:none}
+.h-nose .tall .oa.r{display:inline}
+.h-nose .tall .oa.r{transform:rotate(54.8deg)}
+.h-nose .tall .lv-h.r{transform:translate(calc(36*var(--q)),calc(46*var(--q))) rotate(10.8deg)}
+.h-hat .tall :is(.ar){display:none}
+.h-hat .tall .oa.r{display:inline}
+.h-hat .tall .oa.r{transform:rotate(-167.8deg)}
+.h-hat .tall .lv-h.r{transform:translate(calc(45.8*var(--q)),calc(22.4*var(--q))) rotate(-5.4deg)}
+.h-tie .tall :is(.ar){display:none}
+.h-tie .tall .oa.r{display:inline}
+.h-tie .tall .oa.r{transform:rotate(-25.7deg)}
+.h-tie .tall .lv-h.r{transform:translate(calc(34*var(--q)),calc(60*var(--q))) rotate(-58.3deg)}
+.h-zeig .tall :is(.ar){display:none}
+.h-zeig .tall .oa.r{display:inline}
+.h-zeig .tall .oa.r{transform:rotate(-126.9deg)}
+.h-zeig .tall .lv-h.r{transform:translate(calc(57*var(--q)),calc(28*var(--q))) rotate(1.4deg)}
 
 /* Siegeffekte liegen über dem Filz, aber unter Spielern, Tischkarten und Sieg-Banner: Karten bleiben immer lesbar */
 .fxw{inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .28s}
@@ -1938,10 +2088,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .h-zeig .lv-h.r{opacity:1;transition-delay:0s;transform:translate(calc(58*var(--q)),calc(24*var(--q))) rotate(6deg)}
 .h-zeig .lv-h.r .hs.open{display:none}
 .h-zeig .lv-h.r .hs.fist{display:inline}
-.h-zeig .tall .wv{display:inline}
-.h-zeig .tall .ar{display:none}
-#auftritt .h-thumb .lv-h.r{transform:translate(calc(58*var(--q)),calc(25*var(--q))) rotate(6deg)}
-#auftritt .h-thumb .tall .ar{display:none}
 #auftritt .name{position:absolute;left:50%;bottom:calc(var(--e)*13);transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:.9;z-index:2;pointer-events:none}
 #auftritt .name b{display:block;font-weight:700;font-size:calc(var(--e)*66);letter-spacing:.04em;text-transform:uppercase;filter:drop-shadow(0 calc(var(--e)*2.500) 0 var(--s)) drop-shadow(0 calc(var(--e)*5) calc(var(--e)*9) #000d)}
 #auftritt .name i{display:inline-block;padding-top:.22em;margin-top:-.22em;font-style:normal;background:var(--f);-webkit-background-clip:text;background-clip:text;color:transparent;animation:wucht .42s cubic-bezier(.2,1.500,.4,1) both;animation-delay:calc(3.250s + var(--i)*55ms)}
@@ -2895,60 +3041,60 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798226057"></script>
-<script src="rooms.js?v=1798226057"></script>
-<script src="sound.js?v=1798226057"></script>
-<script src="music.js?v=1798226057"></script>
-<script src="bots.js?v=1798226057"></script>
-<script src="doppel.js?v=1798226057"></script>
-<script src="figuren.js?v=1798226057"></script>
-<script src="figuren_nacht.js?v=1798226057"></script>
-<script src="faces.js?v=1798226057"></script>
-<script src="mimik.js?v=1798226057"></script>
-<script src="leben.js?v=1798226057"></script>
-<script src="foyer.js?v=1798226057"></script>
-<script src="backs.js?v=1798226057"></script>
-<script src="effekte.js?v=1798226057"></script>
-<script src="effekte_watt.js?v=1798226057"></script>
-<script src="effekte_klein.js?v=1798226057"></script>
-<script src="effekte_gross.js?v=1798226057"></script>
-<script src="effekte_feste.js?v=1798226057"></script>
-<script src="auftritt.js?v=1798226057"></script>
-<script src="nachtraeume.js?v=1798226057"></script>
-<script src="auftritt_nacht.js?v=1798226057"></script>
-<script src="festraeume.js?v=1798226057"></script>
-<script src="feste.js?v=1798226057"></script>
-<script src="kurier.js?v=1798226057"></script>
-<script src="spuren.js?v=1798226057"></script>
-<script src="coach.js?v=1798226057"></script>
-<script src="lessons.js?v=1798226057"></script>
-<script src="glossar.js?v=1798226057"></script>
-<script src="sprueche.js?v=1798226057"></script>
-<script src="sprueche2.js?v=1798226057"></script>
-<script src="sprueche3.js?v=1798226057"></script>
-<script src="persona.js?v=1798226057"></script>
-<script src="talk.js?v=1798226057"></script>
-<script src="memory.js?v=1798226057"></script>
-<script src="stats.js?v=1798226057"></script>
-<script src="check.js?v=1798226057"></script>
-<script src="money.js?v=1798226057"></script>
-<script src="career.js?v=1798226057"></script>
-<script src="daily.js?v=1798226057"></script>
-<script src="watten.js?v=1798226057"></script>
-<script src="wattbots.js?v=1798226057"></script>
-<script src="wattblatt.js?v=1798226057"></script>
-<script src="wattraum.js?v=1798226057"></script>
-<script src="wattmenu.js?v=1798226057"></script>
-<script src="wattwort.js?v=1798226057"></script>
-<script src="wattspiel.js?v=1798226057"></script>
-<script src="watttalk.js?v=1798226057"></script>
-<script src="nachtregeln.js?v=1798226057"></script>
-<script src="nacht.js?v=1798226057"></script>
-<script src="nachtlevel.js?v=1798226057"></script>
-<script src="story.js?v=1798226057"></script>
-<script src="supabase.js?v=1798226057"></script>
-<script src="net.js?v=1798226057"></script>
-<script src="storyfilm.js?v=1798226057"></script>
+<script src="engine.js?v=1798226390"></script>
+<script src="rooms.js?v=1798226390"></script>
+<script src="sound.js?v=1798226390"></script>
+<script src="music.js?v=1798226390"></script>
+<script src="bots.js?v=1798226390"></script>
+<script src="doppel.js?v=1798226390"></script>
+<script src="figuren.js?v=1798226390"></script>
+<script src="figuren_nacht.js?v=1798226390"></script>
+<script src="faces.js?v=1798226390"></script>
+<script src="mimik.js?v=1798226390"></script>
+<script src="leben.js?v=1798226390"></script>
+<script src="foyer.js?v=1798226390"></script>
+<script src="backs.js?v=1798226390"></script>
+<script src="effekte.js?v=1798226390"></script>
+<script src="effekte_watt.js?v=1798226390"></script>
+<script src="effekte_klein.js?v=1798226390"></script>
+<script src="effekte_gross.js?v=1798226390"></script>
+<script src="effekte_feste.js?v=1798226390"></script>
+<script src="auftritt.js?v=1798226390"></script>
+<script src="nachtraeume.js?v=1798226390"></script>
+<script src="auftritt_nacht.js?v=1798226390"></script>
+<script src="festraeume.js?v=1798226390"></script>
+<script src="feste.js?v=1798226390"></script>
+<script src="kurier.js?v=1798226390"></script>
+<script src="spuren.js?v=1798226390"></script>
+<script src="coach.js?v=1798226390"></script>
+<script src="lessons.js?v=1798226390"></script>
+<script src="glossar.js?v=1798226390"></script>
+<script src="sprueche.js?v=1798226390"></script>
+<script src="sprueche2.js?v=1798226390"></script>
+<script src="sprueche3.js?v=1798226390"></script>
+<script src="persona.js?v=1798226390"></script>
+<script src="talk.js?v=1798226390"></script>
+<script src="memory.js?v=1798226390"></script>
+<script src="stats.js?v=1798226390"></script>
+<script src="check.js?v=1798226390"></script>
+<script src="money.js?v=1798226390"></script>
+<script src="career.js?v=1798226390"></script>
+<script src="daily.js?v=1798226390"></script>
+<script src="watten.js?v=1798226390"></script>
+<script src="wattbots.js?v=1798226390"></script>
+<script src="wattblatt.js?v=1798226390"></script>
+<script src="wattraum.js?v=1798226390"></script>
+<script src="wattmenu.js?v=1798226390"></script>
+<script src="wattwort.js?v=1798226390"></script>
+<script src="wattspiel.js?v=1798226390"></script>
+<script src="watttalk.js?v=1798226390"></script>
+<script src="nachtregeln.js?v=1798226390"></script>
+<script src="nacht.js?v=1798226390"></script>
+<script src="nachtlevel.js?v=1798226390"></script>
+<script src="story.js?v=1798226390"></script>
+<script src="supabase.js?v=1798226390"></script>
+<script src="net.js?v=1798226390"></script>
+<script src="storyfilm.js?v=1798226390"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -7457,7 +7603,7 @@ function clubMood(e, id, what, ms) {
   clearTimeout(e._m);
   const setz = c => {
     e.className = c;
-    const g = e.id === 'clubme' && $('club').querySelector('.glanz .ich'); // das Leuchten nimmt dieselbe Haltung ein
+    const g = e === $('clubme') && $('club').querySelector('.glanz .ich'); // das Leuchten nimmt dieselbe Haltung ein
     if (g) g.className = c;
   };
   setz(e.dataset.b + ' ' + m);
@@ -12319,7 +12465,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798226057';
+const BUILD = '1798226390';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -19511,7 +19657,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798226057"></script>
+<script src="install.js?v=1798226390"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

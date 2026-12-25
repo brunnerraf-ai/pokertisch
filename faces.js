@@ -365,7 +365,10 @@
         thumb: `<path d="M-2.600-1.500Q-3.200-5-1.200-9" stroke="${sd}" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="-5.200" y="-3" width="10.400" height="9.600" rx="3.200" fill="${sk}" stroke="${sd}" stroke-width=".7"/><path d="M-2.600-1.500Q-3.200-5-1.200-9" stroke="${sk}" stroke-width="3.800" stroke-linecap="round" fill="none"/>${L('M.2-.6h4.300M-.2 1.800h4.900M.2 4.200h4.300', sd, 0.8)}`
       };
       const armD = 'M0 5q1 14 1 34',
-        arm = `<path d="${armD}" stroke="${cd}" stroke-width="10.600" fill="none"/><path d="${armD}" stroke="${cl}" stroke-width="9" fill="none"/><path d="M3 6q1 14 1 33" stroke="#0002" stroke-width="2.500" fill="none"/><path d="M-4.600 6.200h9.200" stroke="${cd}" stroke-width="1.700" stroke-linecap="round"/>`;
+        arm = o.tall
+          ? // stehende Figur: Unterarm bis zum Ellbogen, der Oberarm (.oa) steckt im Körper. Maße passen zu werkzeug/arme.js
+            `<path d="M0 5v15" stroke="${o.kurz ? sd : cd}" stroke-width="${o.kurz ? 7.6 : 10}" stroke-linecap="round"/><path d="M0 5v15" stroke="${o.kurz ? sk : cl}" stroke-width="${o.kurz ? 6.5 : 8.7}" stroke-linecap="round"/>${o.kurz ? '' : `<path d="M-4.200 5.800h8.400" stroke="${cd}" stroke-width="1.500" stroke-linecap="round"/>`}`
+          : `<path d="${armD}" stroke="${cd}" stroke-width="10.600" fill="none"/><path d="${armD}" stroke="${cl}" stroke-width="9" fill="none"/><path d="M3 6q1 14 1 33" stroke="#0002" stroke-width="2.500" fill="none"/><path d="M-4.600 6.200h9.200" stroke="${cd}" stroke-width="1.700" stroke-linecap="round"/>`;
       const hand = (side, pr) =>
         `<span class="lv-h ${side}"><svg class="lv hw" viewBox="0 0 64 64" aria-hidden="true">${arm}${pr ? '<g class="prs"></g>' : ''}${Object.entries(
           SHAPE
@@ -1309,24 +1312,32 @@
   }
   function stand(wear, look) {
     const { f, over, front } = parts(wear, look);
-    return `<span class="tall">${draw(f, 'me', { live: 1, tall: 1, body: whole(wear, look, 1), cloth: front, over })}</span>`;
+    return `<span class="tall">${draw(f, 'me', { live: 1, tall: 1, kurz: kurzarm(wear, look), body: whole(wear, look, 1), cloth: front, over })}</span>`;
   } // ganze Figur, lebendig (Startseite)
   function whole(wear, look, live) {
     const { l, u, f } = parts(wear, look);
     return limbs(l, u, f, live);
   }
+  const langarm = (l, u) => (u ? !u[7] || !!u[8] : ['hoodie', 'turtle'].includes(l.top));
+  const kurzarm = (wear, look) => {
+    const { l, u } = parts(wear, look);
+    return !langarm(l, u);
+  };
   function limbs(l, u, f, live) {
     // Beine, Rumpf und Arme
     const dress = u ? u[7] : l.top === 'dress' && 'dress',
       pants = dress ? l.k : u ? u[3] : '#3d5a86',
       shoes = u ? u[4] : dress ? '#c8202f' : '#f4f1ea',
-      sleeve = u ? !u[7] || !!u[8] : ['hoodie', 'turtle'].includes(l.top);
+      sleeve = langarm(l, u);
     const skirt = !dress
       ? ''
       : `<path d="${dress === 'gown' ? 'M18.500 80h27l9 33q-22.500 3-45 0z' : 'M18.500 80h27l6 22q-19.500 4-39 0z'}" fill="${u ? u[3] : f.c}"/><path d="M24 84l-3 16M32 84v18M40 84l3 16" stroke="#0002" stroke-width=".8"/>`;
     const arm = (x, y, x2) =>
       `<path d="M${x} ${y}L${x2} 80" stroke="${f.k}" stroke-width="6.500" stroke-linecap="round"/><path d="M${x} ${y}L${sleeve ? x2 : x * 0.55 + x2 * 0.45} ${sleeve ? 77 : 65}" stroke="${f.c}" stroke-width="8.500" stroke-linecap="${sleeve ? 'butt' : 'round'}"/><path d="M${x} ${y}h.1" stroke="${f.c}" stroke-width="8.500" stroke-linecap="round"/>`;
-    const body = `<ellipse cx="32" cy="117" rx="21" ry="3" fill="#0005"/><path d="M20.500 82h23l-1.500 31h-8.500l-1.500-22-1.500 22h-8.500z" fill="${pants}"/><path d="M19 116q0-5 6-5h6v5zM45 116q0-5-6-5h-6v5z" fill="${shoes}" stroke="#0004" stroke-width=".8"/>${skirt}${arm(19.5, 56, 14)}${live ? `<g class="ar">${arm(44.5, 56, 50)}</g><path class="wv" d="M44.500 56L58.500 63" stroke="${f.c}" stroke-width="9" stroke-linecap="round"/>` : arm(44.5, 56, 50)}<path d="${/fem/.test(f.x) || dress ? 'M18 54q5-5 14-5t14 5l-1 9q-3 5-1.500 9l1.500 14q-13 3-26 0l1.500-14q1.500-4-1.500-9z' : 'M17 54q5-5 15-5t15 5l-1.500 32q-13.500 3-27 0z'}" fill="${f.c}"/>${u && u[6] ? '' : u ? '<path d="M32 64v22" stroke="#0005" stroke-width="1"/><circle cx="34" cy="70" r="1" fill="#0006"/><circle cx="34" cy="76" r="1" fill="#0006"/>' : l.top === 'hoodie' ? '<path d="M24 73h16l2 8H22z" fill="#0002"/>' : ''}`;
+    // Oberarm für gehobene Hände, gedreht von 6_arme.css
+    const ober = (x, k) =>
+      `<g class="oa ${k}">${sleeve ? '' : `<path d="M${x} 57v15" stroke="${f.k}" stroke-width="6.500" stroke-linecap="round"/>`}<path d="M${x} 57v${sleeve ? 15 : 8}" stroke="${f.c}" stroke-width="8.700" stroke-linecap="round"/></g>`;
+    const body = `<ellipse cx="32" cy="117" rx="21" ry="3" fill="#0005"/><path d="M20.500 82h23l-1.500 31h-8.500l-1.500-22-1.500 22h-8.500z" fill="${pants}"/><path d="M19 116q0-5 6-5h6v5zM45 116q0-5-6-5h-6v5z" fill="${shoes}" stroke="#0004" stroke-width=".8"/>${skirt}${live ? `<g class="al">${arm(19.5, 56, 14)}</g><g class="ar">${arm(44.5, 56, 50)}</g>${ober(19.5, 'l')}${ober(44.5, 'r')}` : arm(19.5, 56, 14) + arm(44.5, 56, 50)}<path d="${/fem/.test(f.x) || dress ? 'M18 54q5-5 14-5t14 5l-1 9q-3 5-1.500 9l1.500 14q-13 3-26 0l1.500-14q1.500-4-1.500-9z' : 'M17 54q5-5 15-5t15 5l-1.500 32q-13.500 3-27 0z'}" fill="${f.c}"/>${u && u[6] ? '' : u ? '<path d="M32 64v22" stroke="#0005" stroke-width="1"/><circle cx="34" cy="70" r="1" fill="#0006"/><circle cx="34" cy="76" r="1" fill="#0006"/>' : l.top === 'hoodie' ? '<path d="M24 73h16l2 8H22z" fill="#0002"/>' : ''}`;
     return body;
   }
   /* Bosse als ganze Figur für ihren Auftritt: [Farben wie bei SUITS, zusätzlich etwas hinter dem Körper] */
