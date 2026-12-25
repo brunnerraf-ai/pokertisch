@@ -7,7 +7,9 @@
     P = node ? require('./engine.js') : root.Poker,
     B = node ? require('./bots.js') : root.Bots,
     C = node ? require('./coach.js') : root.Coach,
-    N = node ? require('./nacht.js') : root.Nacht;
+    N = node ? require('./nacht.js') : root.Nacht,
+    R = node ? require('./nachtregeln.js') : root.Nachtregeln,
+    NL = node ? require('./nachtlevel.js') : root.Nachtlevel;
   const CHAPTERS = [
     ['Am Küchentisch', 'Anfänger'],
     ['Die Kneipenliga', 'Leicht'],
@@ -60,6 +62,11 @@
     shove: (h, b, o) => {
       const p = B.percentile(h);
       return o.coin ? p < 0.35 : p > 0.25 && p < 0.8;
+    },
+    // Baba Jagas Rezept: öfter ein Blatt, aus dem noch eine fehlende Zutat werden kann
+    zutat: (h, b, o) => {
+      const k = R.SORTE(P.category(P.evaluate(h.concat(b))));
+      return o.coin ? !!k && !(o.s.nacht.topf || []).includes(k) && B.percentile(h) < 0.5 : true;
     }
   };
   const L = (title, who, talk, rule, o) =>
@@ -450,196 +457,8 @@
       }
     )
   ].map((l, i) => Object.assign(l, { id: i + 1, chapter: Math.floor(i / 5) }));
-  /* Geheime Runde: Level 31 bis 60. Gleiche Themen und Bosse, aber die Gegner haben dazugelernt, es gibt keine Hilfe, mehr Aufgaben, strengere Wertung und im Duell startest du mit weniger Chips */
-  const DARK = [
-    ['lisa', 'Du schon wieder! Ich hab geübt. Ich geh jetzt nicht mehr bei allem mit. Nur noch bei fast allem.'],
-    ['hans', 'Die Regel ist dieselbe wie am ersten Tag. Nur verzeiht dir hier niemand mehr einen Fehler.'],
-    ['gerda', 'Oma hat einen Kurs belegt, Schätzchen. So leicht zahl ich dir nichts mehr.'],
-    ['rolf', 'Ich habe trainiert.'],
-    ['chris', 'Rückrunde! Diesmal ohne Glück für dich. Ich hab sogar ein Buch gelesen. Fast ganz.'],
-    ['paul', 'Ich weiß jetzt, dass nicht jedes Paar ein gutes Paar ist. ER WEISS ES NOCH NICHT!'],
-    ['nina', 'Ich rechne jetzt doppelt so schnell. Du auch?'],
-    ['clara', 'Früher war ich nur auf Kreuzfahrt. Jetzt will ich Beute!'],
-    ['otto', 'Ich hab immer noch Angst. Aber ich hab gelernt, sie nicht zu zeigen.'],
-    ['kalle', 'Zehn Jahre König, dann kommst du. Das passiert mir kein zweites Mal!'],
-    ['jonas', 'Vier gegen einen. Und keiner von uns schenkt dir noch was.'],
-    ['susi', 'Bluff mich ruhig, Darling. Diesmal bleibe ich bis zum Abspann.'],
-    ['jonas', 'Den Semi-Bluff kennst du jetzt. Ich habe ihn mir patentieren lassen.'],
-    ['nina', 'Ich sehe an deiner Einsatzgröße, was du hast. Pass auf, was du mir verrätst.'],
-    ['sina', 'Einmal durchschaut zu werden ist Pech. Zweimal wäre peinlich. Für mich.'],
-    ['max', 'Dein Big Blind duftet köstlich. Verteidige ihn, wenn du kannst.'],
-    ['willi', 'Yeehaw, Partner! Mein Colt ist geölt und ich ziehe jetzt schneller.'],
-    ['yuki', 'Ich hab dein letztes Spiel gespeichert, zurückgespult und gepatcht. Heute läuft Version 2.'],
-    ['ines', 'Zehn Blinds! Ich habe den Blitz neu geschliffen! Extra für dich!'],
-    ['aurelio', 'Du hast mir mein Gold genommen. Heute hole ich es zurück. Mit Zinsen.'],
-    ['viktor', 'Ich habe unsere letzte Partie untersucht. Siebzehn Mal. Mit Lupe.'],
-    ['sophia', 'Neun gegen dich. Diesmal hat auch die Katze deine Karten studiert.'],
-    ['leo', 'Das zweite Kapitel ist immer das gefährlichste. Da stirbt gern mal der Held.'],
-    ['vera', 'Ich habe dich erwartet.'],
-    ['magnus', 'Die Krone war nur geliehen. Heute fordere ich sie zurück.'],
-    ['willi', 'Diesmal hab ich auch was, wenn ich erhöhe. Manchmal. Rate mal, wann.'],
-    ['aylin', 'Du liest jetzt Ranges. Gut. Ich lese dich beim Lesen.'],
-    ['fatima', 'Die Schwächen von damals? Die haben wir abgestellt. Neue zu finden ist deine Aufgabe.'],
-    ['ines', 'Acht Blinds! Und Athene hat allen hier das Rechnen beigebracht!'],
-    ['blanche', 'Du hast damals mit Stil gewonnen. Zeig mir, dass es kein Zufall war, chéri.']
-  ];
-  const DARKWIN = {
-    5: [['chris', 'Okay. Okay! Ich sag nie wieder, dass du nur Glück hast.']],
-    10: [['kalle', 'Ich häng dein Bild über den Tresen. Neben meins.']],
-    15: [['sina', 'Zweimal. Du bist gefährlicher als ich.']],
-    20: [['aurelio', 'Behalte das Gold. Du hast es verdient.']],
-    25: [['magnus', 'Dann soll sie dir gehören. Diesmal für immer.']],
-    30: [
-      ['blanche', 'Magnifique. Es war kein Zufall.'],
-      ['hans', 'Ich habe viele unterrichtet. Du bist der Erste, der die geheime Runde geschafft hat.'],
-      ['lisa', 'Wir sind alle so stolz auf dich!']
-    ]
-  };
-  LEVELS.push(
-    ...LEVELS.map((l, i) =>
-      Object.assign(
-        {},
-        l,
-        {
-          id: l.id + 30,
-          dark: true,
-          who: DARK[i][0],
-          talk: [DARK[i]],
-          help: 'end',
-          pass: Math.min(0.85, Math.max(0.7, l.pass + 0.08)),
-          goal: l.goal.count ? { count: l.goal.count + 4 } : l.goal.pots ? { pots: 5 } : { duel: l.goal.duel + 5 }
-        },
-        l.goal.duel ? { mine: Math.round((l.mine || l.stack) * 0.8), win: DARKWIN[l.id] } : {}
-      )
-    )
-  );
-  /* Die Nachtgäste: Am Ende jedes geheimen Kapitels wartet ein eigener Boss (nacht.js). [Chips in Big Blinds: Boss, du, Hände] */
-  const GAST = {
-    35: {
-      nacht: 'casanova',
-      title: 'Rosen beim Flop',
-      stark: [40, 36, 20],
-      talk: [
-        ['casanova', 'Psst. Ich bin durchs Fenster gekommen. Das mache ich immer so.'],
-        ['lisa', 'Vorsicht! Mir hat er beim Flop auch alles versprochen.'],
-        ['casanova', 'Und ich meinte jedes Wort. Bis zum Turn.']
-      ],
-      win: [
-        ['casanova', 'Du hast mir das Herz gebrochen. Und den Stapel.'],
-        ['casanova', 'Ich bleibe. Zum ersten Mal in meinem Leben bleibe ich.']
-      ]
-    },
-    40: {
-      nacht: 'capot',
-      title: 'Ein Angebot von Al Capot',
-      stark: [50, 45, 22],
-      talk: [
-        ['capot', 'Schöner Tisch. Wäre doch schade, wenn ihm etwas passiert.'],
-        ['kalle', 'Dem zahle ich seit Jahren Schutzgeld. In Erdnüssen.'],
-        ['capot', 'Jede Hand ein kleiner Beitrag. Für deine Sicherheit. Vor mir.']
-      ],
-      win: [
-        ['capot', 'Du hast Mumm, Kleines. Ich mag das nicht. Aber ich respektiere es.'],
-        ['capot', 'Ab heute sitze ich auf deiner Seite vom Tisch. Ruf an. Nicht vor zwölf.']
-      ]
-    },
-    45: {
-      nacht: 'baba',
-      title: 'Das Haus auf Hühnerbeinen',
-      stark: [50, 45, 22],
-      talk: [
-        ['baba', 'Hereinspaziert! Das Haus beißt nicht. Es tritt nur.'],
-        ['gerda', 'Die hat mir mal Salz geliehen. Seitdem widerspricht mir meine Suppe.'],
-        ['baba', 'Setz dich ans Feuer. Ich koche heute dein Blatt.']
-      ],
-      win: [
-        ['baba', 'Pfui! Zäh wie ein alter Stiefel, du!'],
-        ['baba', 'Na gut. Das Haus mag dich. Es läuft dir ab jetzt hinterher.']
-      ]
-    },
-    50: {
-      nacht: 'raisputin',
-      title: 'Der Mann, der nicht verliert',
-      stark: [40, 40, 25],
-      talk: [
-        ['raisputin', 'Gift. Eiswasser. Eine sehr lange Treppe. Alles schon versucht worden.'],
-        ['igor', 'Sein Geist ist unruhig. Und sehr laut.'],
-        ['raisputin', 'Und jetzt kommst du. Mit Karten. Schau mir in die Augen. Du willst mitgehen.']
-      ],
-      win: [
-        ['raisputin', 'Zweimal. Das hat noch niemand geschafft.'],
-        ['raisputin', 'Dann bleibe ich eben. Ich habe Zeit. Sehr viel Zeit.']
-      ]
-    },
-    55: {
-      nacht: 'caesar',
-      title: 'Veni, vidi, Raise',
-      stark: [60, 54, 24],
-      talk: [
-        ['caesar', 'Ich kam. Ich sah deinen Stapel. Den Rest kennst du.'],
-        ['sophia', 'Oh nein. Der schon wieder.'],
-        ['caesar', 'Kleopatra! Du schuldest mir noch einen Teppich.']
-      ],
-      win: [
-        ['caesar', 'Auch du?!'],
-        ['caesar', 'Der Senat hat abgestimmt: Ich sitze künftig an deinem Tisch. Der Senat bin ich.']
-      ]
-    },
-    60: {
-      nacht: 'schatten',
-      title: 'Du gegen dich',
-      stark: [60, 54, 25],
-      talk: [
-        ['schatten', 'Endlich. Ich sitze schon die ganze Zeit hinter dir.'],
-        ['schatten', 'Jede Hand. Jeder Fehler. Ich habe mitgeschrieben.'],
-        ['hans', 'Den kannst du nicht durchschauen. Nur überraschen.']
-      ],
-      win: [
-        ['schatten', 'Das … hast du noch nie gemacht.'],
-        ['schatten', 'Dann lerne ich eben weiter. Neben dir. Nicht mehr hinter dir.'],
-        ['hans', 'Seinen eigenen Schatten schlagen. Das hat hier noch niemand geschafft.'],
-        ['lisa', 'Wir sind alle so stolz auf dich!']
-      ]
-    }
-  };
-  // Vorboten: Im Kapitel davor ist der Nachtgast schon zu spüren
-  const VOR = {
-    31: ['lisa', 'Hast du auch so eine Rose vor der Tür gefunden? Ohne Absender?'],
-    33: ['gerda', 'Heute Nacht stand jemand auf meinem Balkon. Sehr höflich. Ich wohne im dritten Stock.'],
-    36: ['kalle', 'Gestern hat einer mein Schaufenster gelobt. Seitdem hab ich Angst.'],
-    38: ['otto', 'Vor der Tür steht ein schwarzes Auto. Es steht da schon seit 1928.'],
-    41: ['heidi', 'Ich habe ein Haus gesehen, das rennt! Diesmal ist es sogar wahr.'],
-    44: ['otto', 'Riecht ihr das? Suppe. Hier gibt es gar keine Küche.'],
-    46: ['willi', 'Mein Pferd geht hier nicht mehr rein. Es sagt, da drin guckt einer.'],
-    48: ['yuki', 'Alle Kerzen sind aus. Hier gab es gar keine Kerzen.'],
-    51: ['sophia', 'Trompeten. Ich hasse Trompeten.'],
-    53: ['leo', 'Vor der Tür stehen achtzig Leute mit Schilden. Das wird kein Krimi mehr.'],
-    56: ['vera', 'Dreh dich nicht um. … Zu spät.'],
-    58: ['fatima', 'Komisch. Du hast zwei Schatten. Einer davon spielt mit.']
-  };
-  let nachts = false;
-  const nacht = () => {
-    // schaltet die sechs neuen Bosse in der geheimen Runde ein
-    if (nachts) return;
-    nachts = true;
-    LEVELS.forEach(l => {
-      const g = GAST[l.id];
-      if (VOR[l.id]) l.talk = l.talk.concat([VOR[l.id]]);
-      if (g)
-        Object.assign(l, {
-          nacht: g.nacht,
-          who: g.nacht,
-          foes: [g.nacht],
-          title: g.title,
-          talk: g.talk,
-          win: g.win,
-          stack: g.stark[0],
-          mine: g.stark[1],
-          goal: { duel: g.stark[2] },
-          deal: 'any'
-        });
-    });
-  };
+  // Geheime Runde: Level 31 bis 60 (nachtlevel.js). Jedes Kapitel gehört einem Boss und hat eigene Regeln, der Trainer hilft dort nicht
+  LEVELS.push(...NL.LISTE);
   // Geheime Preise: was es ab wie vielen geschafften Leveln gibt
   const SECRETS = [
     { need: 30, kind: 'deck', id: 'midnight', name: 'Mitternachtsdeck' },
@@ -685,8 +504,7 @@
     30: 16
   };
   LEVELS.forEach(l => {
-    const k = l.dark ? l.id - 30 : l.id;
-    if (STUDY[k]) l.lesson = STUDY[k];
+    if (STUDY[l.id]) l.lesson = STUDY[l.id];
   });
 
   const future = s => {
@@ -715,7 +533,7 @@
         P.startHand(t);
         if (t.bbSeat !== 0) continue;
       }
-      if (k > 3990 || DEAL[l.deal](t.players[0].hole, future(t), { coin })) break;
+      if (k > 3990 || DEAL[l.deal](t.players[0].hole, future(t), { coin, s: t })) break;
     }
     Object.assign(s, t);
     return s;
@@ -728,7 +546,7 @@
       );
     s.story = l.id;
     if (l.dark) s.hard = true;
-    if (l.nacht) N.start(s, l.nacht);
+    if (l.gast) N.start(s, l.gast, l.regel);
     s.buy = (l.mine || l.stack) * bb;
     return s;
   }
@@ -741,9 +559,24 @@
           ? 0.5
           : 0;
   const begin = l => ({ id: l.id, n: 0, sum: 0, pots: 0, hands: 0, bad: [] });
+  /* Vor jeder Hand: Wer bekommt neue Chips? Im Duell und bei weg niemand, bei fest nur Gegner, die pleite sind, sonst alle */
+  function stapel(s, l) {
+    if (l.goal.duel || l.weg) return;
+    s.players.forEach((p, i) => {
+      if (!l.fest || (i && p.stack <= 0)) p.stack = i ? l.stack * 100 : s.buy;
+    });
+  }
+  // Nach jeder Hand, vor check: mitzählen. Liefert, wie viel vom Ziel dazugekommen ist
+  function hand(run, l, s) {
+    const siege = s.result.winners.some(w => !w.seat) ? 1 : 0;
+    run.hands++;
+    run.letzte = s.handNo;
+    run.pots += siege;
+    return l.goal.art ? R.zaehle(run, l, s) : l.goal.pots ? siege : 0;
+  }
   function note(run, l, r) {
     // eine Entscheidung; gibt zurück, ob sie zählt
-    const ok = (l.goal.count ? COUNT[l.count] : all)(r);
+    const ok = !l.blind && (l.goal.count ? COUNT[l.count] : all)(r);
     if (!ok) return false;
     const x = value(l, r);
     run.n++;
@@ -757,6 +590,7 @@
     const a = accuracy(run),
       g = l.goal,
       stars = ok => (ok ? (a >= 0.92 ? 3 : a >= (l.pass + 0.92) / 2 ? 2 : 1) : 0);
+    if (g.art) return R.fertig(run, l, s, l.blind ? null : a);
     if (g.duel) {
       const me = s.players[0].stack,
         foe = s.players[1].stack;
@@ -773,11 +607,13 @@
     return { done: false };
   }
   const goalText = l =>
-    l.goal.duel
-      ? `Duell gewinnen. Nach ${l.goal.duel} Händen zählt, wer mehr Chips hat. Gut gespielt und nur Pech gilt auch.`
-      : l.goal.pots
-        ? `Gewinne ${l.goal.pots} Pots.`
-        : `${l.goal.count} ${{ pre: 'Entscheidungen vor dem Flop', bets: 'Einsätze nach dem Flop', price: 'Antworten auf Einsätze', draw: 'Entscheidungen mit Outs', pay: 'Entscheidungen gegen einen Einsatz', post: 'Entscheidungen nach dem Flop', free: 'Entscheidungen: setzen oder checken', raised: 'Antworten auf Erhöhungen', river: 'Entscheidungen am River', sized: 'Einsätze in guter Größe' }[l.count] || 'Entscheidungen'}, mindestens ${Math.round(l.pass * 100)} % richtig.`;
+    l.goal.art
+      ? R.zielText(l.goal)
+      : l.goal.duel
+        ? `Duell gewinnen. Nach ${l.goal.duel} Händen zählt, wer mehr Chips hat. Gut gespielt und nur Pech gilt auch.`
+        : l.goal.pots
+          ? `Gewinne ${l.goal.pots} Pots.`
+          : `${l.goal.count} ${{ pre: 'Entscheidungen vor dem Flop', bets: 'Einsätze nach dem Flop', price: 'Antworten auf Einsätze', draw: 'Entscheidungen mit Outs', pay: 'Entscheidungen gegen einen Einsatz', post: 'Entscheidungen nach dem Flop', free: 'Entscheidungen: setzen oder checken', raised: 'Antworten auf Erhöhungen', river: 'Entscheidungen am River', sized: 'Einsätze in guter Größe' }[l.count] || 'Entscheidungen'}, mindestens ${Math.round(l.pass * 100)} % richtig.`;
 
   /* Fortschritt: {v, stars: {Level: 1..3}, stats: {Thema: [richtig, gesamt]}} */
   const TOPICS = {
@@ -807,7 +643,6 @@
     xp: (30 + 15 * l.chapter + (l.goal.duel ? 60 : 0)) * (l.dark ? 2 : 1)
   });
   const api = {
-    nacht,
     SECRETS,
     has,
     CHAPTERS,
@@ -816,6 +651,8 @@
     COUNT,
     create,
     nextHand,
+    stapel,
+    hand,
     begin,
     note,
     check,
