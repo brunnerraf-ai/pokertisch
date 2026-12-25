@@ -243,6 +243,7 @@
       stop = true;
       meta.rev = p.rev;
       apply(p.save);
+      put('pokertisch.sitz', null); // der Stand kommt von einem anderen Handy, dort sitzt man gerade
       location.reload();
       return true;
     }
