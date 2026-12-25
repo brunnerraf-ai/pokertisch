@@ -3,6 +3,7 @@
 (function (root) {
   'use strict';
   const NEUES = [
+    ['2026-12-25', 'Alle Truhen auf einmal', 'Mehrere Boxen gesammelt? Mit „Alle aufmachen“ geht es ruckzuck.'],
     ['2026-12-24', 'Bescherung', 'Vom 24. bis 26. Dezember liegt im Club jeden Tag ein Geschenk für dich.'],
     ['2026-12-24', 'Bayerische Gewinneffekte', 'Beim Watten feiern jetzt Brezen, Freibier und ein Krake mit Hut. Anschauen: Shop, Siege.'],
     ['2026-12-24', 'Kassenbon', 'Wer den Tisch verlässt, bekommt eine Abrechnung mit Stempel.'],
