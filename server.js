@@ -93,6 +93,7 @@
       help: r => T(r).help(r, me.id),
       sign: r => (r.watt ? WO.sign(r, me.id) : false),
       seat: r => (r.watt ? WO.seat(r, me.id, b.k) : false),
+      bot: r => (r.watt ? WO.bot(r, me.id, b.k, typeof b.id === 'string' ? b.id : '') : false),
       view: () => false
     }[op];
     if (!F) no('Unbekannte Anfrage');

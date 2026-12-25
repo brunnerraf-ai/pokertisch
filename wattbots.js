@@ -344,7 +344,7 @@
     }
     const l = blur(rate(g, i, n, lv), NOISE[lv]),
       p = Math.max(...l.map(x => x.p));
-    if (W.canRaise(g, i) && !(g.tried && g.tried === g.handNo + '.' + g.tricks.length + '.' + i)) {
+    if (g.toAct === i && W.canRaise(g, i) && !(g.tried && g.tried === g.handNo + '.' + g.tricks.length + '.' + i)) {
       const lost = op + g.value >= g.target && my + g.value < g.target,
         over = my + g.value >= g.target; // lost: verlieren hieße ohnehin Partie weg, dann kostet Erhöhen nichts
       let want = false;
@@ -358,6 +358,19 @@
       if (want) return { type: 'raise', p };
     }
     return { type: 'card', c: thrifty(g, i, l, lv).c, p };
+  }
+  /* „Gehn ma!“ außer der Reihe: welcher Bot ruft, bevor der Nächste spielt? Selten und nur mit starken Karten. -1: keiner */
+  function ruft(g) {
+    if (g.phase !== 'play') return -1;
+    const l = g.players.map((_, i) => i).filter(i => i !== g.toAct && g.players[i].bot && W.canRaise(g, i));
+    for (const i of l) {
+      const b = who(g.players[i]),
+        lv = b.level;
+      if (rnd() > 0.05 + 0.13 * b.aggr) continue; // die meisten warten, bis sie dran sind
+      if (W.points(g, side(g, i)) + g.value >= g.target) continue;
+      if (chance(g, i, ITER[lv], lv) > 0.84 - 0.2 * b.aggr + 0.05 * (g.value - 2) + (rnd() - 0.5) * NOISE[lv]) return i;
+    }
+    return -1;
   }
   // Soll der Bot deuten? Sobald es erlaubt ist, starke zuverlässiger
   const wantsSign = (g, i) => W.canSign(g, i) && g.players[i].bot;
@@ -495,7 +508,7 @@
     }
     return { v, p: x.p, pb: b.p, did: N(a.c), best: N(b.c), why, a: { type: 'card', c: b.c }, c: a.c, cb: b.c };
   }
-  const api = { judge, decide, chance, rate, wantsSign, ITER, sample, know };
+  const api = { judge, decide, ruft, chance, rate, wantsSign, ITER, sample, know };
   if (node) module.exports = api;
   else root.WattBots = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
