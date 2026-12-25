@@ -554,7 +554,102 @@
       '💎 😶 👑'
     )
   ];
-  const byId = Object.fromEntries(BOTS.concat(BOSSES).map(b => [b.id, b]));
+  /* Die sechs Nachtgäste: Bosse der geheimen Runde. Wer einen besiegt, darf ihn danach selbst an den Tisch holen (nacht.js).
+     Jeder hat eigene Züge nach dem Flop, siehe ZUG */
+  const NACHT = [
+    B(
+      'casanova',
+      'Casanova',
+      5,
+      0.44,
+      0.72,
+      0.72,
+      0.3,
+      0.3,
+      'flirt',
+      'Der Herzensbrecher',
+      'Beim Turn ist er meistens schon weg',
+      'Geh beim Flop mit. Setzt er beim Turn nicht weiter, gehört der Pot dir.',
+      '🌹 😘 😏'
+    ),
+    B(
+      'capot',
+      'Al Capot',
+      5,
+      0.36,
+      0.8,
+      0.8,
+      0.3,
+      0.4,
+      'polar',
+      'Boss der Unterwelt',
+      'Klein gesetzt heißt schwach',
+      'Setzt er klein, dann erhöhe. Riesige Einsätze bezahlst du nur mit zwei Paaren oder besser.',
+      '💼 😠 😎'
+    ),
+    B(
+      'baba',
+      'Baba Jaga',
+      5,
+      0.46,
+      0.45,
+      0.62,
+      0.16,
+      0.46,
+      'hexe',
+      'Die Hexe im Hühnerbeinhaus',
+      'Zahlt für Straßen und Flushes jeden Preis',
+      'Mach es ihr teuer, solange ihr noch eine Karte fehlt. Kommt die Karte an, leg weg.',
+      '🧹 😈 🍲'
+    ),
+    B(
+      'raisputin',
+      'Raisputin',
+      5,
+      0.72,
+      0.86,
+      0.9,
+      0.46,
+      0.52,
+      'irre',
+      'Der unsterbliche Mönch',
+      'Erhöht mit fast allem',
+      'Lass dich nicht wegdrücken. Mit einem guten Paar gehst du einfach mit.',
+      '👁️ 😈 🕯️'
+    ),
+    B(
+      'caesar',
+      'Cäsar',
+      5,
+      0.4,
+      0.86,
+      0.82,
+      0.3,
+      0.36,
+      'legion',
+      'Der Imperator',
+      'Hört nie auf zu setzen',
+      'Er setzt jede Runde weiter, auch ohne etwas. Mit einem ordentlichen Paar bleibst du bis zum Ende dabei.',
+      '🏛️ 😠 👑'
+    ),
+    B(
+      'schatten',
+      'Der Schatten',
+      5,
+      0.35,
+      0.84,
+      0.74,
+      0.25,
+      0.38,
+      'trap spiegel',
+      'Dein Spiegelbild',
+      'Rechnet mit dem, was du immer machst',
+      'Spiel heute anders als sonst. Er kennt nur deine Gewohnheiten.',
+      '🌑 😶 😈'
+    )
+  ];
+  NACHT.forEach(b => (b.nacht = true));
+  const byId = Object.fromEntries(BOTS.concat(BOSSES, NACHT).map(b => [b.id, b]));
 
   /* Starthände von stark nach schwach (Simulation gegen 1 und gegen 4 Gegner) */
   const ORDER =
@@ -588,7 +683,8 @@
   const HARD = {},
     mixIn = (x, y) => Math.round((x * 0.4 + y * 0.6) * 1000) / 1000;
   const harden = b =>
-    HARD[b.id]
+    (b.nacht && b)
+    || HARD[b.id]
     || (HARD[b.id] = Object.assign({}, b, {
       level: 5,
       vpip: mixIn(b.vpip, 0.3),
@@ -598,6 +694,70 @@
       sticky: mixIn(b.sticky, 0.38),
       quirk: b.quirk.filter(q => q === 'trap')
     }));
+
+  // Fehlt noch eine Karte zu Straße oder Flush, an der die eigenen Karten beteiligt sind?
+  function zieht(hole, board) {
+    const all = hole.concat(board),
+      suits = [0, 0, 0, 0];
+    all.forEach(c => suits[c & 3]++);
+    if (hole.some(c => suits[c & 3] === 4)) return true;
+    if (P.category(P.evaluate(all)) >= 4) return false;
+    for (let r = 0; r < 13; r++) {
+      const c = [0, 1, 2, 3].map(q => (r << 2) | q).find(x => !all.includes(x));
+      if (c !== undefined && P.category(P.evaluate(all.concat(c))) === 4 && !(board.length === 4 && P.category(P.evaluate(board.concat(c))) === 4))
+        return true;
+    }
+    return false;
+  }
+  /* Eigene Züge der Nachtgäste nach dem Flop. x = {v, s, me, eq, cat, fair, value, odds, river, size, n, r, bet(f), CALL, CHECK, give}. null heißt: spielt wie üblich */
+  const ZUG = {
+    // Verspricht beim Flop alles, danach bleibt er nur, wenn er wirklich etwas hat
+    casanova({ v, eq, value, odds, n, r, bet, CALL, CHECK, give }) {
+      const flop = v.street === 'flop',
+        echt = eq > value + 0.06;
+      if (!v.toCall) return flop ? (r() < (n > 1 ? 0.65 : 0.92) ? bet(0.5 + 0.2 * r()) : CHECK) : echt && r() < 0.82 ? bet(0.65) : CHECK;
+      if (eq > value + 0.22 && v.canRaise && r() < 0.6) return bet(0.8);
+      return eq >= odds + (flop ? -0.06 : 0.08) ? CALL : give;
+    },
+    // Riesig mit einem Monster oder mit nichts, klein mit allem dazwischen
+    capot({ v, eq, fair, n, r, river, bet, CHECK }) {
+      if (!v.toCall) {
+        if (eq > 0.8) return r() < 0.86 ? bet(1.4 + 0.7 * r()) : CHECK;
+        if (eq < fair * 0.72) return r() < (n > 1 ? 0.12 : 0.36) ? bet(1.4 + 0.7 * r()) : CHECK;
+        return r() < 0.42 ? bet(0.28) : CHECK;
+      }
+      if (eq > 0.87 && v.canRaise) return bet(1.5);
+      if (eq < 0.3 && n === 1 && !river && v.canRaise && r() < 0.1) return bet(1.4);
+      return null;
+    },
+    // Wartet auf Straßen und Flushes. Ist die Hand fertig, wird es laut
+    baba({ v, cat, r, river, odds, eq, bet, CALL, CHECK, give }) {
+      if (cat >= 4) return v.toCall && (!v.canRaise || r() > 0.7) ? CALL : bet(0.95);
+      if (river || !zieht(v.hole, v.board)) return null;
+      if (!v.toCall) return r() < 0.35 ? bet(0.45) : CHECK;
+      return v.toCall < v.chips * 0.5 || eq >= odds || r() < 0.45 ? CALL : give;
+    },
+    // Druck, Druck, Druck. Nach drei Erhöhungen in einer Hand zählt auch für ihn das Blatt
+    raisputin({ v, me, eq, fair, odds, r, n, bet, CALL, CHECK, give }) {
+      const wild = (me.hits || 0) < 3 && v.canRaise;
+      if (!v.toCall) return wild && r() < (n > 1 ? 0.55 : eq < fair * 0.6 ? 0.55 : 0.82) ? bet(0.5 + 0.5 * r()) : CHECK;
+      if (wild && (eq > 0.62 || r() < 0.16)) return bet(0.8);
+      return eq >= odds - 0.03 ? CALL : give;
+    },
+    // Kam, sah, erhöhte: wer nicht gegen ihn setzt, bekommt in jeder Runde den nächsten Einsatz
+    caesar({ v, n, r, eq, fair, bet, CHECK }) {
+      if (v.toCall) return null;
+      const [oft, wieviel] = { flop: [0.85, 0.6], turn: [0.72, 0.7], river: [0.5, 0.8] }[v.street];
+      return r() < oft * (n > 1 ? 0.6 : 1) * (eq < fair * 0.5 && v.street === 'river' ? 0.75 : 1) ? bet(wieviel) : CHECK;
+    },
+    // In einer Spiegelhand haben beide dasselbe Blatt. Er weiß das und spielt auf deine Nerven
+    schatten({ s, v, r, size, bet, CALL, CHECK, give }) {
+      if (!(s.nacht && s.nacht.spiegel === s.handNo)) return null;
+      if (!v.toCall) return r() < 0.6 ? bet(0.9) : CHECK;
+      if (v.canRaise && r() < 0.22) return bet(1);
+      return size > 1.1 && r() < 0.45 ? give : CALL;
+    }
+  };
 
   function decide(s, id) {
     const b0 = byId[id || s.players[s.toAct].id] || byId.karl,
@@ -665,6 +825,8 @@
       if (q('paint') && hi >= 10) p -= 0.3;
       if (q('ace') && hi === 12) p -= 0.3;
       if (q('pair') && x >> 2 === y >> 2) p -= 0.2;
+      if (q('hexe')) p -= (same ? 0.16 : 0) + (x >> 2 !== y >> 2 && Math.abs((x >> 2) - (y >> 2)) < 3 ? 0.12 : 0);
+      if (q('spiegel') && s.nacht && s.nacht.spiegel === s.handNo) p = Math.min(p, r() < 0.7 ? 0.12 : 0.4);
       const pos = 1 + POS[b.level] * (v.position - 0.5) * 0.7;
       const open = Math.min(0.96, vpip * WIDTH[Math.min(10, v.dealt)] * pos),
         lift = open * b.pfr,
@@ -684,6 +846,7 @@
       if (q('scared') && v.toCall > bb * 4 && p > 0.05) return give;
       if (short && p < open * 0.5) return raiseTo(v.maxRaiseTo);
       if (p < again && level < 45) return raiseTo(v.currentBet * (level < 4 ? 3 : 2.4));
+      if (q('irre') && level < 14 && p < open && r() < 0.3) return raiseTo(v.currentBet * 2.6);
       if (b.level >= 4 && level <= 4 && n <= 2 && v.position > 0.6 && r() < bluff * 0.15) return raiseTo(v.currentBet * 3);
       if (v.toCall > v.chips * 0.35) return p < Math.max(0.03, keep * 0.8) ? CALL : give;
       if (p < keep || (price < 0.16 && p < open)) return CALL;
@@ -701,6 +864,27 @@
       river = v.street === 'river',
       size = v.toCall / Math.max(1, v.pot - v.toCall);
     if (v.toCall > 0) eq -= RESPECT[b.level] * Math.min(1.6, size + 0.4) * (v.oppAggression > 0.4 ? 0.5 : v.oppAggression < 0.16 ? 1.5 : 1);
+    if (b.nacht) {
+      const zug = ZUG[b.id]({
+        v,
+        s,
+        me: s.players[s.toAct],
+        eq,
+        cat,
+        fair,
+        value,
+        odds,
+        river,
+        size,
+        n,
+        r,
+        bet: f => raiseTo(v.currentBet + (v.pot + v.toCall) * f),
+        CALL,
+        CHECK,
+        give
+      });
+      if (zug) return zug;
+    }
     if (v.toCall === 0) {
       if (eq > value) {
         if (q('trap') && eq > 0.78 && !river && r() < 0.6) return CHECK;
@@ -719,7 +903,7 @@
     if (n === 1 && !river && v.chips > v.toCall * 3 && r() < bluff * 0.22) return potRaise(0.8);
     return give;
   }
-  const api = { BOTS, BOSSES, LEVELS, byId, harden, decide, percentile, WIDTH, ORDER };
+  const api = { BOTS, BOSSES, NACHT, LEVELS, byId, harden, decide, percentile, WIDTH, ORDER };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Bots = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

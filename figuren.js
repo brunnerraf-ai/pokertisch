@@ -496,5 +496,5 @@
     mirror:
       '<path d="M0 1v-7" stroke="#c9a227" stroke-width="2.600" stroke-linecap="round"/><ellipse cx="0" cy="-13" rx="5.600" ry="7" fill="#bfe9f5" stroke="#c9a227" stroke-width="1.600"/><path d="M-2.500-16q1-2 3-2.500" stroke="#fff" stroke-width="1.200" fill="none" stroke-linecap="round"/><path d="M-1-9l2-4" stroke="#3c9650" stroke-width="1" />'
   };
-  root.Sonder = { S, PROP };
+  root.Sonder = { S, PROP, KIT: { P, L, O, G, many, BUT, LEAF } };
 })(typeof window === 'undefined' ? globalThis : window);

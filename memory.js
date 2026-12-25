@@ -544,6 +544,11 @@
       feel: stage(b)
     };
   }
+  // Der Schatten hat allen über die Schulter geschaut: was alle Bots zusammen über dich wissen
+  function alles(M) {
+    const k = Object.values(M.b).reduce((a, b) => (b && b.k ? a.map((x, i) => x + (b.k[i] || 0)) : a), [0, 0, 0, 0, 0, 0]);
+    return k[0] ? know({ b: { x: { k, f: 0 } } }, 'x', 5) : null;
+  }
   // Woran sie sich halten: die auffälligste Eigenschaft
   const trait = k =>
     !k || k.sure < 0.35 ? '' : k.fold > 0.62 ? 'fold' : k.fold < 0.36 ? 'call' : k.raise > 0.42 ? 'raise' : k.raise < 0.13 ? 'quiet' : 'even';
@@ -674,6 +679,7 @@
     stage,
     STAGE,
     know,
+    alles,
     trait,
     SEES,
     forTable,

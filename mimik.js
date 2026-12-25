@@ -165,10 +165,17 @@
     🐈 side flat angry - tilt
     🏺 line smirk up - sway
     🌩️ angry grit angry steam shake
-    🦅 half smirk angry - lean`);
+    🦅 half smirk angry - lean
+    🌹 wink kiss up blush tilt
+    💼 half smirk one - nod
+    🧹 arc laugh up - dance
+    🍲 arc tongue up blush nod
+    🕯️ wide smirk angry - lean
+    🏛️ half smirk up - still
+    🌑 half flat flat - still`);
   // Haltung der Hände und Gegenstand je Emoji
   const H = {};
-  `🥳 up|😱 cheeks|😊 chest|💖 chest|😭 hold:hanky|🤭 mouth|😌 pray|😰 fists|😮 mouth|🤪 up|🙈 eyes|😜 wave|☺️ pray|😢 hold:hanky|🍰 hold:cake|😃 clap|😕 shrug|😏 chin|😎 thumb|😫 head|🎧 ears|😇 pray|😩 palm|🌸 hold:rose|👍 thumb|😑 cross|😴 -|🔥 fists|🤬 fist|😤 cross|🤩 cheeks|😅 head|👀 chin|💪 flex|😡 fists|🙂 thumb|😒 cross|🧐 hold:lens|🤓 one|🤔 chin|📈 hold:chart|😁 thumb|😬 fists|🏄 up|😯 mouth|🤫 shh|🥋 fists|🧘 pray|🍵 hold:cup|😄 clap|😖 head|💃 up|🤠 hat|😾 cross|😶 cross|🧊 cross|😐 cross|🌙 pray|🦊 drum|🤨 chin|😉 thumb|⚡ hold:bolt|😣 palm|😼 drum|📊 hold:chart|🎲 hold:die|💋 kiss|🕶️ cross|♟️ hold:pawn|🧠 one|✨ wave|🙃 shrug|👁️ one|🎓 one|☝️ one|🖋️ hold:pen|🕵️ hold:lens|📚 read:book|👸 chest|💎 hold:gem|👋 wave|😂 chest|🙌 up|👎 fist|😍 chest|😘 kiss|🤯 head|💀 -|🤑 hold:chip|🥺 pray|😈 drum|🥱 mouth|🤡 wave|💸 head|🕺 up|🪩 up|🎆 up|👑 pray|🚀 fist|🦈 fists|👻 cheeks|🦄 chest|🏆 hold:cup2|🍺 hold:beer|🥈 cross|😠 fists|❄️ cross|💅 chest|🎉 up|🛸 up|🌍 head|👽 one|🤖 up|🔌 head|🔋 hold:oil|🧪 hold:flask|🧟 fists|🎩 hat|🪶 hat|💥 head|🤥 hold:ball|📸 hold:phone|💔 hold:hanky|🤳 hold:phone|💡 up|🪫 palm|🔩 thumb|📉 head|🦜 up|⚓ fist|🗺️ hold:map|🧛 hold:juice|🧄 mouth|🦇 cross|👾 up|🐛 fists|💾 drum|🔎 hold:lens|🌫️ chin|🎻 chin|🐍 hold:mirror|🗿 cross|🐈 palm|🏺 chest|🌩️ fists|🦅 hold:bolt`
+  `🥳 up|😱 cheeks|😊 chest|💖 chest|😭 hold:hanky|🤭 mouth|😌 pray|😰 fists|😮 mouth|🤪 up|🙈 eyes|😜 wave|☺️ pray|😢 hold:hanky|🍰 hold:cake|😃 clap|😕 shrug|😏 chin|😎 thumb|😫 head|🎧 ears|😇 pray|😩 palm|🌸 hold:rose|👍 thumb|😑 cross|😴 -|🔥 fists|🤬 fist|😤 cross|🤩 cheeks|😅 head|👀 chin|💪 flex|😡 fists|🙂 thumb|😒 cross|🧐 hold:lens|🤓 one|🤔 chin|📈 hold:chart|😁 thumb|😬 fists|🏄 up|😯 mouth|🤫 shh|🥋 fists|🧘 pray|🍵 hold:cup|😄 clap|😖 head|💃 up|🤠 hat|😾 cross|😶 cross|🧊 cross|😐 cross|🌙 pray|🦊 drum|🤨 chin|😉 thumb|⚡ hold:bolt|😣 palm|😼 drum|📊 hold:chart|🎲 hold:die|💋 kiss|🕶️ cross|♟️ hold:pawn|🧠 one|✨ wave|🙃 shrug|👁️ one|🎓 one|☝️ one|🖋️ hold:pen|🕵️ hold:lens|📚 read:book|👸 chest|💎 hold:gem|👋 wave|😂 chest|🙌 up|👎 fist|😍 chest|😘 kiss|🤯 head|💀 -|🤑 hold:chip|🥺 pray|😈 drum|🥱 mouth|🤡 wave|💸 head|🕺 up|🪩 up|🎆 up|👑 pray|🚀 fist|🦈 fists|👻 cheeks|🦄 chest|🏆 hold:cup2|🍺 hold:beer|🥈 cross|😠 fists|❄️ cross|💅 chest|🎉 up|🛸 up|🌍 head|👽 one|🤖 up|🔌 head|🔋 hold:oil|🧪 hold:flask|🧟 fists|🎩 hat|🪶 hat|💥 head|🤥 hold:ball|📸 hold:phone|💔 hold:hanky|🤳 hold:phone|💡 up|🪫 palm|🔩 thumb|📉 head|🦜 up|⚓ fist|🗺️ hold:map|🧛 hold:juice|🧄 mouth|🦇 cross|👾 up|🐛 fists|💾 drum|🔎 hold:lens|🌫️ chin|🎻 chin|🐍 hold:mirror|🗿 cross|🐈 palm|🏺 chest|🌩️ fists|🦅 hold:bolt|🌹 hold:rose2|💼 hold:koffer|🧹 hold:besen|🍲 hold:kelle|🕯️ hold:kerze|🏛️ hold:adler`
     .split('|')
     .forEach(t => {
       const [e, h] = t.split(' ');
@@ -180,10 +187,10 @@
   const T = { wild: [2.1, 0.6], leicht: [1.35, 0.85], ruhig: [0.7, 1.2], stein: [0.25, 1.6] },
     WHO = {};
   Object.entries({
-    wild: 'toni bruno clara jonas emma kalle ines',
-    leicht: 'lisa susi chris paul heidi willi gerda leo',
-    ruhig: 'otto fatima hans nina falk yuki aylin sophia kern sina blanche viktor max',
-    stein: 'rolf karl igor vera magnus ben'
+    wild: 'baba raisputin toni bruno clara jonas emma kalle ines',
+    leicht: 'casanova lisa susi chris paul heidi willi gerda leo',
+    ruhig: 'capot caesar otto fatima hans nina falk yuki aylin sophia kern sina blanche viktor max',
+    stein: 'schatten rolf karl igor vera magnus ben'
   }).forEach(([k, l]) => l.split(' ').forEach(id => (WHO[id] = T[k])));
   // Zustände ohne Emoji. Je Temperament mehrere Varianten, jeder Bot behält seine
   const kind = id => Object.keys(T).find(k => WHO[id] === T[k]) || 'leicht',

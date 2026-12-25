@@ -304,10 +304,58 @@
       'vera',
       'sophia',
       'Du stehst auf meinem Teppich. Bleib ruhig./Noch ein Herausforderer. Wie erfrischend.|Ich habe einen Diamanten nach mir benannt. Er ist etwas kleiner als ich./Langeweile ist der Preis der Krone./Mein Butler hat heute frei. Ich musste selbst gähnen./Kohle, Druck, Zeit. Mehr ist kein Geheimnis.|Geschliffen, {n}./Du bist noch Kohle, {n}. Übe weiter.|{n}. Ein Kratzer. Ich lasse ihn polieren./Das hat seit Jahren niemand gewagt, {n}.|Du funkelst ja, {n}.|{n} zerspringt oder glänzt. Sehen wir nach.|Lupenrein.|Glas.|Druck. Spürst du ihn?|Du hältst viel aus. Wie Kohle.|Viel Funkeln. Zeig mir die Härte.'
+    ],
+    casanova: [
+      'Venezianer, Dichter und Fluchtkünstler. Hat schon jedes Fenster der Stadt von außen gesehen. Meistens nachts, meistens in Eile.',
+      'Dame-König in Herz, „ein glückliches Paar“',
+      'Setzt beim Flop immer. Beim Turn nur, wenn er es ernst meint',
+      'Ich verspreche nur, was ich beim Flop schon weiß.',
+      'susi',
+      'capot'
+    ],
+    capot: [
+      'Führt den größten Blumenladen von Chicago. Seltsam nur, dass er nachts geöffnet hat. Seit er nicht mehr raucht, knabbert er Salzstangen.',
+      'Zwei Könige, „ich und meine Mutter“',
+      'Setzt er klein, hat er nichts Rechtes',
+      'Nichts Persönliches. Rein geschäftlich.',
+      'gerda',
+      'sina'
+    ],
+    baba: [
+      'Wohnt in einem Haus auf Hühnerbeinen, das gern ohne sie losläuft. Kocht seit dreihundert Jahren an derselben Suppe.',
+      'Neun-Acht in einer Farbe, „da fehlt nur noch was“',
+      'Wird still, solange noch eine Karte fehlt. Und laut, wenn sie da ist',
+      'Gut Ding will Weile. Und Zwiebeln.',
+      'gerda',
+      'heidi'
+    ],
+    raisputin: [
+      'Wandermönch mit einem Blick, der Türen öffnet. Wurde vergiftet, erschossen und ins Eis geworfen. Kam danach zum Kartenspielen.',
+      'Egal. Hauptsache Raise',
+      'Erhöht mit allem. Seine Augen glühen immer gleich',
+      'Totgesagte erhöhen länger.',
+      'max',
+      'aylin'
+    ],
+    caesar: [
+      'Feldherr, Schriftsteller, Imperator. Hat ganz Gallien erobert, bis auf eine Kleinigkeit, über die er nicht spricht.',
+      'Ass-König, „Roma und ich“',
+      'Hört nie auf zu setzen, auch wenn die Legion leer ist',
+      'Veni, vidi, all-in.',
+      'magnus',
+      'sophia'
+    ],
+    schatten: [
+      'Er war bei jeder deiner Hände dabei. Er redet leise, vergisst nichts und sieht aus wie du. Nur dunkler.',
+      'Deine',
+      'Er spiegelt dich. Spielst du anders, stolpert er',
+      'Wo du bist, bin ich auch.',
+      'vera',
+      'lisa'
     ]
   };
   const KINDS = ['greet', 'idle', 'tease', 'grudge', 'praise', 'allin', 'glad', 'sad', 'slow', 'caller', 'raiser'];
-  const X = typeof module !== 'undefined' && module.exports ? require('./sprueche2.js') : root.Sprueche || { NEW: {}, MORE: {} };
+  const X = typeof module !== 'undefined' && module.exports ? require('./sprueche3.js') : root.Sprueche || { NEW: {}, MORE: {} };
   const INFO = {},
     OWN = {};
   for (const id in WHO) {

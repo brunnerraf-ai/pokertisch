@@ -725,7 +725,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #stage{background:#08090a}
 #roomc,#tablec{inset:0;width:100%;height:100%;display:block}
 /* Menüs und Gespräche liegen direkt im Raum, der Tisch ist dann verdeckt */
-#stage#stage.ist-setup:not(.ist-voll)>:not(#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#auftritt,.fx),#stage#stage.ist-voll>:not(#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,.fx){visibility:hidden}
+#stage#stage.ist-setup:not(.ist-voll)>:not(#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#auftritt,#demo,.fx),#stage#stage.ist-voll>:not(#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
 #stage#stage.ist-gate>#club{visibility:visible}
 #stage#stage.ist-gate>#club :is(.oben,.los,.schild,.tafel,.ich,.namen,.kegel){visibility:hidden}
 /* Poker-Menüs: ruhiger Filz statt Raum. So bleibt alles lesbar, und das Handy malt den Raum dahinter nicht mit */
@@ -1563,7 +1563,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .h-tie .lv-h.r .hs.fist{display:inline}
 .h-read .lv-h.l{opacity:1;transition-delay:0s;transform:translate(calc(24*var(--q)),calc(61*var(--q))) rotate(20deg) scaleX(-1)}
 .h-cross .lv-x{display:inline}
-.p-cup .pr.cup,.p-cake .pr.cake,.p-book .pr.book,.p-pen .pr.pen,.p-lens .pr.lens,.p-pawn .pr.pawn,.p-die .pr.die,.p-gem .pr.gem,.p-chart .pr.chart,.p-rose .pr.rose,.p-glass .pr.glass,.p-chip .pr.chip,.p-hanky .pr.hanky,.p-beer .pr.beer,.p-cup2 .pr.cup2,.p-bolt .pr.bolt,.p-phone .pr.phone,.p-ball .pr.ball,.p-juice .pr.juice,.p-oil .pr.oil,.p-flask .pr.flask,.p-map .pr.map,.p-mirror .pr.mirror{display:inline}
+.p-rose2 .pr.rose2,.p-koffer .pr.koffer,.p-besen .pr.besen,.p-kelle .pr.kelle,.p-kerze .pr.kerze,.p-adler .pr.adler,.p-cup .pr.cup,.p-cake .pr.cake,.p-book .pr.book,.p-pen .pr.pen,.p-lens .pr.lens,.p-pawn .pr.pawn,.p-die .pr.die,.p-gem .pr.gem,.p-chart .pr.chart,.p-rose .pr.rose,.p-glass .pr.glass,.p-chip .pr.chip,.p-hanky .pr.hanky,.p-beer .pr.beer,.p-cup2 .pr.cup2,.p-bolt .pr.bolt,.p-phone .pr.phone,.p-ball .pr.ball,.p-juice .pr.juice,.p-oil .pr.oil,.p-flask .pr.flask,.p-map .pr.map,.p-mirror .pr.mirror{display:inline}
 .pst{animation:hSteam 1.6s ease-in-out infinite alternate}
 @keyframes hSteam{from{opacity:.3}to{opacity:1}}
 .h-up .hw{animation:hUp .5s ease-in-out infinite alternate}
@@ -1928,7 +1928,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #auftritt .h-thumb .tall .ar{display:none}
 #auftritt .name{position:absolute;left:50%;bottom:calc(var(--e)*13);transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:.9;z-index:2;pointer-events:none}
 #auftritt .name b{display:block;font-weight:700;font-size:calc(var(--e)*66);letter-spacing:.04em;text-transform:uppercase;filter:drop-shadow(0 calc(var(--e)*2.500) 0 var(--s)) drop-shadow(0 calc(var(--e)*5) calc(var(--e)*9) #000d)}
-#auftritt .name i{display:inline-block;font-style:normal;background:var(--f);-webkit-background-clip:text;background-clip:text;color:transparent;animation:wucht .42s cubic-bezier(.2,1.500,.4,1) both;animation-delay:calc(3.250s + var(--i)*55ms)}
+#auftritt .name i{display:inline-block;padding-top:.22em;margin-top:-.22em;font-style:normal;background:var(--f);-webkit-background-clip:text;background-clip:text;color:transparent;animation:wucht .42s cubic-bezier(.2,1.500,.4,1) both;animation-delay:calc(3.250s + var(--i)*55ms)}
 #auftritt .name small{display:inline-block;margin-top:calc(var(--e)*7);padding:calc(var(--e)*3) calc(var(--e)*14) calc(var(--e)*4);border-radius:99px;background:#000a;font-weight:600;font-size:calc(var(--e)*17);line-height:1;letter-spacing:.06em;color:#fff;animation:auf .4s ease-out 3.850s both}
 @keyframes wucht{0%{opacity:0;transform:translateY(-60%) scale(2.300)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes auf{0%{opacity:0;transform:translateY(40%)}100%{opacity:1;transform:none}}
@@ -1942,6 +1942,134 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #auftritt .weiter{position:absolute;right:calc(var(--e)*12);top:calc(var(--e)*9);font-weight:600;font-size:calc(var(--e)*13);color:#ffffffb0;background:#0007;border-radius:99px;padding:calc(var(--e)*4) calc(var(--e)*11);z-index:4;animation:auf .4s ease-out 1.200s both}
 #auftritt.weg{animation:none;opacity:0;transition:opacity .5s .12s}
 #auftritt.weg .name,#auftritt.weg .sagt,#auftritt.weg .weiter{opacity:0;transition:opacity .15s}
+
+/* Nachtgäste: Auftritte (auftritt_nacht.js), Duellregeln am Tisch und die Seite der geheimen Runde */
+.a-casanova .held{animation:a-casanova 2s cubic-bezier(.2,.7,.3,1) 1.050s both}
+@keyframes a-casanova{from{transform:translateX(calc(var(--W)*.5px + var(--e)*190))}to{transform:none}}
+.a-capot .held{animation:a-capot .9s cubic-bezier(.2,.8,.3,1) 2.350s both}
+@keyframes a-capot{0%{opacity:0;transform:translateX(-14%) scale(.9);filter:brightness(0)}18%{opacity:1}55%{filter:brightness(.15)}100%{opacity:1;transform:none;filter:none}}
+.a-baba .held{animation:a-baba .85s cubic-bezier(.3,.7,.3,1.150) 2.800s both}
+@keyframes a-baba{0%{opacity:0;transform:translateY(calc(var(--e)*-60)) scale(.26);filter:brightness(0)}15%{opacity:1}45%{filter:brightness(.5)}100%{opacity:1;transform:none;filter:none}}
+.a-raisputin .held{animation:a-eis .6s ease-out .9s both,a-tau .4s cubic-bezier(.2,1.500,.4,1) 2.850s}
+@keyframes a-eis{from{opacity:0}}
+@keyframes a-tau{0%{transform:scale(1.070)}100%{transform:none}}
+.a-caesar .held{animation:a-caesar 1.200s cubic-bezier(.25,.6,.3,1) 2.150s both}
+@keyframes a-caesar{0%{opacity:0;transform:translateY(calc(var(--e)*-62)) scale(.4);filter:brightness(0)}14%{opacity:1}55%{filter:brightness(.25)}100%{opacity:1;transform:none;filter:none}}
+#auftritt .vorbild{position:absolute;left:50%;width:calc(var(--b)*var(--e));top:calc(var(--y)*var(--e));height:calc(var(--b)*var(--e)*1.840);margin-left:calc(var(--b)*var(--e)/-2);transform-origin:50% 100%;animation:a-vorbild 1.900s linear .8s both}
+#auftritt .vorbild>.tall{position:absolute;left:0;top:0;width:100%;aspect-ratio:1}
+@keyframes a-vorbild{0%{opacity:0;transform:translateY(calc(var(--e)*-12)) scale(.84)}20%{opacity:1}72%{opacity:1}76%{opacity:.3}80%{opacity:1}88%{opacity:.2}93%{opacity:.8}100%{opacity:0;transform:translateY(calc(var(--e)*-12)) scale(.84)}}
+.a-schatten .held{animation:a-schatten 1.200s linear 2.300s both}
+@keyframes a-schatten{0%{opacity:0;transform:translateY(calc(var(--e)*-12)) scale(.84)}30%{opacity:1}54%{transform:translateY(calc(var(--e)*-12)) scale(.84)}100%{opacity:1;transform:none}}
+.a-casanova .name{--f:linear-gradient(#fff0f4,#ff8aa8 50%,#d0244f);--s:#4a0a24}
+.a-capot .name{--f:linear-gradient(#ffffff,#f1e6cc 50%,#b09a68);--s:#1a1408}
+.a-baba .name{--f:linear-gradient(#fbffe0,#c8ff5a 50%,#6aa82a);--s:#12300c}
+.a-raisputin .name{--f:linear-gradient(#ffffff,#bfefff 50%,#58b8e8);--s:#0c2c44}
+.a-caesar .name{--f:linear-gradient(#fff6d0,#f5c84a 50%,#c0541c);--s:#5a0c18}
+.a-schatten .name{--f:linear-gradient(100deg,#b9a0ff,#ffffff 40%,#ff5a82 70%,#b9a0ff);--s:#12082e}
+/* ---------- Am Tisch ---------- */
+#nregel{position:absolute;left:calc(var(--u)*1);top:calc(var(--u)*8);z-index:12;display:flex;align-items:center;gap:calc(var(--u)*.7);max-width:calc(var(--u)*27);padding:calc(var(--u)*.5) calc(var(--u)*1.3) calc(var(--u)*.5) calc(var(--u)*.8);border-radius:calc(var(--u)*1);background:linear-gradient(#241a44f2,#0f0a22f2);box-shadow:inset 0 0 0 1.500px #8f7bff88,0 calc(var(--u)*.4) calc(var(--u)*1) #000a;color:#efe9ff;font-weight:600;font-size:calc(var(--u)*1.800);line-height:1.050;text-align:left}
+#nregel[hidden]{display:none}
+#nregel i{font-style:normal;font-size:calc(var(--u)*2.700);line-height:1}
+#nregel.jetzt{background:linear-gradient(#6a3bd0,#34147a);box-shadow:inset 0 0 0 1.500px #fff8,0 0 calc(var(--u)*2) #8f6bff}
+.nband{position:absolute;left:0;right:0;top:41%;z-index:34;transform:translateY(-50%);display:grid;justify-items:center;gap:calc(var(--u)*.3);padding:calc(var(--u)*1.500) 0 calc(var(--u)*1.700);background:linear-gradient(90deg,#0a071800,#0a0718f0 22%,#0a0718f0 78%,#0a071800);text-align:center;pointer-events:none;animation:nband .32s cubic-bezier(.2,1.300,.4,1)}
+@keyframes nband{from{transform:translateY(-50%) scaleY(.1);opacity:0}}
+.nband.weg{opacity:0;transition:opacity .3s}
+.nband b{font-size:calc(var(--u)*5);line-height:1;letter-spacing:.03em;text-transform:uppercase;background:var(--f,linear-gradient(#fff,#b9a0ff));-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em 0 .12em}
+.nband span{font-size:calc(var(--u)*2.500);font-weight:600;color:#fff}
+.nband small{margin-left:.6em;font-size:.8em;color:#f5c84a;letter-spacing:.08em}
+.n-casanova{--f:linear-gradient(#fff0f4,#ff8aa8 50%,#d0244f)}
+.n-capot{--f:linear-gradient(#ffffff,#f1e6cc 50%,#b09a68)}
+.n-baba{--f:linear-gradient(#fbffe0,#c8ff5a 50%,#6aa82a)}
+.n-raisputin{--f:linear-gradient(#ffffff,#bfefff 50%,#58b8e8)}
+.n-caesar{--f:linear-gradient(#fff6d0,#f5c84a 50%,#e0641c)}
+.n-schatten{--f:linear-gradient(100deg,#b9a0ff,#ffffff 40%,#ff5a82 70%,#b9a0ff)}
+.nchip{position:absolute;z-index:33;width:calc(var(--u)*3);pointer-events:none}
+.nchip svg{width:100%;display:block}
+#stage.nspiegel #board::after{content:"";position:absolute;inset:-12% -4%;border-radius:calc(var(--u)*1);box-shadow:inset 0 0 0 2px #b9a0ff99,0 0 calc(var(--u)*2.500) #7a4dff}
+.nkocht{animation:nkocht .12s linear infinite}
+@keyframes nkocht{25%{transform:translate(1.500px,-1px) rotate(1.500deg)}75%{transform:translate(-1.500px,1px) rotate(-1.500deg)}}
+.nblub{position:absolute;inset:-18% -10%;pointer-events:none}
+.nblub i{position:absolute;bottom:4%;left:calc(var(--n)*11%);width:calc(var(--u)*1.600);height:calc(var(--u)*1.600);border-radius:50%;background:radial-gradient(circle at 32% 30%,#f4ffd8,#9fe83a 45%,#4a9a1a);animation:nblub .7s linear infinite}
+@keyframes nblub{from{transform:scale(.3);opacity:1}to{transform:translateY(calc(var(--u)*-9)) scale(1.150);opacity:0}}
+.nblub i:nth-child(1){--n:0;animation-delay:-.1s}.nblub i:nth-child(2){--n:2;animation-delay:-.4s}.nblub i:nth-child(3){--n:4;animation-delay:-.2s}.nblub i:nth-child(4){--n:6;animation-delay:-.6s}.nblub i:nth-child(5){--n:8;animation-delay:-.3s}.nblub i:nth-child(6){--n:1;animation-delay:-.5s}.nblub i:nth-child(7){--n:3;animation-delay:0s}.nblub i:nth-child(8){--n:5;animation-delay:-.35s}.nblub i:nth-child(9){--n:7;animation-delay:-.15s}
+.ntod{position:absolute;inset:0;z-index:36;background:#03040ce8;animation:nda .4s ease-out;overflow:hidden}
+.ntod.weg{opacity:0;transition:opacity .35s}
+@keyframes nda{from{opacity:0}}
+.nleiche{position:absolute;left:50%;bottom:21%;width:calc(var(--u)*13.500);height:calc(var(--u)*25);margin-left:calc(var(--u)*-6.750);transform-origin:50% 96%}
+.nleiche>.tall{position:absolute;left:0;top:0;width:100%;aspect-ratio:1}
+.ntod.faellt .nleiche{animation:numfall 1.300s cubic-bezier(.55,0,.9,.5) forwards}
+@keyframes numfall{0%{transform:none}18%{transform:rotate(-5deg)}34%{transform:rotate(4deg)}72%{transform:rotate(90deg);animation-timing-function:ease-out}82%{transform:rotate(85deg)}100%{transform:rotate(90deg)}}
+.ntod.glueht .nleiche{animation:nzuck .16s linear infinite}
+@keyframes nzuck{0%,100%{transform:rotate(90deg)}50%{transform:rotate(88deg) translateX(-2px)}}
+.ntod.steht .nleiche{animation:nauf .75s cubic-bezier(.2,1.400,.4,1) forwards}
+@keyframes nauf{from{transform:rotate(90deg)}to{transform:scale(1.120)}}
+.ntod.faellt:not(.steht) .nleiche .lv-lid{opacity:1}
+.nschein{position:absolute;left:50%;bottom:6%;width:calc(var(--u)*46);height:calc(var(--u)*46);margin-left:calc(var(--u)*-23);border-radius:50%;background:radial-gradient(circle,#bff2ff,#3fb4f0 24%,#1450a066 50%,#1450a000 70%);opacity:0;transform:scale(.4)}
+.ntod.glueht .nschein{opacity:.55;transform:scale(.8);transition:opacity 1.600s ease-in,transform 1.600s ease-in}
+.ntod.steht .nschein{opacity:.8;transform:none;transition:opacity .3s,transform .3s}
+.nzeile{position:absolute;left:0;right:0;bottom:3%;display:grid;justify-items:center;gap:calc(var(--u)*.2);text-align:center}
+.nzeile b{font-size:calc(var(--u)*4);line-height:1;background:var(--f);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em 0 .16em}
+.nzeile span{font-size:calc(var(--u)*2.200);font-weight:600;color:#fff}
+/* ---------- Seite der geheimen Runde ---------- */
+#tale.nachts{display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
+#tale.nachts[hidden]{display:none}
+#tale.nachts>.nkopf{display:flex;flex-direction:row;align-items:center;gap:calc(var(--u)*1.600);white-space:nowrap;font-size:calc(var(--u)*1.800)}
+.nkopf b{font-size:calc(var(--u)*2.900);line-height:1;color:#e6dcff}
+.nkopf span{color:#c9bff0}
+.nkopf .weit{margin-left:auto}
+#tale .nkopf .set{flex:none;width:auto;height:calc(var(--u)*3.600);min-height:0;padding:0 calc(var(--u)*1.300);font-size:calc(var(--u)*1.700)}
+#tale.nachts>.nreihe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--u)*.8)}
+.ngast{position:relative;height:calc(var(--u)*11);border-radius:calc(var(--u)*1.200);background-size:cover;background-position:50% 20%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(var(--u)*.6);box-shadow:inset 0 0 0 1.500px #8f7bff55,0 calc(var(--u)*.4) calc(var(--u)*1) #0008;color:#fff;line-height:1.050}
+.ngast[aria-pressed=true]{box-shadow:inset 0 0 0 calc(var(--u)*.35) #b9a0ff,0 0 calc(var(--u)*2) #7a4dff99}
+.ngast.hab{box-shadow:inset 0 0 0 1.500px #f2c14e}
+.ngast.hab[aria-pressed=true]{box-shadow:inset 0 0 0 calc(var(--u)*.35) #f2c14e,0 0 calc(var(--u)*2) #f2c14e88}
+.ngast::after{content:"";position:absolute;inset:54% 0 0;background:linear-gradient(#0a071800,#0a0718e6 60%)}
+.ngast b{position:relative;z-index:1;font-size:calc(var(--u)*2.100);text-shadow:0 1px 3px #000}
+.ngast small{position:relative;z-index:1;font-size:calc(var(--u)*1.500);color:#d9cfff;font-weight:600}
+.ngast.hab small{color:#ffe28a}
+.numriss{display:block}
+.numriss svg{display:block;width:100%;height:100%;overflow:visible}
+.numriss.zu svg{filter:brightness(0) drop-shadow(0 0 2px #b9a0ff)}
+.ngast .numriss{position:absolute;left:50%;top:calc(var(--u)*.2);width:calc(var(--u)*7.400);height:calc(var(--u)*9.300);transform:translateX(-50%)}
+#tale.nachts>.nunten{display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
+.nachts #lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--u)*.8)}
+.nachts #lv button{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:calc(var(--u)*.7);height:calc(var(--u)*4.700);min-height:0;aspect-ratio:auto;padding:0 calc(var(--u)*.7);background:#1a133499;box-shadow:inset 0 0 0 1px #8f7bff44}
+.nachts #lv .ava{flex:none;width:calc(var(--u)*3.700);height:calc(var(--u)*3.700)}
+.nachts #lv .nt{display:grid;min-width:0;text-align:left;line-height:1.100;font-size:calc(var(--u)*1.600)}
+.nachts #lv .nt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.nachts #lv .nboss{background:linear-gradient(90deg,#5a2fb0,#2b1766)}
+.nachts #lv .nboss .nt b{font-size:calc(var(--u)*1.900);font-weight:700}
+.nachts #lv button[aria-pressed=true]{background:linear-gradient(#efe9ff,#c9bcff);color:#1a0f38}
+.nachts #lv .q{display:grid;place-items:center;height:100%;color:#fff}
+#tale.nachts #brief{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*23);gap:calc(var(--u)*1.800);align-items:center;background:linear-gradient(160deg,#241a44f5,#0f0a20f8);padding:calc(var(--u)*.8) calc(var(--u)*1.300);font-size:calc(var(--u)*1.750);line-height:1.150}
+.nachts #brief h3{font-size:calc(var(--u)*2.500);line-height:1;margin:0;color:#fff}
+.nachts #brief h3 small{margin-left:.4em;font-size:.68em;font-weight:600;color:#c9bcff}
+.nachts #brief p{margin:calc(var(--u)*.5) 0 0}
+.nstart{text-align:center}
+.nachts #brief .act{width:100%;height:calc(var(--u)*4.800);margin:0}
+.nart{color:#c9bcff;font-weight:600}
+.nregel2{display:flex;gap:calc(var(--u)*.8);align-items:center;padding:calc(var(--u)*.45) calc(var(--u)*.8);border-radius:calc(var(--u)*.8);background:#8f7bff26}
+.nregel2 i{font-style:normal;font-size:calc(var(--u)*2.700);line-height:1}
+/* Freigeschaltet */
+#talk .nfrei{position:absolute;inset:0;background-size:cover;background-position:50% 30%;overflow:hidden}
+.nstrahl{position:absolute;left:25%;top:50%;width:120%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#fff2 0 8deg,#0000 8deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,#0000 56%);mask:radial-gradient(circle,#000 8%,#0000 56%);animation:spin 26s linear infinite}
+.nfigur{position:absolute;left:25%;bottom:calc(var(--u)*2);width:calc(var(--u)*21);height:calc(var(--u)*38.700);margin-left:calc(var(--u)*-10.500);animation:nfigur .7s cubic-bezier(.2,1.300,.4,1) both}
+.nfigur>.tall{position:absolute;left:0;top:0;width:100%;aspect-ratio:1}
+@keyframes nfigur{from{transform:translateY(30%) scale(.7);opacity:0}}
+.ntext{position:absolute;left:49%;right:calc(var(--u)*4);top:50%;transform:translateY(-50%);text-align:left;font-size:calc(var(--u)*2);line-height:1.280}
+.ntext>small{display:inline-block;padding:calc(var(--u)*.3) calc(var(--u)*1.100);border-radius:99px;background:#f2c14e;color:#241803;font-weight:700;font-size:calc(var(--u)*1.700)}
+.ntext h2{margin:calc(var(--u)*.8) 0 0;font-size:calc(var(--u)*6);line-height:1.050;background:var(--f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ntext p{margin:calc(var(--u)*.7) 0 0}
+.ntext .btns{display:flex;gap:calc(var(--u)*1);margin-top:calc(var(--u)*1.600);justify-content:flex-start}
+/* Auswahl am Tisch */
+.ntab span{color:#d9cfff}
+#six.ngs .nleer{background:radial-gradient(circle at 40% 30%,#4a3a8a,#140c2c)!important;overflow:hidden}
+#six.ngs .nleer .numriss{width:84%;height:96%;margin:6% auto 0}
+#six.ngs .nzu .nm{opacity:.7}
+.nleer2{padding:calc(var(--u)*.6)}
+/* Vorschau */
+#demo{position:absolute;right:calc(var(--u)*1);top:calc(var(--u)*8);z-index:30;height:calc(var(--u)*4);padding:0 calc(var(--u)*1.500);border-radius:99px;background:#0a0718e6;box-shadow:0 0 0 1px #8f7bff88;color:#d9cfff;font-weight:600;font-size:calc(var(--u)*1.700)}
+#demo[hidden]{display:none}
 
 /* Feiertage: Hängeschild im Club, Reiter und Fortschritt im Shop */
 #club .festort{position:absolute;display:grid;grid-template-columns:calc(var(--u)*3.200) auto;gap:calc(var(--u)*.3) calc(var(--u)*.6);align-items:center;justify-content:center;text-align:left;padding:calc(var(--u)*.7) calc(var(--u)*.5) calc(var(--u)*.6);border-radius:calc(var(--u)*.9);line-height:1.050;color:#fff6e0;background:linear-gradient(160deg,var(--f1),var(--f2));box-shadow:0 0 0 calc(var(--u)*.18) #ffe08a,0 0 calc(var(--u)*2.200) var(--f3),0 calc(var(--u)*.7) calc(var(--u)*1.400) #000a;transform-origin:50% -60%;animation:pendel 4.500s steps(30,jump-none) infinite alternate;z-index:3}
@@ -2551,56 +2679,78 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <div id="gloss" role="dialog" hidden></div>
 </main>
 
-<script src="engine.js?v=1798157501"></script>
-<script src="rooms.js?v=1798157501"></script>
-<script src="sound.js?v=1798157501"></script>
-<script src="music.js?v=1798157501"></script>
-<script src="bots.js?v=1798157501"></script>
-<script src="doppel.js?v=1798157501"></script>
-<script src="figuren.js?v=1798157501"></script>
-<script src="faces.js?v=1798157501"></script>
-<script src="mimik.js?v=1798157501"></script>
-<script src="leben.js?v=1798157501"></script>
-<script src="foyer.js?v=1798157501"></script>
-<script src="backs.js?v=1798157501"></script>
-<script src="effekte.js?v=1798157501"></script>
-<script src="effekte_watt.js?v=1798157501"></script>
-<script src="effekte_klein.js?v=1798157501"></script>
-<script src="effekte_gross.js?v=1798157501"></script>
-<script src="effekte_feste.js?v=1798157501"></script>
-<script src="auftritt.js?v=1798157501"></script>
-<script src="festraeume.js?v=1798157501"></script>
-<script src="feste.js?v=1798157501"></script>
-<script src="kurier.js?v=1798157501"></script>
-<script src="coach.js?v=1798157501"></script>
-<script src="lessons.js?v=1798157501"></script>
-<script src="glossar.js?v=1798157501"></script>
-<script src="sprueche.js?v=1798157501"></script>
-<script src="sprueche2.js?v=1798157501"></script>
-<script src="persona.js?v=1798157501"></script>
-<script src="talk.js?v=1798157501"></script>
-<script src="memory.js?v=1798157501"></script>
-<script src="stats.js?v=1798157501"></script>
-<script src="check.js?v=1798157501"></script>
-<script src="money.js?v=1798157501"></script>
-<script src="career.js?v=1798157501"></script>
-<script src="daily.js?v=1798157501"></script>
-<script src="watten.js?v=1798157501"></script>
-<script src="wattbots.js?v=1798157501"></script>
-<script src="wattblatt.js?v=1798157501"></script>
-<script src="wattraum.js?v=1798157501"></script>
-<script src="wattmenu.js?v=1798157501"></script>
-<script src="wattwort.js?v=1798157501"></script>
-<script src="wattspiel.js?v=1798157501"></script>
-<script src="watttalk.js?v=1798157501"></script>
-<script src="story.js?v=1798157501"></script>
-<script src="supabase.js?v=1798157501"></script>
-<script src="net.js?v=1798157501"></script>
+<script>
+/* Vorschau mit ?demo=geheim: eigener, getrennter Speicher. Der echte Spielstand wird nur gelesen (Name, Aussehen), nie geändert */
+window.DEMO = new URLSearchParams(location.search).get('demo') === 'geheim';
+if (window.DEMO) {
+  const S = Storage.prototype, g = S.getItem, s = S.setItem, r = S.removeItem, k = x => 'demo~' + x;
+  window.ECHT = x => { try { return g.call(localStorage, x); } catch (e) { return null; } };
+  S.getItem = function (x) { return g.call(this, k(x)); };
+  S.setItem = function (x, v) { return s.call(this, k(x), v); };
+  S.removeItem = function (x) { return r.call(this, k(x)); };
+  try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
+}
+</script>
+<script src="engine.js?v=1798160473"></script>
+<script src="rooms.js?v=1798160473"></script>
+<script src="sound.js?v=1798160473"></script>
+<script src="music.js?v=1798160473"></script>
+<script src="bots.js?v=1798160473"></script>
+<script src="doppel.js?v=1798160473"></script>
+<script src="figuren.js?v=1798160473"></script>
+<script src="figuren_nacht.js?v=1798160473"></script>
+<script src="faces.js?v=1798160473"></script>
+<script src="mimik.js?v=1798160473"></script>
+<script src="leben.js?v=1798160473"></script>
+<script src="foyer.js?v=1798160473"></script>
+<script src="backs.js?v=1798160473"></script>
+<script src="effekte.js?v=1798160473"></script>
+<script src="effekte_watt.js?v=1798160473"></script>
+<script src="effekte_klein.js?v=1798160473"></script>
+<script src="effekte_gross.js?v=1798160473"></script>
+<script src="effekte_feste.js?v=1798160473"></script>
+<script src="auftritt.js?v=1798160473"></script>
+<script src="nachtraeume.js?v=1798160473"></script>
+<script src="auftritt_nacht.js?v=1798160473"></script>
+<script src="festraeume.js?v=1798160473"></script>
+<script src="feste.js?v=1798160473"></script>
+<script src="kurier.js?v=1798160473"></script>
+<script src="coach.js?v=1798160473"></script>
+<script src="lessons.js?v=1798160473"></script>
+<script src="glossar.js?v=1798160473"></script>
+<script src="sprueche.js?v=1798160473"></script>
+<script src="sprueche2.js?v=1798160473"></script>
+<script src="sprueche3.js?v=1798160473"></script>
+<script src="persona.js?v=1798160473"></script>
+<script src="talk.js?v=1798160473"></script>
+<script src="memory.js?v=1798160473"></script>
+<script src="stats.js?v=1798160473"></script>
+<script src="check.js?v=1798160473"></script>
+<script src="money.js?v=1798160473"></script>
+<script src="career.js?v=1798160473"></script>
+<script src="daily.js?v=1798160473"></script>
+<script src="watten.js?v=1798160473"></script>
+<script src="wattbots.js?v=1798160473"></script>
+<script src="wattblatt.js?v=1798160473"></script>
+<script src="wattraum.js?v=1798160473"></script>
+<script src="wattmenu.js?v=1798160473"></script>
+<script src="wattwort.js?v=1798160473"></script>
+<script src="wattspiel.js?v=1798160473"></script>
+<script src="watttalk.js?v=1798160473"></script>
+<script src="nacht.js?v=1798160473"></script>
+<script src="story.js?v=1798160473"></script>
+<script src="supabase.js?v=1798160473"></script>
+<script src="net.js?v=1798160473"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
   stage = $('stage'),
   P = window.Poker;
+// Die Nachtgäste sind fertig, aber bis zu Rafaels Ja nur in der Vorschau zu sehen (?demo=geheim, 19_nacht.js)
+const DEMO = !!window.DEMO,
+  NACHT_AN = DEMO;
+if (DEMO) window.Net = undefined;
+if (NACHT_AN) Story.nacht();
 const START = 10000,
   KEY = 'pokertisch.v1',
   MKEY = 'pokertisch.geld.v1',
@@ -3204,7 +3354,7 @@ let view = { room: '', felt: '', desk: '', label: '' },
   drawnT = '';
 const LEVELROOM = ['pub', 'hall', 'casino', 'penthouse', 'final']; // Tisch je Einsatz (und Raum der Boss-Duelle)
 // Ort je Schwierigkeit: in der Story nach Kapitel und Level, sonst nach der mittleren Stärke der Gegner, mit jedem neuen Tisch im Wechsel
-const taleRoom = l => (l.chapter > 4 ? Rooms.place(4, 1) : Rooms.place(l.chapter, (l.id - 1) % 5)),
+const taleRoom = l => (l.nacht ? 'n_' + l.nacht : l.chapter > 4 ? Rooms.place(4, 1) : Rooms.place(l.chapter, (l.id - 1) % 5)),
   gradeOf = ids => Math.round(ids.reduce((a, id) => a + byId[id].level, 0) / ids.length) - 1,
   nextRoom = () => festRoom() || Rooms.place(gradeOf(opts.picks), opts.trip || 0);
 /* Feiertag: Fest-Tisch statt des normalen Orts, abschaltbar (opts.festOff). Er bringt eigene Farben und ein eigenes Muster mit */
@@ -3217,7 +3367,7 @@ const festNow = () => Feste.now(),
 const NARREN = ['party', 'viking', 'cowboy', 'crown_gold', 'cone', 'sieve', 'paper', 'party', 'tophat', 'pot']; // Fasching: alle sind verkleidet
 const festHat = id => {
   const f = festNow() || (clubWhen().fest === 'fasching' ? { key: 'fasching', narr: 1 } : null);
-  if (!f || Auftritt.IDS.includes(id)) return '';
+  if (!f || Auftritt.IDS.includes(id) || istNacht(id)) return '';
   const n = [...(id + f.key)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) % 10;
   if (f.narr) return NARREN[n];
   return n < 5 ? f.gift : n < 8 ? f.items[0] : '';
@@ -3266,7 +3416,7 @@ const deskNow = () => (secret('table', life.desk) ? life.desk : 'room'),
   backNow = () => purse.wear.back || (Career.BACKS.some(b => b.id === life.back) || secret('back', life.back) ? life.back : 'red');
 const scene = (room, table, label = '', look = '', dark = false, holz = '') => {
   stage.classList.toggle('dark', !!dark);
-  const F = isFest(room);
+  const F = isFest(room) || Nachtraeume.IDS.includes(room);
   view = { room, table, label, holz, look: F ? '' : look, felt: F ? '' : life.felt, desk: F ? room : deskNow() };
   paint();
   crowdDraw();
@@ -3277,7 +3427,7 @@ function tableScene() {
   if (S.guide) return scene('kitchen', true, 'Küchentisch');
   if (S.online && S.team) return scene(S.room, true, 'Team', st);
   if (S.online) return scene(festRoom() || S.room, true, STAKES[S.stake].name, st);
-  if (l) return scene(taleRoom(l), true, Rooms.NAMES[taleRoom(l)], '', l.dark);
+  if (l) return scene(taleRoom(l), true, l.nacht ? '' : Rooms.NAMES[taleRoom(l)], '', l.dark);
   if (S.day) return scene(Rooms.place(+S.day.d.slice(8) % 5, 0), true, S.day.again ? 'Hand des Tages, Übung' : 'Hand des Tages');
   if (S.duel) return scene('kitchen', true, 'Duell');
   if (S.boss !== undefined) return scene(st, true, byId[Career.BOSS[S.boss].id].name);
@@ -3319,8 +3469,32 @@ const html = (el, s) => {
   return false;
 };
 /* Rückseite: Mitspieler mit eigenem Kartenrücken zeigen ihren, alle anderen Karten tragen deinen. i = Platz, ohne Platz: Tischkarten */
-const BOSSBACK = { kalle: 'bk_pizza', sina: 'bk_race', aurelio: 'bk_lion', blanche: 'bk_aurora', magnus: 'bk_phoenix' },
-  BOSSFX = { kalle: 'fx_confetti', sina: 'fx_bolt', aurelio: 'fx_gold', blanche: 'fx_cards', magnus: 'fx_hole' }; // Bosse bringen ihre eigenen mit
+const BOSSBACK = {
+    kalle: 'bk_pizza',
+    sina: 'bk_race',
+    aurelio: 'bk_lion',
+    blanche: 'bk_aurora',
+    magnus: 'bk_phoenix',
+    casanova: 'bk_rose',
+    capot: 'bk_neon',
+    baba: 'bk_paw',
+    raisputin: 'bk_aurora',
+    caesar: 'bk_lion',
+    schatten: 'bk_holo'
+  },
+  BOSSFX = {
+    kalle: 'fx_confetti',
+    sina: 'fx_bolt',
+    aurelio: 'fx_gold',
+    blanche: 'fx_cards',
+    magnus: 'fx_hole',
+    casanova: 'fx_hearts',
+    capot: 'fx_coins',
+    baba: 'fx_dragon',
+    raisputin: 'fx_phoenix',
+    caesar: 'fx_slash',
+    schatten: 'fx_hole'
+  }; // Bosse bringen ihre eigenen mit
 const ownDeco = (i, k) => {
   const f = i ? folk(i) : { wear: purse.wear },
     id = f ? (f.wear || {})[k] : S && S.players[i] && (k === 'back' ? BOSSBACK : BOSSFX)[S.players[i].id];
@@ -3496,12 +3670,14 @@ function draw() {
     hit = new Set(r && r.shown ? r.winners.flatMap(w => w.five) : []);
   const mark = c => (!hit.size ? '' : hit.has(c) ? 'hit' : 'off');
   const v = bare || S.team ? JSON.parse(JSON.stringify(S)) : P.viewFor(S, 0); // im Team kennt dieses Handy auch die Karten des Partners
+  if (S.nacht && S.nacht.offen >= 0 && v.players[1].hole.length && !S.players[1].folded)
+    v.players[1].hole[S.nacht.offen] = S.players[1].hole[S.nacht.offen]; // Casanova zeigt eine Karte
   v.players.forEach((p, i) => {
     const el = seatEls[i],
       won = r && r.winners.find(w => w.seat === i);
     el.className =
       'seat' + (i ? '' : ' hero') + (p.folded ? ' gone' : '') + (S.phase === 'bet' && S.toAct === i ? ' turn' : '') + (won ? ' win' : '');
-    const open = i === 0 || (p.hole.length && p.hole[0] >= 0);
+    const open = i === 0 || (p.hole.length && p.hole.every(c => c >= 0));
     if (open && i) el.classList.add('up');
     const hand = el.querySelector('.hand');
     hand.className = 'hand' + (open && i ? ' open' : '');
@@ -3534,6 +3710,7 @@ function draw() {
     d.style.top = y + '%';
   }
   info();
+  nachtSchild();
   preDraw();
   $('banner').hidden = !r;
   if (r) {
@@ -3557,7 +3734,10 @@ function draw() {
     );
   }
   posture();
-  document.querySelectorAll('.quip').forEach(placeQuip); // gerade aufgedeckte Karten freihalten
+  const blasen = document.querySelectorAll('.quip');
+  blasen.forEach(placeQuip); // gerade aufgedeckte Karten freihalten
+  clearTimeout(draw.nach);
+  if (blasen.length) draw.nach = setTimeout(() => document.querySelectorAll('.quip').forEach(placeQuip), 450); // noch einmal, wenn der Sitz zurückgerutscht ist
 }
 
 /* ---------- Töne: siehe sound.js ---------- */
@@ -3597,8 +3777,15 @@ const SHOWLINE = {
   sina: 'Schöne Uhr hast du da. Ach nein … hattest.',
   aurelio: 'Alles, was glänzt, gehört mir. Auch dein Stapel.',
   blanche: 'Bonsoir. Verlieren kann man auch mit Stil.',
-  magnus: 'Knie nieder. Oder setz dich, wenn du dich traust.'
+  magnus: 'Knie nieder. Oder setz dich, wenn du dich traust.',
+  casanova: 'Für dich lasse ich jede Karte fallen. Zum Beispiel diese.',
+  capot: 'Schöner Stapel. Ich pass für dich drauf auf.',
+  baba: 'Hihi! Heute gibt es Chipssuppe. Mit deinen Chips.',
+  raisputin: 'Eiswasser? Erfrischend. Und jetzt: Raise.',
+  caesar: 'Veni. Vidi. All-in.',
+  schatten: 'Du kommst spät. Ich war schon immer hier.'
 };
+const STIMME = ['kalle', 'sina', 'aurelio', 'blanche', 'magnus']; // für sie gibt es eine Aufnahme
 let showNow = null;
 function bossShow(id, seat = 1) {
   // liefert ein Versprechen: fertig, wenn der Boss sitzt. Antippen überspringt
@@ -3611,7 +3798,7 @@ function bossShow(id, seat = 1) {
   el.style.cssText = `--b:${g.b};--y:${g.y}`;
   el.setAttribute('role', 'img');
   el.setAttribute('aria-label', `Auftritt: ${b.name}, ${b.type}`);
-  el.innerHTML = `<canvas></canvas><span class="held" style="${Mimik.temper(id)}">${Faces.boss(id)}</span><canvas></canvas><div class="name"><b>${[...b.name].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('')}</b><small>${b.type}</small></div><span class="sagt">${SHOWLINE[id]}</span><span class="weiter">Antippen überspringt</span>`;
+  el.innerHTML = `<canvas></canvas>${id === 'schatten' ? `<span class="vorbild">${Faces.stand(purse.wear, purse.look)}</span>` : ''}<span class="held" style="${Mimik.temper(id)}">${Faces.boss(id)}</span><canvas></canvas><div class="name"><b>${[...b.name].map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</b><small>${b.type}</small></div><span class="sagt">${SHOWLINE[id]}</span><span class="weiter">Antippen überspringt</span>`;
   document.querySelectorAll('.quip,.one').forEach(e => e.remove());
   stage.append(el);
   const [h, v] = el.querySelectorAll('canvas'),
@@ -3655,7 +3842,7 @@ function bossShow(id, seat = 1) {
     showNow = end;
     if (window.Music && Music.duck) Music.duck(0.18);
     sfx('boss_' + id);
-    Sound.clip(`stimme/boss_${id}.m4a`, 3.85, 1.15);
+    if (STIMME.includes(id)) Sound.clip(`stimme/boss_${id}.m4a`, 3.85, 1.15);
     off = Auftritt.play(h, v, id, { W, H, dpr: Math.min(1.5, DPR), end: () => end(false) });
     setTimeout(() => (el.onclick = () => end(true)), 350); // der Tipp, der das Duell startet, zählt nicht
     const zeig = id === 'sina' ? ' h-zeig' : '',
@@ -5244,6 +5431,10 @@ async function playOn() {
       if (S.reveal && S.phase === 'advance') await drama(had, was, on);
       else await openBoard(had);
       if (!on()) return;
+      if (S.nacht) {
+        await nachtFlop(had, on);
+        if (!on()) return;
+      }
       if (!had && S.board.length === 3 && S.phase === 'bet' && !S.reveal) flopTalk();
       if (S.phase === 'done') {
         note('Ergebnis');
@@ -5259,6 +5450,10 @@ async function playOn() {
         await payWin();
       }
     } else {
+      if (S.nacht) {
+        await nachtNach(on);
+        if (!on()) return;
+      }
       await next(on);
       if (!on()) return;
       const tl = saga();
@@ -5266,8 +5461,14 @@ async function playOn() {
         if (tl ? !tl.goal.duel : train() || (i && p.stack <= 0)) p.stack = buyIn();
       });
       if (S.players[0].stack <= 0) return setup(true);
+      if (S.nacht) {
+        await nachtVor(on);
+        if (!on()) return;
+      }
       if (tl) Story.nextHand(S, tl);
       else P.startHand(S);
+      if (S.nacht) Nacht.nachGeben(S);
+      nachtWissen();
       S.mine = [];
       log = [];
       note('Karten gegeben');
@@ -5275,6 +5476,7 @@ async function playOn() {
       draw();
       tableLife();
       await dealHands();
+      if (S.nacht && on()) await nachtGabe();
     }
   }
 }
@@ -5620,7 +5822,7 @@ function placeQuip(e) {
   // etwas Luft, weil Gewinnkarten sich anheben und das Brett am Ende hochrückt
   const no = [
     ...document.querySelectorAll(
-      '.seat.up .hand.open .card, .hero .hand .card, #board .card, .seat.up .pill, .seat.up .tag, #acts .act, #pre, #menu, #mood, #info, #whand .wk0, .wst .blk, #wtafel, #wfrage, #coach, #review'
+      '.seat.up .hand.open .card, .hero .hand .card, #board .card, .seat.up .pill, .seat.up .tag, #acts .act, #pre, #menu, #mood, #info, #whand .wk0, .wst .blk, #wtafel, #wfrage, #coach, #review, #nregel, #demo'
     )
   ]
     .filter(x => x.offsetWidth)
@@ -5644,7 +5846,8 @@ function placeQuip(e) {
       .map(x => ({ x, y: low ? z.y + z.h + 8 : a.y - h - 8, w, h, low }))
       .find(good);
   const low = a.y < H * 0.32;
-  let b = free(low) || free(!low),
+  const duell = low && !up && S && S.players.length === 2 && !isWatt(); // im Duell ist neben dem Gegner Platz, dann bleiben sein Name und der Pot frei
+  let b = duell ? null : free(low) || free(!low),
     side = '';
   if (!b) {
     // daneben, zur Tischmitte hin zuerst, schmaler
@@ -5652,7 +5855,7 @@ function placeQuip(e) {
     w = e.offsetWidth;
     h = e.offsetHeight;
     const mid = a.y + a.h / 2,
-      L = m < W / 2,
+      L = duell ? !el.querySelector('.hand .card') : m < W / 2,
       put = r => {
         for (const y of [mid - h / 2, a.y - 4, a.y + a.h - h]) {
           const c = { x: r ? a.x + a.w + 10 : a.x - w - 10, y, w, h };
@@ -5662,7 +5865,7 @@ function placeQuip(e) {
           }
         }
       };
-    b = put(L) || put(!L);
+    b = put(L) || put(!L) || (duell && free(low));
     if (!b) return (e.remove(), false);
   }
   if (side) e.classList.add(...side.split(' '));
@@ -6624,6 +6827,11 @@ function setup(open) {
   if (shop) return store();
   const min = train() ? 1 : st.min;
   if (level === 6 && !isDg(shown)) shown = (dgList()[0] || BOTS[0]).id;
+  opts.picks = opts.picks.filter(id => !istNacht(id) || nachtFreie().includes(id)); // nur, wer besiegt ist
+  if (!opts.picks.length) opts.picks = ['lisa'];
+  if (level === 7 && !nachtAuf()) level = 1;
+  if (level === 7 ? !istNacht(shown) : istNacht(shown))
+    shown = level === 7 ? nachtFreie()[0] || 'casanova' : level < 6 ? BOTS.find(x => x.level === level).id : shown;
   if (level < min) {
     level = min;
     shown = BOTS.find(x => x.level === level).id;
@@ -6694,7 +6902,9 @@ function setup(open) {
   $('tabs').innerHTML =
     LEVELS.slice(1)
       .map((l, i) => `<button class="scene" style="background-image:${Rooms.thumb(Rooms.place(i, opts.trip || 0))}"><span>${l}</span></button>`)
-      .join('') + '<button class="scene dgt"><span>Doppel</span></button>';
+      .join('')
+    + '<button class="scene dgt"><span>Doppel</span></button>'
+    + (nachtAuf() ? `<button class="scene ntab" style="background-image:${Rooms.thumb('n_schatten')}"><span>Nacht</span></button>` : '');
   [...$('tabs').children].forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === level));
   [...$('tabs').children].forEach((b, i) => {
     b.disabled = i + 1 < min;
@@ -6708,23 +6918,30 @@ function setup(open) {
           loadBoard().then(x => {
             if (x && level === 6 && opts.mode === 'play' && !$('setup').hidden) setup(true);
           });
-        } else shown = BOTS.find(x => x.level === level).id;
+        } else shown = level === 7 ? nachtFreie()[0] || 'casanova' : BOTS.find(x => x.level === level).id;
         setup(true);
       })
   );
   $('six').classList.toggle('dgs', level === 6);
+  $('six').classList.toggle('ngs', level === 7);
   $('six').innerHTML =
-    (level === 6 ? dgList() : BOTS.filter(b => b.level === level))
-      .map(
-        b =>
-          `<button class="pick" data-id="${esc(b.id)}" ${level === 6 && b.level < min ? 'disabled title="Zu schwach für diesen Tisch"' : ''} aria-pressed="${opts.picks.includes(b.id)}"><span class="ava ${level === 6 ? 'dgx' : ''}">${face(b.id)}</span><span class="nm ${b.name.split(' ').some(w => w.length > 9) ? 'lg' : ''}">${esc(b.name)}</span></button>`
-      )
-      .join('') || `<p class="dgno">${'Noch keine Doppelgänger da.'}</p>`;
+    level === 7
+      ? nachtWahl()
+      : (level === 6 ? dgList() : BOTS.filter(b => b.level === level))
+          .map(
+            b =>
+              `<button class="pick" data-id="${esc(b.id)}" ${level === 6 && b.level < min ? 'disabled title="Zu schwach für diesen Tisch"' : ''} aria-pressed="${opts.picks.includes(b.id)}"><span class="ava ${level === 6 ? 'dgx' : ''}">${face(b.id)}</span><span class="nm ${b.name.split(' ').some(w => w.length > 9) ? 'lg' : ''}">${esc(b.name)}</span></button>`
+          )
+          .join('') || `<p class="dgno">${'Noch keine Doppelgänger da.'}</p>`;
   [...$('six').children].forEach(
     b =>
       (b.onclick = () => {
         const id = b.dataset.id,
           has = opts.picks.includes(id);
+        if (b.classList.contains('nzu'))
+          return toast(
+            `Besiege ${b.dataset.auf ? byId[id].name : 'diesen Boss'} in der geheimen Runde, dann spielt ${id === 'baba' ? 'sie' : 'er'} hier mit`
+          );
         shown = id;
         if (has ? opts.picks.length > 1 : opts.picks.length < 9) opts.picks = has ? opts.picks.filter(x => x !== id) : opts.picks.concat(id);
         setup(true);
@@ -6752,11 +6969,16 @@ function setup(open) {
       b =>
         (b.onclick = () => {
           shown = b.dataset.id;
-          level = isDg(shown) ? 6 : byId[shown].level;
+          level = isDg(shown) ? 6 : istNacht(shown) ? 7 : byId[shown].level;
           setup(true);
         })
     );
-  $('card').innerHTML = level === 6 && (!isDg(shown) || !byId[shown]) ? dgIntro() : profile(byId[shown], true);
+  $('card').innerHTML =
+    level === 7 && !nachtFreie().includes(shown)
+      ? nachtLeer()
+      : level === 6 && (!isDg(shown) || !byId[shown])
+        ? dgIntro()
+        : profile(byId[shown], true);
   if (inClub) club();
 }
 addEventListener('pointerdown', e => {
@@ -11116,36 +11338,41 @@ function storyMap() {
       return { n, go, q: s && s[1] >= 4 ? s[0] / s[1] : null };
     }),
     weak = T.filter(t => t.q !== null).sort((a, b) => a.q - b.q)[0];
-  $('tale').innerHTML =
-    `<div><div class="seg six${tale.stars[30] ? ' seven' : ''}" id="chap">${Story.CHAPTERS.map((c, i) => `<button class="scene" style="background-image:${l.dark ? 'linear-gradient(#0d0a1c99,#1d0f3a99),' : ''}${Rooms.thumb(taleRoom(LV[i * 5]))}" aria-pressed="${i === ch}"><span>${c.name.replace(/^(Am|Die|Das|Im) /, '')}<br><small>${c.rank}</small></span></button>`).join('')}${tale.stars[30] ? `<button class="moon" id="round"><span>${l.dark ? 'Runde 1' : 'Geheim'}<br><small>${l.dark ? 'zurück' : 'Runde 2'}</small></span></button>` : ''}</div><div id="lv">${RUN.filter(
-      x => x.chapter === ch
-    )
-      .map(
-        x =>
-          `<button data-l="${x.id}" aria-pressed="${x.id === lvNow}" ${Story.unlocked(tale, x.id) ? '' : 'disabled'}><span class="ava">${face(x.who)}</span>${num(x)}. ${x.title}<span>${starRow(tale.stars[x.id] || 0)}</span></button>`
+  $('tale').className = '';
+  if (NACHT_AN && l.dark) nachtSeite(l, busy);
+  else
+    $('tale').innerHTML =
+      `<div><div class="seg six${tale.stars[30] ? ' seven' : ''}" id="chap">${Story.CHAPTERS.map((c, i) => `<button class="scene" style="background-image:${l.dark ? 'linear-gradient(#0d0a1c99,#1d0f3a99),' : ''}${Rooms.thumb(taleRoom(LV[i * 5]))}" aria-pressed="${i === ch}"><span>${c.name.replace(/^(Am|Die|Das|Im) /, '')}<br><small>${c.rank}</small></span></button>`).join('')}${tale.stars[30] ? `<button class="moon" id="round"><span>${l.dark ? 'Runde 1' : 'Geheim'}<br><small>${l.dark ? 'zurück' : 'Runde 2'}</small></span></button>` : ''}</div><div id="lv">${RUN.filter(
+        x => x.chapter === ch
       )
-      .join('')}</div>
+        .map(
+          x =>
+            `<button data-l="${x.id}" aria-pressed="${x.id === lvNow}" ${Story.unlocked(tale, x.id) ? '' : 'disabled'}><span class="ava">${face(x.who)}</span>${num(x)}. ${x.title}<span>${starRow(tale.stars[x.id] || 0)}</span></button>`
+        )
+        .join('')}</div>
     <div id="skill"><b>Deine Stärken</b> <span style="color:#b9cdc0">${sum} von ${RUN.length * 3} Sternen${l.dark ? ' in der geheimen Runde' : ''}</span><div>${T.map(t => bar(t.n, t.q || 0, t.q === null ? '–' : pc(t.q), weak && t === weak && t.q < 0.85 ? 'n' : '')).join('')}</div></div><div class="duo">${weak && weak.q < 0.85 && Story.unlocked(tale, weak.go) ? `<button class="set" id="weak">Schwäche üben: ${weak.n}</button>` : ''}</div></div>
     <div><div id="brief" class="box"><h3>${num(l)}. ${l.title}</h3><p>${l.dark ? 'Die Gegner haben dazugelernt' + (l.goal.duel ? ` und du startest mit weniger Chips: ${l.mine} gegen ${l.stack} Big Blinds.` : '. Es zählt mehr und du bekommst keine Hilfe.') : l.rule}</p><p><b>Ziel:</b> ${Story.goalText(l)}</p>${l.lesson && Lessons.LESSONS[l.lesson - 1] ? `<p class="q">Dazu passt Lektion ${l.lesson}: <button id="tolearn" style="text-decoration:underline;color:var(--gold);font-weight:600">${Lessons.LESSONS[l.lesson - 1].title}${know.done[l.lesson] ? ' ✓' : ''}</button></p>` : ''}<p class="q">${{ tipp: 'Mit Tipps und Erklärungen.', after: 'Ohne Tipps, mit Erklärung nach jeder Entscheidung.', end: 'Ohne Hilfe. Auswertung erst am Ende.' }[l.help]} ${tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern: ${full(rw.star)} Chips.` : '') : `Belohnung: ${full(rw.chips)} Chips, ${rw.xp} Erfahrung.`}</p><button class="act go" id="go">${busy ? 'Weiterspielen' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button></div></div>`;
-  [...$('chap').children].forEach((b, i) => {
-    if (i < Story.CHAPTERS.length)
-      b.onclick = () => {
-        const f = RUN.filter(x => x.chapter === i),
-          u = f.filter(x => Story.unlocked(tale, x.id));
-        if (!u.length) return toast(`Schließe zuerst „${Story.CHAPTERS[i - 1].name}“ ab`);
-        lvNow = u[u.length - 1].id;
-        storyMap();
-      };
-  });
-  $('lv')
-    .querySelectorAll('button')
-    .forEach(
-      b =>
-        (b.onclick = () => {
-          lvNow = +b.dataset.l;
+  if ($('chap'))
+    [...$('chap').children].forEach((b, i) => {
+      if (i < Story.CHAPTERS.length)
+        b.onclick = () => {
+          const f = RUN.filter(x => x.chapter === i),
+            u = f.filter(x => Story.unlocked(tale, x.id));
+          if (!u.length) return toast(`Schließe zuerst „${Story.CHAPTERS[i - 1].name}“ ab`);
+          lvNow = u[u.length - 1].id;
           storyMap();
-        })
-    );
+        };
+    });
+  if ($('chap'))
+    $('lv')
+      .querySelectorAll('button')
+      .forEach(
+        b =>
+          (b.onclick = () => {
+            lvNow = +b.dataset.l;
+            storyMap();
+          })
+      );
   if ($('round'))
     $('round').onclick = () => {
       const f = LV.filter(x => !!x.dark !== !!l.dark && Story.unlocked(tale, x.id));
@@ -11256,16 +11483,25 @@ function finale(l, c) {
       told([`Neuer Stern: +${full(rw.star * (c.stars - before))} Chips`, ...Career.gain(life, purse, 10 * (c.stars - before)).news]);
     }
   }
+  nachtWeg();
+  const offen = c.win && l.nacht && !nachtFreie().includes(l.nacht),
+    neu = offen && !c.unlucky; // zu deinen Bots kommt er nur, wenn du ihn wirklich schlägst
+  if (neu) nachtMerken(l.nacht);
   const won = c.win && first ? Story.SECRETS.filter(x => x.need === l.id) : [],
     bad = tour.bad.sort((x, y) => x.x - y.x).slice(0, 3),
     result = () => {
       el.onclick = null;
-      el.innerHTML = `<div class="res"><h2>${c.win ? (c.unlucky ? 'Pech gehabt, stark gespielt' : 'Geschafft!') : 'Noch nicht ganz'}</h2><div>${starRow(c.stars, true)}</div><div style="font-size:calc(var(--u)*2.2)">${tour.n ? pc(a) + ' richtige Entscheidungen' : ''}${c.win && first ? ` · +${full(rw.chips)} Chips · +${rw.xp} Erfahrung · 1 ${l.goal.duel ? 'Level-Truhe' : 'Box'}` : ''}${!c.win && !l.goal.duel && !l.goal.pots ? `, nötig sind ${pc(l.pass)}` : ''}</div></div>${bad.length ? `<div class="err"><b>${c.win && c.stars === 3 ? 'Kleinigkeiten' : 'Das kannst du besser machen'}</b>${bad.map(b => `<p><b>${b.hand}:</b> ${b.did}${b.same ? '' : ', besser ' + b.best}. ${b.why}</p>`).join('')}</div>` : ''}<div class="btns"><button class="act fold">Übersicht</button><button class="act call">Noch einmal</button>${won.length ? `<button class="act go">${l.id === 30 ? 'Moment … was ist das?' : 'Geheimer Preis!'}</button>` : c.win && next ? '<button class="act go">Nächstes Level</button>' : ''}</div>`;
+      el.innerHTML = `<div class="res"><h2>${c.win ? (c.unlucky ? 'Pech gehabt, stark gespielt' : 'Geschafft!') : 'Noch nicht ganz'}</h2><div>${starRow(c.stars, true)}</div><div style="font-size:calc(var(--u)*2.2)">${tour.n ? pc(a) + ' richtige Entscheidungen' : ''}${c.win && first ? ` · +${full(rw.chips)} Chips · +${rw.xp} Erfahrung · 1 ${l.goal.duel ? 'Level-Truhe' : 'Box'}` : ''}${!c.win && !l.goal.duel && !l.goal.pots ? `, nötig sind ${pc(l.pass)}` : ''}${offen && !neu ? `<br>${byId[l.nacht].name} kommt erst an deinen Tisch, wenn du ${l.nacht === 'baba' ? 'sie' : 'ihn'} schlägst.` : ''}</div></div>${bad.length ? `<div class="err"><b>${c.win && c.stars === 3 ? 'Kleinigkeiten' : 'Das kannst du besser machen'}</b>${bad.map(b => `<p><b>${b.hand}:</b> ${b.did}${b.same ? '' : ', besser ' + b.best}. ${b.why}</p>`).join('')}</div>` : ''}<div class="btns">${neu ? `<button class="act go">${byId[l.nacht].name} freischalten</button>` : '<button class="act fold">Übersicht</button><button class="act call">Noch einmal</button>'}${neu ? '' : won.length ? `<button class="act go">${l.id === 30 ? 'Moment … was ist das?' : 'Geheimer Preis!'}</button>` : c.win && next ? '<button class="act go">Nächstes Level</button>' : ''}</div>`;
       el.hidden = false;
       sfx(c.win ? (c.stars === 3 ? 'win3' : 'win2') : 'lose');
       if (c.win && c.stars === 3) effect('confetti');
       const b = el.querySelectorAll('.btns button');
       tour = null;
+      const danach = () => (won.length ? reveal(l, won, next) : ((lvNow = next ? next.id : l.id), setup(true)));
+      if (neu) {
+        b[0].onclick = () => nachtFrei(l.nacht, danach, won);
+        return;
+      }
       b[0].onclick = () => {
         lvNow = l.id;
         setup(true);
@@ -11313,7 +11549,7 @@ function reveal(l, won, next) {
   const el = $('talk'),
     show = () => {
       el.onclick = null;
-      el.innerHTML = `<div class="res"><h2>${l.id === 30 ? 'Geheime Runde freigeschaltet' : l.id === 60 ? 'Meister der Schatten' : 'Geheimer Preis'}</h2><div style="font-size:calc(var(--u)*2.1)">${l.id === 30 ? 'Alle Level, alle Bosse, aber alle haben dazugelernt. Unterwegs warten weitere geheime Designs.' : l.id === 60 ? 'Du hast alles geschafft, was es hier zu schaffen gibt.' : 'Du findest ihn auch unter Karriere, Tisch-Look.'}</div></div><div id="prize">${won.map((x, i) => `<div>${sample(x.kind, x.id)}<span>${x.name}</span><small>${LOOKNAME[x.kind]}</small><button class="set" data-i="${i}">Benutzen</button></div>`).join('')}</div><div class="btns"><button class="act fold">Übersicht</button>${next ? `<button class="act go">${l.id === 30 ? 'Geheime Runde starten' : 'Nächstes Level'}</button>` : ''}</div>`;
+      el.innerHTML = `<div class="res"><h2>${l.id === 30 ? 'Geheime Runde freigeschaltet' : l.id === 60 ? 'Meister der Schatten' : 'Geheimer Preis'}</h2><div style="font-size:calc(var(--u)*2.1)">${l.id === 30 ? (NACHT_AN ? 'Alle Gegner haben dazugelernt. Und am Ende jedes Kapitels wartet ein Nachtgast. Besiegst du ihn, spielt er ab dann an deinem Tisch mit.' : 'Alle Level, alle Bosse, aber alle haben dazugelernt. Unterwegs warten weitere geheime Designs.') : l.id === 60 ? 'Du hast alles geschafft, was es hier zu schaffen gibt.' : 'Du findest ihn auch unter Karriere, Tisch-Look.'}</div></div><div id="prize">${won.map((x, i) => `<div>${sample(x.kind, x.id)}<span>${x.name}</span><small>${LOOKNAME[x.kind]}</small><button class="set" data-i="${i}">Benutzen</button></div>`).join('')}</div><div class="btns"><button class="act fold">Übersicht</button>${next ? `<button class="act go">${l.id === 30 ? 'Geheime Runde starten' : 'Nächstes Level'}</button>` : ''}</div>`;
       el.hidden = false;
       sfx('win3');
       effect('fireworks');
@@ -11341,6 +11577,17 @@ function reveal(l, won, next) {
     };
   if (l.id !== 30) return show();
   stage.classList.add('dark');
+  if (NACHT_AN)
+    return talk(
+      [
+        ['hans', 'Halt. Noch nicht aufstehen. Es gibt da etwas, das ich dir nie erzählt habe.'],
+        ['magnus', 'Nachts kommen andere Gäste. Solche, gegen die nicht einmal ich spiele.'],
+        ['vera', 'Sechs. Einer davon kennt dich schon sehr lange.'],
+        ['schatten', 'Guten Abend. … Dreh dich ruhig nicht um.']
+      ],
+      'Zeig her',
+      show
+    );
   talk(
     [
       ['hans', 'Halt. Noch nicht aufstehen. Es gibt da etwas, das ich dir nie erzählt habe.'],
@@ -11385,7 +11632,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798157501';
+const BUILD = '1798160473';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -11819,6 +12066,414 @@ function pawnShop() {
         })
     );
 }
+/* ---------- Die Nachtgäste: Anzeige der sechs Bossduelle, Seite der geheimen Runde, Freischalten ----------
+   Regeln stehen in nacht.js, Figuren in figuren_nacht.js, Orte in nachtraeume.js, Auftritte in auftritt_nacht.js, Sprüche in sprueche3.js */
+const istNacht = id => !!(byId[id] && byId[id].nacht),
+  nachtFreie = () => (NACHT_AN ? Nacht.freie(life) : []),
+  nachtAuf = () => NACHT_AN && !!tale.stars[30], // die geheime Runde ist offen
+  nachtLevel = id => Story.LEVELS.find(l => l.nacht === id);
+Faces.spiegel(() => purse); // der Schatten trägt, was du trägst
+const ROEM = n => {
+  let t = '';
+  for (const [w, z] of [
+    [1000, 'M'],
+    [900, 'CM'],
+    [500, 'D'],
+    [400, 'CD'],
+    [100, 'C'],
+    [90, 'XC'],
+    [50, 'L'],
+    [40, 'XL'],
+    [10, 'X'],
+    [9, 'IX'],
+    [5, 'V'],
+    [4, 'IV'],
+    [1, 'I']
+  ])
+    while (n >= w) {
+      t += z;
+      n -= w;
+    }
+  return t;
+}; // Cäsar rechnet römisch
+
+/* ---------- Schild mit der Sonderregel am Tisch ---------- */
+function nachtSchild() {
+  let e = $('nregel');
+  const n = S && S.nacht,
+    da = n && $('setup').hidden;
+  if (!da) {
+    if (e) e.hidden = true;
+    return;
+  }
+  if (!e) {
+    e = document.createElement('button');
+    e.id = 'nregel';
+    e.onclick = () => {
+      const [t, x] = Nacht.REGEL[S.nacht.id];
+      sfx('tap');
+      sheet(`<b>${t}</b><p>${x}</p><p>${byId[S.nacht.id].tip}</p>`);
+    };
+    stage.append(e);
+  }
+  const h = S.handNo,
+    rest = q => (q - (h % q)) % q,
+    in0 = (q, jetzt, wort) =>
+      rest(q) === 0 && S.phase !== 'done' ? jetzt : `${wort} in ${rest(q) || q} ${(rest(q) || q) === 1 ? 'Hand' : 'Händen'}`,
+    text = {
+      casanova: () => {
+        const c = n.offen >= 0 && S.board.length >= 3 ? S.players[1].hole[n.offen] : -1;
+        return c >= 0 ? `Er hat ${['Pik', 'Herz', 'Karo', 'Kreuz'][P.suit(c)]} ${P.rankText(P.rank(c))}!` : 'Er zeigt dir beim Flop eine Karte';
+      },
+      capot: () => `Im Koffer: ${fmt(n.koffer)}`,
+      baba: () => in0(Nacht.KESSEL, 'Der Kessel kocht!', 'Kessel'),
+      raisputin: () => (n.leben > 1 ? 'Zwei Leben' : 'Letztes Leben'),
+      caesar: () => {
+        const r = Nacht.LEGION - ((h - 1) % Nacht.LEGION);
+        return `Nächste Blinds in ${r} ${r === 1 ? 'Hand' : 'Händen'}`;
+      },
+      schatten: () => in0(Nacht.SPIEGEL, 'Spiegelhand!', 'Spiegelhand')
+    }[n.id]();
+  e.hidden = false;
+  e.className = 'n-' + n.id + (/!$/.test(text) ? ' jetzt' : '');
+  html(e, `<i>${NBILD[n.id]}</i><span>${text}</span>`);
+}
+const NBILD = { casanova: '🌹', capot: '💼', baba: '🍲', raisputin: '🕯️', caesar: '🏛️', schatten: '🪞' };
+/* Großer Hinweis quer über den Tisch */
+async function nachtBand(titel, text, ms = 1700) {
+  const e = document.createElement('div');
+  e.className = 'nband n-' + S.nacht.id;
+  e.innerHTML = `<b>${titel}</b>${text ? `<span>${text}</span>` : ''}`;
+  stage.append(e);
+  await wait(ms);
+  e.classList.add('weg');
+  setTimeout(() => e.remove(), 400);
+}
+const nachtPunkt = el => {
+  const r = onStage(el);
+  return [((r.x + r.w / 2) / W) * 100, ((r.y + r.h / 2) / H) * 100];
+};
+/* Chips von einem Punkt zum anderen fliegen lassen */
+function nachtFlug(von, nach, n = 6) {
+  if (calm) return;
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('div');
+    e.className = 'nchip';
+    e.innerHTML = tower(['#d9a02b', '#c8202f', '#1f6fb5'][i % 3], 1);
+    stage.append(e);
+    const [a, b] = von,
+      [x, y] = nach,
+      bogen = -9 - (i % 3) * 3;
+    e.animate(
+      [
+        { left: a + '%', top: b + '%', transform: 'translate(-50%,-50%) scale(.7)' },
+        { left: (a + x) / 2 + '%', top: (b + y) / 2 + bogen + '%', transform: 'translate(-50%,-50%) scale(1.1)' },
+        { left: x + '%', top: y + '%', transform: 'translate(-50%,-50%) scale(.6)' }
+      ],
+      { duration: 520, delay: i * 55, easing: 'ease-in-out', fill: 'both' }
+    ).onfinish = () => e.remove();
+  }
+}
+
+/* Vor dem Geben: Schutzgeld, höhere Blinds */
+async function nachtVor(on) {
+  const e = Nacht.vorHand(S);
+  nachtSchild();
+  if (!e) return;
+  if (e.art === 'koffer') {
+    if (S.handNo) draw();
+    nachtFlug(nachtPunkt(seatEls[0].querySelector('.ava')), nachtPunkt($('nregel')), 4);
+    sfx('n_koffer');
+    if (S.handNo < 1) toast(`Schutzgeld: ${fmt(e.plus)} Chips je Hand wandern in seinen Koffer`);
+    if (S.handNo % 4 === 0) say(1, 'nacht_koffer');
+    return wait(420);
+  }
+  if (e.art === 'legion') {
+    sfx('n_legion');
+    say(1, 'nacht_legion');
+    await nachtBand('Die Legion rückt vor', `Blinds ${fmt(e.sb)} / ${fmt(e.bb)} <small>${ROEM(e.sb)} / ${ROEM(e.bb)}</small>`, 1900);
+  }
+}
+/* Nach dem Geben: Spiegelhand */
+async function nachtGabe() {
+  if (S.nacht.spiegel !== S.handNo) return;
+  stage.classList.add('nspiegel');
+  sfx('n_spiegel');
+  say(1, 'nacht_spiegel');
+  await nachtBand('Spiegelhand', 'Ihr habt beide das gleiche Blatt', 2000);
+}
+/* Nach dem Flop: seine offene Karte oder der Kessel */
+async function nachtFlop(had, on) {
+  const e = Nacht.nachStrasse(S, had);
+  if (!e) return;
+  if (e.art === 'karte') {
+    await wait(350);
+    if (!on()) return;
+    sfx('n_karte');
+    feel(1, '🌹', 2200);
+    say(1, 'nacht_karte');
+    draw();
+    const k = seatEls[1].querySelectorAll('.hand .card')[e.i];
+    if (k && !calm)
+      k.animate([{ transform: 'rotateY(90deg) scale(1.3)' }, { transform: 'rotateY(-12deg) scale(1.25)', offset: 0.6 }, { transform: 'none' }], {
+        duration: 480,
+        easing: 'ease-out'
+      });
+    await wait(900);
+  }
+  if (e.art === 'kessel') {
+    const f = $('board').children[e.i],
+      k = f && f.firstChild;
+    await wait(300);
+    if (!on() || !k) return draw();
+    sfx('n_kessel');
+    say(1, 'nacht_kessel');
+    f.classList.add('nkocht');
+    f.insertAdjacentHTML('beforeend', `<span class="nblub">${'<i></i>'.repeat(9)}</span>`);
+    await wait(calm ? 300 : 1150);
+    $('board')
+      .querySelectorAll('.nblub')
+      .forEach(x => x.remove());
+    f.classList.remove('nkocht');
+    f._h = null;
+    draw();
+    const neu = f.firstChild;
+    if (neu && !calm) {
+      neu.animate(
+        [
+          { transform: 'rotateY(180deg) scale(1.45)', filter: 'brightness(2.4)' },
+          { transform: 'rotateY(0) scale(1.15)', offset: 0.65 },
+          { transform: 'none', filter: 'none' }
+        ],
+        { duration: 620, easing: 'ease-out' }
+      );
+      shine(neu);
+    }
+    await wait(700);
+  }
+}
+/* Nach der Hand: Koffer geknackt, Raisputin steht wieder auf */
+async function nachtNach(on) {
+  if (!S.handNo) return;
+  stage.classList.remove('nspiegel');
+  const e = Nacht.nachHand(S);
+  if (!e) return nachtSchild();
+  const me = S.players[0];
+  await wait(me.folded ? 200 : Math.min(2600, Math.max(900, fxLeft())));
+  if (!on()) return;
+  if (e.art === 'beute') {
+    sfx('n_beute');
+    nachtSchild();
+    nachtFlug(nachtPunkt($('nregel')), nachtPunkt(seatEls[0].querySelector('.ava')), 9);
+    draw();
+    say(1, 'nacht_beute');
+    await nachtBand('Koffer geknackt!', `+${fmt(e.koffer)} Chips für dich`, 1800);
+  }
+  if (e.art === 'auferstehung') await nachtTod(e.stack, on);
+}
+/* Raisputin fällt um, das Licht geht aus, und dann … */
+async function nachtTod(stack, on) {
+  const el = document.createElement('div');
+  el.className = 'ntod n-raisputin';
+  el.innerHTML = `<div class="nschein"></div><span class="nleiche" style="${Mimik.temper('raisputin')}">${Faces.boss('raisputin')}</span><div class="nzeile"><b>Raisputin ist besiegt</b></div>`;
+  document.querySelectorAll('.quip').forEach(x => x.remove());
+  $('banner').hidden = true;
+  stage.append(el);
+  const satz = el.querySelector('.nzeile'),
+    da = () => on() && el.isConnected;
+  await wait(500);
+  if (!da()) return el.remove();
+  sfx('n_tod');
+  el.classList.add('faellt');
+  await wait(2100);
+  if (!da()) return el.remove();
+  satz.innerHTML = '<b>Oder?</b>';
+  sfx('n_leben');
+  el.classList.add('glueht');
+  await wait(1700);
+  if (!da()) return el.remove();
+  el.classList.add('steht');
+  $('flash').animate([{ opacity: 0.7 }, { opacity: 0 }], { duration: 700, easing: 'ease-out' });
+  vibr([60, 50, 140]);
+  satz.innerHTML = `<b>Er steht wieder auf</b><span>Sein letztes Leben: ${fmt(stack)} Chips</span>`;
+  nachtSchild();
+  await wait(2300);
+  el.classList.add('weg');
+  setTimeout(() => el.remove(), 400);
+  if (!on()) return;
+  draw();
+  feel(1, '👁️', 2600);
+  say(1, 'nacht_leben');
+}
+const nachtWeg = () => {
+  stage.classList.remove('nspiegel');
+  document.querySelectorAll('.nband,.nchip,.ntod').forEach(e => e.remove());
+  if ($('nregel')) $('nregel').hidden = true;
+};
+/* Der Schatten kennt alle deine Gewohnheiten, auch im Duell */
+const nachtWissen = () => {
+  if (S && S.nacht && S.nacht.id === 'schatten') {
+    const k = Memory.alles(mem);
+    if (k) S.know = { schatten: k };
+  }
+};
+
+/* ---------- Seite der geheimen Runde ---------- */
+const nachtBild = (id, zu) => `<span class="numriss ${zu ? 'zu' : ''}">${Faces.umriss(id)}</span>`;
+function nachtSeite(l, busy) {
+  const LV = Story.LEVELS,
+    RUN = LV.filter(x => x.dark),
+    KAP = Nacht.IDS.map(nachtLevel),
+    sum = RUN.reduce((a, x) => a + (tale.stars[x.id] || 0), 0),
+    rw = Story.reward(l, factor()),
+    frei = nachtFreie(),
+    offen = c => Story.unlocked(tale, RUN.find(x => x.chapter === c).id),
+    b = l.nacht && byId[l.nacht],
+    el = $('tale');
+  el.className = 'nachts';
+  el.innerHTML = `<div class="nkopf"><b>Die Nachtgäste</b><span>${frei.length} von 6 gehören zu deiner Runde</span><span>★ ${sum} von ${RUN.length * 3}</span><i class="weit"></i>${DEMO ? '<button class="set" id="dszene">Szene am Anfang</button><button class="set" id="dneu">Von vorn</button>' : ''}<button class="set" id="round">Zurück zu Runde 1</button></div>
+  <div class="nreihe">${KAP.map((x, i) => {
+    const g = byId[x.nacht],
+      hab = frei.includes(x.nacht),
+      auf = offen(i);
+    return `<button class="ngast ${hab ? 'hab' : auf ? 'auf' : 'zu'}" data-c="${i}" aria-pressed="${i === l.chapter}" style="background-image:linear-gradient(#0a071800 30%,#0a0718f2 82%),${Rooms.thumb('n_' + x.nacht)}">${nachtBild(x.nacht, !hab && !auf)}<b>${hab || auf ? g.name : '???'}</b><small>${hab ? '✓ an deinem Tisch' : auf ? 'wartet auf dich' : 'Kapitel ' + (i + 1)}</small></button>`;
+  }).join('')}</div>
+  <div class="nunten"><div id="lv">${RUN.filter(x => x.chapter === l.chapter)
+    .map(
+      x =>
+        `<button class="${x.nacht ? 'nboss' : ''}" data-l="${x.id}" aria-pressed="${x.id === l.id}" ${Story.unlocked(tale, x.id) ? '' : 'disabled'}><span class="ava">${x.nacht && !Story.unlocked(tale, x.id) ? '<b class="q">?</b>' : face(x.who)}</span><span class="nt"><b>${x.nacht ? 'Boss' : num(x) + '. ' + x.title}</b><span>${starRow(tale.stars[x.id] || 0)}</span></span></button>`
+    )
+    .join('')}</div>
+  <div id="brief" class="box"><div><h3>${b ? `${b.name} <small>${b.type}</small>` : `${num(l)}. ${l.title}`}</h3>${
+    b
+      ? `<p class="nregel2"><i>${NBILD[b.id]}</i><span><b>${Nacht.REGEL[b.id][0]}:</b> ${Nacht.REGEL[b.id][1]}</span></p><p><b>Ziel:</b> Gewinn das Duell. Nach ${l.goal.duel} Händen zählt, wer mehr Chips hat.</p>`
+      : `<p>Die Gegner haben dazugelernt. Es zählt mehr und du bekommst keine Hilfe.</p><p><b>Ziel:</b> ${Story.goalText(l)}</p>`
+  }</div><div class="nstart"><button class="act go" id="go">${busy ? 'Weiterspielen' : b ? 'Duell starten' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button><p class="q">${b && !frei.includes(b.id) ? `Preis: ${b.name} und ${full(rw.chips)} Chips` : tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern ${full(rw.star)} Chips` : 'Alle Sterne geholt') : `${full(rw.chips)} Chips, ${rw.xp} Erfahrung`}</p></div></div></div>`;
+  const zu = x => {
+    lvNow = x.id;
+    sfx('card');
+    storyMap();
+  };
+  el.querySelectorAll('.ngast').forEach(
+    q =>
+      (q.onclick = () => {
+        const c = +q.dataset.c,
+          u = RUN.filter(x => x.chapter === c && Story.unlocked(tale, x.id));
+        if (!u.length) return toast('Den siehst du erst, wenn du so weit bist');
+        zu(DEMO ? KAP[c] : u.find(x => !tale.stars[x.id]) || u[u.length - 1]);
+      })
+  );
+  $('lv')
+    .querySelectorAll('button')
+    .forEach(q => (q.onclick = () => zu(LV[+q.dataset.l - 1])));
+  if (DEMO) demoKnoepfe();
+}
+/* Besiegt: Der Boss gehört jetzt zu deinen Bots */
+function nachtMerken(id) {
+  life.nacht = Object.assign({}, life.nacht, { [id]: today() });
+  keepLife();
+}
+function nachtFrei(id, weiter, dazu = []) {
+  const b = byId[id],
+    el = $('talk');
+  el.onclick = null;
+  el.innerHTML = `<div class="nfrei n-${id}" style="background-image:linear-gradient(90deg,#0a071800 20%,#0a0718e8 52%),${Rooms.thumb('n_' + id)}"><div class="nstrahl"></div><span class="nfigur ${Mimik.face(b.mood[0])}" style="${Mimik.temper(id)}">${Faces.boss(id)}</span><div class="ntext"><small>Neuer Bot freigeschaltet</small><h2>${b.name}</h2><p class="nart">${b.type}</p><p>${Persona.INFO[id].bio}</p><p class="q">Du findest ${id === 'baba' ? 'sie' : 'ihn'} ab jetzt beim Tisch unter <b>Nacht</b>.</p><div class="btns"><button class="act fold" id="nweiter">Weiter</button><button class="act go" id="nholen">An den Tisch holen</button></div></div></div>`;
+  el.hidden = false;
+  sfx('n_frei');
+  effect('fireworks');
+  vibr([40, 40, 40, 40, 120]);
+  $('nweiter').onclick = () => {
+    el.hidden = true;
+    weiter();
+  };
+  $('nholen').onclick = () => {
+    el.hidden = true;
+    stage.classList.remove('dark');
+    opts.mode = 'play';
+    clubOn = false;
+    opts.picks = [id].concat(opts.picks.filter(x => x !== id)).slice(0, Math.max(1, Math.min(9, opts.picks.length)));
+    level = 7;
+    shown = id;
+    save();
+    setup(true);
+    if (dazu.length) toast(`Dazu neu in Karriere, Tisch-Look: ${dazu.map(x => x.name).join(' und ')}`);
+  };
+}
+
+/* ---------- Vorschau mit ?demo=geheim ----------
+   Läuft in einem eigenen Speicher (siehe seite.html). Alle Bosse sind offen, ohne Konto und ohne Netz */
+function demoStart() {
+  Story.unlocked = () => true;
+  for (let i = 1; i <= 30; i++) tale.stars[i] = tale.stars[i] || 3;
+  if (!life.demo) {
+    // Aussehen, Name und ein paar Zahlen aus dem echten Spielstand nur lesen
+    const les = k => {
+      try {
+        return JSON.parse(window.ECHT(k)) || {};
+      } catch (e) {
+        return {};
+      }
+    };
+    const m = les(MKEY),
+      g = les('pokertisch.karriere.v1'),
+      gd = les(MEMKEY);
+    if (m.look) Object.assign(purse, { look: m.look, wear: m.wear || {}, name: m.name || '', own: m.own || [] });
+    if (!purse.look) purse.look = Faces.clean({});
+    if (gd.b) Object.assign(mem, gd);
+    purse.chips = 5e6;
+    life.xp = Math.max(+g.xp || 0, 9000);
+    life.demo = 1;
+    keepLife();
+    bank();
+  }
+  Object.assign(opts, { guided: true, mode: 'train', sub: 'story', game: 'poker' });
+  clubOn = false;
+  lvNow = 35;
+  keepTale();
+  save();
+  document.body.classList.add('demo');
+  const e = document.createElement('button');
+  e.id = 'demo';
+  e.hidden = true;
+  e.textContent = 'Vorschau: Boss besiegen';
+  stage.append(e);
+  e.onclick = () => {
+    const l = saga();
+    if (!l || !tour) return;
+    nachtWeg();
+    tour.n = Math.max(tour.n, 1);
+    tour.sum = tour.n;
+    finale(l, { done: true, win: true, unlucky: false, stars: 3 });
+  };
+  setInterval(() => {
+    e.hidden = !(S && S.nacht && $('setup').hidden && $('talk').hidden && !showNow && tour);
+  }, 300);
+}
+function demoKnoepfe() {
+  $('dneu').onclick = () => {
+    life.nacht = {};
+    keepLife();
+    Nacht.IDS.forEach(id => delete tale.stars[nachtLevel(id).id]);
+    keepTale();
+    location.reload();
+  };
+  $('dszene').onclick = () =>
+    reveal(
+      Story.LEVELS[29],
+      Story.SECRETS.filter(x => x.need === 30),
+      nachtLevel('casanova')
+    );
+}
+
+/* Auswahl am Tisch: wer schon frei ist, und die Schatten der anderen */
+const nachtWahl = () =>
+  Nacht.IDS.map(id => {
+    const da = nachtFreie().includes(id),
+      auf = Story.unlocked(tale, nachtLevel(id).id);
+    return `<button class="pick ${da ? '' : 'nzu'}" data-id="${id}" ${auf ? 'data-auf="1"' : ''} aria-pressed="${opts.picks.includes(id)}">${da ? `<span class="ava">${face(id)}</span>` : `<span class="ava nleer">${nachtBild(id, true)}</span>`}<span class="nm">${da || auf ? byId[id].name : '???'}</span></button>`;
+  }).join('');
+const nachtLeer = () =>
+  `<div class="nleer2"><h3>Die Nachtgäste</h3><p>Sechs besondere Bots. Jeder spielt ganz anders als alle anderen.</p><p>Du holst sie dir in der <b>geheimen Runde</b>: Lernen, Story, dann auf den Mond. Besiegst du einen Boss, sitzt er hier.</p></div>`;
 /* ---------- Tutorial ---------- */
 const LKEY = 'pokertisch.lern.v1';
 let know = { done: {}, exam: 0 };
@@ -16840,7 +17495,10 @@ if (opts.guided && purse.look) {
       ]);
   }, 2500);
 }
-if (PROBE === 'siege') probe();
+if (DEMO) {
+  demoStart();
+  setup(true);
+} else if (PROBE === 'siege') probe();
 else if (gateNeeded()) gate();
 else afterGate();
 function afterGate() {
@@ -16851,7 +17509,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798157501"></script>
+<script src="install.js?v=1798160473"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

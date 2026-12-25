@@ -53,7 +53,7 @@
     kantig: 'M17.500 26c0-7 6-10.500 14.500-10.500S46.500 19 46.500 26v9c0 9-6 13.500-14.500 13.500S17.500 44 17.500 35z',
     herz: 'M17.300 29c0-8.600 6.400-13.400 14.700-13.400S46.700 20.400 46.700 29c0 7-3 12-7 15.500-2.500 2.200-5 3.700-7.700 3.700s-5.200-1.500-7.700-3.700c-4-3.500-7-8.500-7-15.500z'
   };
-  const face = id => draw(FACES[id] || FACES.du, id, { live: 1, still: 1, sp: SP[id] });
+  const face = id => (id === 'schatten' ? dunkel(schattenbild(0, 1)) : draw(FACES[id] || FACES.du, id, { live: 1, still: 1, sp: SP[id] }));
   // o.body ersetzt den gezeichneten Oberkörper, o.over liegt ganz oben, o.full zeichnet ohne Hintergrund und Rahmen
   function draw(f, id, o = {}) {
     const H = f.hc,
@@ -1319,7 +1319,7 @@
     const dress = u ? u[7] : l.top === 'dress' && 'dress',
       pants = dress ? l.k : u ? u[3] : '#3d5a86',
       shoes = u ? u[4] : dress ? '#c8202f' : '#f4f1ea',
-      sleeve = u ? !u[7] : ['hoodie', 'turtle'].includes(l.top);
+      sleeve = u ? !u[7] || !!u[8] : ['hoodie', 'turtle'].includes(l.top);
     const skirt = !dress
       ? ''
       : `<path d="${dress === 'gown' ? 'M18.500 80h27l9 33q-22.500 3-45 0z' : 'M18.500 80h27l6 22q-19.500 4-39 0z'}" fill="${u ? u[3] : f.c}"/><path d="M24 84l-3 16M32 84v18M40 84l3 16" stroke="#0002" stroke-width=".8"/>`;
@@ -1385,10 +1385,12 @@
       '<path d="M17 52Q2 84 3 114q29 6 58 0 1-30-14-62z" fill="#6d1f8f"/><path d="M17 52Q2 84 3 114l6 1Q9 82 20 54zM47 52q15 32 14 62l-6 1q0-33-11-61z" fill="#8f3fb8"/><path d="M15 52q17-7 34 0l2 5q-19-8-38 0z" fill="#fbfaf6"/><g fill="#1b1d22"><circle cx="18" cy="54.500" r=".9"/><circle cx="25" cy="52.500" r=".9"/><circle cx="39" cy="52.500" r=".9"/><circle cx="46" cy="54.500" r=".9"/></g>'
     ]
   };
+  Object.assign(GALA, (root.Sonder || {}).GALA);
   function boss(id) {
+    if (id === 'schatten') return `<span class="tall">${dunkel(schattenbild(1))}</span>`;
     const f = FACES[id],
       [u, hinten = ''] = GALA[id];
-    return `<span class="tall">${draw(Object.assign({}, f, { c: u[0], x: f.x + (['sina', 'blanche'].includes(id) ? ' fem' : '') }), id, { live: 1, tall: 1, body: limbs({ k: f.k, top: '' }, u, f, 1).replace(/(<ellipse[^>]*>)/, '$1' + hinten), cloth: LAPEL(u, f.k) + (id === 'blanche' ? '<path d="M16 54q3-6 9-6 2 7 7 8.500 5-1.500 7-8.500 6 0 9 6-3 5-7 4-3 4-9 4t-9-4q-4 1-7-4z" fill="#fff" stroke="#c7dfea" stroke-width=".8"/>' : '') })}</span>`;
+    return `<span class="tall">${draw(Object.assign({}, f, { c: u[0], x: f.x + (['sina', 'blanche'].includes(id) ? ' fem' : '') }), id, { live: 1, tall: 1, sp: SP[id], body: limbs({ k: f.k, top: '' }, u, f, 1).replace(/(<ellipse[^>]*>)/, '$1' + hinten), cloth: LAPEL(u, f.k) + (id === 'blanche' ? '<path d="M16 54q3-6 9-6 2 7 7 8.500 5-1.500 7-8.500 6 0 9 6-3 5-7 4-3 4-9 4t-9-4q-4 1-7-4z" fill="#fff" stroke="#c7dfea" stroke-width=".8"/>' : '') })}</span>`;
   }
   // Bots mit Festmütze: große Frisuren und eigene Hüte verschwinden darunter
   const UNDER = {
@@ -1408,7 +1410,38 @@
     cowboy: 'short',
     hood: 'short'
   };
+  /* Der Schatten: du selbst, aber alles in Nacht getaucht, nur die Augen glühen. selbst() liefert deine Kleidung und dein Aussehen (setzt die Oberfläche).
+     Farben in rgb() bleiben, alle anderen werden dunkel */
+  let selbst = () => ({ wear: {}, look: {} });
+  const NACHTAUGE = { white: 'rgb(28,10,34)', l: 'rgb(255,52,92)', pupil: 'rgb(255,214,222)', line: 'rgb(150,118,255)', lid: 'rgb(16,11,30)' };
+  const dunkel = t =>
+    t.replace(/(url\()?#([0-9a-fA-F]{3,8})\b/g, (m, u, h) => {
+      if (u) return m;
+      const x = h.length < 6 ? [...h].map(q => q + q).join('') : h,
+        [r, g, b] = [0, 2, 4].map(i => parseInt(x.slice(i, i + 2), 16)),
+        l = Math.pow((0.3 * r + 0.59 * g + 0.11 * b) / 255, 1.25) * 0.8,
+        mix = (a, z) =>
+          Math.round(a + (z - a) * l)
+            .toString(16)
+            .padStart(2, '0');
+      return '#' + mix(6, 92) + mix(5, 74) + mix(16, 160) + x.slice(6, 8);
+    });
+  function schattenbild(tall, still) {
+    const { wear, look } = selbst(),
+      { f, u, l, w } = parts(Object.assign({}, wear, { glasses: '' }), look);
+    f.x = f.x.replace(/smile|lips/, 'smirk');
+    return draw(f, 'schatten', {
+      live: 1,
+      still,
+      tall,
+      sp: { eye: NACHTAUGE },
+      body: tall ? limbs(l, u, f, 1) : '',
+      cloth: (u ? LAPEL(u, l.k) : DETAIL[l.top](l.k)) + (CHAIN[w.chain] || CHAIN2[w.chain] || ''),
+      over: HAT[w.hat] || ''
+    });
+  }
   const lively = (id, hat) => {
+    if (id === 'schatten') return dunkel(schattenbild(0));
     const f = FACES[id] || FACES.du,
       sp = SP[id];
     if (sp) return draw(f, id, { live: 1, sp, over: sp.hat ? '' : HAT[hat] });
@@ -1436,5 +1469,8 @@
   const LIGHT =
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="lvRund"><circle cx="32" cy="32" r="32"/></clipPath><linearGradient id="lvSkin" x1=".15" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a1f10" stop-opacity=".38"/></linearGradient><linearGradient id="lvBody" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient><radialGradient id="lvBg" cx=".4" cy=".25" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs></svg>';
   Object.assign(PROP, (root.Sonder || {}).PROP);
-  root.Faces = { PROP, stand, boss, lively, meLive, LIGHT, face, me, figure, CHOICE, clean, randomLook };
+  // nur Kopf und Schultern ohne Hintergrund, für Schattenrisse
+  const umriss = id =>
+    `<svg viewBox="4 -4 56 70" aria-hidden="true">${id === 'schatten' ? dunkel(schattenbild(0, 1)).replace(/^<svg[^>]*><rect[^>]*><rect[^>]*>|<\/svg>$/g, '') : draw(FACES[id] || FACES.du, id, { live: 1, still: 1, full: 1, sp: SP[id] })}</svg>`;
+  root.Faces = { umriss, spiegel: f => (selbst = f), PROP, stand, boss, lively, meLive, LIGHT, face, me, figure, CHOICE, clean, randomLook };
 })(globalThis);

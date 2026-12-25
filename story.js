@@ -6,7 +6,8 @@
   const node = typeof module !== 'undefined' && module.exports,
     P = node ? require('./engine.js') : root.Poker,
     B = node ? require('./bots.js') : root.Bots,
-    C = node ? require('./coach.js') : root.Coach;
+    C = node ? require('./coach.js') : root.Coach,
+    N = node ? require('./nacht.js') : root.Nacht;
   const CHAPTERS = [
     ['Am Küchentisch', 'Anfänger'],
     ['Die Kneipenliga', 'Leicht'],
@@ -512,6 +513,133 @@
       )
     )
   );
+  /* Die Nachtgäste: Am Ende jedes geheimen Kapitels wartet ein eigener Boss (nacht.js). [Chips in Big Blinds: Boss, du, Hände] */
+  const GAST = {
+    35: {
+      nacht: 'casanova',
+      title: 'Rosen beim Flop',
+      stark: [40, 36, 20],
+      talk: [
+        ['casanova', 'Psst. Ich bin durchs Fenster gekommen. Das mache ich immer so.'],
+        ['lisa', 'Vorsicht! Mir hat er beim Flop auch alles versprochen.'],
+        ['casanova', 'Und ich meinte jedes Wort. Bis zum Turn.']
+      ],
+      win: [
+        ['casanova', 'Du hast mir das Herz gebrochen. Und den Stapel.'],
+        ['casanova', 'Ich bleibe. Zum ersten Mal in meinem Leben bleibe ich.']
+      ]
+    },
+    40: {
+      nacht: 'capot',
+      title: 'Ein Angebot von Al Capot',
+      stark: [50, 45, 22],
+      talk: [
+        ['capot', 'Schöner Tisch. Wäre doch schade, wenn ihm etwas passiert.'],
+        ['kalle', 'Dem zahle ich seit Jahren Schutzgeld. In Erdnüssen.'],
+        ['capot', 'Jede Hand ein kleiner Beitrag. Für deine Sicherheit. Vor mir.']
+      ],
+      win: [
+        ['capot', 'Du hast Mumm, Kleines. Ich mag das nicht. Aber ich respektiere es.'],
+        ['capot', 'Ab heute sitze ich auf deiner Seite vom Tisch. Ruf an. Nicht vor zwölf.']
+      ]
+    },
+    45: {
+      nacht: 'baba',
+      title: 'Das Haus auf Hühnerbeinen',
+      stark: [50, 45, 22],
+      talk: [
+        ['baba', 'Hereinspaziert! Das Haus beißt nicht. Es tritt nur.'],
+        ['gerda', 'Die hat mir mal Salz geliehen. Seitdem widerspricht mir meine Suppe.'],
+        ['baba', 'Setz dich ans Feuer. Ich koche heute dein Blatt.']
+      ],
+      win: [
+        ['baba', 'Pfui! Zäh wie ein alter Stiefel, du!'],
+        ['baba', 'Na gut. Das Haus mag dich. Es läuft dir ab jetzt hinterher.']
+      ]
+    },
+    50: {
+      nacht: 'raisputin',
+      title: 'Der Mann, der nicht verliert',
+      stark: [40, 40, 25],
+      talk: [
+        ['raisputin', 'Gift. Eiswasser. Eine sehr lange Treppe. Alles schon versucht worden.'],
+        ['igor', 'Sein Geist ist unruhig. Und sehr laut.'],
+        ['raisputin', 'Und jetzt kommst du. Mit Karten. Schau mir in die Augen. Du willst mitgehen.']
+      ],
+      win: [
+        ['raisputin', 'Zweimal. Das hat noch niemand geschafft.'],
+        ['raisputin', 'Dann bleibe ich eben. Ich habe Zeit. Sehr viel Zeit.']
+      ]
+    },
+    55: {
+      nacht: 'caesar',
+      title: 'Veni, vidi, Raise',
+      stark: [60, 54, 24],
+      talk: [
+        ['caesar', 'Ich kam. Ich sah deinen Stapel. Den Rest kennst du.'],
+        ['sophia', 'Oh nein. Der schon wieder.'],
+        ['caesar', 'Kleopatra! Du schuldest mir noch einen Teppich.']
+      ],
+      win: [
+        ['caesar', 'Auch du?!'],
+        ['caesar', 'Der Senat hat abgestimmt: Ich sitze künftig an deinem Tisch. Der Senat bin ich.']
+      ]
+    },
+    60: {
+      nacht: 'schatten',
+      title: 'Du gegen dich',
+      stark: [60, 54, 25],
+      talk: [
+        ['schatten', 'Endlich. Ich sitze schon die ganze Zeit hinter dir.'],
+        ['schatten', 'Jede Hand. Jeder Fehler. Ich habe mitgeschrieben.'],
+        ['hans', 'Den kannst du nicht durchschauen. Nur überraschen.']
+      ],
+      win: [
+        ['schatten', 'Das … hast du noch nie gemacht.'],
+        ['schatten', 'Dann lerne ich eben weiter. Neben dir. Nicht mehr hinter dir.'],
+        ['hans', 'Seinen eigenen Schatten schlagen. Das hat hier noch niemand geschafft.'],
+        ['lisa', 'Wir sind alle so stolz auf dich!']
+      ]
+    }
+  };
+  // Vorboten: Im Kapitel davor ist der Nachtgast schon zu spüren
+  const VOR = {
+    31: ['lisa', 'Hast du auch so eine Rose vor der Tür gefunden? Ohne Absender?'],
+    33: ['gerda', 'Heute Nacht stand jemand auf meinem Balkon. Sehr höflich. Ich wohne im dritten Stock.'],
+    36: ['kalle', 'Gestern hat einer mein Schaufenster gelobt. Seitdem hab ich Angst.'],
+    38: ['otto', 'Vor der Tür steht ein schwarzes Auto. Es steht da schon seit 1928.'],
+    41: ['heidi', 'Ich habe ein Haus gesehen, das rennt! Diesmal ist es sogar wahr.'],
+    44: ['otto', 'Riecht ihr das? Suppe. Hier gibt es gar keine Küche.'],
+    46: ['willi', 'Mein Pferd geht hier nicht mehr rein. Es sagt, da drin guckt einer.'],
+    48: ['yuki', 'Alle Kerzen sind aus. Hier gab es gar keine Kerzen.'],
+    51: ['sophia', 'Trompeten. Ich hasse Trompeten.'],
+    53: ['leo', 'Vor der Tür stehen achtzig Leute mit Schilden. Das wird kein Krimi mehr.'],
+    56: ['vera', 'Dreh dich nicht um. … Zu spät.'],
+    58: ['fatima', 'Komisch. Du hast zwei Schatten. Einer davon spielt mit.']
+  };
+  let nachts = false;
+  const nacht = () => {
+    // schaltet die sechs neuen Bosse in der geheimen Runde ein
+    if (nachts) return;
+    nachts = true;
+    LEVELS.forEach(l => {
+      const g = GAST[l.id];
+      if (VOR[l.id]) l.talk = l.talk.concat([VOR[l.id]]);
+      if (g)
+        Object.assign(l, {
+          nacht: g.nacht,
+          who: g.nacht,
+          foes: [g.nacht],
+          title: g.title,
+          talk: g.talk,
+          win: g.win,
+          stack: g.stark[0],
+          mine: g.stark[1],
+          goal: { duel: g.stark[2] },
+          deal: 'any'
+        });
+    });
+  };
   // Geheime Preise: was es ab wie vielen geschafften Leveln gibt
   const SECRETS = [
     { need: 30, kind: 'deck', id: 'midnight', name: 'Mitternachtsdeck' },
@@ -600,6 +728,7 @@
       );
     s.story = l.id;
     if (l.dark) s.hard = true;
+    if (l.nacht) N.start(s, l.nacht);
     s.buy = (l.mine || l.stack) * bb;
     return s;
   }
@@ -632,7 +761,7 @@
       const me = s.players[0].stack,
         foe = s.players[1].stack;
       if (me > 0 && foe > 0 && run.hands < g.duel) return { done: false };
-      const win = me > foe,
+      const win = foe <= 0 || me > foe + (s.nacht ? N.extra(s) : 0),
         unlucky = !win && a >= 0.85 && run.n >= 5;
       return { done: true, win: win || unlucky, unlucky, stars: unlucky ? 1 : stars(win) };
     } // gut gespielt und Pech gehabt zählt auch
@@ -678,6 +807,7 @@
     xp: (30 + 15 * l.chapter + (l.goal.duel ? 60 : 0)) * (l.dark ? 2 : 1)
   });
   const api = {
+    nacht,
     SECRETS,
     has,
     CHAPTERS,

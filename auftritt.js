@@ -1338,5 +1338,5 @@
       stop = true;
     };
   }
-  root.Auftritt = { play, MS, STAGE, IDS: Object.keys(SHOW) };
+  root.Auftritt = { play, MS, STAGE, IDS: Object.keys(SHOW), SHOW, KIT: { tool, seeded, TAU, R, many, clamp, ease, inout, any, at } };
 })(globalThis);

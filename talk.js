@@ -46,6 +46,7 @@
     });
   }
   // Weitere eigene Züge aus sprueche2.js dazunehmen (dort heißt das eigene All-in shove)
+  for (const id of ((root.Bots || {}).NACHT || []).map(b => b.id)) LINES[id] = LINES[id] || {}; // die Nachtgäste stehen ganz in sprueche3.js
   for (const id in LINES) {
     const M = ((root.Sprueche || {}).MORE || {})[id] || {};
     KEYS.forEach(k => {
@@ -70,7 +71,9 @@
   'chris toni jonas willi bruno ines susi clara heidi'.split(' ').forEach(id => (ARCH[id] = 'cocky'));
   'rolf vera igor ben aylin'.split(' ').forEach(id => (ARCH[id] = 'cool'));
   'nina viktor fatima hans leo kern falk yuki paul'.split(' ').forEach(id => (ARCH[id] = 'clever'));
-  'sophia sina aurelio blanche magnus max'.split(' ').forEach(id => (ARCH[id] = 'royal'));
+  'sophia sina aurelio blanche magnus max caesar capot'.split(' ').forEach(id => (ARCH[id] = 'royal'));
+  'casanova baba'.split(' ').forEach(id => (ARCH[id] = 'cocky'));
+  'raisputin schatten'.split(' ').forEach(id => (ARCH[id] = 'cool'));
   const SOC = {
     warm: {
       greet: 'Hallo zusammen!/Schön, dass ihr da seid!/Auf eine lustige Runde!',
