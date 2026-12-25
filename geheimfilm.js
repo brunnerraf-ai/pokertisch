@@ -12,14 +12,14 @@
     schlag: [8.2, 9.1, 10.0],
     magnus: 10.9,
     tor: 13.4,
-    vera: 15.1,
-    hieb: [18.3, 18.8, 19.3, 19.8, 20.3, 20.8],
-    still: 21.35,
-    augen: 22.2,
-    schatten: 22.6,
-    drop: 25.7,
+    vera: 15.9,
+    hieb: [19.1, 19.6, 20.1, 20.6, 21.1, 21.6],
+    still: 22.15,
+    augen: 23,
+    schatten: 23.4,
+    drop: 26.5,
     takt: 1.2,
-    ende: 30.5
+    ende: 31.3
   };
   const IDS = ['casanova', 'capot', 'baba', 'raisputin', 'caesar', 'schatten'],
     ROEM = ['I', 'II', 'III', 'IV', 'V', 'VI'],
@@ -632,7 +632,7 @@
     // C: Mondnacht, Kamerafahrt zum Tor
     const nacht = t => {
       const q = inout(at(t, 10.2, 12.8)),
-        vor = at(t, 13.9, 15.1) ** 2.4,
+        vor = at(t, 14.6, 15.9) ** 2.4,
         r = weg(161, 74, q),
         my = weg(180, 92, q);
       c.save();
@@ -674,7 +674,7 @@
       }
       // Tor
       const da = at(t, 11.5, 12.7),
-        auf = inout(at(t, Z.tor, 14.95)),
+        auf = inout(at(t, Z.tor, 15.4)),
         g = weg(0.72, 1, ease(at(t, 11.5, 13.6))),
         ty = 338,
         hoch = weg(120, 0, ease(da));
@@ -716,19 +716,19 @@
       c.restore();
       blitzstrahl(t - 12.55, 2, m - w * 0.31);
       blitz(t - 12.55, 0.4, 9, '200,170,255');
-      blitzstrahl(t - 14.85, 4, m + w * 0.3);
+      blitzstrahl(t - 15.65, 4, m + w * 0.3);
       c.restore();
       blitz(t - Z.schlag[2], 0.75, 6);
-      schwarz(at(t, 14.72, 15.06));
+      schwarz(at(t, 15.52, 15.86));
     };
     // D1: Im Dunkeln gehen sechs Augenpaare auf
     const dunkel = t => {
       const z = t - Z.vera,
-        nah = at(t, 16.3, 18.1);
+        nah = at(t, 17.1, 18.9);
       T.box(0, 0, w, 360, T.rad(m, 200, w * 0.62, '#1a0d34', '#080412', '#000000'));
       for (let i = 0; i < 5; i++) setz(nebel, ((i * 210 + t * (16 + i * 6)) % (w + 420)) - 420, 90 + i * 48, 460, 120, 0.5);
       const auf = clamp(zurueck(z / 0.16, 3), 0, 1.25),
-        zwinker = t > 16.0 && t < 16.13 ? 0.1 : t > 17.92 ? Math.max(0, 1 - (t - 17.92) * 14) : 1;
+        zwinker = t > 16.8 && t < 16.93 ? 0.1 : t > 18.72 ? Math.max(0, 1 - (t - 18.72) * 14) : 1;
       blicke.forEach((b, i) => {
         const ich = b.id === 'schatten',
           s = b.s * (1 + z * 0.05) * (ich ? 1 + 1.5 * inout(nah) : 1),
@@ -743,7 +743,7 @@
       blitz(z, 0.55, 8, '190,150,255');
       c.drawImage(vignette, 0, 0, w, 360);
       // Sog: Striche laufen auf die Mitte zu
-      const sog = at(t, 17.2, 18.3);
+      const sog = at(t, 18, 19.1);
       if (sog)
         T.add(() => {
           for (let i = 0; i < 34; i++) {
@@ -799,8 +799,8 @@
     // E: Du, allein im Licht. Und jemand hinter dir
     const allein = t => {
       const z = t - Z.still,
-        licht = z < 0.28 ? 0 : t < 21.78 ? 0.35 : t < 21.84 ? 0.1 : t > 25.34 ? 0 : t > 25.05 && t < 25.12 ? 0.3 : 1,
-        da = inout(at(t, Z.augen, 24.9)),
+        licht = z < 0.28 ? 0 : t < 22.58 ? 0.35 : t < 22.64 ? 0.1 : t > 26.14 ? 0 : t > 25.85 && t < 25.92 ? 0.3 : 1,
+        da = inout(at(t, Z.augen, 25.7)),
         atem = Math.sin(t * 1.5) * 2,
         gr = weg(250, 420, da),
         fuss = weg(420, 560, da) + atem;
@@ -811,13 +811,13 @@
         T.alpha(licht, () => T.oval(m, 290, 74, 11, '#d9ceff50'));
       }
       // der Schatten: dein eigener Umriss, riesig
-      const kam = at(t, Z.augen - 0.05, 23.6);
+      const kam = at(t, Z.augen - 0.05, 24.4);
       if (F.ich) {
-        setz(KANTE('ich', '#8a4dff'), m - gr / 2, fuss - ((gr * FH) / FB) * 0.945, gr, (gr * FH) / FB, 0.9 * kam * (t > 25.34 ? 0 : 1));
-        setz(RISS('ich'), m - gr / 2, fuss - ((gr * FH) / FB) * 0.945, gr, (gr * FH) / FB, kam * (t > 25.34 ? 0 : 1));
+        setz(KANTE('ich', '#8a4dff'), m - gr / 2, fuss - ((gr * FH) / FB) * 0.945, gr, (gr * FH) / FB, 0.9 * kam * (t > 26.14 ? 0 : 1));
+        setz(RISS('ich'), m - gr / 2, fuss - ((gr * FH) / FB) * 0.945, gr, (gr * FH) / FB, kam * (t > 26.14 ? 0 : 1));
       }
-      const spr = t > Z.schatten + 1.25 ? 1 : 0,
-        ran = t > 25.34 ? 1 + ((t - 25.34) * 3.4) ** 2 : 1,
+      const spr = t > Z.schatten + 1.5 ? 1 : 0,
+        ran = t > 26.14 ? 1 + ((t - 26.14) * 3.4) ** 2 : 1,
         kopf = 0.945 - 42.2 / FH, // von den Füßen bis zu den Augen, als Anteil der Höhe
         ay = fuss - ((gr * FH) / FB) * kopf; // bleibt beim Heranrasen gleich hoch
       augen(
@@ -826,7 +826,7 @@
         gr * ran,
         '#b06bff',
         at(t, Z.augen, Z.augen + 0.05),
-        (t > 23.05 && t < 23.14 ? 0.1 : 1) * (1 + spr * 0.25)
+        (t > 23.85 && t < 23.94 ? 0.1 : 1) * (1 + spr * 0.25)
       );
       if (licht && F.ich) {
         setz(F.ich, m - 45, 288 - 157.5 * 0.945, 90, 157.5, licht);
