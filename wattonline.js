@@ -190,11 +190,12 @@
   function step(r, i, a, late) {
     // eine Handlung ausführen und als Bild festhalten
     const g = r.G,
-      before = g.tricks.length;
+      before = g.tricks.length,
+      konter = g.phase === 'raise' && (a.type === 'raise' || (a.type === 'hold' && !!g.ask.k));
     W.act(g, a);
     const f = { k: 'act', i, a };
     if (late) f.late = 1;
-    if (['cut', 'farbe'].includes(a.type) || ['done', 'over'].includes(g.phase)) f.s = copy(g);
+    if (konter || ['cut', 'farbe'].includes(a.type) || ['done', 'over'].includes(g.phase)) f.s = copy(g);
     frame(r, f);
     let ms = a.type === 'card' ? 1250 + (g.tricks.length > before ? 1500 : 0) : LEAD[a.type] || 1000;
     if (a.type === 'farbe' && g.rules.deuten && ['play', 'leave'].includes(g.phase))
@@ -288,7 +289,7 @@
         x = r.seats[i];
       if (++x.miss >= 2) x.away = true;
       const a = WB.decide(g, i);
-      step(r, i, a.type === 'raise' ? { type: 'card', c: WB.rate(g, i, 30)[0].c } : a, 1);
+      step(r, i, a.type !== 'raise' ? a : g.phase === 'raise' ? { type: 'hold' } : { type: 'card', c: WB.rate(g, i, 30)[0].c }, 1);
       run(r, now);
       return true;
     } // Zeit um: ein Bot entscheidet, erhöht aber nie für dich
