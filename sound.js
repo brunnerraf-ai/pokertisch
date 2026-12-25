@@ -463,6 +463,7 @@
       knock(0.16, 0.5, p);
       knock(0.35, 0.4, p);
     },
+    n_klopf: () => [0.1, 0.75, 1.4].forEach(x => knock(x, 0.34, 0.62)), // dreimal, langsam, von unten
     crate: () => {
       thud(0, 0.34, 150);
       thud(0.13, 0.26, 140);

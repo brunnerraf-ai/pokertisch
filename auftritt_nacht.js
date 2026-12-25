@@ -5,7 +5,7 @@
   const { SHOW, MS, STAGE, KIT } = root.Auftritt,
     { seeded, TAU, R, many, ease, inout, any, at } = KIT,
     { SZENE, huette } = root.Nachtraeume;
-  Object.assign(MS, { casanova: 7600, capot: 7600, baba: 7900, raisputin: 7700, caesar: 7700, schatten: 8000 });
+  Object.assign(MS, { casanova: 8350, capot: 7600, baba: 8350, raisputin: 8300, caesar: 7700, schatten: 8000 });
   Object.assign(STAGE, {
     casanova: { b: 122, y: 76 },
     capot: { b: 128, y: 84 },

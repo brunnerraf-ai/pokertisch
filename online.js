@@ -76,6 +76,7 @@
       size: num(o.size, 2, MAX, 6),
       fill: o.fill !== false,
       strength: num(o.strength, 1, 5, 1),
+      nacht: B.NACHT.map(b => b.id).filter(id => Array.isArray(o.nacht) && o.nacht.includes(id)), // diese Nachtgäste setzen sich zuerst dazu
       seats: [],
       queue: [],
       S: null,
@@ -230,7 +231,9 @@
     for (const e of list) if (e.x.gone) e.x = null;
     const bot = () => {
       const used = new Set(list.map(e => e.x && e.x.bot)),
-        min = M.STAKES[r.stake].min,
+        gast = (r.nacht || []).find(id => !used.has(id));
+      if (gast) return { bot: gast };
+      const min = M.STAKES[r.stake].min,
         near = B.BOTS.filter(b => !used.has(b.id) && b.level >= min),
         l = near.filter(b => Math.abs(b.level - r.strength) <= (P.rnd() < 0.7 ? 0 : 1));
       return { bot: pick(l.length ? l : near).id };

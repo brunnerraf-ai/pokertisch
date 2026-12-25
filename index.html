@@ -2071,6 +2071,30 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 /* Vorschau */
 #demo{position:absolute;right:calc(var(--u)*1);top:calc(var(--u)*8);z-index:30;height:calc(var(--u)*4);padding:0 calc(var(--u)*1.500);border-radius:99px;background:#0a0718e6;box-shadow:0 0 0 1px #8f7bff88;color:#d9cfff;font-weight:600;font-size:calc(var(--u)*1.700)}
 #demo[hidden]{display:none}
+/* ---------- Spuren ---------- */
+#club .spurding{position:absolute;padding:0;background:none;border:0;animation:nda .8s ease-out 2.500s both}
+#club .spurding svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 calc(var(--u)*.3) calc(var(--u)*.4) #000c)}
+.spurfund{display:grid;justify-items:center;gap:calc(var(--u)*1);text-align:center}
+.spurfund svg{width:calc(var(--u)*13);height:calc(var(--u)*13);overflow:visible;filter:drop-shadow(0 calc(var(--u)*.6) calc(var(--u)*.9) #000a) drop-shadow(0 0 calc(var(--u)*1.500) #8f7bff88)}
+.spurfund p{margin:0;font-size:calc(var(--u)*2.200)}
+#club .spurschatten{position:absolute;z-index:1;padding:0;background:none;border:0;opacity:.9;animation:nda 1.800s ease-in both}
+#club .spurschatten>.tall{position:absolute;left:0;top:0;width:100%;aspect-ratio:1}
+#club .spurschatten.fort{opacity:0;transition:opacity .8s;animation:none}
+#club .sagt.dunkel{background:#0c0818f2;color:#d6c9ff;box-shadow:0 0 calc(var(--u)*1.500) #7a4dff}
+#club .sagt.dunkel::after{border-top-color:#0c0818}
+#chap{position:relative}
+#chap .spalt{position:absolute;right:calc(var(--u)*-1.100);top:0;bottom:0;width:calc(var(--u)*2.200);min-width:0;padding:0;border:0;background:none!important;box-shadow:none!important}
+#chap .spalt::before{content:"";position:absolute;left:46%;top:7%;bottom:9%;width:calc(var(--u)*.35);background:linear-gradient(#b9a0ff00,#c9b4ff 30%,#8f5bff 70%,#b9a0ff00);clip-path:polygon(40% 0,100% 22%,55% 45%,100% 70%,30% 100%,0 72%,45% 48%,0 24%);animation:nspalt 7s linear infinite}
+@keyframes nspalt{0%,58%,100%{opacity:.16}66%{opacity:.75}72%{opacity:.4}80%{opacity:.85}90%{opacity:.2}}
+/* ---------- Album und Online ---------- */
+.album.boss.nacht6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.nacht6 .no{opacity:.75}
+.nacht6 .no .ava{filter:none;background:radial-gradient(circle at 40% 30%,#4a3a8a,#140c2c);overflow:hidden}
+.nacht6 .no .numriss{width:84%;height:96%;margin:6% auto 0}
+.lab.nonl>span{flex:none}
+.nonl>div{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8)}
+.nonl .ava{flex:none;width:calc(var(--u)*5);height:calc(var(--u)*5);padding:0;opacity:.45;box-shadow:none}
+.nonl .ava[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px #b9a0ff,0 0 calc(var(--u)*1.200) #7a4dff}
 
 /* Feiertage: Hängeschild im Club, Reiter und Fortschritt im Shop */
 #club .festort{position:absolute;display:grid;grid-template-columns:calc(var(--u)*3.200) auto;gap:calc(var(--u)*.3) calc(var(--u)*.6);align-items:center;justify-content:center;text-align:left;padding:calc(var(--u)*.7) calc(var(--u)*.5) calc(var(--u)*.6);border-radius:calc(var(--u)*.9);line-height:1.050;color:#fff6e0;background:linear-gradient(160deg,var(--f1),var(--f2));box-shadow:0 0 0 calc(var(--u)*.18) #ffe08a,0 0 calc(var(--u)*2.200) var(--f3),0 calc(var(--u)*.7) calc(var(--u)*1.400) #000a;transform-origin:50% -60%;animation:pendel 4.500s steps(30,jump-none) infinite alternate;z-index:3}
@@ -2692,66 +2716,66 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798161914"></script>
-<script src="rooms.js?v=1798161914"></script>
-<script src="sound.js?v=1798161914"></script>
-<script src="music.js?v=1798161914"></script>
-<script src="bots.js?v=1798161914"></script>
-<script src="doppel.js?v=1798161914"></script>
-<script src="figuren.js?v=1798161914"></script>
-<script src="figuren_nacht.js?v=1798161914"></script>
-<script src="faces.js?v=1798161914"></script>
-<script src="mimik.js?v=1798161914"></script>
-<script src="leben.js?v=1798161914"></script>
-<script src="foyer.js?v=1798161914"></script>
-<script src="backs.js?v=1798161914"></script>
-<script src="effekte.js?v=1798161914"></script>
-<script src="effekte_watt.js?v=1798161914"></script>
-<script src="effekte_klein.js?v=1798161914"></script>
-<script src="effekte_gross.js?v=1798161914"></script>
-<script src="effekte_feste.js?v=1798161914"></script>
-<script src="auftritt.js?v=1798161914"></script>
-<script src="nachtraeume.js?v=1798161914"></script>
-<script src="auftritt_nacht.js?v=1798161914"></script>
-<script src="festraeume.js?v=1798161914"></script>
-<script src="feste.js?v=1798161914"></script>
-<script src="kurier.js?v=1798161914"></script>
-<script src="coach.js?v=1798161914"></script>
-<script src="lessons.js?v=1798161914"></script>
-<script src="glossar.js?v=1798161914"></script>
-<script src="sprueche.js?v=1798161914"></script>
-<script src="sprueche2.js?v=1798161914"></script>
-<script src="sprueche3.js?v=1798161914"></script>
-<script src="persona.js?v=1798161914"></script>
-<script src="talk.js?v=1798161914"></script>
-<script src="memory.js?v=1798161914"></script>
-<script src="stats.js?v=1798161914"></script>
-<script src="check.js?v=1798161914"></script>
-<script src="money.js?v=1798161914"></script>
-<script src="career.js?v=1798161914"></script>
-<script src="daily.js?v=1798161914"></script>
-<script src="watten.js?v=1798161914"></script>
-<script src="wattbots.js?v=1798161914"></script>
-<script src="wattblatt.js?v=1798161914"></script>
-<script src="wattraum.js?v=1798161914"></script>
-<script src="wattmenu.js?v=1798161914"></script>
-<script src="wattwort.js?v=1798161914"></script>
-<script src="wattspiel.js?v=1798161914"></script>
-<script src="watttalk.js?v=1798161914"></script>
-<script src="nacht.js?v=1798161914"></script>
-<script src="story.js?v=1798161914"></script>
-<script src="supabase.js?v=1798161914"></script>
-<script src="net.js?v=1798161914"></script>
+<script src="engine.js?v=1798162923"></script>
+<script src="rooms.js?v=1798162923"></script>
+<script src="sound.js?v=1798162923"></script>
+<script src="music.js?v=1798162923"></script>
+<script src="bots.js?v=1798162923"></script>
+<script src="doppel.js?v=1798162923"></script>
+<script src="figuren.js?v=1798162923"></script>
+<script src="figuren_nacht.js?v=1798162923"></script>
+<script src="faces.js?v=1798162923"></script>
+<script src="mimik.js?v=1798162923"></script>
+<script src="leben.js?v=1798162923"></script>
+<script src="foyer.js?v=1798162923"></script>
+<script src="backs.js?v=1798162923"></script>
+<script src="effekte.js?v=1798162923"></script>
+<script src="effekte_watt.js?v=1798162923"></script>
+<script src="effekte_klein.js?v=1798162923"></script>
+<script src="effekte_gross.js?v=1798162923"></script>
+<script src="effekte_feste.js?v=1798162923"></script>
+<script src="auftritt.js?v=1798162923"></script>
+<script src="nachtraeume.js?v=1798162923"></script>
+<script src="auftritt_nacht.js?v=1798162923"></script>
+<script src="festraeume.js?v=1798162923"></script>
+<script src="feste.js?v=1798162923"></script>
+<script src="kurier.js?v=1798162923"></script>
+<script src="spuren.js?v=1798162923"></script>
+<script src="coach.js?v=1798162923"></script>
+<script src="lessons.js?v=1798162923"></script>
+<script src="glossar.js?v=1798162923"></script>
+<script src="sprueche.js?v=1798162923"></script>
+<script src="sprueche2.js?v=1798162923"></script>
+<script src="sprueche3.js?v=1798162923"></script>
+<script src="persona.js?v=1798162923"></script>
+<script src="talk.js?v=1798162923"></script>
+<script src="memory.js?v=1798162923"></script>
+<script src="stats.js?v=1798162923"></script>
+<script src="check.js?v=1798162923"></script>
+<script src="money.js?v=1798162923"></script>
+<script src="career.js?v=1798162923"></script>
+<script src="daily.js?v=1798162923"></script>
+<script src="watten.js?v=1798162923"></script>
+<script src="wattbots.js?v=1798162923"></script>
+<script src="wattblatt.js?v=1798162923"></script>
+<script src="wattraum.js?v=1798162923"></script>
+<script src="wattmenu.js?v=1798162923"></script>
+<script src="wattwort.js?v=1798162923"></script>
+<script src="wattspiel.js?v=1798162923"></script>
+<script src="watttalk.js?v=1798162923"></script>
+<script src="nacht.js?v=1798162923"></script>
+<script src="story.js?v=1798162923"></script>
+<script src="supabase.js?v=1798162923"></script>
+<script src="net.js?v=1798162923"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
   stage = $('stage'),
   P = window.Poker;
-// Die Nachtgäste sind fertig, aber bis zu Rafaels Ja nur in der Vorschau zu sehen (?demo=geheim, 19_nacht.js)
-const DEMO = !!window.DEMO,
-  NACHT_AN = DEMO;
+// Vorschau der geheimen Runde unter ?demo=geheim: eigener Speicher, alle Bosse offen (19_nacht.js)
+const DEMO = !!window.DEMO;
 if (DEMO) window.Net = undefined;
-if (NACHT_AN) Story.nacht();
+Story.nacht();
 const START = 10000,
   KEY = 'pokertisch.v1',
   MKEY = 'pokertisch.geld.v1',
@@ -3786,7 +3810,6 @@ const SHOWLINE = {
   caesar: 'Veni. Vidi. All-in.',
   schatten: 'Du kommst spät. Ich war schon immer hier.'
 };
-const STIMME = ['kalle', 'sina', 'aurelio', 'blanche', 'magnus']; // für sie gibt es eine Aufnahme
 let showNow = null;
 function bossShow(id, seat = 1) {
   // liefert ein Versprechen: fertig, wenn der Boss sitzt. Antippen überspringt
@@ -3843,7 +3866,7 @@ function bossShow(id, seat = 1) {
     showNow = end;
     if (window.Music && Music.duck) Music.duck(0.18);
     sfx('boss_' + id);
-    if (STIMME.includes(id)) Sound.clip(`stimme/boss_${id}.m4a`, 3.85, 1.15);
+    Sound.clip(`stimme/boss_${id}.m4a`, 3.85, 1.15);
     off = Auftritt.play(h, v, id, { W, H, dpr: Math.min(1.5, DPR), end: () => end(false) });
     setTimeout(() => (el.onclick = () => end(true)), 350); // der Tipp, der das Duell startet, zählt nicht
     const zeig = id === 'sina' ? ' h-zeig' : '',
@@ -6344,6 +6367,7 @@ function tableLife() {
       });
     return;
   }
+  if (spurTisch(bots)) return;
   if (nowTalk(bots) || youTalk(bots) || memoryTalk(bots) || (!real() && styleTalk(bots))) return;
   if (bots.length > 1 && Math.random() < 0.26) talkPair(bots);
   else if (Math.random() < 0.3) {
@@ -6353,9 +6377,9 @@ function tableLife() {
   const tired = bots.find(i => (foldRun[S.players[i].id] || 0) >= 4);
   if (tired && Math.random() < 0.3) later(800, () => emoAt(tired, Talk.emoji(S.players[tired].id, 'bored')));
 }
-function talkPair(bots) {
-  // zwei Bots unterhalten sich
-  const d = Talk.dialog(bots.map(i => S.players[i].id));
+function talkPair(bots, fest) {
+  // zwei Bots unterhalten sich, fest: ein vorgegebenes Gespräch
+  const d = fest || Talk.dialog(bots.map(i => S.players[i].id));
   if (!d) return;
   const seat = id => S.players.findIndex(p => p.id === id),
     sa = seat(d.a),
@@ -6366,7 +6390,10 @@ function talkPair(bots) {
       const l = d.lines[k];
       if (!l || !S || S.handNo !== hand) return;
       if (Date.now() < talkFree) return setTimeout(() => one(k), talkFree - Date.now() + 40);
-      /* erst ausreden lassen, sonst käme die Antwort vor der Frage */ const t = l.text.replace(/\{a\}/g, nameOf(sa)).replace(/\{b\}/g, nameOf(sb));
+      /* erst ausreden lassen, sonst käme die Antwort vor der Frage */ const t = l.text
+        .replace(/\{a\}/g, nameOf(sa))
+        .replace(/\{b\}/g, nameOf(sb))
+        .replace(/\{n\}/g, nameOf(0));
       if (chat(seat(l.who), 'talk', true, t))
         setTimeout(() => one(k + 1), Math.max(0, talkFree - Date.now()) + 60); /* Frage passte nicht aufs Bild: dann auch keine Antwort */
     };
@@ -6547,7 +6574,9 @@ const about = id => {
 const profile = (b, short) =>
   isDg(b.id)
     ? dgProfile(b, short)
-    : `${short ? '' : '<div class="two2"><div>'}<div class="prof"><span class="ava">${face(b.id)}</span><div><h3>${b.name}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Spielt Hände', b.vpip, '', 's')}${bar('Macht Druck', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Geht mit', b.sticky, '', 's')}${short ? `<p>${Persona.INFO[b.id].bio}</p><p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p>` : `<p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p></div><div>${about(b.id)}</div></div>`}`;
+    : istNacht(b.id) && !nachtAuf()
+      ? `<div class="prof"><span class="ava">${face(b.id)}</span><div><h3>${b.name}</h3><span>${b.type}</span></div></div><p>Über diesen Gast weiß hier niemand etwas. Gesehen wurde er bisher nur nachts.</p>`
+      : `${short ? '' : '<div class="two2"><div>'}<div class="prof"><span class="ava">${face(b.id)}</span><div><h3>${b.name}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Spielt Hände', b.vpip, '', 's')}${bar('Macht Druck', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Geht mit', b.sticky, '', 's')}${short ? `<p>${Persona.INFO[b.id].bio}</p><p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p>` : `<p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p></div><div>${about(b.id)}</div></div>`}`;
 const versusHTML = (hole, board, mark) =>
   `<div class="vs">${Coach.versus(hole, board)
     .map((x, i) => `<div class="${i + 1 === mark ? 'me' : ''}">${pc(x).replace(' %', '')}<i style="height:${x * 80}%"></i>${i + 1}</div>`)
@@ -7230,7 +7259,7 @@ function club() {
   const offen = () => (isWatt() ? watt.day.d !== today() : open),
     heute = () =>
       `<b>Heute</b>${offen() || !S7.today ? '<i class="punkt"></i>' : ''}<span class="${offen() ? '' : 'ok'}">${isWatt() ? 'Tagesblatt' : 'Tageshand'}</span><span class="${S7.today ? 'ok' : ''}">Serie Tag ${Math.max(1, S7.n)}</span><span class="${done > 4 ? 'ok' : ''}">Aufgaben ${done}/5</span>`;
-  const lern = () => (isWatt() ? 'Regeln, Üben' : story ? `Story: Level ${Math.min(30, story + 1)}` : 'Story, Üben');
+  const lern = () => (isWatt() ? 'Regeln, Üben' : nachtAuf() ? 'Die Nachtgäste' : story ? `Story: Level ${Math.min(30, story + 1)}` : 'Story, Üben');
   const paare = () =>
     clubLeute()
       .map((id, i) => {
@@ -7434,17 +7463,25 @@ function club() {
       return;
     const i = Math.floor(Math.random() * n),
       hi = !clubSay++,
-      d = !hi && !isWatt() && n > 1 && Math.random() < 0.45 && Talk.dialog(clubLeute());
+      sp = !hi && spurClub(clubLeute()),
+      d = sp ? sp.lines && sp : !hi && !isWatt() && n > 1 && Math.random() < 0.45 && Talk.dialog(clubLeute());
     if (d) {
       const one = k => {
         const l = d.lines[k];
         if (!l || C.hidden || C.classList.contains('weg') || !$('sheet').hidden) return;
-        const t = l.text.replace(/\{a\}/g, byId[d.a].name).replace(/\{b\}/g, byId[d.b].name);
+        const t = l.text
+          .replace(/\{a\}/g, byId[d.a].name)
+          .replace(/\{b\}/g, byId[d.b].name)
+          .replace(/\{n\}/g, purse.name || 'ihm');
         clubSpeak(clubLeute().indexOf(l.who), t);
         clubFree += 1500;
         setTimeout(() => one(k + 1), readMs(t) * 0.9 + 300);
       };
       return one(0);
+    }
+    if (sp) {
+      if (sp.warte) clubFree = Date.now() + sp.warte;
+      return setTimeout(() => clubSpeak(clubLeute().indexOf(sp.id), sp.text), sp.warte || 0);
     }
     if (hi && $('clubgabe')) return clubSpeak(n - 1, 'Schau mal, da liegt ein Geschenk für dich!');
     clubSpeak(
@@ -7464,6 +7501,7 @@ function club() {
     });
   };
   clubT = [
+    spurAuf(C, L),
     setInterval(() => {
       const k = bisNeujahr() && festNow() && document.querySelector('#festort small');
       if (k) k.textContent = restTage(festNow());
@@ -8932,7 +8970,7 @@ let cur = null,
   netBusy = false,
   knocked = '',
   moodN = {},
-  form = { stake: 0, size: 6, fill: true, strength: 1, team: 0 },
+  form = { stake: 0, size: 6, fill: true, strength: 1, team: 0, nacht: [] },
   sentAt = 0;
 const serverNow = () => Net.now(),
   ring = () => {
@@ -9765,7 +9803,7 @@ function lounge() {
                 ? seg(
                     'strength',
                     LEVELS.slice(1).map((t, i) => [i + 1, t, i + 1 < st.min])
-                  )
+                  ) + nachtOnline()
                 : ''
             }`
     }<button class="act go" id="omake" ${off || (lot ? '' : 'disabled')}>${netBusy ? 'Moment …' : 'Tisch aufmachen'}<small>${lot ? (form.watt ? `Einsatz ${full(lot)} je Partie` : form.team ? `Einsatz ${full(lot)}, Gewinn ${full(lot * TEAMS[form.team].pays)}` : `Einkauf ${full(lot)} Chips`) : `mindestens ${full(Money.least(form.stake))} Chips nötig`}</small></button></div>
@@ -9783,6 +9821,15 @@ function lounge() {
         form[b.dataset.f] = JSON.parse(b.dataset.v);
         lounge();
         if (b.dataset.f === 'team') helpAuto();
+      })
+  );
+  el.querySelectorAll('[data-ng]').forEach(
+    b =>
+      (b.onclick = () => {
+        const id = b.dataset.ng;
+        form.nacht = form.nacht.includes(id) ? form.nacht.filter(x => x !== id) : form.nacht.concat(id);
+        sfx('tap');
+        lounge();
       })
   );
   el.querySelectorAll('[data-g]').forEach(
@@ -11153,7 +11200,7 @@ function careerPage() {
             n = life.boss[b.stake] || 0;
           return `<button class="${n ? 'won' : 'no'}" ${n ? `data-b="${b.id}"` : ''}><span class="ava">${n ? face(b.id) : '<b class="q">?</b>'}</span>${n ? x.name : 'Boss ' + (b.stake + 1)}${n > 1 ? ' ×' + n : ''}</button>`;
         }
-      ).join('')}</div><p>Einen Boss bekommst du ins Album, wenn du ihn im Duell besiegst.</p>`,
+      ).join('')}</div><p>Einen Boss bekommst du ins Album, wenn du ihn im Duell besiegst.</p>${nachtAlbum()}`,
     () =>
       `<div class="five5">${Career.BOSS.map(b => {
         const x = byId[b.id],
@@ -11356,10 +11403,10 @@ function storyMap() {
     }),
     weak = T.filter(t => t.q !== null).sort((a, b) => a.q - b.q)[0];
   $('tale').className = '';
-  if (NACHT_AN && l.dark) nachtSeite(l, busy);
+  if (l.dark) nachtSeite(l, busy);
   else
     $('tale').innerHTML =
-      `<div><div class="seg six${tale.stars[30] ? ' seven' : ''}" id="chap">${Story.CHAPTERS.map((c, i) => `<button class="scene" style="background-image:${l.dark ? 'linear-gradient(#0d0a1c99,#1d0f3a99),' : ''}${Rooms.thumb(taleRoom(LV[i * 5]))}" aria-pressed="${i === ch}"><span>${c.name.replace(/^(Am|Die|Das|Im) /, '')}<br><small>${c.rank}</small></span></button>`).join('')}${tale.stars[30] ? `<button class="moon" id="round"><span>${l.dark ? 'Runde 1' : 'Geheim'}<br><small>${l.dark ? 'zurück' : 'Runde 2'}</small></span></button>` : ''}</div><div id="lv">${RUN.filter(
+      `<div><div class="seg six${tale.stars[30] ? ' seven' : ''}" id="chap">${Story.CHAPTERS.map((c, i) => `<button class="scene" style="background-image:${Rooms.thumb(taleRoom(LV[i * 5]))}" aria-pressed="${i === ch}"><span>${c.name.replace(/^(Am|Die|Das|Im) /, '')}<br><small>${c.rank}</small></span></button>`).join('')}${tale.stars[30] ? `<button class="moon" id="round"><span>Geheim<br><small>Runde 2</small></span></button>` : ''}</div><div id="lv">${RUN.filter(
         x => x.chapter === ch
       )
         .map(
@@ -11367,8 +11414,8 @@ function storyMap() {
             `<button data-l="${x.id}" aria-pressed="${x.id === lvNow}" ${Story.unlocked(tale, x.id) ? '' : 'disabled'}><span class="ava">${face(x.who)}</span>${num(x)}. ${x.title}<span>${starRow(tale.stars[x.id] || 0)}</span></button>`
         )
         .join('')}</div>
-    <div id="skill"><b>Deine Stärken</b> <span style="color:#b9cdc0">${sum} von ${RUN.length * 3} Sternen${l.dark ? ' in der geheimen Runde' : ''}</span><div>${T.map(t => bar(t.n, t.q || 0, t.q === null ? '–' : pc(t.q), weak && t === weak && t.q < 0.85 ? 'n' : '')).join('')}</div></div><div class="duo">${weak && weak.q < 0.85 && Story.unlocked(tale, weak.go) ? `<button class="set" id="weak">Schwäche üben: ${weak.n}</button>` : ''}</div></div>
-    <div><div id="brief" class="box"><h3>${num(l)}. ${l.title}</h3><p>${l.dark ? 'Die Gegner haben dazugelernt' + (l.goal.duel ? ` und du startest mit weniger Chips: ${l.mine} gegen ${l.stack} Big Blinds.` : '. Es zählt mehr und du bekommst keine Hilfe.') : l.rule}</p><p><b>Ziel:</b> ${Story.goalText(l)}</p>${l.lesson && Lessons.LESSONS[l.lesson - 1] ? `<p class="q">Dazu passt Lektion ${l.lesson}: <button id="tolearn" style="text-decoration:underline;color:var(--gold);font-weight:600">${Lessons.LESSONS[l.lesson - 1].title}${know.done[l.lesson] ? ' ✓' : ''}</button></p>` : ''}<p class="q">${{ tipp: 'Mit Tipps und Erklärungen.', after: 'Ohne Tipps, mit Erklärung nach jeder Entscheidung.', end: 'Ohne Hilfe. Auswertung erst am Ende.' }[l.help]} ${tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern: ${full(rw.star)} Chips.` : '') : `Belohnung: ${full(rw.chips)} Chips, ${rw.xp} Erfahrung.`}</p><button class="act go" id="go">${busy ? 'Weiterspielen' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button></div></div>`;
+    <div id="skill"><b>Deine Stärken</b> <span style="color:#b9cdc0">${sum} von ${RUN.length * 3} Sternen</span><div>${T.map(t => bar(t.n, t.q || 0, t.q === null ? '–' : pc(t.q), weak && t === weak && t.q < 0.85 ? 'n' : '')).join('')}</div></div><div class="duo">${weak && weak.q < 0.85 && Story.unlocked(tale, weak.go) ? `<button class="set" id="weak">Schwäche üben: ${weak.n}</button>` : ''}</div></div>
+    <div><div id="brief" class="box"><h3>${num(l)}. ${l.title}</h3><p>${l.rule}</p><p><b>Ziel:</b> ${Story.goalText(l)}</p>${l.lesson && Lessons.LESSONS[l.lesson - 1] ? `<p class="q">Dazu passt Lektion ${l.lesson}: <button id="tolearn" style="text-decoration:underline;color:var(--gold);font-weight:600">${Lessons.LESSONS[l.lesson - 1].title}${know.done[l.lesson] ? ' ✓' : ''}</button></p>` : ''}<p class="q">${{ tipp: 'Mit Tipps und Erklärungen.', after: 'Ohne Tipps, mit Erklärung nach jeder Entscheidung.', end: 'Ohne Hilfe. Auswertung erst am Ende.' }[l.help]} ${tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern: ${full(rw.star)} Chips.` : '') : `Belohnung: ${full(rw.chips)} Chips, ${rw.xp} Erfahrung.`}</p><button class="act go" id="go">${busy ? 'Weiterspielen' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button></div></div>`;
   if ($('chap'))
     [...$('chap').children].forEach((b, i) => {
       if (i < Story.CHAPTERS.length)
@@ -11390,6 +11437,7 @@ function storyMap() {
             storyMap();
           })
       );
+  spurSpalt();
   if ($('round'))
     $('round').onclick = () => {
       const f = LV.filter(x => !!x.dark !== !!l.dark && Story.unlocked(tale, x.id));
@@ -11566,7 +11614,7 @@ function reveal(l, won, next) {
   const el = $('talk'),
     show = () => {
       el.onclick = null;
-      el.innerHTML = `<div class="res"><h2>${l.id === 30 ? 'Geheime Runde freigeschaltet' : l.id === 60 ? 'Meister der Schatten' : 'Geheimer Preis'}</h2><div style="font-size:calc(var(--u)*2.1)">${l.id === 30 ? (NACHT_AN ? 'Alle Gegner haben dazugelernt. Und am Ende jedes Kapitels wartet ein Nachtgast. Besiegst du ihn, spielt er ab dann an deinem Tisch mit.' : 'Alle Level, alle Bosse, aber alle haben dazugelernt. Unterwegs warten weitere geheime Designs.') : l.id === 60 ? 'Du hast alles geschafft, was es hier zu schaffen gibt.' : 'Du findest ihn auch unter Karriere, Tisch-Look.'}</div></div><div id="prize">${won.map((x, i) => `<div>${sample(x.kind, x.id)}<span>${x.name}</span><small>${LOOKNAME[x.kind]}</small><button class="set" data-i="${i}">Benutzen</button></div>`).join('')}</div><div class="btns"><button class="act fold">Übersicht</button>${next ? `<button class="act go">${l.id === 30 ? 'Geheime Runde starten' : 'Nächstes Level'}</button>` : ''}</div>`;
+      el.innerHTML = `<div class="res"><h2>${l.id === 30 ? 'Geheime Runde freigeschaltet' : l.id === 60 ? 'Meister der Schatten' : 'Geheimer Preis'}</h2><div style="font-size:calc(var(--u)*2.1)">${l.id === 30 ? 'Alle Gegner haben dazugelernt. Und am Ende jedes Kapitels wartet ein Nachtgast. Besiegst du ihn, spielt er ab dann an deinem Tisch mit.' : l.id === 60 ? 'Du hast alles geschafft, was es hier zu schaffen gibt.' : 'Du findest ihn auch unter Karriere, Tisch-Look.'}</div></div><div id="prize">${won.map((x, i) => `<div>${sample(x.kind, x.id)}<span>${x.name}</span><small>${LOOKNAME[x.kind]}</small><button class="set" data-i="${i}">Benutzen</button></div>`).join('')}</div><div class="btns"><button class="act fold">Übersicht</button>${next ? `<button class="act go">${l.id === 30 ? 'Geheime Runde starten' : 'Nächstes Level'}</button>` : ''}</div>`;
       el.hidden = false;
       sfx('win3');
       effect('fireworks');
@@ -11594,26 +11642,9 @@ function reveal(l, won, next) {
     };
   if (l.id !== 30) return show();
   stage.classList.add('dark');
-  if (NACHT_AN)
-    return talk(
-      [
-        ['hans', 'Halt. Noch nicht aufstehen. Es gibt da etwas, das ich dir nie erzählt habe.'],
-        ['magnus', 'Nachts kommen andere Gäste. Solche, gegen die nicht einmal ich spiele.'],
-        ['vera', 'Sechs. Einer davon kennt dich schon sehr lange.'],
-        ['schatten', 'Guten Abend. … Dreh dich ruhig nicht um.']
-      ],
-      'Zeig her',
-      show
-    );
-  talk(
-    [
-      ['hans', 'Halt. Noch nicht aufstehen. Es gibt da etwas, das ich dir nie erzählt habe.'],
-      ['magnus', 'Nur wer uns alle geschlagen hat, erfährt davon. Wir treffen uns noch einmal. Nachts.'],
-      ['blanche', 'Gleiche Tische, gleiche Gesichter. Aber wir haben geübt, chéri. Und niemand hilft dir mehr.']
-    ],
-    'Zeig her',
-    show
-  );
+  life.nachtda = 1;
+  keepLife();
+  talk(NACHTGRUSS, 'Zeig her', show);
 }
 /* ---------- Avatar-Editor ---------- */
 let makerTab = 0;
@@ -11649,7 +11680,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798161914';
+const BUILD = '1798162923';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -12086,8 +12117,8 @@ function pawnShop() {
 /* ---------- Die Nachtgäste: Anzeige der sechs Bossduelle, Seite der geheimen Runde, Freischalten ----------
    Regeln stehen in nacht.js, Figuren in figuren_nacht.js, Orte in nachtraeume.js, Auftritte in auftritt_nacht.js, Sprüche in sprueche3.js */
 const istNacht = id => !!(byId[id] && byId[id].nacht),
-  nachtFreie = () => (NACHT_AN ? Nacht.freie(life) : []),
-  nachtAuf = () => NACHT_AN && !!tale.stars[30], // die geheime Runde ist offen
+  nachtFreie = () => Nacht.freie(life),
+  nachtAuf = () => !!tale.stars[30], // die geheime Runde ist offen
   nachtLevel = id => Story.LEVELS.find(l => l.nacht === id);
 Faces.spiegel(() => purse); // der Schatten trägt, was du trägst
 const ROEM = n => {
@@ -12336,6 +12367,19 @@ const nachtWissen = () => {
 };
 
 /* ---------- Seite der geheimen Runde ---------- */
+const NACHTGRUSS = [
+  ['hans', 'Halt. Noch nicht aufstehen. Es gibt da etwas, das ich dir nie erzählt habe.'],
+  ['magnus', 'Nachts kommen andere Gäste. Solche, gegen die nicht einmal ich spiele.'],
+  ['vera', 'Sechs. Einer davon kennt dich schon sehr lange.'],
+  ['schatten', 'Guten Abend. … Dreh dich ruhig nicht um.']
+];
+/* Wer Level 30 schon früher geschafft hat, bekommt die Begrüßung beim ersten Besuch */
+function nachtGruss() {
+  if (life.nachtda || DEMO || !$('talk').hidden) return;
+  life.nachtda = 1;
+  keepLife();
+  talk(NACHTGRUSS, 'Zeig her', () => sfx('n_frei'));
+}
 const nachtBild = (id, zu) => `<span class="numriss ${zu ? 'zu' : ''}">${Faces.umriss(id)}</span>`;
 function nachtSeite(l, busy) {
   const LV = Story.LEVELS,
@@ -12365,7 +12409,7 @@ function nachtSeite(l, busy) {
     b
       ? `<p class="nregel2"><i>${NBILD[b.id]}</i><span><b>${Nacht.REGEL[b.id][0]}:</b> ${Nacht.REGEL[b.id][1]}</span></p><p><b>Ziel:</b> Gewinn das Duell. Nach ${l.goal.duel} Händen zählt, wer mehr Chips hat.</p>`
       : `<p>Die Gegner haben dazugelernt. Es zählt mehr und du bekommst keine Hilfe.</p><p><b>Ziel:</b> ${Story.goalText(l)}</p>`
-  }</div><div class="nstart"><button class="act go" id="go">${busy ? 'Weiterspielen' : b ? 'Duell starten' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button><p class="q">${b && !frei.includes(b.id) ? `Preis: ${b.name} und ${full(rw.chips)} Chips` : tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern ${full(rw.star)} Chips` : 'Alle Sterne geholt') : `${full(rw.chips)} Chips, ${rw.xp} Erfahrung`}</p></div></div></div>`;
+  }</div><div class="nstart"><button class="act go" id="go">${busy ? 'Weiterspielen' : b ? 'Duell starten' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button><p class="q">${b && !frei.includes(b.id) ? `Preis: ${b.name}${tale.stars[l.id] ? '' : ` und ${full(rw.chips)} Chips`}` : tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern ${full(rw.star)} Chips` : 'Alle Sterne geholt') : `${full(rw.chips)} Chips, ${rw.xp} Erfahrung`}</p></div></div></div>`;
   const zu = x => {
     lvNow = x.id;
     sfx('card');
@@ -12384,6 +12428,7 @@ function nachtSeite(l, busy) {
     .querySelectorAll('button')
     .forEach(q => (q.onclick = () => zu(LV[+q.dataset.l - 1])));
   if (DEMO) demoKnoepfe();
+  else nachtGruss();
 }
 /* Besiegt: Der Boss gehört jetzt zu deinen Bots */
 function nachtMerken(id) {
@@ -12482,6 +12527,21 @@ function demoKnoepfe() {
     );
 }
 
+/* Online-Tisch aufmachen: Wer dir gehört, kann sich dazusetzen */
+const nachtOnline = () => {
+  const l = nachtFreie();
+  return l.length
+    ? `<div class="lab nonl"><span>Nachtgäste</span><div>${l.map(id => `<button class="ava" data-ng="${id}" aria-pressed="${form.nacht.includes(id)}" aria-label="${byId[id].name}">${face(id)}</button>`).join('')}</div></div>`
+    : '';
+};
+
+/* Im Bot-Album: erst zu sehen, wenn die geheime Runde offen ist */
+const nachtAlbum = () => {
+  if (!nachtAuf()) return '';
+  const da = nachtFreie();
+  return `<p class="stage">Nachtgäste: ${da.length} von 6</p><div class="album boss nacht6">${Nacht.IDS.map(id => (da.includes(id) ? `<button class="won" data-b="${id}"><span class="ava">${face(id)}</span>${byId[id].name}</button>` : `<button class="no"><span class="ava nleer">${nachtBild(id, true)}</span>???</button>`)).join('')}</div><p>Sie warten in der geheimen Runde. Wen du dort schlägst, der spielt danach auch an deinem Tisch mit.</p>`;
+};
+
 /* Auswahl am Tisch: wer schon frei ist, und die Schatten der anderen */
 const nachtWahl = () =>
   Nacht.IDS.map(id => {
@@ -12491,6 +12551,147 @@ const nachtWahl = () =>
   }).join('');
 const nachtLeer = () =>
   `<div class="nleer2"><h3>Die Nachtgäste</h3><p>Sechs besondere Bots. Jeder spielt ganz anders als alle anderen.</p><p>Du holst sie dir in der <b>geheimen Runde</b>: Lernen, Story, dann auf den Mond. Besiegst du einen Boss, sitzt er hier.</p></div>`;
+/* ---------- Spuren: Andeutungen auf die Nachtgäste (Sätze und Regeln in spuren.js) ----------
+   Nur solange die geheime Runde noch zu ist. Danach verschwindet alles von selbst */
+const spurAn = () => !DEMO && !nachtAuf() && Object.keys(tale.stars).length > 0,
+  nachtzeit = () => {
+    const h = new Date().getHours();
+    return h >= 22 || h < 5;
+  };
+/* Am Tisch, vor einer neuen Hand */
+function spurTisch(bots) {
+  if (!spurAn() || S.online || S.team || S.story || !Spuren.darf(life, today(), tale.stars, nachtzeit())) return false;
+  const x = Spuren.satz(
+    life,
+    today(),
+    bots.map(i => S.players[i].id)
+  );
+  if (!x) return false;
+  keepLife();
+  if (x.lines) talkPair(bots, x);
+  else
+    later(1200, () =>
+      chat(
+        S.players.findIndex(p => p.id === x.id),
+        'talk',
+        true,
+        x.text
+      )
+    );
+  return true;
+}
+/* Im Club: ein Satz, ein Zwiegespräch oder ein Klopfen nach Mitternacht. Liefert, was gesagt wird, oder null */
+function spurClub(leute) {
+  if (!spurAn()) return null;
+  const s = Spuren.stand(life, today());
+  if (new Date().getHours() === 0 && s.k !== today()) {
+    s.k = today();
+    keepLife();
+    sfx('n_klopf');
+    return { id: leute[Math.floor(Math.random() * leute.length)], text: 'Hat da gerade jemand geklopft? … Von unten?', warte: 1500 };
+  }
+  if (!Spuren.darf(life, today(), tale.stars, nachtzeit())) return null;
+  const x = Spuren.satz(life, today(), leute);
+  if (x) keepLife();
+  return x;
+}
+/* Ein Ding, das jemand liegen gelassen hat */
+const DING = {
+  rose: `<svg viewBox="-12 -23 24 26"><g>${Faces.PROP.rose2}</g></svg>`,
+  koffer: `<svg viewBox="-11 -6 22 18"><g>${Faces.PROP.koffer}</g></svg>`,
+  kelle: `<svg viewBox="-12 -23 20 29"><g>${Faces.PROP.kelle}</g></svg>`,
+  kerze: `<svg viewBox="-9 -21 18 25"><g>${Faces.PROP.kerze}</g></svg>`,
+  kranz:
+    '<svg viewBox="-12 -12 24 24"><path d="M-9 8Q6 4 9-9" stroke="#8a5f0c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-8 7q-3-8 3-10 3 6-3 10zM-3 5q0-9 6-9 0 8-6 9zM3 0q2-8 8-8-2 8-8 8zM-5 8q7 5 10-1-6-4-10 1zM1 5q7 3 9-3-6-3-9 3z" fill="#f5c84a" stroke="#8a5f0c" stroke-width=".7" stroke-linejoin="round"/></svg>',
+  spiegel:
+    '<svg viewBox="-12 -12 24 24"><path d="M-9 4L-3-10 7-7 10 3 1 10z" fill="#bfd8f4" stroke="#6d7f9a" stroke-width="1" stroke-linejoin="round"/><path d="M-3-10L1 10M-3-10L10 3" stroke="#fff" stroke-opacity=".5" stroke-width=".7"/><path d="M-5 1l6-7M-3 5l8-9" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>'
+};
+function spurDing(C, L) {
+  const k = spurAn() && Object.keys(tale.stars).length > 2 && Spuren.fundHeute(life, today());
+  if (!k) return;
+  const e = document.createElement('button'),
+    s = L.s,
+    b = 21 * s;
+  e.className = 'spurding';
+  e.setAttribute('aria-label', 'Da liegt etwas');
+  e.style.cssText = `left:${((L.truhe.x - 27 * s) / L.w) * 100}%;top:${(356 - b) / 3.6}%;width:${(b / L.w) * 100}%;height:${b / 3.6}%`;
+  e.innerHTML = DING[k];
+  C.querySelector('.nah').append(e);
+  e.onclick = () => {
+    const n = Spuren.gefunden(life, today(), k),
+      alle = n === Object.keys(Spuren.FUND).length;
+    keepLife();
+    e.remove();
+    sfx('n_karte');
+    sheet(`<div class="spurfund">${DING[k]}<p>${Spuren.FUND[k]}</p>${alle ? `<p class="q">${Spuren.GANZ}</p>` : ''}</div>`);
+    const zu = $('sheet').lastChild;
+    zu.textContent = 'Einstecken';
+    zu.onclick = () => {
+      $('sheet').hidden = true;
+      if (alle) spurSchatten(C, L);
+    };
+  };
+}
+/* Hinter den Gästen steht kurz jemand, der aussieht wie du */
+function spurSchatten(C, L) {
+  if (calm || C.hidden || C.querySelector('.spurschatten') || !$('sheet').hidden) return;
+  Spuren.stand(life, today()).s = today();
+  keepLife();
+  const e = document.createElement('button'),
+    h = 128,
+    b = h / 1.84;
+  e.className = 'spurschatten';
+  e.setAttribute('aria-label', 'Da steht jemand');
+  e.style.cssText = `left:${((548 * L.q - b / 2) / L.w) * 100}%;top:${(214 - h) / 3.6}%;width:${(b / L.w) * 100}%;height:${h / 3.6}%`;
+  e.innerHTML = Faces.boss('schatten');
+  C.querySelector('.mitte').append(e);
+  const zu = ms => {
+    e.classList.add('fort');
+    setTimeout(() => e.remove(), ms);
+  };
+  const t = setTimeout(() => zu(900), 5200);
+  e.onclick = () => {
+    clearTimeout(t);
+    e.onclick = null;
+    sfx('n_spiegel');
+    C.querySelectorAll('.sagt').forEach(x => x.remove());
+    const r = onStage(e),
+      g = document.createElement('span');
+    g.className = 'sagt dunkel';
+    g.textContent = Spuren.FLUESTERN[Math.floor(Math.random() * Spuren.FLUESTERN.length)];
+    g.style.left = r.x + r.w / 2 + 'px';
+    g.style.top = r.y + r.h * 0.06 + 'px';
+    C.querySelector('.kam').append(g);
+    clubFree = Date.now() + 2600;
+    setTimeout(() => {
+      g.remove();
+      zu(350);
+    }, 1500);
+  };
+}
+/* Aufruf beim Betreten des Clubs. Liefert die Uhr zum Abstellen */
+function spurAuf(C, L) {
+  if (!spurAn()) return 0;
+  spurDing(C, L);
+  const s = Spuren.stand(life, today());
+  if (calm || s.s === today() || Math.random() > (nachtzeit() ? 0.5 : 0.22)) return 0;
+  return setTimeout(() => spurSchatten(C, L), 9000 + Math.random() * 9000);
+}
+/* Story: neben dem letzten Kapitel klafft ein Spalt in der Wand */
+const SPALT = ['Hier ist nichts.', 'Nur eine Wand.', 'Da zieht es ein bisschen.', 'Hinter der Wand ist es kurz still geworden.'];
+let spaltNr = 0;
+function spurSpalt() {
+  const c = $('chap');
+  if (!c || !spurAn() || !Story.unlocked(tale, 26)) return;
+  const e = document.createElement('button');
+  e.className = 'spalt';
+  e.setAttribute('aria-label', 'Ein Spalt in der Wand');
+  c.append(e);
+  e.onclick = () => {
+    sfx(spaltNr % 4 === 3 ? 'n_klopf' : 'tap');
+    toast(SPALT[spaltNr++ % 4]);
+  };
+}
 /* ---------- Tutorial ---------- */
 const LKEY = 'pokertisch.lern.v1';
 let know = { done: {}, exam: 0 };
@@ -13401,12 +13602,14 @@ function kurier() {
       name: purse.name || 'Du',
       rec: Memory.rec(mem),
       watt: watt.st,
+      spur: spurAn() ? Spuren.zeitung : null,
+      nacht: nachtFreie(),
       woche: board.all.length ? ranking().map(x => ({ name: x.f.name, p: x.p, ich: x.f.self })) : []
     }),
     art = (t, x, cls = '', bild = '') => `<article class="${cls}">${bild}<h3>${esc(t)}</h3><p>${esc(x)}</p></article>`,
     K = byId[A.klatsch[0]];
   e.innerHTML = `<div class="blatt"><header><span>Nr. ${A.nr}</span><h2>Pokertisch-Kurier</h2><span>${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</span></header>
-    <div class="spalten">${art(A.haupt.titel, A.haupt.text, 'gross', A.haupt.karten ? `<span class="kk">${A.haupt.karten.map(c => card(c)).join('')}</span>` : `<span class="ava foto">${Faces.me(purse.wear, purse.look)}</span>`)}${A.woche ? art(A.woche.titel, A.woche.text) : ''}${art(A.klatsch[1], A.klatsch[2], '', K ? `<span class="ava foto">${face(K.id)}</span>` : '')}${A.neu.length ? `<article class="neu"><h4>Neu im Spiel</h4>${A.neu.map(n => `<p><b>${n[1]}.</b> ${n[2]}</p>`).join('')}</article>` : ''}<article><h4>Horoskop</h4>${A.horoskop.map(h => `<p><b class="${'♥♦'.includes(h[0]) ? 'rot' : ''}">${h[0]} ${h[1]}:</b> ${h[2]}</p>`).join('')}</article><article><h4>Wetter</h4><p>${A.wetter}</p></article><article><h4>Kleinanzeigen</h4>${A.anzeigen.map(a => `<p class="anz">${a}</p>`).join('')}</article><article><h4>Tipp des Tages</h4><p>${A.tipp}</p></article></div></div><button id="kurierzu" aria-label="Zeitung schließen">×</button>`;
+    <div class="spalten">${art(A.haupt.titel, A.haupt.text, 'gross', A.haupt.karten ? `<span class="kk">${A.haupt.karten.map(c => card(c)).join('')}</span>` : `<span class="ava foto">${Faces.me(purse.wear, purse.look)}</span>`)}${A.woche ? art(A.woche.titel, A.woche.text) : ''}${art(A.klatsch[1], A.klatsch[2], '', K ? `<span class="ava foto">${face(K.id)}</span>` : '')}${A.meldung ? art(A.meldung[0], A.meldung[1]) : ''}${A.neu.length ? `<article class="neu"><h4>Neu im Spiel</h4>${A.neu.map(n => `<p><b>${n[1]}.</b> ${n[2]}</p>`).join('')}</article>` : ''}<article><h4>Horoskop</h4>${A.horoskop.map(h => `<p><b class="${'♥♦'.includes(h[0]) ? 'rot' : ''}">${h[0]} ${h[1]}:</b> ${h[2]}</p>`).join('')}</article><article><h4>Wetter</h4><p>${A.wetter}</p></article><article><h4>Kleinanzeigen</h4>${A.anzeigen.map(a => `<p class="anz">${a}</p>`).join('')}</article><article><h4>Tipp des Tages</h4><p>${A.tipp}</p></article></div></div><button id="kurierzu" aria-label="Zeitung schließen">×</button>`;
   e.hidden = false;
   e.onclick = v => {
     if (v.target !== e && v.target.id !== 'kurierzu') return; // daneben getippt oder auf das Kreuz
@@ -17526,7 +17729,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798161914"></script>
+<script src="install.js?v=1798162923"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

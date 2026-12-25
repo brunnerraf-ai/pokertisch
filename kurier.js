@@ -93,6 +93,39 @@
     ],
     ['susi', 'Roxy Skandal bestreitet alles', 'Auch das, was noch niemand behauptet hat. Unsere Redaktion bestreitet, davon gewusst zu haben.']
   ];
+  // Nur für alle, die den Nachtgast schon an ihrem Tisch haben
+  const NACHTKLATSCH = [
+    [
+      'casanova',
+      'Casanova verlässt das Haus',
+      'Wie immer durchs Fenster. Diesmal war es das Erdgeschoss, er war sichtlich enttäuscht. Die Rosen lagen schon vor der Tür.'
+    ],
+    [
+      'capot',
+      'Al Capot spendet dem Tierheim',
+      'Einen Koffer, ungeöffnet. Das Tierheim möchte ihn auch nicht öffnen. Eine Quittung hat niemand verlangt.'
+    ],
+    [
+      'baba',
+      'Baba Jaga parkt falsch',
+      'Ihr Haus stand quer über zwei Plätzen und scharrte. Der Strafzettel wurde gefressen. Die Suppe war trotzdem sehr gut.'
+    ],
+    [
+      'raisputin',
+      'Raisputin wieder gesund',
+      'Vergiftet, eisgekühlt, ausgestiegen: Er kam zum Frühstück und bat um Nachschlag. Die Ärzte haben gekündigt.'
+    ],
+    [
+      'caesar',
+      'Cäsar führt eigene Zeitrechnung ein',
+      'Der Juli dauert jetzt bis zu seinem nächsten Sieg. Der Senat stimmte einstimmig zu, er war auch allein im Raum.'
+    ],
+    [
+      'schatten',
+      'Schatten gibt erstes Interview',
+      'Er antwortete auf jede Frage genau das, was unser Reporter gerade dachte. Das Gespräch wurde nach zwei Minuten abgebrochen.'
+    ]
+  ];
   const ZEICHEN = [
     ['♠', 'Pik'],
     ['♥', 'Herz'],
@@ -176,7 +209,7 @@
     return o;
   };
   const nummer = tag => Math.floor((Date.parse(tag + 'T00:00:00Z') - START) / 864e5) + 1;
-  /* x: {tag, name, rec: Rekorde aus memory.js, watt: Werte aus wattspiel.js, woche: [{name, p, ich}] nach Punkten} */
+  /* x: {tag, name, rec: Rekorde aus memory.js, watt: Werte aus wattspiel.js, woche: [{name, p, ich}] nach Punkten, spur: Andeutungen aus spuren.js oder nichts, nacht: Kennungen der freigeschalteten Nachtgäste} */
   function ausgabe(x) {
     const nr = Math.max(1, nummer(x.tag)),
       w = wuerfel(nr),
@@ -228,20 +261,26 @@
           )}.${ich > 2 ? ` ${n} folgt auf Platz ${ich + 1}.` : ich === 0 ? ` Der Vorsprung: ${zahl(L[0].p - L[1].p)} Punkte.` : ich > 0 ? ` Zur Spitze fehlen ${n} noch ${zahl(L[0].p - L[ich].p)} Punkte.` : ''} Gezählt wird bis Sonntag.`
       };
     const neu = NEUES.filter(e => alt(e[0]) >= 0 && alt(e[0]) < 15).slice(0, 4),
-      sterne = nehmen(STERNE, 4, w);
+      spur = x.spur ? x.spur(nr) : {},
+      nk = NACHTKLATSCH.filter(k => (x.nacht || []).includes(k[0]));
+    let sterne = nehmen(STERNE, 4, w);
+    if (spur.mond) sterne = spur.mond;
+    const anzeigen = nehmen(ANZEIGEN, 3, w).slice(0, woche ? 2 : 3); // immer gleich viele ziehen, sonst wird das Wetter bei jedem anders
+    if (spur.anzeige) anzeigen[anzeigen.length - 1] = spur.anzeige;
     return {
       nr,
       haupt: frisch && frisch.s >> 20 > 3 ? M[0] : M[(nr + 1) % M.length], // eine frische Traumhand steht immer vorn
-      klatsch: KLATSCH[nr % KLATSCH.length],
+      klatsch: nk.length && nr % 3 === 0 ? nk[(nr / 3) % nk.length] : KLATSCH[nr % KLATSCH.length],
+      meldung: spur.meldung || null,
       woche,
       neu,
       horoskop: ZEICHEN.map((z, i) => [z[0], z[1], sterne[i]]),
-      anzeigen: nehmen(ANZEIGEN, 3, w).slice(0, woche ? 2 : 3), // immer gleich viele ziehen, sonst wird das Wetter bei jedem anders
+      anzeigen,
       wetter: WETTER[w(WETTER.length)],
       tipp: TIPPS[nr % TIPPS.length]
     };
   }
-  const api = { NEUES, KLATSCH, ausgabe, nummer };
+  const api = { NEUES, KLATSCH, NACHTKLATSCH, ausgabe, nummer };
   root.Kurier = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(globalThis);
