@@ -2283,6 +2283,30 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .week .vorr p{flex:1;margin:0}
 .week .vorr .act{flex:none;width:auto;padding:0 calc(var(--u)*3)}
 
+/* Stimmen der geheimen Runde anhören (19_stimmprobe.js) */
+#talk .hoer{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto/calc(var(--u)*30) minmax(0,1fr);background:#0f0b22;color:#efeaff;cursor:default;font-size:calc(var(--u)*2.300)}
+.hoer header{grid-column:1/-1;display:flex;align-items:center;gap:calc(var(--u)*1.500);padding:calc(var(--u)*1) calc(var(--u)*2);background:#0a0718}
+.hoer header>b{font-size:calc(var(--u)*2.600);white-space:nowrap}
+.hoer nav{flex:1;min-width:0;display:flex;gap:calc(var(--u)*.8);overflow-x:auto;scrollbar-width:none}
+.hoer nav button{flex:none;display:flex;align-items:center;gap:calc(var(--u)*.7);height:calc(var(--u)*5.600);padding:0 calc(var(--u)*1.500) 0 calc(var(--u)*.5);border-radius:99px;background:#241c48;color:#d9cfff;font-weight:600;font-size:calc(var(--u)*2)}
+.hoer nav button[aria-pressed=true]{background:#f2c14e;color:#1a1205}
+#talk .hoer nav .ava,#talk .hsatz .ava{width:calc(var(--u)*4.600);height:calc(var(--u)*4.600);animation:none;flex:none;overflow:hidden;border-radius:50%}
+#talk .hoer #hzu{flex:none;width:auto;padding:0 calc(var(--u)*2.200)}
+.hoer .hbuehne{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(var(--u)*2);background-size:cover;background-position:50% 30%;overflow:hidden}
+#talk .hoer .hfigur{display:block;width:calc(var(--u)*23);height:calc(var(--u)*23);animation:none}
+.hoer .hname{font-size:calc(var(--u)*3);text-shadow:0 2px 6px #000}
+.hoer .hliste{overflow-y:auto;overscroll-behavior:contain;padding:calc(var(--u)*.5) calc(var(--u)*2) calc(var(--u)*2)}
+.hoer h4{margin:calc(var(--u)*1.600) 0 calc(var(--u)*.6);font-size:calc(var(--u)*1.900);font-weight:600;color:#a99fd6}
+.hsatz{display:flex;gap:calc(var(--u)*.8);align-items:stretch;margin-bottom:calc(var(--u)*.7)}
+.hsatz .hspiel{flex:1;min-width:0;display:flex;align-items:center;gap:calc(var(--u)*1.200);padding:calc(var(--u)*.8) calc(var(--u)*1.400);border-radius:calc(var(--u)*1.400);background:#1d1640;color:#efeaff;text-align:left;font-size:calc(var(--u)*2.200);line-height:1.250;font-weight:400}
+.hsatz .hspiel b{display:block;color:#c9b8ff;font-size:calc(var(--u)*1.800)}
+.hsatz.an .hspiel{background:#4a35a0;box-shadow:inset 0 0 0 2px #f2c14e}
+.hsatz .hfahne{flex:none;min-width:calc(var(--u)*7);padding:0 calc(var(--u)*1);border-radius:calc(var(--u)*1.400);background:#1d1640;color:#efeaff;font-size:calc(var(--u)*2)}
+.hsatz .hfahne[aria-pressed=true]{background:#a8324a}
+#talk .hoer footer{grid-column:1/-1;display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*1) calc(var(--u)*2);background:#0a0718;color:#d9cfff;font-size:calc(var(--u)*2)}
+.hoer footer span{flex:1;text-align:center}
+.hoer #hkopie:disabled{opacity:.45}
+
 /* ---------- Die Spur: Notizbuch und goldener Spruch (19_fall.js) ---------- */
 #mood.hatspur::after{content:"";position:absolute;right:0;top:0;width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6cf,#f2c14e 55%,#b27a12);box-shadow:0 0 0 calc(var(--u)*.22) #1a1205,0 0 calc(var(--u)*1.2) #f2c14e}
 #emotes.mitspur .fallfeld{display:flex;flex-direction:column;gap:calc(var(--u)*.6);width:calc(var(--u)*34);border-left:1px solid #ffffff2e;padding-left:calc(var(--u)*1)}
@@ -3116,64 +3140,64 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798282898"></script>
-<script src="rooms.js?v=1798282898"></script>
-<script src="sound.js?v=1798282898"></script>
-<script src="music.js?v=1798282898"></script>
-<script src="bots.js?v=1798282898"></script>
-<script src="doppel.js?v=1798282898"></script>
-<script src="figuren.js?v=1798282898"></script>
-<script src="figuren_nacht.js?v=1798282898"></script>
-<script src="figuren_gefolge.js?v=1798282898"></script>
-<script src="faces.js?v=1798282898"></script>
-<script src="mimik.js?v=1798282898"></script>
-<script src="leben.js?v=1798282898"></script>
-<script src="foyer.js?v=1798282898"></script>
-<script src="backs.js?v=1798282898"></script>
-<script src="effekte.js?v=1798282898"></script>
-<script src="effekte_watt.js?v=1798282898"></script>
-<script src="effekte_klein.js?v=1798282898"></script>
-<script src="effekte_gross.js?v=1798282898"></script>
-<script src="effekte_feste.js?v=1798282898"></script>
-<script src="auftritt.js?v=1798282898"></script>
-<script src="nachtraeume.js?v=1798282898"></script>
-<script src="auftritt_nacht.js?v=1798282898"></script>
-<script src="festraeume.js?v=1798282898"></script>
-<script src="feste.js?v=1798282898"></script>
-<script src="kurier.js?v=1798282898"></script>
-<script src="spuren.js?v=1798282898"></script>
-<script src="fall.js?v=1798282898"></script>
-<script src="coach.js?v=1798282898"></script>
-<script src="lessons.js?v=1798282898"></script>
-<script src="glossar.js?v=1798282898"></script>
-<script src="sprueche.js?v=1798282898"></script>
-<script src="sprueche2.js?v=1798282898"></script>
-<script src="sprueche3.js?v=1798282898"></script>
-<script src="sprueche4.js?v=1798282898"></script>
-<script src="persona.js?v=1798282898"></script>
-<script src="talk.js?v=1798282898"></script>
-<script src="memory.js?v=1798282898"></script>
-<script src="stats.js?v=1798282898"></script>
-<script src="check.js?v=1798282898"></script>
-<script src="money.js?v=1798282898"></script>
-<script src="career.js?v=1798282898"></script>
-<script src="daily.js?v=1798282898"></script>
-<script src="watten.js?v=1798282898"></script>
-<script src="wattbots.js?v=1798282898"></script>
-<script src="wattblatt.js?v=1798282898"></script>
-<script src="wattraum.js?v=1798282898"></script>
-<script src="wattmenu.js?v=1798282898"></script>
-<script src="wattwort.js?v=1798282898"></script>
-<script src="wattspiel.js?v=1798282898"></script>
-<script src="watttalk.js?v=1798282898"></script>
-<script src="nachtregeln.js?v=1798282898"></script>
-<script src="nacht.js?v=1798282898"></script>
-<script src="nachtlevel.js?v=1798282898"></script>
-<script src="geheimfilm.js?v=1798282898"></script>
-<script src="story.js?v=1798282898"></script>
-<script src="supabase.js?v=1798282898"></script>
-<script src="net.js?v=1798282898"></script>
-<script src="storyfilm.js?v=1798282898"></script>
+<script src="engine.js?v=1798298928"></script>
+<script src="rooms.js?v=1798298928"></script>
+<script src="sound.js?v=1798298928"></script>
+<script src="music.js?v=1798298928"></script>
+<script src="bots.js?v=1798298928"></script>
+<script src="doppel.js?v=1798298928"></script>
+<script src="figuren.js?v=1798298928"></script>
+<script src="figuren_nacht.js?v=1798298928"></script>
+<script src="figuren_gefolge.js?v=1798298928"></script>
+<script src="faces.js?v=1798298928"></script>
+<script src="mimik.js?v=1798298928"></script>
+<script src="leben.js?v=1798298928"></script>
+<script src="foyer.js?v=1798298928"></script>
+<script src="backs.js?v=1798298928"></script>
+<script src="effekte.js?v=1798298928"></script>
+<script src="effekte_watt.js?v=1798298928"></script>
+<script src="effekte_klein.js?v=1798298928"></script>
+<script src="effekte_gross.js?v=1798298928"></script>
+<script src="effekte_feste.js?v=1798298928"></script>
+<script src="auftritt.js?v=1798298928"></script>
+<script src="nachtraeume.js?v=1798298928"></script>
+<script src="auftritt_nacht.js?v=1798298928"></script>
+<script src="festraeume.js?v=1798298928"></script>
+<script src="feste.js?v=1798298928"></script>
+<script src="kurier.js?v=1798298928"></script>
+<script src="spuren.js?v=1798298928"></script>
+<script src="fall.js?v=1798298928"></script>
+<script src="coach.js?v=1798298928"></script>
+<script src="lessons.js?v=1798298928"></script>
+<script src="glossar.js?v=1798298928"></script>
+<script src="sprueche.js?v=1798298928"></script>
+<script src="sprueche2.js?v=1798298928"></script>
+<script src="sprueche3.js?v=1798298928"></script>
+<script src="sprueche4.js?v=1798298928"></script>
+<script src="persona.js?v=1798298928"></script>
+<script src="talk.js?v=1798298928"></script>
+<script src="memory.js?v=1798298928"></script>
+<script src="stats.js?v=1798298928"></script>
+<script src="check.js?v=1798298928"></script>
+<script src="money.js?v=1798298928"></script>
+<script src="career.js?v=1798298928"></script>
+<script src="daily.js?v=1798298928"></script>
+<script src="watten.js?v=1798298928"></script>
+<script src="wattbots.js?v=1798298928"></script>
+<script src="wattblatt.js?v=1798298928"></script>
+<script src="wattraum.js?v=1798298928"></script>
+<script src="wattmenu.js?v=1798298928"></script>
+<script src="wattwort.js?v=1798298928"></script>
+<script src="wattspiel.js?v=1798298928"></script>
+<script src="watttalk.js?v=1798298928"></script>
+<script src="nachtregeln.js?v=1798298928"></script>
+<script src="nacht.js?v=1798298928"></script>
+<script src="nachtlevel.js?v=1798298928"></script>
+<script src="geheimfilm.js?v=1798298928"></script>
+<script src="story.js?v=1798298928"></script>
+<script src="supabase.js?v=1798298928"></script>
+<script src="net.js?v=1798298928"></script>
+<script src="storyfilm.js?v=1798298928"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -4316,7 +4340,7 @@ function bossShow(id, seat = 1) {
     showNow = end;
     if (window.Music && Music.duck) Music.duck(0.18);
     sfx('boss_' + id);
-    Sound.clip(`stimme/boss_${id}.m4a`, 3.85, 1.15);
+    Sound.clip('stimme/' + ((voiceMap && voiceMap[SHOWLINE[id]]) || `boss_${id}.m4a`), 3.85, 1.15);
     off = Auftritt.play(h, v, id, { W, H, dpr: Math.min(1.5, DPR), end: () => end(false) });
     setTimeout(() => (el.onclick = () => end(true)), 350); // der Tipp, der das Duell startet, zählt nicht
     const zeig = id === 'sina' ? ' h-zeig' : '',
@@ -12626,7 +12650,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798282898';
+const BUILD = '1798298928';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -13820,7 +13844,7 @@ function nachtSeite(l, busy) {
     b = l.nacht && byId[l.nacht],
     el = $('tale');
   el.className = 'nachts';
-  el.innerHTML = `<div class="nkopf"><b>Die Nachtgäste</b>${DEMO ? '<span>Vorschau</span>' : `<span>${frei.length} von 6 gehören zu deiner Runde</span>`}<span>★ ${sum} von ${RUN.length * 3}</span><i class="weit"></i>${DEMO ? '<button class="set echt">Zum echten Spiel</button><button class="set" id="dszene">▶ Film</button><button class="set" id="dneu">Von vorn</button>' : '<button class="set" id="nfilm">▶ Film</button>'}<button class="set" id="round">Zurück zu Runde 1</button></div>
+  el.innerHTML = `<div class="nkopf"><b>Die Nachtgäste</b>${DEMO ? '<span>Vorschau</span>' : `<span>${frei.length} von 6 gehören zu deiner Runde</span>`}<span>★ ${sum} von ${RUN.length * 3}</span><i class="weit"></i>${DEMO ? '<button class="set echt">Zum echten Spiel</button><button class="set" id="dstimmen">🔊 Stimmen</button><button class="set" id="dszene">▶ Film</button><button class="set" id="dneu">Von vorn</button>' : '<button class="set" id="nfilm">▶ Film</button>'}<button class="set" id="round">Zurück zu Runde 1</button></div>
   <div class="nreihe">${KAP.map((x, i) => {
     const g = byId[x.nacht],
       hab = frei.includes(x.nacht),
@@ -13960,6 +13984,7 @@ function demoKnoepfe() {
     location.reload();
   };
   $('dszene').onclick = demoFilm;
+  $('dstimmen').onclick = () => stimmProbe((Story.LEVELS[lvNow - 1].chapter || 0) + 1);
 }
 /* ?demo=geheim#film: gleich zum Moment nach Level 30. Der Knopf ist nötig, ohne Berührung erlaubt kein Handy Ton */
 function demoErgebnis() {
@@ -14582,6 +14607,148 @@ function spurSpalt() {
     sfx(spaltNr % 4 === 3 ? 'n_klopf' : 'tap');
     toast(SPALT[spaltNr++ % 4]);
   };
+}
+/* ---------- Stimmen der geheimen Runde anhören (nur in der Vorschau, ?demo=geheim#stimmen) ----------
+   Links die Figur in ihrem Raum, rechts alle Sätze der Reihe nach. Antippen spielt ab, die Fahne merkt sich schlechte Sätze */
+const probeKapitel = () =>
+  [{ id: 'hans', name: 'Anfang', raum: 'n_schatten', teile: [['Die Szene am Anfang', Nachtlevel.GRUSS]] }].concat(
+    Nacht.IDS.map((id, c) => ({
+      id,
+      name: byId[id].name,
+      raum: 'n_' + id,
+      teile: Story.LEVELS.filter(l => l.dark && l.chapter === c).flatMap(l => [
+        [`Level ${l.id}: ${l.nacht ? 'Boss' : l.title}`, l.talk],
+        ...(l.nacht ? [['Sein Auftritt', [[id, SHOWLINE[id]]]]] : []),
+        ...(l.win && l.win.length ? [['Wenn du gewinnst', l.win]] : [])
+      ])
+    }))
+  );
+function stimmProbe(kap = 0) {
+  const el = $('talk'),
+    K = probeKapitel();
+  let k = kap,
+    nr = 0, // zählt hoch, damit ein alter Satz nichts mehr weiterschaltet
+    alle = false,
+    jetzt = -1,
+    Z = [];
+  const merk = life.fahnen || (life.fahnen = {}),
+    zahl = () => Object.keys(merk).length;
+  const figur = (w, spricht) => {
+    const f = el.querySelector('.hfigur');
+    if (f.dataset.w !== w) {
+      f.dataset.w = w;
+      f.innerHTML = Faces.lively(w);
+      el.querySelector('.hname').textContent = byId[w].name;
+    }
+    f.className = 'hfigur ava ' + (spricht ? Mimik.state(w, 'talk') : Mimik.face(byId[w].mood[0]));
+    f.style.cssText = Mimik.temper(w);
+  };
+  const knopf = () => {
+    el.querySelector('#halle').textContent = alle ? '■ Stopp' : '▶ Alles anhören';
+    const z = zahl();
+    el.querySelector('#hkopie').textContent = z ? `${z} ${z === 1 ? 'Satz' : 'Sätze'} kopieren` : 'Liste kopieren';
+    el.querySelector('#hkopie').disabled = !z;
+  };
+  const stopp = () => {
+    nr++;
+    alle = false;
+    hush2();
+    if (jetzt >= 0) figur(Z[jetzt][0], false);
+    el.querySelectorAll('.hsatz.an').forEach(x => x.classList.remove('an'));
+    jetzt = -1;
+    knopf();
+  };
+  const spiel = i => {
+    const meins = ++nr,
+      [w, t] = Z[i],
+      r = el.querySelector(`[data-i="${i}"]`);
+    el.querySelectorAll('.hsatz.an').forEach(x => x.classList.remove('an'));
+    r.classList.add('an');
+    r.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+    jetzt = i;
+    figur(w, true);
+    knopf();
+    opts.voice = true;
+    const weiter = () => {
+      if (meins !== nr) return;
+      figur(w, false);
+      if (!alle) return stopp();
+      setTimeout(() => {
+        if (meins !== nr) return;
+        if (i + 1 < Z.length) spiel(i + 1);
+        else if (k + 1 < K.length) {
+          zeig(k + 1);
+          alle = true;
+          spiel(0);
+        } else stopp();
+      }, 450);
+    };
+    if (hasVoice(t)) speak(t, weiter);
+    else setTimeout(weiter, 900);
+  };
+  const zeig = n => {
+    nr++;
+    hush2();
+    k = n;
+    jetzt = -1;
+    alle = false;
+    Z = K[k].teile.flatMap(x => x[1]);
+    let i = 0;
+    el.innerHTML = `<div class="hoer"><header><b>Stimmen anhören</b><nav>${K.map((x, j) => `<button data-k="${j}" aria-pressed="${j === k}"><span class="ava">${face(x.id)}</span>${x.name}</button>`).join('')}</nav><button class="set" id="hzu">Fertig</button></header>
+    <div class="hbuehne" style="background-image:linear-gradient(#0a071800 45%,#0a0718f0 88%),${Rooms.thumb(K[k].raum)}"><span class="hfigur"></span><b class="hname"></b></div>
+    <div class="hliste">${K[k].teile.map(([kopf, l]) => `<h4>${kopf}</h4>${l.map(([w, t]) => `<div class="hsatz" data-i="${i++}"><button class="hspiel"><span class="ava">${face(w)}</span><span><b>${byId[w].name}</b>${t}</span></button><button class="hfahne" aria-pressed="${!!merk[t]}" aria-label="Klingt nicht gut">${merk[t] ? '👎 gemerkt' : '👎'}</button></div>`).join('')}`).join('')}</div>
+    <footer><button class="act go" id="halle"></button><span>Klingt etwas nicht gut? Tipp auf 👎.</span><button class="act" id="hkopie"></button></footer></div>`;
+    figur(Z[0][0], false);
+    knopf();
+    el.querySelectorAll('nav button').forEach(b => (b.onclick = () => zeig(+b.dataset.k)));
+    el.querySelector('nav [aria-pressed="true"]').scrollIntoView({ block: 'nearest', inline: 'center' });
+    el.querySelectorAll('.hsatz').forEach(r => {
+      const i = +r.dataset.i;
+      r.querySelector('.hspiel').onclick = () => {
+        if (jetzt === i) return stopp();
+        alle = false;
+        spiel(i);
+      };
+      r.querySelector('.hfahne').onclick = e => {
+        const [w, t] = Z[i],
+          b = e.currentTarget;
+        if (merk[t]) delete merk[t];
+        else merk[t] = w;
+        keepLife();
+        b.setAttribute('aria-pressed', !!merk[t]);
+        b.textContent = merk[t] ? '👎 gemerkt' : '👎';
+        knopf();
+      };
+    });
+    el.querySelector('#hzu').onclick = () => {
+      stopp();
+      el.hidden = true;
+      storyMap();
+    };
+    el.querySelector('#halle').onclick = () => {
+      if (alle) return stopp();
+      const i = Math.max(0, jetzt);
+      alle = true;
+      spiel(i);
+    };
+    el.querySelector('#hkopie').onclick = async e => {
+      const b = e.currentTarget,
+        t =
+          'Diese Stimmen klingen nicht gut:\n'
+          + Object.entries(merk)
+            .map(([s, w]) => `- ${byId[w].name}: ${s}`)
+            .join('\n');
+      try {
+        await navigator.clipboard.writeText(t);
+        b.textContent = 'Kopiert ✓';
+      } catch (x) {
+        el.querySelector('.hliste').innerHTML = `<p>Lange drücken und alles kopieren:</p><textarea class="code" readonly>${t}</textarea>`;
+      }
+    };
+  };
+  el.onclick = null;
+  el.hidden = false;
+  zeig(k);
 }
 /* ---------- Tutorial ---------- */
 const LKEY = 'pokertisch.lern.v1';
@@ -20341,6 +20508,7 @@ if (DEMO) {
   demoStart();
   setup(true);
   if (location.hash === '#film') demoErgebnis();
+  if (location.hash === '#stimmen') stimmProbe();
 } else if (PROBE === 'siege') probe();
 else if (gateNeeded()) gate();
 else if (!sitzAlt || !sitzZurueck(sitzAlt)) afterGate(); // mitten im Spiel neu geladen: gleich wieder hinsetzen
@@ -20352,7 +20520,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798282898"></script>
+<script src="install.js?v=1798298928"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
