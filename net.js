@@ -133,7 +133,7 @@
       apply(p.save);
       return 'geladen';
     } // Konto hat schon einen Spielstand
-    if (other) KEYS.concat('pokertisch.fehler.v1', 'pokertisch.freunde.v1').forEach(k => put(k, null));
+    if (other) KEYS.concat('pokertisch.fehler.v1', 'pokertisch.freunde.v1', 'pokertisch.takt').forEach(k => put(k, null));
     else await upload();
     return 'neu';
   }
@@ -191,7 +191,7 @@
     else await sb.auth.signOut({ scope: 'local' }).catch(() => {});
     meta = null;
     keep();
-    KEYS.concat('pokertisch.fehler.v1', 'pokertisch.freunde.v1').forEach(k => put(k, null));
+    KEYS.concat('pokertisch.fehler.v1', 'pokertisch.freunde.v1', 'pokertisch.takt').forEach(k => put(k, null));
   }
   function apply(save) {
     KEYS.forEach(k => put(k, typeof save[k] === 'string' ? save[k] : null));
