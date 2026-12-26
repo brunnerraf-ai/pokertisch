@@ -152,10 +152,25 @@
         'Schlag oben alle. Auch den mit den Diamanten, und auch die, die danach kommen. Dann reiße ich die Mauer selbst ein.',
         'Und jetzt kein Wort zu den anderen. Hier, die Mütze hast du dir verdient.'
       ],
-      notiz: 'Unter dem Club ist noch einer. Schlag ich oben alle, reißt Hans die Mauer ein.'
+      notiz: 'Unter dem Club ist noch einer. Schlag ich oben alle, reißt Hans die Mauer ein.',
+      // Wer erst nach dem Umbau fertig wird, kennt das Ergebnis schon
+      spaet: [
+        'So. Du hast also alle Stücke. Und das, obwohl du längst selbst unten warst!',
+        'Ja, ich hab sie zugemauert. Ich wollte nicht, dass du gegen die da unten spielst. Hat ja prima geklappt.',
+        'Und jetzt kein Wort zu den anderen. Hier, die Mütze hast du dir verdient.'
+      ],
+      spaetNotiz: 'Hans hat die Treppe zugemauert, damit ich nicht gegen die da unten spiele.'
     }
   ];
-  const PREIS = 'spuernase';
+  const PREIS = 'spuernase',
+    MANTEL = 'mantel', // gibt es nur hier, für alle zwölf Stücke
+    TRUHEN = 2,
+    MANTEL_DA = false; // erst true, wenn Rafael den Schnitt ausgesucht hat (A, B oder C). Bis dahin gibt es wie bisher nur Mütze und Chips
+  // Hans übergibt den Mantel, auch nachträglich an alle, die schon fertig waren
+  const UEBERGABE = [
+    'Warte. Eins hab ich dir noch nicht gegeben.',
+    'Den Mantel hier. Den hatte ich an, als ich die Treppe zugemauert habe. Mir passt er nicht mehr. Dir schon.'
+  ];
   // Der Falsche gefragt: Ausreden nach Art der Figur (Talk.ARCH). {f} ist nie nötig, die Sätze passen auf jede Frage
   const AUSREDE = {
     warm: [
@@ -213,7 +228,7 @@
     f.b = 2;
     return true;
   }
-  const api = { STATION, AUSREDE, PREIS, an, fertig, station, tipps, frag, sieg, dunkel };
+  const api = { STATION, AUSREDE, PREIS, MANTEL, MANTEL_DA, TRUHEN, UEBERGABE, an, fertig, station, tipps, frag, sieg, dunkel };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Fall = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

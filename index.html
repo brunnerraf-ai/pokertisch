@@ -2348,13 +2348,53 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .fallzettel{margin:calc(var(--u)*.6) auto;width:calc(var(--u)*52);max-width:100%;box-sizing:border-box;background:radial-gradient(ellipse at 30% 10%,#fffaea,#f4e6c4 60%,#e6d2a4);color:#33200f;padding:calc(var(--u)*2) calc(var(--u)*3);transform:rotate(-1.5deg);clip-path:polygon(0 3%,6% 0,14% 3%,25% 0,38% 2%,52% 0,67% 3%,80% 0,92% 2%,100% 0,99% 30%,100% 62%,98% 98%,86% 100%,70% 97%,55% 100%,38% 98%,22% 100%,8% 97%,0 100%,1% 60%)}
 .fallzettel small{display:block;font-size:calc(var(--u)*1.6);color:#8a5a1c;font-weight:600}
 #sheet .fallzettel p{margin:calc(var(--u)*.7) 0 0;color:#33200f;font-size:calc(var(--u)*2.7);line-height:1.15;font-weight:700;font-style:italic}
-.fallmuetze{display:grid;grid-template-columns:calc(var(--u)*22) 1fr;gap:calc(var(--u)*2.500);align-items:center}
-.fallmuetze .ava{width:calc(var(--u)*20);height:calc(var(--u)*20);position:relative;margin-top:calc(var(--u)*2);display:block}
-.fallmuetze b{font-size:calc(var(--u)*3.6)}
 /* Im Club auf dem Tisch */
 #club .clubbuch{position:absolute;padding:0;background:none;border:0;z-index:5;width:calc(var(--u)*5);margin-top:calc(var(--u)*-6);transform:rotate(-11deg);animation:nda .8s ease-out 1.500s both}
 #club .clubbuch svg{display:block;width:100%;height:auto;filter:drop-shadow(0 calc(var(--u)*.3) calc(var(--u)*.4) #000b)}
 #club .clubbuch i{position:absolute;right:calc(var(--u)*-1.200);top:calc(var(--u)*-1);background:#1a1205;color:#ffe08a;border-radius:99px;padding:calc(var(--u)*.15) calc(var(--u)*.7);font:700 calc(var(--u)*1.450)/1.2 'Barlow Condensed',sans-serif;transform:rotate(11deg)}
+.fallmuetze{display:grid;grid-template-columns:calc(var(--u)*22) 1fr;gap:calc(var(--u)*2.500);align-items:center}
+.fallmuetze .ava{width:calc(var(--u)*20);height:calc(var(--u)*20);position:relative;margin-top:calc(var(--u)*2);display:block}
+.fallmuetze b{font-size:calc(var(--u)*3.6)}
+
+/* ---------- Fall gelöst: Szene mit dem Mitternachtsmantel (mantelszene.js, 19_mantel.js) ---------- */
+#talk .mz{position:absolute;inset:0;overflow:hidden;background:#070b1c;cursor:default;color:#fff}
+.mz-bild{position:absolute;inset:0;width:100%;height:100%;animation:mzFahrt 14s ease-out both}
+@keyframes mzFahrt{from{transform:scale(1.14)}to{transform:none}}
+.mz-platz{position:absolute;left:29%;bottom:0;width:calc(var(--u)*50);height:100%;transform:translateX(-50%)}
+.mz-lampe{position:absolute;left:50%;bottom:calc(var(--u)*-1);height:103%;width:auto;transform:translateX(-50%)}
+.mz-licht{animation:mzAn 1.500s steps(1,end) .5s both}
+@keyframes mzAn{0%{opacity:0}18%{opacity:.8}24%{opacity:.1}42%{opacity:.6}48%{opacity:0}66%,100%{opacity:1}}
+.mz-figur{position:absolute;left:0;bottom:calc(var(--u)*1.500);width:100%;height:82%;transform-origin:50% 100%;animation:mzTritt 2.400s cubic-bezier(.2,.7,.2,1) 1.300s both}
+.mz-figur svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes mzTritt{from{transform:translateX(-7%) scale(.9)}to{transform:none}}
+.mz-figur .msaum{transform-box:fill-box;transform-origin:50% 0;animation:mzWind 3.400s ease-in-out 1.500s infinite alternate}
+@keyframes mzWind{from{transform:skewX(-2.500deg)}to{transform:skewX(4.500deg) scaleX(1.05)}}
+.mz-glitzer{position:absolute;left:50%;bottom:calc(var(--u)*2);width:calc(var(--u)*38);height:78%;margin-left:calc(var(--u)*-19);pointer-events:none}
+.mz-funkel{position:absolute;width:calc(var(--u)*3.200*var(--g));height:calc(var(--u)*3.200*var(--g));background:radial-gradient(closest-side,#fff,#ffe9a8 22%,#0000 60%),linear-gradient(#0000 46%,#fff8dc 49% 51%,#0000 54%),linear-gradient(90deg,#0000 46%,#fff8dc 49% 51%,#0000 54%);-webkit-mask:radial-gradient(closest-side,#000 30%,#0000);mask:radial-gradient(closest-side,#000 30%,#0000);opacity:0;animation:mzFunkel 2.800s ease-in-out calc(2.600s + var(--d)) infinite}
+@keyframes mzFunkel{0%,100%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1) rotate(24deg)}70%{opacity:0;transform:scale(.6)}}
+.mz-regen{position:absolute;inset:-60% -10% 0;pointer-events:none;opacity:.34;background:repeating-linear-gradient(101deg,#0000 0 calc(var(--u)*3.100),#cfe0ff 0 calc(var(--u)*3.180),#0000 0 calc(var(--u)*5.200));-webkit-mask:repeating-linear-gradient(#0000 0 calc(var(--u)*3),#000 calc(var(--u)*7),#0000 calc(var(--u)*8) calc(var(--u)*15));mask:repeating-linear-gradient(#0000 0 calc(var(--u)*3),#000 calc(var(--u)*7),#0000 calc(var(--u)*8) calc(var(--u)*15));animation:mzRegen .62s linear infinite}
+.mz-regen.b{opacity:.2;animation-duration:.95s;transform:scale(1.500)}
+@keyframes mzRegen{from{translate:calc(var(--u)*2.900) calc(var(--u)*-15)}to{translate:0 0}}
+.mz-nebel{position:absolute;left:-20%;bottom:-8%;width:140%;height:34%;background:radial-gradient(ellipse at 25% 70%,#9fb0ff38,#0000 45%),radial-gradient(ellipse at 70% 60%,#c7b0ff33,#0000 50%);animation:mzNebel 11s ease-in-out infinite alternate}
+.mz-nebel.b{bottom:-12%;opacity:.8;animation-duration:17s;animation-direction:alternate-reverse}
+@keyframes mzNebel{from{transform:translateX(-8%)}to{transform:translateX(9%)}}
+.mz-dunkel{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 29% 60%,#03040ce0,#03040cfa 70%);animation:mzHell 1.500s steps(1,end) .5s both}
+@keyframes mzHell{0%{opacity:1}18%{opacity:.35}24%{opacity:.95}42%{opacity:.5}48%{opacity:1}66%{opacity:.12}100%{opacity:0}}
+.mz-text{position:absolute;isolation:isolate;right:calc(var(--u)*4);top:0;bottom:0;width:calc(var(--u)*46);max-width:50%;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.300);text-shadow:0 calc(var(--u)*.2) calc(var(--u)*.8) #000c}
+.mz-text::before{content:"";position:absolute;inset:0 calc(var(--u)*-4) 0 calc(var(--u)*-14);background:linear-gradient(90deg,#070b1c00,#070b1ce6 34%,#070b1cf2);z-index:-1;animation:mzEin 1.200s ease 1.900s both}
+@keyframes mzEin{from{opacity:0}to{opacity:1}}
+.mz-text>*{animation:mzHoch .7s cubic-bezier(.2,.8,.3,1) calc(2.200s + var(--i,0)*.22s) both}
+@keyframes mzHoch{from{opacity:0;transform:translateY(calc(var(--u)*3))}to{opacity:1;transform:none}}
+.mz-text small{align-self:flex-start;font-size:calc(var(--u)*2.100);font-weight:700;color:#1a1205;background:#f2c14e;border-radius:99px;padding:calc(var(--u)*.4) calc(var(--u)*1.500);text-shadow:none}
+.mz-text h2{margin:0;padding-bottom:.12em;font-size:calc(var(--u)*6.400);line-height:1.05;font-weight:800;color:#ffe9a8;background:linear-gradient(#fff6cf,#f2c14e 55%,#c98a1e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+.mz-text p{margin:0;font-size:calc(var(--u)*2.500);line-height:1.250;color:#e8ecff}
+.mz-lohn{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.9)}
+.mz-lohn span{display:flex;align-items:center;gap:calc(var(--u)*.8);height:calc(var(--u)*5.400);padding:0 calc(var(--u)*1.500) 0 calc(var(--u)*.9);border-radius:calc(var(--u)*1.200);background:#0b0f22d9;box-shadow:inset 0 0 0 1px #f2c14e88;font-weight:700;font-size:calc(var(--u)*2.100);white-space:nowrap}
+.mz-lohn svg{height:calc(var(--u)*4);width:auto}
+.mz-btns{display:flex;gap:calc(var(--u)*1.200);margin-top:calc(var(--u)*.6)}
+#talk .mz-btns .act,.mz-btns .act{flex:none;min-width:calc(var(--u)*16)}
+#stage.calm .mz *{animation:none!important}
+#stage.calm .mz-dunkel,#stage.calm .mz-regen,#stage.calm .mz-funkel{display:none}
 
 /* Film zur geheimen Runde: volle Bühne, gemalt in geheimfilm.js. Darüber nur Untertitel und am Ende Preise und Knöpfe */
 #gfilm{position:absolute;inset:0;z-index:310;overflow:hidden;background:#000;cursor:pointer;animation:gf-auf .35s linear both}
@@ -3142,65 +3182,66 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798301878"></script>
-<script src="rooms.js?v=1798301878"></script>
-<script src="sound.js?v=1798301878"></script>
-<script src="music.js?v=1798301878"></script>
-<script src="bots.js?v=1798301878"></script>
-<script src="doppel.js?v=1798301878"></script>
-<script src="figuren.js?v=1798301878"></script>
-<script src="figuren_nacht.js?v=1798301878"></script>
-<script src="figuren_gefolge.js?v=1798301878"></script>
-<script src="faces.js?v=1798301878"></script>
-<script src="mimik.js?v=1798301878"></script>
-<script src="leben.js?v=1798301878"></script>
-<script src="foyer.js?v=1798301878"></script>
-<script src="backs.js?v=1798301878"></script>
-<script src="effekte.js?v=1798301878"></script>
-<script src="effekte_watt.js?v=1798301878"></script>
-<script src="effekte_klein.js?v=1798301878"></script>
-<script src="effekte_gross.js?v=1798301878"></script>
-<script src="effekte_feste.js?v=1798301878"></script>
-<script src="auftritt.js?v=1798301878"></script>
-<script src="nachtraeume.js?v=1798301878"></script>
-<script src="auftritt_nacht.js?v=1798301878"></script>
-<script src="festraeume.js?v=1798301878"></script>
-<script src="feste.js?v=1798301878"></script>
-<script src="kurier.js?v=1798301878"></script>
-<script src="spuren.js?v=1798301878"></script>
-<script src="fall.js?v=1798301878"></script>
-<script src="coach.js?v=1798301878"></script>
-<script src="lessons.js?v=1798301878"></script>
-<script src="glossar.js?v=1798301878"></script>
-<script src="sprueche.js?v=1798301878"></script>
-<script src="sprueche2.js?v=1798301878"></script>
-<script src="sprueche3.js?v=1798301878"></script>
-<script src="sprueche4.js?v=1798301878"></script>
-<script src="persona.js?v=1798301878"></script>
-<script src="talk.js?v=1798301878"></script>
-<script src="memory.js?v=1798301878"></script>
-<script src="stats.js?v=1798301878"></script>
-<script src="check.js?v=1798301878"></script>
-<script src="money.js?v=1798301878"></script>
-<script src="career.js?v=1798301878"></script>
-<script src="spielzeit.js?v=1798301878"></script>
-<script src="daily.js?v=1798301878"></script>
-<script src="watten.js?v=1798301878"></script>
-<script src="wattbots.js?v=1798301878"></script>
-<script src="wattblatt.js?v=1798301878"></script>
-<script src="wattraum.js?v=1798301878"></script>
-<script src="wattmenu.js?v=1798301878"></script>
-<script src="wattwort.js?v=1798301878"></script>
-<script src="wattspiel.js?v=1798301878"></script>
-<script src="watttalk.js?v=1798301878"></script>
-<script src="nachtregeln.js?v=1798301878"></script>
-<script src="nacht.js?v=1798301878"></script>
-<script src="nachtlevel.js?v=1798301878"></script>
-<script src="geheimfilm.js?v=1798301878"></script>
-<script src="story.js?v=1798301878"></script>
-<script src="supabase.js?v=1798301878"></script>
-<script src="net.js?v=1798301878"></script>
-<script src="storyfilm.js?v=1798301878"></script>
+<script src="engine.js?v=1798322407"></script>
+<script src="rooms.js?v=1798322407"></script>
+<script src="sound.js?v=1798322407"></script>
+<script src="music.js?v=1798322407"></script>
+<script src="bots.js?v=1798322407"></script>
+<script src="doppel.js?v=1798322407"></script>
+<script src="figuren.js?v=1798322407"></script>
+<script src="figuren_nacht.js?v=1798322407"></script>
+<script src="figuren_gefolge.js?v=1798322407"></script>
+<script src="faces.js?v=1798322407"></script>
+<script src="mimik.js?v=1798322407"></script>
+<script src="leben.js?v=1798322407"></script>
+<script src="foyer.js?v=1798322407"></script>
+<script src="backs.js?v=1798322407"></script>
+<script src="effekte.js?v=1798322407"></script>
+<script src="effekte_watt.js?v=1798322407"></script>
+<script src="effekte_klein.js?v=1798322407"></script>
+<script src="effekte_gross.js?v=1798322407"></script>
+<script src="effekte_feste.js?v=1798322407"></script>
+<script src="auftritt.js?v=1798322407"></script>
+<script src="nachtraeume.js?v=1798322407"></script>
+<script src="auftritt_nacht.js?v=1798322407"></script>
+<script src="festraeume.js?v=1798322407"></script>
+<script src="feste.js?v=1798322407"></script>
+<script src="kurier.js?v=1798322407"></script>
+<script src="spuren.js?v=1798322407"></script>
+<script src="fall.js?v=1798322407"></script>
+<script src="mantelszene.js?v=1798322407"></script>
+<script src="coach.js?v=1798322407"></script>
+<script src="lessons.js?v=1798322407"></script>
+<script src="glossar.js?v=1798322407"></script>
+<script src="sprueche.js?v=1798322407"></script>
+<script src="sprueche2.js?v=1798322407"></script>
+<script src="sprueche3.js?v=1798322407"></script>
+<script src="sprueche4.js?v=1798322407"></script>
+<script src="persona.js?v=1798322407"></script>
+<script src="talk.js?v=1798322407"></script>
+<script src="memory.js?v=1798322407"></script>
+<script src="stats.js?v=1798322407"></script>
+<script src="check.js?v=1798322407"></script>
+<script src="money.js?v=1798322407"></script>
+<script src="career.js?v=1798322407"></script>
+<script src="spielzeit.js?v=1798322407"></script>
+<script src="daily.js?v=1798322407"></script>
+<script src="watten.js?v=1798322407"></script>
+<script src="wattbots.js?v=1798322407"></script>
+<script src="wattblatt.js?v=1798322407"></script>
+<script src="wattraum.js?v=1798322407"></script>
+<script src="wattmenu.js?v=1798322407"></script>
+<script src="wattwort.js?v=1798322407"></script>
+<script src="wattspiel.js?v=1798322407"></script>
+<script src="watttalk.js?v=1798322407"></script>
+<script src="nachtregeln.js?v=1798322407"></script>
+<script src="nacht.js?v=1798322407"></script>
+<script src="nachtlevel.js?v=1798322407"></script>
+<script src="geheimfilm.js?v=1798322407"></script>
+<script src="story.js?v=1798322407"></script>
+<script src="supabase.js?v=1798322407"></script>
+<script src="net.js?v=1798322407"></script>
+<script src="storyfilm.js?v=1798322407"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -4260,7 +4301,6 @@ function draw() {
       el.querySelector('.pill i'),
       name ? shortHand(P.handName(P.evaluate(p.hole.concat(v.board)))) : p.allIn && !p.stack && S.phase !== 'done' ? 'All-in' : fmt(p.stack)
     );
-    if (open && i) el.style.setProperty('--pw', el.querySelector('.pill').offsetWidth + 'px'); // Emoji steht neben dem Schild
     const tag = el.querySelector('.tag'),
       o = odds && S.phase !== 'done' ? odds[i] : undefined,
       t = won ? '+' + fmt(won.amount) : o !== undefined ? o + ' %' : p.last;
@@ -4270,6 +4310,10 @@ function draw() {
     betEls[i].hidden = !p.bet;
     html(betEls[i], chip(p.bet) + fmt(p.bet));
   });
+  // Emoji steht neben dem Schild. Erst alle messen, dann alle setzen: sonst rechnet der Browser den Tisch für jeden Sitz neu aus
+  const auf = seatEls.filter((e, i) => i && e.classList.contains('up')),
+    breit = auf.map(e => e.querySelector('.pill').offsetWidth);
+  auf.forEach((e, k) => e.style.setProperty('--pw', breit[k] + 'px'));
   [...$('board').children].forEach((e, i) => html(e, v.board[i] === undefined ? '' : card(v.board[i], mark(v.board[i]))));
   const pot = P.potTotal(S);
   $('pot').hidden = !pot;
@@ -4306,10 +4350,11 @@ function draw() {
     );
   }
   posture();
-  const blasen = document.querySelectorAll('.quip');
-  blasen.forEach(placeQuip); // gerade aufgedeckte Karten freihalten
   clearTimeout(draw.nach);
-  if (blasen.length) draw.nach = setTimeout(() => document.querySelectorAll('.quip').forEach(placeQuip), 450); // noch einmal, wenn der Sitz zurückgerutscht ist
+  if (stage.querySelector('.quip')) {
+    blasenOrdnen(); // gerade aufgedeckte Karten freihalten
+    draw.nach = setTimeout(blasenOrdnen, 450); // noch einmal, wenn der Sitz zurückgerutscht ist
+  }
 }
 
 /* ---------- Töne: siehe sound.js ---------- */
@@ -5576,24 +5621,21 @@ function stands() {
     const e = $(id);
     if (!e.hidden && e.offsetWidth) no.push(onStage(e));
   });
-  up.forEach(e => {
+  // erst alles messen, dann alles setzen (sonst rechnet der Browser den Tisch für jeden Sitz neu aus)
+  const mass = up.map(e => [onStage(e.querySelector('.hand')), onStage(e)]);
+  up.forEach((e, k) => {
     const i = seatEls.indexOf(e),
-      c = e.querySelector('.hand'),
       d = DEPTH[slot(i)],
       z = parseFloat($('seats').style.getPropertyValue('--av')) * u * d * 0.95,
-      h = onStage(c),
+      [h, sitz] = mass[k],
       [sx] = seatXY(i),
       cx = (sx / 100) * W;
     let best = null;
-    const home = () => {
-        const r = onStage(e);
-        return [r.x + r.w / 2, r.y + z / 0.95 / 2];
-      },
-      spots = [
-        [h.x - z * 0.42, h.y + h.h - z * 0.5, 'l'],
-        [h.x + h.w + z * 0.42, h.y + h.h - z * 0.5, 'r'],
-        [cx, h.y - z * 0.26, 'o']
-      ];
+    const spots = [
+      [h.x - z * 0.42, h.y + h.h - z * 0.5, 'l'],
+      [h.x + h.w + z * 0.42, h.y + h.h - z * 0.5, 'r'],
+      [cx, h.y - z * 0.26, 'o']
+    ];
     if (sx > 51) spots.splice(0, 2, spots[1], spots[0]);
     for (const [x, y, s] of spots) {
       const b = { x: x - z / 2, y: y - z * 0.55, w: z, h: z * 1.05 };
@@ -5605,7 +5647,8 @@ function stands() {
     }
     e.classList.toggle('seen', !!best);
     if (best) {
-      const [x0, y0] = home();
+      const x0 = sitz.x + sitz.w / 2,
+        y0 = sitz.y + z / 0.95 / 2;
       e.dataset.at = best[2];
       e.style.setProperty('--ax', (best[0] - x0) / d + 'px');
       e.style.setProperty('--ay', (best[1] - y0) / d + 'px');
@@ -6353,7 +6396,7 @@ function explain(c) {
     el.scrollTop = 0;
     el.lastChild.onclick = end;
     skip = end;
-    document.querySelectorAll('.quip').forEach(placeQuip); // Sprechblasen machen der Erklärung Platz
+    blasenOrdnen(); // Sprechblasen machen der Erklärung Platz
   });
 }
 function review() {
@@ -6422,6 +6465,32 @@ function schmal(e) {
   }
   return Math.ceil(hi) + 1 + 'px'; // offsetWidth ist gerundet, ein Punkt Luft
 }
+/* Was eine Sprechblase nie verdecken darf. Sucht nur dort, wo es liegen kann: durch die ganze Seite gesucht, liefe es jedes Mal durch
+   5000 Elemente, denn jede Figur besteht aus Hunderten Teilen */
+const teil = (sitz, name) => [...sitz.children].find(x => x.classList.contains(name));
+const LEISTE = ['pre', 'menu', 'mood', 'info', 'wtafel', 'wfrage', 'coach', 'review', 'nregel', 'demo'];
+function imWeg() {
+  const l = [...$('acts').querySelectorAll('.act'), ...LEISTE.map($)];
+  if (isWatt()) l.push(...$('whand').querySelectorAll('.wk0'), ...$('wstich').querySelectorAll('.blk'));
+  else l.push(...$('board').querySelectorAll('.card'));
+  seatEls.forEach((e, i) => {
+    const auf = e.classList.contains('up'),
+      hand = teil(e, 'hand');
+    if (hand && (!i || (auf && hand.classList.contains('open')))) l.push(...hand.querySelectorAll('.card'));
+    if (auf) l.push(teil(e, 'pill'), teil(e, 'tag'));
+  });
+  return l.filter(Boolean);
+}
+/* Alle offenen Sprechblasen neu setzen: einmal, kurz vor dem nächsten Bild. Direkt beim Zeichnen müsste der Browser den halbfertigen Tisch
+   zusätzlich ausmessen, das war die Hälfte der ganzen Zeichenzeit */
+let blasenBild = 0;
+function blasenOrdnen() {
+  if (blasenBild) return;
+  blasenBild = requestAnimationFrame(() => {
+    blasenBild = 0;
+    document.querySelectorAll('.quip').forEach(placeQuip);
+  });
+}
 function placeQuip(e) {
   const el = seatEls[+e.dataset.i];
   if (!el) return (e.remove(), false);
@@ -6443,11 +6512,7 @@ function placeQuip(e) {
     }
   }
   // etwas Luft, weil Gewinnkarten sich anheben und das Brett am Ende hochrückt
-  const no = [
-    ...document.querySelectorAll(
-      '.seat.up .hand.open .card, .hero .hand .card, #board .card, .seat.up .pill, .seat.up .tag, #acts .act, #pre, #menu, #mood, #info, #whand .wk0, .wst .blk, #wtafel, #wfrage, #coach, #review, #nregel, #demo'
-    )
-  ]
+  const no = imWeg()
     .filter(x => x.offsetWidth)
     .map(x => {
       const r = onStage(x),
@@ -6466,7 +6531,9 @@ function placeQuip(e) {
     edge = 6,
     good = b => b.x >= edge - 1 && b.x + b.w <= W - edge + 1 && b.y >= 2 && b.y + b.h <= H - 2 && !no.some(n => touch(b, n));
   // Pot und Namen der anderen bleiben frei, wenn es irgendwie geht
-  const lieber = [...document.querySelectorAll('#pot, .seat:not(.hero) .pill, .nmark')].filter(x => x.offsetWidth && !el.contains(x)).map(onStage),
+  const lieber = [$('pot'), ...seatEls.slice(1).map(x => teil(x, 'pill')), ...(S && S.nacht ? document.querySelectorAll('.nmark') : [])]
+      .filter(x => x && x.offsetWidth && !el.contains(x))
+      .map(onStage),
     frei = b => !lieber.some(n => touch(b, n));
   const free = low => {
     const l = [m - w / 2, m - w + 26, m - 26, m - w * 0.75, m - w * 0.25]
@@ -7683,7 +7750,7 @@ const EINST = () =>
     ],
     /Android/.test(navigator.userAgent) && ['Schonmodus', 'Für ältere Handys', sparsam(), () => sparen(!sparsam())],
     navigator.vibrate && ['Handy brummt', 'Bei großen Momenten', opts.vibr !== false, () => (opts.vibr = opts.vibr === false)],
-    kippGeht() && ['Raum kippt mit', 'Handy im Club neigen', opts.kipp !== false, () => (opts.kipp = opts.kipp === false)]
+    kippGeht() && ['Raum kippt mit', 'Handy im Club neigen', opts.kipp === true, () => (opts.kipp = opts.kipp !== true)]
   ].filter(Boolean);
 function options() {
   const row = (t, id, list) =>
@@ -7897,6 +7964,28 @@ const clamp2 = (v, a, b) => Math.max(a, Math.min(b, v));
 const clubBilder = new Map();
 let clubVor = 0,
   clubTausch = null;
+// Je zwei Räume und zwei Tische (Poker und Watten) bleiben fertig gemalt liegen
+const clubAlt = () => {
+  while (clubBilder.size > 4) clubBilder.delete(clubBilder.keys().next().value);
+};
+// Der Tisch im Club, ebenfalls gemerkt: sonst wird er bei jeder Rückkehr neu gerechnet
+function clubTisch(cv, raum, w, h, d, filz, holz, krug) {
+  const k = ['tisch', w, h, d, raum, filz, holz, krug.map(x => x.map(Math.round))].join();
+  let b = clubBilder.get(k),
+    neu = !b;
+  if (neu) {
+    b = document.createElement('canvas');
+    Rooms.table(b, raum, w, h, d, filz, '', holz);
+    clubBilder.set(k, b);
+    clubAlt();
+  }
+  if (b !== cv) {
+    b.id = cv.id;
+    b.style.cssText = cv.style.cssText;
+    cv.replaceWith(b);
+  }
+  return neu;
+}
 function clubBild(cv, d, o) {
   const k = [W, H, d, o.zeit, o.fest, o.stil].join();
   let b = clubBilder.get(k);
@@ -7904,7 +7993,7 @@ function clubBild(cv, d, o) {
     b = document.createElement('canvas');
     Foyer.room(b, W, H, d, o);
     clubBilder.set(k, b);
-    while (clubBilder.size > 2) clubBilder.delete(clubBilder.keys().next().value);
+    clubAlt();
   }
   if (cv && cv !== b) {
     b.id = cv.id;
@@ -7991,29 +8080,18 @@ function club() {
   const D2 = DPR;
   const malen = () => {
     clubBild($('clubr'), D2, when);
-    {
-      const r = (run && g.room) || nextRoom();
-      Rooms.table(
-        $('clubt'),
-        r,
-        (t.w / L.w) * W,
-        (t.h / 360) * H,
-        D2,
-        isFest(r) ? '' : life.felt,
-        '',
-        isWatt() ? 'wholz' : isFest(r) ? r : deskNow()
-      );
-    }
-    if (isWatt())
-      wKruege(
-        clubLeute().map((id, i) => {
-          const s = seat(i),
-            v = (s.x - t.cx) / (t.w / 2),
-            y = s.y + 24 + (n > 6 ? 3 : 0);
-          return wGuests().includes(id) ? [t.cx + v * (t.w * 0.47 - 9) + (v > 0.05 ? -20 : 20) * L.s, y] : [t.cx + v * t.w * 0.47, y];
-        }),
-        t
-      );
+    const r = (run && g.room) || nextRoom(),
+      krug = !isWatt()
+        ? []
+        : clubLeute().map((id, i) => {
+            const s = seat(i),
+              v = (s.x - t.cx) / (t.w / 2),
+              y = s.y + 24 + (n > 6 ? 3 : 0);
+            return wGuests().includes(id) ? [t.cx + v * (t.w * 0.47 - 9) + (v > 0.05 ? -20 : 20) * L.s, y] : [t.cx + v * t.w * 0.47, y];
+          }),
+      holz = isWatt() ? 'wholz' : isFest(r) ? r : deskNow();
+    // Krüge kommen nur auf einen frisch gemalten Tisch, sonst stünden sie doppelt
+    if (clubTisch($('clubt'), r, (t.w / L.w) * W, (t.h / 360) * H, D2, isFest(r) ? '' : life.felt, holz, krug) && krug.length) wKruege(krug, t);
     clubStop && clubStop();
     clubStop = calm ? null : Foyer.life($('clubl'), W, H, when);
   };
@@ -8239,6 +8317,7 @@ function club() {
     }, 1800);
   } // nach der Begrüßung, sobald nichts anderes offen ist
   C.onpointermove = e => {
+    if (e.pointerType !== 'mouse') return; // nur am PC: beim Antippen soll der Raum stillstehen
     const r = C.getBoundingClientRect(),
       turn = r.height > r.width,
       x = turn ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width,
@@ -8316,7 +8395,8 @@ function sure(name, price, done) {
 /* ---------- Der Clubraum kippt mit ----------
    Neigst du das Handy, verschieben sich Wand, Tisch und Vordergrund gegeneinander, als würdest du durch ein Fenster schauen.
    Gemessen wird die Schwerkraft (devicemotion). Die Ruhelage stellt sich von selbst auf deine Haltung ein.
-   Beim iPhone müsste man dafür erst um Erlaubnis fragen, darum gibt es das dort nicht */
+   Beim iPhone müsste man dafür erst um Erlaubnis fragen, darum gibt es das dort nicht.
+   Von Haus aus AUS (26.12.): Schon das normale Zittern der Hand ließ den Raum wackeln */
 const APFEL = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1),
   kippGeht = () => typeof DeviceMotionEvent !== 'undefined' && !APFEL && matchMedia('(pointer:coarse)').matches,
   KIPP = [
@@ -8328,7 +8408,7 @@ let kippAus = null;
 function kippen(C) {
   if (kippAus) kippAus();
   kippAus = null;
-  if (calm || opts.kipp === false || !kippGeht()) return;
+  if (calm || opts.kipp !== true || !kippGeht()) return;
   const L = [...C.querySelectorAll('.ly')],
     grenze = v => Math.max(-1, Math.min(1, v));
   let ruhe = null,
@@ -8337,7 +8417,8 @@ function kippen(C) {
     ax = 0,
     ay = 0,
     lauf = 0,
-    da = false;
+    da = false,
+    glatt = null;
   const zeichnen = () => {
     lauf = 0;
     const dx = ax - x,
@@ -8358,15 +8439,16 @@ function kippen(C) {
       [r, o] = w === 90 ? [-g.y, g.x] : w === 270 ? [g.y, -g.x] : w === 180 ? [-g.x, -g.y] : [g.x, g.y],
       quer = getComputedStyle(document.documentElement).getPropertyValue('--rot').trim() === '90deg', // hochkant gehalten, das Bild liegt gedreht
       p = quer ? [-o / n, r / n] : [r / n, o / n];
+    glatt = glatt ? glatt.map((v, i) => v + (p[i] - v) * 0.07) : p.slice(); // Zittern herausmitteln
     if (!ruhe) ruhe = p.slice();
     ruhe = ruhe.map((v, i) => v + (p[i] - v) * 0.012);
-    ax = grenze((p[0] - ruhe[0]) * 3.2);
-    ay = grenze((p[1] - ruhe[1]) * 2.4);
+    ax = grenze((glatt[0] - ruhe[0]) * 3.2);
+    ay = grenze((glatt[1] - ruhe[1]) * 2.4);
     if (!da) {
       da = true;
       L.forEach(e => (e.style.transition = 'none'));
     }
-    if (!lauf && Math.abs(ax - x) + Math.abs(ay - y) > 0.07) lauf = requestAnimationFrame(zeichnen); // kleines Zittern der Hand zählt nicht
+    if (!lauf && Math.abs(ax - x) + Math.abs(ay - y) > 0.16) lauf = requestAnimationFrame(zeichnen); // kleines Zittern der Hand zählt nicht
   };
   addEventListener('devicemotion', messen);
   kippAus = () => {
@@ -8573,7 +8655,8 @@ const HOW = {
   aura_royal: 'Nur durch einen Royal Flush',
   aura_legend: 'Nur für den Sieg über den Diamantkönig (Story-Level 25)',
   aura_shadow: 'Geheim. Wer die Story schafft, kommt der Sache näher',
-  spuernase: 'Nur für Spürnasen. Manchmal liegt am Tisch mehr als nur Karten'
+  spuernase: 'Nur für Spürnasen. Manchmal liegt am Tisch mehr als nur Karten',
+  mantel: 'Nur für Meisterdetektive. Es beginnt mit einem Zettel unter deinen Karten'
 };
 const SOURCE = {
   earn: ['Erfolg', 'Nur durch Spielen'],
@@ -10036,10 +10119,10 @@ async function playNet() {
       const n = netN,
         send = async k => {
           try {
-            await Net.call('act', { room: cur.code, a, n });
+            await Net.call('act', { room: cur.code, a, n }, k ? 8000 : undefined); // beim zweiten Mal mehr Zeit, falls das Netz nur langsam ist
           } catch (e) {
             if (!on() || netN !== n) return;
-            if (k < 2) return setTimeout(() => send(k + 1), 900);
+            if (k < 2) return setTimeout(() => send(k + 1), 500);
             toast(e.message);
             netZurueck();
             S.sentN = 0;
@@ -12735,7 +12818,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798301878';
+const BUILD = '1798322407';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -13181,9 +13264,10 @@ function pawnShop() {
     );
 }
 /* ---------- Die Spur: Notizbuch, goldener Spruch in der Leiste, zerrissenes Bild (Rätsel und Regeln in fall.js) ----------
-   Nur am eigenen Pokertisch und nur, solange die geheime Runde noch zu ist */
+   Nur am eigenen Pokertisch */
 let fallFrei = null; // Hand, in der schon gefragt wurde
-const fallTisch = () => spurAn() && !!S && !S.online && !S.team && !S.story && !S.day && !S.watt && !S.guide && !S.nacht,
+const fallOffen = () => !DEMO && Object.keys(tale.stars).length > 0 && (spurAn() || !Fall.fertig(life.fall)); // auch nach Level 30, bis alle Stücke da sind
+const fallTisch = () => fallOffen() && !!S && !S.online && !S.team && !S.story && !S.day && !S.watt && !S.guide && !S.nacht,
   fallSchon = () => !!fallFrei && fallFrei.s === S && fallFrei.h === S.handNo,
   fallKann = () => fallTisch() && !!Fall.station(life.fall);
 /* Das Bild: ein Schnitt durch das Haus, mit Tinte auf altem Papier. 4 mal 3 Teile, TEIL sagt, welche Station welches Feld aufdeckt */
@@ -13284,7 +13368,10 @@ function fallBuch(neu = -1) {
   sheet(
     `<div class="fallbuch"><div class="flinks">${fallBild(f.n, neu)}<p class="fstand">${f.n === N ? 'Das Bild ist vollständig.' : `${f.n} von ${N} Stücken`}</p></div><div class="frechts"><b>Mein Notizbuch</b><ol class="fnotiz">${
       Fall.STATION.slice(0, f.n)
-        .map((x, i) => `<li class="${i === neu ? 'neu' : ''}"><span class="ava">${face(x.wer)}</span><span>${x.notiz}</span></li>`)
+        .map(
+          (x, i) =>
+            `<li class="${i === neu ? 'neu' : ''}"><span class="ava">${face(x.wer)}</span><span>${life.fall.o && x.spaetNotiz ? x.spaetNotiz : x.notiz}</span></li>`
+        )
         .join('') || '<li class="leer">Hier steht bald, was du herausfindest.</li>'
     }</ol>${
       s
@@ -13388,6 +13475,9 @@ async function fallFrage(i) {
   if (!da()) return;
   const x = Fall.frag(life, id, { tag: today(), std: new Date().getHours(), typ: Talk.ARCH[id] });
   if (!x) return;
+  const spaet = x.ende && nachtAuf() && s.spaet; // die Mauer ist längst weg
+  if (spaet) life.fall.o = 1;
+  const chips = x.ende ? fallPreis() : 0;
   keepLife();
   if (x.art !== 'richtig') {
     document.querySelectorAll('.quip').forEach(q => q.remove());
@@ -13398,29 +13488,40 @@ async function fallFrage(i) {
   }
   sfx('n_punkt');
   talk(
-    s.antwort.map(t => [id, t]),
+    (spaet || s.antwort).map(t => [id, t]),
     x.ende ? 'Danke, Hans' : 'Merken',
     () => {
       sfx('n_karte');
-      if (x.ende) fallPreis();
       fallBuch(x.neu);
       if (x.ende) {
         const b = $('sheet').lastChild;
-        b.textContent = 'Und die Mütze?';
-        b.onclick = fallMuetze;
+        b.textContent = 'Zur Belohnung';
+        if (!Fall.MANTEL_DA) return (b.onclick = () => fallMuetze(chips));
+        b.onclick = () => {
+          $('sheet').hidden = true;
+          mantelHolen(mantelLohn(true, chips), () => {
+            build(); // die Plätze neu zeichnen, sonst sitzt du noch im alten Outfit da
+            draw();
+          });
+        };
       }
     }
   );
 }
+// Mütze, Chips, Mantel und Truhen, sofort gutgeschrieben. Liefert die Chips
 function fallPreis() {
+  const chips = Story.reward(Story.LEVELS[24], factor()).chips;
   if (!Money.owns(purse, Fall.PREIS)) purse.own.push(Fall.PREIS);
-  Money.cash(purse, Story.reward(Story.LEVELS[24], factor()).chips);
+  Money.cash(purse, chips);
+  mantelGeben();
   bank();
+  return chips;
 }
-function fallMuetze() {
+// Nur solange es den Mantel noch nicht gibt (Fall.MANTEL_DA), danach löschen
+function fallMuetze(chips) {
   const w = Object.assign({}, purse.wear, { hat: Fall.PREIS });
   sheet(
-    `<div class="fallmuetze"><span class="ava">${Faces.me(w, purse.look)}</span><div><b>Spürnase</b><p>Diese Mütze gibt es nicht zu kaufen. Nur wer alle zwölf Stücke findet, bekommt sie.</p><p>Dazu ${full(Story.reward(Story.LEVELS[24], factor()).chips)} Chips von Hans, damit du den Mund hältst.</p><div class="btns"><button class="act go" id="fauf">Aufsetzen</button></div></div></div>`
+    `<div class="fallmuetze"><span class="ava">${Faces.me(w, purse.look)}</span><div><b>Spürnase</b><p>Diese Mütze gibt es nicht zu kaufen. Nur wer alle zwölf Stücke findet, bekommt sie.</p><p>Dazu ${full(chips)} Chips von Hans, damit du den Mund hältst.</p><div class="btns"><button class="act go" id="fauf">Aufsetzen</button></div></div></div>`
   );
   sfx('win3');
   effect('confetti');
@@ -13450,7 +13551,8 @@ function fallNachHand() {
 }
 /* Im Club liegt das Notizbuch auf dem Tisch, sobald du eins hast */
 function fallClub(C, L) {
-  if (!spurAn() || !life.fall) return;
+  mantelNachtrag();
+  if (!fallOffen() || !life.fall) return;
   const e = document.createElement('button'),
     t = L.tisch;
   if (!$('clubgo')) return;
@@ -13623,6 +13725,73 @@ async function geheimFilm(knoepfe, dazu = []) {
       if (t >= Z.ende + 0.3) schluss();
     };
   requestAnimationFrame(lauf);
+}
+/* ---------- Der Lohn für alle zwölf Stücke: Hans übergibt den Mitternachtsmantel ----------
+   Direkt nach dem letzten Stück oder nachträglich im Club für alle, die schon fertig waren. Gutgeschrieben wird sofort, die Szene zeigt es nur */
+if (!Fall.MANTEL_DA)
+  Money.ITEMS.splice(
+    Money.ITEMS.findIndex(i => i.id === Fall.MANTEL),
+    1
+  ); // noch nirgends zu sehen
+const mantelFehlt = () => Fall.MANTEL_DA && !DEMO && Fall.fertig(life.fall) && !Money.owns(purse, Fall.MANTEL);
+let mantelWartet = false;
+function mantelGeben() {
+  if (!Fall.MANTEL_DA) return;
+  if (!Money.owns(purse, Fall.MANTEL)) {
+    purse.own.push(Fall.MANTEL);
+    life.chests += Fall.TRUHEN;
+    keepLife();
+    bank();
+  }
+}
+// lohn: Zeilen neben dem Mantel, zurück: danach
+function mantelHolen(lohn, zurueck) {
+  mantelGeben();
+  talk(
+    Fall.UEBERGABE.map(t => ['hans', t]),
+    'Anprobieren',
+    () => mantelZeigen(lohn, zurueck)
+  );
+}
+const mantelLohn = (alles, chips) =>
+  (alles
+    ? `<span><svg viewBox="8 0 48 30">${Faces.hut(Fall.PREIS)}</svg>Spürnase</span><span>${tower('#d9a02b', 3)}+${full(chips)} Chips</span>`
+    : '') + `<span>${chest('level')}${Fall.TRUHEN} Level-Truhen</span>`;
+function mantelZeigen(lohn, zurueck) {
+  const el = $('talk'),
+    w = Object.assign({}, purse.wear, { suit: Fall.MANTEL }),
+    zu = an => {
+      if (an) {
+        purse.wear = w;
+        bank();
+      }
+      el.hidden = true;
+      el.innerHTML = '';
+      zurueck();
+    };
+  el.onclick = null;
+  el.innerHTML = Mantelszene.html(
+    Faces.figure(w, purse.look),
+    `<small>Fall gelöst, ${Fall.STATION.length} von ${Fall.STATION.length}</small><h2 style="--i:1">Mitternachts&shy;mantel</h2><p style="--i:2">Schwarzes Leder, Riemen, Nieten und am Gürtel ein Schlüsselloch. Ihn gibt es in keinem Shop und in keiner Truhe. Nur wer den Fall löst, trägt ihn.</p><div class="mz-lohn" style="--i:3">${lohn}</div><div class="mz-btns" style="--i:4"><button class="act go" id="man">Anziehen</button><button class="act fold" id="maus">Später</button></div>`
+  );
+  el.hidden = false;
+  sfx('n_klopf');
+  setTimeout(() => !el.hidden && el.querySelector('.mz') && sfx('win3'), calm ? 0 : 1500);
+  $('man').onclick = () => zu(true);
+  $('maus').onclick = () => zu(false);
+}
+// Im Club: wer schon vorher alle zwölf Stücke hatte, bekommt den Mantel nachgereicht
+function mantelNachtrag() {
+  if (!mantelFehlt() || mantelWartet) return;
+  mantelWartet = true;
+  const frei = () => {
+    if (!mantelFehlt()) return (mantelWartet = false);
+    if (!$('clubgo') || !$('club').offsetWidth || ['sheet', 'party', 'talk', 'maker', 'guide', 'lesson'].some(id => !$(id).hidden))
+      return setTimeout(frei, 1500);
+    mantelWartet = false;
+    mantelHolen(mantelLohn(false), () => setup(true));
+  };
+  setTimeout(frei, 2200);
 }
 /* ---------- Die Nachtgäste: Anzeige der sechs Bossduelle, Seite der geheimen Runde, Freischalten ----------
    Regeln stehen in nacht.js, Figuren in figuren_nacht.js, Orte in nachtraeume.js, Auftritte in auftritt_nacht.js, Sprüche in sprueche3.js */
@@ -14671,8 +14840,8 @@ function spurSchatten(C, L) {
 }
 /* Aufruf beim Betreten des Clubs. Liefert die Uhr zum Abstellen */
 function spurAuf(C, L) {
-  if (!spurAn()) return 0;
   fallClub(C, L);
+  if (!spurAn()) return 0;
   spurDing(C, L);
   const s = Spuren.stand(life, today());
   if (calm || s.s === today() || Math.random() > (nachtzeit() ? 0.5 : 0.22)) return 0;
@@ -16913,7 +17082,7 @@ async function wResi(kind, on = () => true) {
 }
 /* Ergebnis der Partie als Stempel auf dem Papier. Der Schlag kommt, wenn er aufs Papier trifft */
 const wStempel = won => {
-  setTimeout(() => document.querySelectorAll('.quip').forEach(e => placeQuip(e)), 0); // Sprechblasen, die jetzt im Weg stehen, rücken zur Seite
+  setTimeout(blasenOrdnen, 0); // Sprechblasen, die jetzt im Weg stehen, rücken zur Seite
   setTimeout(() => !$('wfrage').hidden && sfx('hauen'), calm ? 0 : 330);
   return `<h2 class="stempel ${won ? 'gut' : ''}">${won ? 'Gewonnen!' : 'Bummerl!'}</h2>`;
 };
@@ -19202,10 +19371,10 @@ async function wNetTurn(on) {
   wm.sent = n;
   const send = async k => {
     try {
-      await Net.call('act', { room: cur.code, a, n });
+      await Net.call('act', { room: cur.code, a, n }, k ? 8000 : undefined); // beim zweiten Mal mehr Zeit, falls das Netz nur langsam ist
     } catch (e) {
       if (!on() || cur.n !== n) return;
-      if (k < 2) return setTimeout(() => send(k + 1), 900);
+      if (k < 2) return setTimeout(() => send(k + 1), 500);
       toast(e.message);
       wm.sent = 0;
       wNetSync();
@@ -20405,10 +20574,12 @@ function schutzHinweis() {
   inhalt();
 }
 const iOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// Nimmt das Spiel wirklich den ganzen Bildschirm ein? Manche Handys zeigen auch in der App die graue Statusleiste als Streifen am Rand
+const randlos = () => Math.min(innerWidth, innerHeight) >= Math.min(screen.width, screen.height) - 4;
 async function wide() {
   // Vollbild und Querformat, wo der Browser es erlaubt
   if (!matchMedia('(pointer:coarse)').matches) return;
-  if (isApp()) {
+  if (isApp() && (iOS() || randlos())) {
     try {
       await screen.orientation.lock('landscape');
     } catch (e) {}
@@ -20431,7 +20602,7 @@ async function wide() {
 let feldVersuch = false;
 addEventListener('click', e => {
   const hoch = innerHeight > innerWidth;
-  if (DEMO || iOS() || document.fullscreenElement || (isApp() && !hoch)) return;
+  if (DEMO || iOS() || document.fullscreenElement || (isApp() && !hoch && randlos())) return;
   if (e.target.closest && e.target.closest('input,textarea,select,a,label')) {
     if (!hoch || feldVersuch) return; // ins Textfeld getippt: nur einmal drehen, sonst käme man nie zum Schreiben
     feldVersuch = true;
@@ -20594,6 +20765,7 @@ if (DEMO) {
   setup(true);
   if (location.hash === '#film') demoErgebnis();
   if (location.hash === '#stimmen') stimmProbe();
+  if (location.hash === '#mantel') mantelHolen(mantelLohn(true, 250000), storyMap);
 } else if (PROBE === 'siege') probe();
 else if (gateNeeded()) gate();
 else if (!sitzAlt || !sitzZurueck(sitzAlt)) afterGate(); // mitten im Spiel neu geladen: gleich wieder hinsetzen
@@ -20605,7 +20777,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798301878"></script>
+<script src="install.js?v=1798322407"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

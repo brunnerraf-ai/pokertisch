@@ -62,28 +62,44 @@
   const sb = FAKE
     ? null
     : supabase.createClient(URL0, KEY0, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'pokertisch.login' } });
-  const fake = async (w, d) => {
-    const r = await fetch('/fake/' + w, { method: 'POST', headers: { authorization: get('pokertisch.login') || '' }, body: JSON.stringify(d || {}) });
+  const fake = async (w, d, signal) => {
+    const r = await fetch('/fake/' + w, {
+      method: 'POST',
+      signal,
+      headers: { authorization: get('pokertisch.login') || '' },
+      body: JSON.stringify(d || {})
+    });
     if (r.status === 401) throw bad('Bitte neu anmelden');
     return r.json();
   };
   const slow = (p, ms = 12000) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(bad('Keine Verbindung zum Server')), ms))]);
-  async function call(op, d) {
+  /* Bleibt eine Anfrage im Funkloch hängen, kommt nie eine Antwort. Züge und die Uhr dürfen beliebig oft ankommen (der Server nimmt jeden Zug
+     nur einmal an), deshalb wird dort schon nach 4,5 Sekunden abgebrochen und neu gesendet. Der Server braucht sonst höchstens gut 2 */
+  const EILIG = { act: 4500, tick: 4500 };
+  async function call(op, d, ms = EILIG[op] || 12000) {
     let r;
+    const halt = new AbortController();
     try {
-      if (FAKE) r = await slow(fake('fn', Object.assign({ op }, d)));
-      else {
-        const { data } = await sb.auth.getSession();
-        const q = await slow(
-          fetch(URL0 + '/functions/v1/poker', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json', apikey: KEY0, authorization: 'Bearer ' + (data.session ? data.session.access_token : '') },
-            body: JSON.stringify(Object.assign({ op }, d))
-          })
-        );
-        r = await q.json();
-      }
+      r = await slow(
+        (async () => {
+          if (FAKE) return fake('fn', Object.assign({ op }, d), halt.signal);
+          const { data } = await sb.auth.getSession(),
+            q = await fetch(URL0 + '/functions/v1/poker', {
+              method: 'POST',
+              signal: halt.signal,
+              headers: {
+                'content-type': 'application/json',
+                apikey: KEY0,
+                authorization: 'Bearer ' + (data.session ? data.session.access_token : '')
+              },
+              body: JSON.stringify(Object.assign({ op }, d))
+            });
+          return q.json();
+        })(),
+        ms
+      );
     } catch (e) {
+      halt.abort();
       throw e.user ? e : bad('Keine Verbindung zum Server');
     }
     if (!r || r.error) throw bad(r && typeof r.error === 'string' ? r.error : 'Das hat nicht geklappt');
