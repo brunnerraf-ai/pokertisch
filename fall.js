@@ -163,13 +163,13 @@
     }
   ];
   const PREIS = 'spuernase',
-    MANTEL = 'mantel', // gibt es nur hier, für alle zwölf Stücke
-    TRUHEN = 2,
-    MANTEL_DA = false; // erst true, wenn Rafael den Schnitt ausgesucht hat (A, B oder C). Bis dahin gibt es wie bisher nur Mütze und Chips
-  // Hans übergibt den Mantel, auch nachträglich an alle, die schon fertig waren
+    FRACK = 'frack', // gibt es nur hier, für alle zwölf Stücke
+    TRUHEN = 2;
+  // Hans übergibt den Frack, auch nachträglich an alle, die schon fertig waren
   const UEBERGABE = [
     'Warte. Eins hab ich dir noch nicht gegeben.',
-    'Den Mantel hier. Den hatte ich an, als ich die Treppe zugemauert habe. Mir passt er nicht mehr. Dir schon.'
+    'Den Frack hier. Den trug ich in der Nacht, als ich die Treppe zugemauert habe. Im Frack, ja. Stil muss sein.',
+    'Mir geht er nicht mehr zu. Dir steht er sicher besser. Und schau an die Uhrkette, da hängt noch was für dich.'
   ];
   // Der Falsche gefragt: Ausreden nach Art der Figur (Talk.ARCH). {f} ist nie nötig, die Sätze passen auf jede Frage
   const AUSREDE = {
@@ -228,7 +228,7 @@
     f.b = 2;
     return true;
   }
-  const api = { STATION, AUSREDE, PREIS, MANTEL, MANTEL_DA, TRUHEN, UEBERGABE, an, fertig, station, tipps, frag, sieg, dunkel };
+  const api = { STATION, AUSREDE, PREIS, FRACK, TRUHEN, UEBERGABE, an, fertig, station, tipps, frag, sieg, dunkel };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Fall = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

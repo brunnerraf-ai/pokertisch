@@ -1110,83 +1110,24 @@
       ]
     });
   }
-  /* Mitternachtsmantel: der Lohn für alle zwölf Stücke der Spur (fall.js). Schwarzes Leder mit Riemen und Nieten, rot gefüttert, am Gürtel ein Schlüsselloch. Bewusst ohne hohen Kragen (Rafael fand ihn hässlich).
-     Zusätzlich zu den Farben: hinten = Schöße hinter dem Körper, unten = über den Beinen, rumpf = eigene Form, hand = Handschuhe, kette = Lupe, solange keine andere Kette getragen wird */
+  /* Mitternachtsfrack: der Lohn für alle zwölf Stücke der Spur (fall.js), von Rafael aus drei Entwürfen gewählt. Leder-Frack mit Satinrevers, weißes Hemd offen,
+     gelöste Fliege, die Lupe hängt an der Uhrkette. Zusätzlich zu den Farben: hinten = Schöße hinter dem Körper, unten = über den Beinen, rumpf = eigene Form,
+     fuell = Verlauf statt Farbe, arm = Manschette und Lichtkante, hand = Handschuhe */
   const spiegeln = s => s + `<g transform="matrix(-1 0 0 1 64 0)">${s}</g>`;
-  SUITS.mantel = Object.assign(
-    [
-      '#17171f',
-      '',
-      '',
-      '#0d0d13',
-      '#08080c',
-      '',
-      k =>
-        // Haut im tiefen Ausschnitt
-        `<path d="M24.500 48.500q7.500 3 15 0L32.700 70.500h-1.400z" fill="${k}"/><path d="M32 55v11M27.300 53.300q2.400 1.400 4 .6M36.700 53.300q-2.400 1.400-4 .6" stroke="#0004" stroke-width=".8" fill="none" stroke-linecap="round"/>`
-        + spiegeln(
-          // Seidenkante, flaches Lederrevers mit Naht und Glanz, Schulterriegel, Teilungsnaht
-          '<path d="M24.600 48.400L32 72l-2.600-.8L22 53z" fill="#a51230"/>'
-            + '<path d="M23.600 48.600l7.600 23.900-10.400-8.700 3.600-2.900-7.400-4.200q1.900-5.800 6.600-8.100z" fill="url(#lvLeder)" stroke="#050508" stroke-width=".5"/><path d="M31.100 72.300l-10.300-8.500 3.600-2.900-7.400-4.200" stroke="#f2c14e" stroke-width=".6" fill="none" stroke-linejoin="round"/>'
-            + '<path d="M22.700 50.600q-3 2-4 5l5.300 3.100q.8-1.500-.2-3.600-1-2-1.100-4.500z" fill="url(#lvGlanz)"/><path d="M24.400 51.500l5.500 17.500" stroke="#9a9ab4" stroke-width=".4" stroke-dasharray="1 .8" fill="none"/>'
-            + '<path d="M22.300 62.500q-1.600 4.700-.9 9.300" stroke="#050508" stroke-width=".8" fill="none"/><path d="M21.500 62.800q-1.500 4.500-.8 8.700" stroke="#9a9ab4" stroke-width=".35" stroke-dasharray="1 .8" fill="none"/><path d="M18.300 58.500q3.300.8 3.200 3.800-1.500 3.500-1 7.800-2.300-3.600-1.200-6.300-.9-2.400-1-5.300z" fill="url(#lvGlanz)"/>'
-            + '<path d="M19.300 86.500q-.4-4 .3-7.500 3 .9 6 1.100-1.500 3.500-1.200 7.200z" fill="url(#lvGlanz)" opacity=".8"/>'
-        )
-        // breiter Gürtel mit Schlüsselloch, darunter schräg ein Nietenriemen
-        + '<path d="M18.700 80.500q12 5.500 26.700-2.300" stroke="#050508" stroke-width="2.600" fill="none"/><path d="M18.900 79.500q12 5.300 26.300-2.300" stroke="#fff" stroke-opacity=".3" stroke-width=".4" fill="none"/><g fill="#f2c14e"><circle cx="22" cy="81.600" r=".65"/><circle cx="26" cy="82.500" r=".65"/><circle cx="30" cy="82.800" r=".65"/><circle cx="34" cy="82.500" r=".65"/><circle cx="38" cy="81.500" r=".65"/><circle cx="42" cy="80" r=".65"/></g>'
-        + '<path d="M19.800 71.800q12.200 3.200 24.400 0l.3 4.800q-12.500 3.200-25 0z" fill="#07070a"/><path d="M20.400 72.300q11.600 3 23.200 0l.1 1.500q-11.700 2.800-23.400 0z" fill="#fff" opacity=".2"/><path d="M20 75.700q12 2.900 24 0" stroke="#9a9ab4" stroke-width=".35" stroke-dasharray="1 .8" fill="none"/><rect x="28" y="71.300" width="8" height="7.200" rx="1.400" fill="#f2c14e" stroke="#7d5711" stroke-width=".6"/><path d="M28.900 72.200h6.200" stroke="#fff7d1" stroke-width=".6"/><path d="M32 72.900a1.400 1.400 0 0 1 .8 2.500l.6 2.100h-2.800l.6-2.100a1.400 1.400 0 0 1 .8-2.500z" fill="#1a0b04"/>'
-    ],
-    {
-      hand: '#3b3b4b',
-      fuell: 'url(#lvLeder)',
-      // Goldmanschette und Lichtkante am hängenden Arm
-      arm: (x, x2) => {
-        const l = `<path d="M22.600 53.600q-4.600-1.300-6.600 3.300l-.6 2.700q2.800-2.700 6.600-2.200z" fill="url(#lvGlanz)"/><path d="M15.700 60.700q2.600 1.300 7 .9" stroke="#9a9ab4" stroke-width=".4" stroke-dasharray="1 .8" fill="none"/><path d="M13.200 65.200l8.600 2" stroke="#050508" stroke-width="2.300"/><path d="M13.500 64.500l8.300 1.900" stroke="#fff" stroke-opacity=".25" stroke-width=".4"/><rect x="15.700" y="64.500" width="2.700" height="3" rx=".5" transform="rotate(13 17 66)" fill="none" stroke="#f2c14e" stroke-width=".8"/><path d="M12.700 69l-1.200 5.200 2.700.500 1-5.200z" fill="url(#lvGlanz)"/><path d="M9.700 74.600l8.700 1.900" stroke="#f2c14e" stroke-width="1.100"/><path d="M11 78.600q1.300-1.500 3.200-1.300" stroke="#fff" stroke-opacity=".45" stroke-width=".9" fill="none" stroke-linecap="round"/>`;
-        return x2 < 32 ? l : `<g transform="matrix(-1 0 0 1 64 0)">${l}</g>`;
-      },
-      rumpf:
-        'M16.500 54.800q5-5.800 15.500-5.800t15.500 5.800q-.3 6-2.400 10.200-1.700 4-.8 8l2.200 13q-14.500 3.500-29 0l2.200-13q.9-4-.8-8-2.100-4.200-2.400-10.200z',
-      hinten:
-        '<g class="msaum"><path d="M19 62Q13 90 5.500 110.500q9 4.500 18 2.200L32 86l8.500 26.700q9 2.300 18-2.200Q51 90 45 62z" fill="#12121a"/><path d="M21.500 78Q18 97 11.500 111q6 2 11.600 1.100L32 84l8.900 28.100q5.600.9 11.600-1.100Q46 97 42.500 78z" fill="#7d0d25"/><path d="M24 84q-2 15-7 27M40 84q2 15 7 27" stroke="#d92a4e" stroke-width="1.100" fill="none" opacity=".75"/><path d="M5.500 110.500q9 4.500 18 2.200M58.500 110.500q-9 4.500-18 2.200" stroke="#f2c14e" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M16.800 74Q12.500 93 7.500 108M47.200 74q4.300 19 9.300 34" stroke="#fff" stroke-opacity=".12" stroke-width="1.300" fill="none" stroke-linecap="round"/></g>',
-      unten: spiegeln(
-        // hoher Stiefel mit Schnallen, darüber die vordere Hälfte des Schoßes
-        '<path d="M22 95.500q4.500 1.600 8.800.3l-.3 16.200h-9.200z" fill="#050508"/><path d="M22 95.500q4.500 1.600 8.800.3l-.1 2.200q-4.300 1.200-8.800-.3z" fill="#23232e"/><path d="M23.800 99.500l-.6 10.500" stroke="#fff" stroke-opacity=".5" stroke-width="1" stroke-linecap="round"/><path d="M21.600 103.500h9M21.400 107.300h9.100" stroke="#2c2c39" stroke-width="1.300"/><path d="M27 102.700h1.900v1.600H27zM27 106.500h1.900v1.600H27z" fill="#f2c14e"/><path d="M24 84.500l3 .3-.7 10.300-2.900.2z" fill="url(#lvGlanz)"/>'
-          + '<path d="M17.600 84q5.500 2 11.400 1.600Q27 99 21.700 111.600q-6.700 1-13-1.400Q15.200 98 17.600 84z" fill="url(#lvLeder)"/><path d="M29 85.600Q27 99 21.700 111.600" stroke="#c4183b" stroke-width="1.500" fill="none"/><path d="M30 85.500Q28 99.500 22.700 111.700" stroke="#f2c14e" stroke-width=".55" fill="none"/><path d="M18.700 86.500q3.400 1.100 4.700.9-1.700 12.600-8.200 23.200l-3.600-.4q5.700-11 7.100-23.700z" fill="url(#lvGlanz)"/><path d="M27.500 87.500Q25.600 99.500 20.200 111" stroke="#9a9ab4" stroke-width=".4" stroke-dasharray="1.100 .9" fill="none"/>'
-      ),
-      kette:
-        '<path d="M24.900 50.300Q31 61.500 32 61.500t7.100-11.200" stroke="#f2c14e" stroke-width=".9" fill="none"/><g transform="translate(32 63.400) rotate(14)"><path d="M0 2.600v5" stroke="#f2c14e" stroke-width="1.500" stroke-linecap="round"/><circle r="3" fill="#cfefffdd" stroke="#f2c14e" stroke-width="1.100"/><path d="M-1.600-.6A1.800 1.800 0 0 1 .3-1.800" stroke="#fff" stroke-width=".8" fill="none" stroke-linecap="round"/></g>'
-    }
-  );
-  /* ENTWÜRFE A, B, C: nur einer bleibt */
   const armSpiegel = l => (x, x2) => (x2 < 32 ? l : `<g transform="matrix(-1 0 0 1 64 0)">${l}</g>`);
   const lupe = (x, y, r = 14, g = 1) =>
     `<g transform="translate(${x} ${y}) rotate(${r}) scale(${g})"><path d="M0 2.200v4.600" stroke="#e8bd55" stroke-width="1.200" stroke-linecap="round"/><circle r="2.500" fill="#d8f1ffcc" stroke="#e8bd55" stroke-width=".9"/><path d="M-1.300-.5A1.500 1.500 0 0 1 .2-1.500" stroke="#fff" stroke-width=".7" fill="none" stroke-linecap="round"/></g>`;
-  const schuhe = spiegeln('<path d="M20.300 113.200q1.500-1.700 4-1.600" stroke="#fff" stroke-opacity=".6" stroke-width=".9" fill="none" stroke-linecap="round"/>');
-  // A: langer, schlanker Mantel mit Schalkragen und gebundenem Gürtel
-  SUITS.mantel_a = Object.assign(
-    [
-      '#15151c', '', '', '#0c0c12', '#08080c', '',
-      k =>
-        `<path d="M25 48.500q7 2.800 14 0L32.500 68h-1z" fill="${k}"/><path d="M27.600 53.300q2.300 1.300 3.700.5M36.400 53.300q-2.300 1.300-3.700.5M32 56v7" stroke="#0004" stroke-width=".7" fill="none" stroke-linecap="round"/>`
-        + spiegeln(
-          '<path d="M25.200 48.300Q28 59 32 70q-3-1.500-5-5.500-3-6.500-4.300-14z" fill="#09090e"/><path d="M26 50q2 8.500 5 16.500" stroke="#7d86ad" stroke-width=".45" fill="none"/>'
-            + '<path d="M23.900 48.500Q26 60.500 31.800 74.500q-7.200-4-10-10.300-2.300-5.200-2.500-10.900 1.800-3.400 4.600-4.800z" fill="url(#lvSatin)" stroke="#040407" stroke-width=".4"/><path d="M21.500 52.800q.2 5.600 2.300 10.200 1.600 3.600 4.600 6.600" stroke="#fff" stroke-opacity=".5" stroke-width=".7" fill="none" stroke-linecap="round"/>'
-            + '<path d="M18.700 60.500q1.900 4.200 2.700 11.500l-1.600.3q.5-4-.4-6.600-.8-2.400-.7-5.200z" fill="url(#lvGlanz)"/>'
-        )
-        + '<path d="M20.500 72.300q11.500 2.700 23 0l.3 3.300q-11.800 2.700-23.600 0z" fill="#0a0a10"/><path d="M20.900 72.800q11.100 2.500 22.200 0l.1 1q-11.200 2.400-22.400 0z" fill="#fff" opacity=".22"/><path d="M30.400 76.500l-3.300 11.500 2.300.7 3-11.800z" fill="#0a0a10"/><path d="M33 76.500l1.400 13 2.400-.2-1.800-13z" fill="#12121a"/><path d="M33.700 78l1.200 10" stroke="#fff" stroke-opacity=".3" stroke-width=".5"/><path d="M29.700 72.200q2.300-1 4.600 0l.5 4.300q-2.800 1.100-5.600 0z" fill="#1d1d28" stroke="#040407" stroke-width=".4"/><path d="M30.300 73q1.700-.6 3.400 0" stroke="#fff" stroke-opacity=".5" stroke-width=".5" fill="none"/>'
-        + '<circle cx="25" cy="60.500" r="1.500" fill="#e8bd55" stroke="#7d5711" stroke-width=".3"/><path d="M25 59.700a.5.500 0 0 1 .3.900l.2.800h-1l.2-.8a.5.500 0 0 1 .3-.9z" fill="#1a0b04"/>'
-    ],
-    {
-      hand: '#2f2f3d', fuell: 'url(#lvLeder)', rumpf: 'M17.200 54.600q5-5.600 14.800-5.600t14.800 5.600q-.4 6.400-2.700 10.800-1.500 3.600-.9 7.200l1.700 13.400q-12.900 3-25.800 0l1.700-13.400q.6-3.600-.9-7.200-2.300-4.400-2.700-10.800z',
-      arm: armSpiegel('<path d="M21.500 53.800q-4.200-.8-5.600 3.400-1 4-1.500 8 2.600-4 3.700-6.500 1.200-2.900 3.400-4.900z" fill="url(#lvGlanz)"/><path d="M9.900 73.600l8.500 1.900-.4 1.900-8.500-1.900z" fill="url(#lvSatin)"/><circle cx="16.600" cy="73.500" r=".5" fill="#e8bd55"/><circle cx="16.200" cy="71.700" r=".5" fill="#e8bd55"/>'),
-      hinten: '<g class="msaum"><path d="M20 66Q17 92 12.500 111q9 2.700 19.500 2.300t19.500-2.300Q47 92 44 66z" fill="#0d0d13"/><path d="M26 86l-2 27q8 .5 16 0l-2-27z" fill="url(#lvRot)"/></g>',
-      unten: spiegeln('<path d="M19.200 83.500q6.400 1.700 12.700 1.900-.2 13.500-3.200 27.400-7.600.500-14.600-1.700Q18 97.500 19.200 83.500z" fill="url(#lvLeder)"/><path d="M31.600 85.400q-.2 13.500-3.200 27.400" stroke="#a3122f" stroke-width=".9" fill="none"/><path d="M22 84.800q3.400 12-3.300 26.500-1.700-.2-2.500-.6Q21 97 22 84.800z" fill="url(#lvGlanz)"/><path d="M27.300 87q-.4 12-3.300 25.500" stroke="#050508" stroke-width=".5" fill="none"/>') + schuhe
-    }
+  const schuhe = spiegeln(
+    '<path d="M20.300 113.200q1.500-1.700 4-1.600" stroke="#fff" stroke-opacity=".6" stroke-width=".9" fill="none" stroke-linecap="round"/>'
   );
-  // B: Leder-Frack, weißes Hemd offen, gelöste Fliege, Lupe an der Uhrkette
-  SUITS.mantel_b = Object.assign(
+  SUITS.frack = Object.assign(
     [
-      '#15151c', '', '', '#0d0d14', '#07070a', '',
+      '#15151c',
+      '',
+      '',
+      '#0d0d14',
+      '#07070a',
+      '',
       k =>
         `<path d="M24 48.500q8 3 16 0L34 77h-4z" fill="#f6f3ec"/><path d="M27.200 49.300q4.800 1.700 9.600 0L32.300 66h-.6z" fill="${k}"/><path d="M28.600 53.600q1.900 1 3 .4M35.400 53.600q-1.900 1-3 .4M32 56v5.500" stroke="#0004" stroke-width=".7" fill="none" stroke-linecap="round"/><path d="M32 66v9" stroke="#c9c4b8" stroke-width=".6"/><circle cx="32" cy="69" r=".55" fill="#0a0a10"/><circle cx="32" cy="72.200" r=".55" fill="#0a0a10"/>`
         + spiegeln(
@@ -1197,37 +1138,24 @@
         + '<path d="M26.200 48.900q2.300 5.600 2.600 11.300l-1.700 4.300 3.600-.5q.8-6.700-2.300-14.400z" fill="#101018" stroke="#040407" stroke-width=".3"/><path d="M37.800 48.900q-2.100 4.600-2.500 9.200l1.300 3.600-3.300-.4q-.6-5.700 2.300-11.700z" fill="#101018" stroke="#040407" stroke-width=".3"/><path d="M27.600 51.500q1.700 4.600 1.900 9.500M36.500 51.500q-1.600 3.700-1.800 7.600" stroke="#8d96bd" stroke-width=".45" fill="none"/>'
         // Frack vorn kurz, darunter die Hose mit Satinbund
         + '<path d="M18.300 87.600L22 80.500q5-1.200 10-4.500 5 3.300 10 4.500l3.700 7.100q-13.700 3-27.400 0z" fill="#0d0d14"/><path d="M22 80.500q5-1.200 10-4.500 5 3.300 10 4.500l.9 1.900q-5.600-.8-10.900-4-5.300 3.200-10.900 4z" fill="url(#lvSatin)"/><circle cx="32" cy="75.300" r="1.100" fill="#e8bd55" stroke="#7d5711" stroke-width=".3"/><circle cx="31.700" cy="75" r=".35" fill="#fff"/>'
-        + '<path d="M32.500 76q2.700 6.500 7.500 3.500" stroke="#e8bd55" stroke-width=".6" fill="none"/>' + lupe(36.700, 82, 8, 0.78)
+        + '<path d="M32.500 76q2.700 6.500 7.500 3.500" stroke="#e8bd55" stroke-width=".6" fill="none"/>'
+        + lupe(36.7, 82, 8, 0.78)
         + '<path d="M38.200 62.600l.7-3.700 1.700 1.400 1.300-2 1.300 4z" fill="#b5163a"/><path d="M37.900 62.700l5.600-.5" stroke="#040407" stroke-width=".6"/>'
     ],
     {
-      hand: '#f3efe6', fuell: 'url(#lvLeder)', rumpf: 'M17.200 54.600q5-5.600 14.800-5.600t14.800 5.600q-.4 6.400-2.700 10.800-1.500 3.600-.9 7.200l1.700 13.400q-12.900 3-25.800 0l1.700-13.400q.6-3.600-.9-7.200-2.300-4.400-2.700-10.800z',
-      arm: armSpiegel('<path d="M21.500 53.800q-4.200-.8-5.600 3.400-1 4-1.500 8 2.600-4 3.700-6.500 1.200-2.900 3.400-4.900z" fill="url(#lvGlanz)"/><path d="M9.800 74.400l8.600 1.900-.5 2.100-8.600-1.900z" fill="#fff" stroke="#c9c4b8" stroke-width=".3"/><circle cx="16.700" cy="77" r=".7" fill="#e8bd55"/>'),
-      hinten: '<g class="msaum"><path d="M20 72Q17.500 95 14.500 111.500q5.500 2 10.500.3Q28.500 96 30.500 80zM44 72q2.500 23 5.500 39.500-5.500 2-10.500.3Q35.500 96 33.500 80z" fill="#101017"/><path d="M25 111.800Q28.500 96 30.500 80l-1.900.2Q26.500 97 22.700 112zM39 111.800Q35.500 96 33.500 80l1.900.2q2.100 16.800 5.900 31.800z" fill="url(#lvRot)"/><path d="M19.500 82q-1 15-3 28M44.500 82q1 15 3 28" stroke="#fff" stroke-opacity=".28" stroke-width="1" fill="none" stroke-linecap="round"/></g>',
-      unten: spiegeln('<path d="M25.600 87q3.200 10 .8 24-2 .2-2.600-.2 2.300-12 1.800-23.800z" fill="url(#lvGlanz)"/><path d="M21.300 84.500l1 27.500" stroke="#3c3c50" stroke-width=".9" fill="none"/>') + schuhe
-    }
-  );
-  // C: Mantel über den Schultern, rot gefüttert, darunter Lederweste auf schwarzer Seide
-  SUITS.mantel_c = Object.assign(
-    [
-      '#1a1a24', '', '', '#0c0c12', '#08080c', '',
-      k =>
-        `<path d="M25 48.500q7 2.800 14 0L32.500 66.500h-1z" fill="${k}"/><path d="M27.600 53.300q2.300 1.300 3.700.5M36.400 53.300q-2.300 1.300-3.700.5M32 56v6.500" stroke="#0004" stroke-width=".7" fill="none" stroke-linecap="round"/>`
-        + spiegeln(
-          '<path d="M25.200 48.300Q28.300 58.500 32 68l-3 2.500Q23.500 60 21.800 51z" fill="#0b0b12"/><path d="M25.300 48.300l-3 4.300 4.700 4.400-1.300 2.500 5.600 7.500Q28 58.500 25.300 48.300z" fill="url(#lvSatin)"/>'
-            + '<path d="M22.200 54.500Q26 63.500 32 70.300V86.700q-6.500 0-12.300-1.400l1.500-13.100q.6-3.600-.9-7.200-1-2.500-1.600-5.500z" fill="url(#lvLeder)" stroke="#040407" stroke-width=".4"/><path d="M22.700 57q3.600 7.600 8.600 13.600" stroke="#fff" stroke-opacity=".35" stroke-width=".5" fill="none"/><path d="M21.500 63q2 4 2.300 8.500l-.7 9-2.200-.3q.8-5 .9-8.700 0-4.500-.3-8.500z" fill="url(#lvGlanz)"/>'
-        )
-        + '<path d="M32 70.300v16" stroke="#040407" stroke-width=".6"/><g fill="#e8bd55"><circle cx="33.500" cy="72.800" r=".75"/><circle cx="33.500" cy="76.600" r=".75"/><circle cx="33.500" cy="80.400" r=".75"/></g><path d="M33.500 76.600q3.800 4.500 8.300 1.200" stroke="#e8bd55" stroke-width=".55" fill="none"/>'
-        // Mantel: fällt vorn über beide Arme
-        + spiegeln(
-          '<path d="M23.300 49.300q-8.300 1.200-11 6Q8.200 74 6.800 100.500q3.700 2 8.800 1.900Q16.300 80 19.800 65q1.300-7.500 4.600-12.500z" fill="url(#lvLeder)" stroke="#040407" stroke-width=".4"/><path d="M15.600 102.400Q16.300 80 19.800 65l1.300 1Q18.300 81 17.800 102.200z" fill="url(#lvRot)"/><path d="M13.800 57.500q2.700-3 6.300-3.700-4 8-5.800 19.500-1.300 9.500-2.600 24.500Q9.300 76 13.800 57.500z" fill="url(#lvGlanz)"/><path d="M23.700 49q-5.200 1.200-7.900 5l4.500 9.500q1.300-6.700 4.600-11z" fill="url(#lvSatin)" stroke="#040407" stroke-width=".4"/><path d="M22.400 50.600q-3 1.200-4.600 3.500l2.600 5.600" stroke="#fff" stroke-opacity=".5" stroke-width=".6" fill="none" stroke-linecap="round"/>'
-        )
-    ],
-    {
-      hand: '#2f2f3d', rumpf: 'M17.200 54.600q5-5.600 14.800-5.600t14.800 5.600q-.4 6.400-2.700 10.800-1.500 3.600-.9 7.200l1.700 13.400q-12.900 3-25.800 0l1.700-13.400q.6-3.600-.9-7.200-2.300-4.400-2.700-10.800z', arm: () => '',
-      hinten: '<g class="msaum"><path d="M15 56Q8.500 84 5.500 110q12.500 4 26.500 3.500T58.500 110Q55.500 84 49 56z" fill="#0d0d13"/><path d="M18 60Q13.500 86 10.500 110.200q9.500 2.400 21.500 2.100t21.500-2.100Q50.500 86 46 60z" fill="url(#lvRot)"/><path d="M19.500 84q-1.500 14-3.500 27M25 88l-1 24.500M39 88l1 24.500M44.500 84q1.500 14 3.500 27" stroke="#3d0612" stroke-width=".9" fill="none"/></g>',
-      unten: spiegeln('<path d="M25.600 87q3.200 10 .8 24-2 .2-2.600-.2 2.300-12 1.800-23.800z" fill="url(#lvGlanz)"/>') + schuhe,
-      kette: '<path d="M25.800 50.200Q31 59.500 32 59.500t6.200-9.300" stroke="#e8bd55" stroke-width=".6" fill="none"/>' + lupe(32, 61.500, 10, 0.72)
+      hand: '#f3efe6',
+      fuell: 'url(#lvLeder)',
+      rumpf:
+        'M17.200 54.600q5-5.600 14.800-5.600t14.800 5.600q-.4 6.400-2.700 10.800-1.500 3.600-.9 7.200l1.700 13.400q-12.900 3-25.800 0l1.700-13.400q.6-3.600-.9-7.200-2.300-4.400-2.700-10.800z',
+      arm: armSpiegel(
+        '<path d="M21.500 53.800q-4.200-.8-5.600 3.400-1 4-1.500 8 2.600-4 3.700-6.500 1.200-2.900 3.400-4.900z" fill="url(#lvGlanz)"/><path d="M9.800 74.400l8.600 1.900-.5 2.100-8.600-1.900z" fill="#fff" stroke="#c9c4b8" stroke-width=".3"/><circle cx="16.700" cy="77" r=".7" fill="#e8bd55"/>'
+      ),
+      hinten:
+        '<g class="msaum"><path d="M20 72Q17.500 95 14.500 111.500q5.500 2 10.500.3Q28.500 96 30.500 80zM44 72q2.500 23 5.500 39.500-5.500 2-10.500.3Q35.500 96 33.500 80z" fill="#101017"/><path d="M25 111.800Q28.500 96 30.500 80l-1.900.2Q26.500 97 22.700 112zM39 111.800Q35.500 96 33.500 80l1.900.2q2.100 16.800 5.900 31.800z" fill="url(#lvRot)"/><path d="M19.500 82q-1 15-3 28M44.500 82q1 15 3 28" stroke="#fff" stroke-opacity=".28" stroke-width="1" fill="none" stroke-linecap="round"/></g>',
+      unten:
+        spiegeln(
+          '<path d="M25.600 87q3.200 10 .8 24-2 .2-2.600-.2 2.300-12 1.800-23.800z" fill="url(#lvGlanz)"/><path d="M21.300 84.500l1 27.500" stroke="#3c3c50" stroke-width=".9" fill="none"/>'
+        ) + schuhe
     }
   );
   const LAPEL = (u, k) =>

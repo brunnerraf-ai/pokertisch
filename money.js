@@ -140,7 +140,7 @@
     I('aura_legend', 'aura', 3, 0, 'Legenden-Aura', 'earn'),
     I('aura_shadow', 'aura', 3, 0, 'Meister der Schatten', 'earn'),
     I('spuernase', 'hat', 2, 0, 'Spürnase', 'earn'),
-    I('mantel', 'suit', 3, 0, 'Mitternachtsmantel', 'earn'),
+    I('frack', 'suit', 3, 0, 'Mitternachtsfrack', 'earn'),
     I('foil', 'hat', 0, 0, 'Alufolien-Hut', 'junk'),
     I('paper', 'hat', 0, 0, 'Zeitungshut', 'junk'),
     I('pot', 'hat', 0, 0, 'Kochtopf', 'junk'),
