@@ -113,7 +113,7 @@ svg{display:block}
 .prof{display:grid;grid-template-columns:auto 1fr;gap:0 calc(var(--u)*1.4);align-items:center}
 .prof .ava{width:calc(var(--u)*7.5);height:calc(var(--u)*7.5)}
 .prof h3{margin:0;font-size:calc(var(--u)*2.9);line-height:1}
-.prof h3+span{color:var(--dim)}
+.prof>div>span{color:var(--dim)}
 .prof em{font-style:normal;color:var(--gold);font-weight:600}
 .vs{display:grid;grid-template-columns:repeat(9,1fr);gap:calc(var(--u)*.6);height:calc(var(--u)*20);margin-top:calc(var(--u)*1)}
 .vs div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:600}
@@ -1420,7 +1420,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .lv-m.rest,.ev.open{display:inline}
 /* Atmen und Kopf (lvB0-4, lvH0-4): 4_takt.css, in Schritten von 0,1 s. So muss der Grafikchip nicht 60-mal je Sekunde alles neu malen */
 /* Mund */
-[class*=" m-"] .lv-m{display:none}
+/* einzeln aufgezählt: mit [class*=" m-"] prüft der Browser bei jeder Klassenänderung alle Münder am Tisch */
+.m-flat .lv-m.rest,.m-grin .lv-m.rest,.m-grit .lv-m.rest,.m-kiss .lv-m.rest,.m-laugh .lv-m.rest,.m-sad .lv-m.rest,.m-smile .lv-m.rest,.m-smirk .lv-m.rest,.m-talk .lv-m.rest,.m-think .lv-m.rest,.m-tongue .lv-m.rest,.m-wob .lv-m.rest,.m-wow .lv-m.rest{display:none}
 .m-laugh .lv-m.laugh,.m-grin .lv-m.grin,.m-smile .lv-m.smile,.m-smirk .lv-m.smirk,.m-sad .lv-m.sad,.m-wob .lv-m.wob,.m-grit .lv-m.grit,.m-flat .lv-m.flat,.m-think .lv-m.think,.m-talk .lv-m.talk,.m-wow .lv-m.wow,.m-tongue .lv-m.tongue,.m-kiss .lv-m.kiss,.m-rest .lv-m.rest{display:inline}
 /* Augen */
 .e-arc .ev.open,.e-line .ev.open,.e-cross .ev.open,.e-heart .ev.open,.e-star .ev.open,.e-wink .re .ev.open{display:none}
@@ -1651,7 +1652,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #stage>.one{pointer-events:none;z-index:9;width:calc(var(--u)*2.7);transform:translate(-50%,-50%)}
 .one>svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 calc(var(--u)*.4) calc(var(--u)*.3) #0009)}
 #stage>.card.one{--w:calc(var(--u)*2.9);width:var(--w);margin:calc(var(--w)*-.7) 0 0 calc(var(--w)*-.5);transform:none}
-.heap svg+svg{margin-left:calc(var(--u)*-1)}
+.heap{padding-left:calc(var(--u)*1)}
+.heap svg{margin-left:calc(var(--u)*-1)}
 #pot .heap{zoom:.9}
 .heap svg:nth-child(2){transform:translateY(calc(var(--u)*.25))}
 #pot .pile{margin:calc(var(--u)*-1.2) 0 calc(var(--u)*-.1) calc(var(--u)*-.8);align-self:flex-end}
@@ -2280,6 +2282,53 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .week .vorr{margin-top:calc(var(--u)*1.2);display:flex;align-items:center;gap:calc(var(--u)*2)}
 .week .vorr p{flex:1;margin:0}
 .week .vorr .act{flex:none;width:auto;padding:0 calc(var(--u)*3)}
+
+/* ---------- Die Spur: Notizbuch und goldener Spruch (19_fall.js) ---------- */
+#mood.hatspur::after{content:"";position:absolute;right:0;top:0;width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6cf,#f2c14e 55%,#b27a12);box-shadow:0 0 0 calc(var(--u)*.22) #1a1205,0 0 calc(var(--u)*1.2) #f2c14e}
+#emotes.mitspur .fallfeld{display:flex;flex-direction:column;gap:calc(var(--u)*.6);width:calc(var(--u)*34);border-left:1px solid #ffffff2e;padding-left:calc(var(--u)*1)}
+#emotes .fallfeld button{width:100%;height:auto;font-size:calc(var(--u)*2);font-weight:700;line-height:1.12;text-align:left}
+#emotes .ffrage{padding:calc(var(--u)*.9) calc(var(--u)*1.3);background:linear-gradient(#ffe9a8,#f2c14e 60%,#d99f26);color:#2b1b05;box-shadow:0 0 calc(var(--u)*1.6) #f2c14e66}
+#emotes .ffrage small{display:block;font-size:calc(var(--u)*1.5);font-weight:600;color:#6b4508;margin-bottom:calc(var(--u)*.2)}
+#emotes .ffrage:disabled{background:#ffffff1c;color:#fff9;box-shadow:none;opacity:1}
+#emotes .ffrage:disabled small{color:#ffe08a}
+#emotes .fallfeld .fbuch{padding:calc(var(--u)*.9) calc(var(--u)*1.3);font-size:calc(var(--u)*1.8);font-weight:600;color:#ffe08a}
+#emotes .fbuch i{font-style:normal;float:right;color:#fffc}
+.fwen{margin:0;font-weight:700;font-size:calc(var(--u)*2);color:#ffe08a}
+.fleute{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6)}
+#emotes .fleute button{width:calc(var(--u)*7.9);padding:calc(var(--u)*.7) calc(var(--u)*.2) calc(var(--u)*.6);display:grid;justify-items:center;gap:calc(var(--u)*.7);text-align:center}
+#emotes .fleute .ava{width:calc(var(--u)*4.400);height:calc(var(--u)*4.400);position:relative;border-radius:50%;overflow:hidden;display:block}
+#emotes .fleute .ava svg{display:block;width:100%;height:100%}
+#emotes .fleute b{white-space:nowrap;font-size:calc(var(--u)*1.35);font-weight:600;line-height:1.05;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* Notizbuch */
+#sheet.fallweit{width:calc(var(--u)*88);max-width:calc(100% - var(--u)*3)}
+.fallbuch{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:calc(var(--u)*2);align-items:start}
+.fallbild{display:block;width:100%;height:auto;font-family:'Barlow Condensed',sans-serif}
+.fallbild .neu{animation:fstk 1.1s cubic-bezier(.2,.9,.3,1.2) .35s both;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes fstk{0%{opacity:0;transform:translate(30%,-70%) rotate(24deg) scale(1.7)}60%{opacity:1;transform:rotate(-3deg) scale(1.08)}100%{transform:none}}
+#sheet .fstand{margin:calc(var(--u)*.4) 0 0;text-align:center;color:#ffe08a;font-weight:700;font-size:calc(var(--u)*1.9)}
+.frechts{display:flex;flex-direction:column;gap:calc(var(--u)*.8);min-width:0}
+.frechts>b{font-size:calc(var(--u)*2.6);line-height:1}
+.fnotiz{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*.6);max-height:calc(var(--u)*13.5);overflow-y:auto;overscroll-behavior:contain}
+.fnotiz li{display:grid;grid-template-columns:calc(var(--u)*3.4) 1fr;gap:calc(var(--u)*.8);align-items:center;font-size:calc(var(--u)*1.75);line-height:1.18}
+.fnotiz li.leer{display:block;color:#fff9}
+.fnotiz li.neu{color:#ffe08a}
+.fnotiz .ava{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);border-radius:50%;overflow:hidden;position:relative;display:block}
+.fnotiz .ava svg{display:block;width:100%;height:100%}
+.fraetsel{background:radial-gradient(ellipse at 30% 10%,#fffaea,#f4e6c4 60%,#e6d2a4);color:#33200f;border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*1.3);transform:rotate(-.6deg);box-shadow:0 calc(var(--u)*.4) calc(var(--u)*1) #0007}
+.fraetsel small{display:block;font-size:calc(var(--u)*1.5);font-weight:600;color:#8a5a1c}
+.fraetsel q{display:block;font-weight:700;font-size:calc(var(--u)*2.1);line-height:1.15;quotes:none}
+#sheet .fraetsel p{margin:calc(var(--u)*.4) 0 0;font-size:calc(var(--u)*1.65);line-height:1.15;color:#5a3a14}
+#sheet .frechts .q{margin:0;font-size:calc(var(--u)*1.55);line-height:1.2}
+.fallzettel{margin:calc(var(--u)*.6) auto;width:calc(var(--u)*52);max-width:100%;box-sizing:border-box;background:radial-gradient(ellipse at 30% 10%,#fffaea,#f4e6c4 60%,#e6d2a4);color:#33200f;padding:calc(var(--u)*2) calc(var(--u)*3);transform:rotate(-1.5deg);clip-path:polygon(0 3%,6% 0,14% 3%,25% 0,38% 2%,52% 0,67% 3%,80% 0,92% 2%,100% 0,99% 30%,100% 62%,98% 98%,86% 100%,70% 97%,55% 100%,38% 98%,22% 100%,8% 97%,0 100%,1% 60%)}
+.fallzettel small{display:block;font-size:calc(var(--u)*1.6);color:#8a5a1c;font-weight:600}
+#sheet .fallzettel p{margin:calc(var(--u)*.7) 0 0;color:#33200f;font-size:calc(var(--u)*2.7);line-height:1.15;font-weight:700;font-style:italic}
+.fallmuetze{display:grid;grid-template-columns:calc(var(--u)*22) 1fr;gap:calc(var(--u)*2.500);align-items:center}
+.fallmuetze .ava{width:calc(var(--u)*20);height:calc(var(--u)*20);position:relative;margin-top:calc(var(--u)*2);display:block}
+.fallmuetze b{font-size:calc(var(--u)*3.6)}
+/* Im Club auf dem Tisch */
+#club .clubbuch{position:absolute;padding:0;background:none;border:0;z-index:5;width:calc(var(--u)*5);left:calc(50% - var(--u)*19.500);bottom:calc(var(--u)*6.500);transform:rotate(-11deg);animation:nda .8s ease-out 1.500s both}
+#club .clubbuch svg{display:block;width:100%;height:auto;filter:drop-shadow(0 calc(var(--u)*.3) calc(var(--u)*.4) #000b)}
+#club .clubbuch i{position:absolute;right:calc(var(--u)*-1.200);top:calc(var(--u)*-1);background:#1a1205;color:#ffe08a;border-radius:99px;padding:calc(var(--u)*.15) calc(var(--u)*.7);font:700 calc(var(--u)*1.450)/1.2 'Barlow Condensed',sans-serif;transform:rotate(11deg)}
 
 /* Film zur geheimen Runde: volle Bühne, gemalt in geheimfilm.js. Darüber nur Untertitel und am Ende Preise und Knöpfe */
 #gfilm{position:absolute;inset:0;z-index:310;overflow:hidden;background:#000;cursor:pointer;animation:gf-auf .35s linear both}
@@ -3067,61 +3116,64 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798242512"></script>
-<script src="rooms.js?v=1798242512"></script>
-<script src="sound.js?v=1798242512"></script>
-<script src="music.js?v=1798242512"></script>
-<script src="bots.js?v=1798242512"></script>
-<script src="doppel.js?v=1798242512"></script>
-<script src="figuren.js?v=1798242512"></script>
-<script src="figuren_nacht.js?v=1798242512"></script>
-<script src="faces.js?v=1798242512"></script>
-<script src="mimik.js?v=1798242512"></script>
-<script src="leben.js?v=1798242512"></script>
-<script src="foyer.js?v=1798242512"></script>
-<script src="backs.js?v=1798242512"></script>
-<script src="effekte.js?v=1798242512"></script>
-<script src="effekte_watt.js?v=1798242512"></script>
-<script src="effekte_klein.js?v=1798242512"></script>
-<script src="effekte_gross.js?v=1798242512"></script>
-<script src="effekte_feste.js?v=1798242512"></script>
-<script src="auftritt.js?v=1798242512"></script>
-<script src="nachtraeume.js?v=1798242512"></script>
-<script src="auftritt_nacht.js?v=1798242512"></script>
-<script src="festraeume.js?v=1798242512"></script>
-<script src="feste.js?v=1798242512"></script>
-<script src="kurier.js?v=1798242512"></script>
-<script src="spuren.js?v=1798242512"></script>
-<script src="coach.js?v=1798242512"></script>
-<script src="lessons.js?v=1798242512"></script>
-<script src="glossar.js?v=1798242512"></script>
-<script src="sprueche.js?v=1798242512"></script>
-<script src="sprueche2.js?v=1798242512"></script>
-<script src="sprueche3.js?v=1798242512"></script>
-<script src="persona.js?v=1798242512"></script>
-<script src="talk.js?v=1798242512"></script>
-<script src="memory.js?v=1798242512"></script>
-<script src="stats.js?v=1798242512"></script>
-<script src="check.js?v=1798242512"></script>
-<script src="money.js?v=1798242512"></script>
-<script src="career.js?v=1798242512"></script>
-<script src="daily.js?v=1798242512"></script>
-<script src="watten.js?v=1798242512"></script>
-<script src="wattbots.js?v=1798242512"></script>
-<script src="wattblatt.js?v=1798242512"></script>
-<script src="wattraum.js?v=1798242512"></script>
-<script src="wattmenu.js?v=1798242512"></script>
-<script src="wattwort.js?v=1798242512"></script>
-<script src="wattspiel.js?v=1798242512"></script>
-<script src="watttalk.js?v=1798242512"></script>
-<script src="nachtregeln.js?v=1798242512"></script>
-<script src="nacht.js?v=1798242512"></script>
-<script src="nachtlevel.js?v=1798242512"></script>
-<script src="geheimfilm.js?v=1798242512"></script>
-<script src="story.js?v=1798242512"></script>
-<script src="supabase.js?v=1798242512"></script>
-<script src="net.js?v=1798242512"></script>
-<script src="storyfilm.js?v=1798242512"></script>
+<script src="engine.js?v=1798248981"></script>
+<script src="rooms.js?v=1798248981"></script>
+<script src="sound.js?v=1798248981"></script>
+<script src="music.js?v=1798248981"></script>
+<script src="bots.js?v=1798248981"></script>
+<script src="doppel.js?v=1798248981"></script>
+<script src="figuren.js?v=1798248981"></script>
+<script src="figuren_nacht.js?v=1798248981"></script>
+<script src="figuren_gefolge.js?v=1798248981"></script>
+<script src="faces.js?v=1798248981"></script>
+<script src="mimik.js?v=1798248981"></script>
+<script src="leben.js?v=1798248981"></script>
+<script src="foyer.js?v=1798248981"></script>
+<script src="backs.js?v=1798248981"></script>
+<script src="effekte.js?v=1798248981"></script>
+<script src="effekte_watt.js?v=1798248981"></script>
+<script src="effekte_klein.js?v=1798248981"></script>
+<script src="effekte_gross.js?v=1798248981"></script>
+<script src="effekte_feste.js?v=1798248981"></script>
+<script src="auftritt.js?v=1798248981"></script>
+<script src="nachtraeume.js?v=1798248981"></script>
+<script src="auftritt_nacht.js?v=1798248981"></script>
+<script src="festraeume.js?v=1798248981"></script>
+<script src="feste.js?v=1798248981"></script>
+<script src="kurier.js?v=1798248981"></script>
+<script src="spuren.js?v=1798248981"></script>
+<script src="fall.js?v=1798248981"></script>
+<script src="coach.js?v=1798248981"></script>
+<script src="lessons.js?v=1798248981"></script>
+<script src="glossar.js?v=1798248981"></script>
+<script src="sprueche.js?v=1798248981"></script>
+<script src="sprueche2.js?v=1798248981"></script>
+<script src="sprueche3.js?v=1798248981"></script>
+<script src="sprueche4.js?v=1798248981"></script>
+<script src="persona.js?v=1798248981"></script>
+<script src="talk.js?v=1798248981"></script>
+<script src="memory.js?v=1798248981"></script>
+<script src="stats.js?v=1798248981"></script>
+<script src="check.js?v=1798248981"></script>
+<script src="money.js?v=1798248981"></script>
+<script src="career.js?v=1798248981"></script>
+<script src="daily.js?v=1798248981"></script>
+<script src="watten.js?v=1798248981"></script>
+<script src="wattbots.js?v=1798248981"></script>
+<script src="wattblatt.js?v=1798248981"></script>
+<script src="wattraum.js?v=1798248981"></script>
+<script src="wattmenu.js?v=1798248981"></script>
+<script src="wattwort.js?v=1798248981"></script>
+<script src="wattspiel.js?v=1798248981"></script>
+<script src="watttalk.js?v=1798248981"></script>
+<script src="nachtregeln.js?v=1798248981"></script>
+<script src="nacht.js?v=1798248981"></script>
+<script src="nachtlevel.js?v=1798248981"></script>
+<script src="geheimfilm.js?v=1798248981"></script>
+<script src="story.js?v=1798248981"></script>
+<script src="supabase.js?v=1798248981"></script>
+<script src="net.js?v=1798248981"></script>
+<script src="storyfilm.js?v=1798248981"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -3770,13 +3822,8 @@ let view = { room: '', felt: '', desk: '', label: '' },
   drawnT = '';
 const LEVELROOM = ['pub', 'hall', 'casino', 'penthouse', 'final']; // Tisch je Einsatz (und Raum der Boss-Duelle)
 // Ort je Schwierigkeit: in der Story nach Kapitel und Level, sonst nach der mittleren Stärke der Gegner, mit jedem neuen Tisch im Wechsel
-// In der geheimen Runde geht es ab dem dritten Level eines Kapitels zum Boss nach Hause
-const taleRoom = l =>
-    l.gast && (l.heim || (l.id % 5 !== 1 && l.id % 5 !== 2))
-      ? 'n_' + l.gast
-      : l.chapter > 4
-        ? Rooms.place(4, 1)
-        : Rooms.place(l.chapter, (l.id - 1) % 5),
+// In der geheimen Runde spielt jedes Kapitel beim Boss zu Hause
+const taleRoom = l => (l.gast ? 'n_' + l.gast : l.chapter > 4 ? Rooms.place(4, 1) : Rooms.place(l.chapter, (l.id - 1) % 5)),
   gradeOf = ids => Math.round(ids.reduce((a, id) => a + byId[id].level, 0) / ids.length) - 1,
   nextRoom = () => festRoom() || nachtOrt() || Rooms.place(gradeOf(opts.picks), opts.trip || 0);
 /* Feiertag: Fest-Tisch statt des normalen Orts, abschaltbar (opts.festOff). Er bringt eigene Farben und ein eigenes Muster mit */
@@ -4092,6 +4139,7 @@ const info = () => {
 function draw() {
   if (S.watt) return wDraw();
   stage.classList.toggle('over', S.phase === 'done');
+  fallZeichen();
   const r = S.phase === 'done' ? S.result : null,
     hit = new Set(r && r.shown ? r.winners.flatMap(w => w.five) : []);
   const mark = c => (!hit.size ? '' : hit.has(c) ? 'hit' : 'off');
@@ -4418,6 +4466,14 @@ $('mood').onclick = () => {
   if (!el.hidden) return (el.hidden = true);
   emoBar();
   el.hidden = false;
+  document.querySelectorAll('.quip').forEach(x => x.remove());
+  // Daneben tippen schließt die Leiste
+  const zu = e => {
+    if (el.contains(e.target)) return;
+    document.removeEventListener('pointerdown', zu, true);
+    if (!$('mood').contains(e.target)) el.hidden = true;
+  };
+  document.addEventListener('pointerdown', zu, true);
 };
 function emoBar() {
   // oben 4, unten 4. Online stehen daneben die schnellen Sprüche
@@ -4444,6 +4500,7 @@ function emoBar() {
     el.hidden = true;
     emoWahl();
   };
+  fallLeiste(el);
 }
 function emoWahl() {
   // am Tisch aussuchen, welche 8 Emojis in der Leiste sind
@@ -5304,6 +5361,12 @@ const speakFace = (i, t) => {
   const a = seatEls[i] && seatEls[i].querySelector('.ava');
   if (a && !(a._w && !/^[a-z]/.test(a._w))) feel(i, 'talk', Math.min(3400, 700 + t.length * 45));
 };
+/* Blickrichtung direkt an die Augen schreiben, nicht an die ganze Figur: Sonst rechnet der Browser bei jedem Zug alle Figuren am Tisch neu durch (2000 Teile) */
+const blick = (a, x, y) =>
+  a.querySelectorAll('.lv-iris').forEach(e => {
+    e.style.setProperty('--gx', x + 'px');
+    e.style.setProperty('--gy', y + 'px');
+  });
 // Blick: x und y in Prozent der Bühne
 function look(i, [x, y]) {
   const a = seatEls[i] && seatEls[i].querySelector('.ava');
@@ -5313,8 +5376,7 @@ function look(i, [x, y]) {
     dx = ((x - sx) * W) / H,
     dy = y - sy,
     l = Math.hypot(dx, dy) || 1;
-  a.style.setProperty('--gx', ((dx / l) * 1.3).toFixed(2) + 'px');
-  a.style.setProperty('--gy', ((dy / l) * 0.9).toFixed(2) + 'px');
+  blick(a, ((dx / l) * 1.3).toFixed(2), ((dy / l) * 0.9).toFixed(2));
 }
 const lookAll = to => {
   if (S) S.players.forEach((p, i) => look(i, to));
@@ -5887,6 +5949,7 @@ async function playOn() {
         const mine = S.result.winners.some(w => !w.seat);
         sfx(mine ? winSound(S.result.winners.find(w => !w.seat).amount / S.bb) : S.players[0].folded ? 'chip' : 'lose');
         crowdEnd();
+        fallNachHand();
         await payWin();
       }
     } else {
@@ -7010,7 +7073,7 @@ function moods() {
 }
 function sheet(inner) {
   const el = $('sheet');
-  el.classList.remove('papier', 'breit');
+  el.classList.remove('papier', 'breit', 'fallweit');
   el.innerHTML = inner + '<button class="act go">Schließen</button>';
   el.hidden = false;
   el.lastChild.onclick = () => (el.hidden = true);
@@ -7128,6 +7191,8 @@ function askMe(on) {
     $('pall').onclick = () => set(L.maxRaiseTo);
     show(false);
     $('pre').hidden = true;
+    const s0 = S;
+    if (!S.day && !nachtBlind()) setTimeout(() => skip && S === s0 && S.phase === 'bet' && S.toAct === 0 && Coach.study(S), 220); // jetzt rechnen, dann ruckelt es beim Tippen nicht
     if (Date.now() - preSeen < 400) {
       const box = $('acts');
       box.style.pointerEvents = 'none';
@@ -7950,8 +8015,7 @@ function club() {
     me = $('clubme'),
     any = l => l[Math.floor(Math.random() * l.length)],
     gx = (e, x, y) => {
-      e.style.setProperty('--gx', x + 'px');
-      e.style.setProperty('--gy', y + 'px');
+      blick(e, x, y);
     };
   seats.forEach(
     (s, i) =>
@@ -8401,7 +8465,8 @@ const HOW = {
   aura_storm: 'Nur durch einen Straight Flush',
   aura_royal: 'Nur durch einen Royal Flush',
   aura_legend: 'Nur für den Sieg über den Diamantkönig (Story-Level 25)',
-  aura_shadow: 'Geheim. Wer die Story schafft, kommt der Sache näher'
+  aura_shadow: 'Geheim. Wer die Story schafft, kommt der Sache näher',
+  spuernase: 'Nur für Spürnasen. Manchmal liegt am Tisch mehr als nur Karten'
 };
 const SOURCE = {
   earn: ['Erfolg', 'Nur durch Spielen'],
@@ -9598,7 +9663,7 @@ function netStart() {
     knocked = k;
     sentAt = Date.now();
     Net.call('tick', { room: cur.code }).catch(() => {});
-  }, 700);
+  }, 250);
 }
 function heard(v) {
   const was = cur;
@@ -9674,6 +9739,27 @@ const put2 = s => {
   });
   if (cur.team) Object.assign(S, { team: cur.team, buy: 5000 });
 };
+/* Dein eigener Zug steht sofort auf dem Tisch, nicht erst nach dem Weg zum Server und zurück. netVor merkt sich den Stand davor:
+   Bestätigt der Server den Zug, ist nichts mehr zu tun. Sieht er es anders (Zeit abgelaufen, keine Verbindung), geht es von dort weiter */
+let netVor = null;
+const netZurueck = () => {
+  if (netVor) S = netVor.s;
+  netVor = null;
+};
+async function netZug(i, a) {
+  const before = S.players[i].bet;
+  P.act(S, a);
+  draw();
+  moodsNet();
+  if (i) chatAct(i);
+  potTalk();
+  crowdAct(S.players[i], before);
+  if (S.players[i] && S.players[i].last === 'All-in') reactAllin(i);
+  const p = S.players[i];
+  betSound(p, before);
+  note(`${p.name}: ${p.last}${p.bet > before ? ' ' + fmt(p.bet) : ''}`);
+  await acted(i, before);
+}
 function still(f) {
   if (f.k === 'act') P.act(S, f.a);
   else put2(f.s);
@@ -9700,6 +9786,7 @@ async function playNet() {
   const my = ++run,
     on = () => my === run;
   let mine = [];
+  netVor = null;
   while (on()) {
     if (!cur) return setup(true);
     if (cur.state !== 'table') {
@@ -9711,6 +9798,7 @@ async function playNet() {
     let todo = cur.frames.filter(f => f.n > netN);
     if (todo.length && ((todo.length > 3 && tooLate()) || (!S && todo.length > 1) || (netN && cur.frames[0].n > netN + 1 && todo.length > 1))) {
       // später dazugekommen oder lange weg: direkt zum aktuellen Stand
+      netZurueck();
       if (cur.frames[0].n > netN) todo = cur.frames;
       todo.forEach(still);
       mine = [];
@@ -9724,6 +9812,14 @@ async function playNet() {
     if (todo.length) {
       const f = todo[0];
       netN = f.n;
+      if (netVor) {
+        const v = netVor.a;
+        if (f.k === 'act' && !f.i && f.a.type === v.type && (v.type !== 'raise' || f.a.amount === v.amount)) {
+          netVor = null; // ist schon zu sehen
+          continue;
+        }
+        netZurueck();
+      }
       if (f.k === 'deal' && fxLeft()) {
         await wait(Math.min(4000, fxLeft() + 100));
         if (!on()) return;
@@ -9753,24 +9849,14 @@ async function playNet() {
           await dealHands();
         }
       } else if (f.k === 'act') {
-        if (f.i) {
+        if (f.i && !(S.people[f.i] || {}).name) {
+          // nur Bots denken kurz nach, ein Mensch hat das schon getan
           if (Math.random() < 0.35) feel(f.i, 'think');
           await wait(380 * speed());
           if (!on()) return;
           feel(f.i, '');
         }
-        const before = S.players[f.i].bet;
-        P.act(S, f.a);
-        draw();
-        moodsNet();
-        if (f.i) chatAct(f.i);
-        potTalk();
-        crowdAct(S.players[f.i], before);
-        if (S.players[f.i] && S.players[f.i].last === 'All-in') reactAllin(f.i);
-        const p = S.players[f.i];
-        betSound(p, before);
-        note(`${p.name}: ${p.last}${p.bet > before ? ' ' + fmt(p.bet) : ''}`);
-        await acted(f.i, before);
+        await netZug(f.i, f.a);
       } else {
         await wait(350 * speed());
         if (!on()) return;
@@ -9848,16 +9934,21 @@ async function playNet() {
             if (!on() || netN !== n) return;
             if (k < 2) return setTimeout(() => send(k + 1), 900);
             toast(e.message);
+            netZurueck();
             S.sentN = 0;
+            draw();
             ring();
           }
         };
+      netVor = { a, s: JSON.parse(JSON.stringify(S)) };
       send(0);
+      $('acts').innerHTML = '';
+      await netZug(0, a);
       continue;
     }
     if (S) {
       idle();
-      if (S.phase === 'bet') netRing(S.toAct);
+      if (S.phase === 'bet' && !netVor) netRing(S.toAct);
     }
     await new Promise(r => {
       bell = r;
@@ -10229,6 +10320,7 @@ function stackRight(el) {
   if (oc) col.append(oc);
 }
 function lounge() {
+  if (Net.warm) Net.warm();
   setTimeout(loadOnc, 300);
   const el = $('lounge'),
     err = netErr ? `<p class="err">${netErr}</p>` : '',
@@ -12534,7 +12626,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798242512';
+const BUILD = '1798248981';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -12979,6 +13071,289 @@ function pawnShop() {
         })
     );
 }
+/* ---------- Die Spur: Notizbuch, goldener Spruch in der Leiste, zerrissenes Bild (Rätsel und Regeln in fall.js) ----------
+   Nur am eigenen Pokertisch und nur, solange die geheime Runde noch zu ist */
+let fallFrei = null; // Hand, in der schon gefragt wurde
+const fallTisch = () => spurAn() && !!S && !S.online && !S.team && !S.story && !S.day && !S.watt && !S.guide && !S.nacht,
+  fallSchon = () => !!fallFrei && fallFrei.s === S && fallFrei.h === S.handNo,
+  fallKann = () => fallTisch() && !!Fall.station(life.fall);
+/* Das Bild: ein Schnitt durch das Haus, mit Tinte auf altem Papier. 4 mal 3 Teile, TEIL sagt, welche Station welches Feld aufdeckt */
+const TEIL = [1, 6, 3, 5, 4, 9, 10, 11, 7, 2, 8, 0];
+let fallMal = null; // erst gemalt, wenn jemand das Notizbuch aufschlägt
+const fallBild = (n, neu = -1) => (fallMal || (fallMal = fallMaler()))(n, neu);
+function fallMaler() {
+  const INK = '#4e3319',
+    l = (d, w = 1.6, c = INK, o = '') =>
+      `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${o}/>`,
+    f = (d, c, o = '') => `<path d="${d}" fill="${c}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round" ${o}/>`,
+    o = (x, y, r, c = 'none', w = 1.3) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="${w}"/>`,
+    e = (x, y, a, b, c = 'none', w = 1.5) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" stroke="${INK}" stroke-width="${w}"/>`,
+    t = (x, y, s, z, c = INK, r = 0) =>
+      `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="middle" font-weight="700" ${r ? `transform="rotate(${r} ${x} ${y})"` : ''}>${z}</text>`,
+    ding = (k, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">${DING[k].replace(/<\/?svg[^>]*>/g, '')}</g>`,
+    viele = (n, g) => Array.from({ length: n }, (_, i) => g(i)).join('');
+  const treppe = (() => {
+      // von oben rechts nach unten links
+      let d = 'M446 88';
+      for (let i = 0; i < 15; i++) d += `h-21v${i < 5 ? 7 : 6.4}`;
+      return d;
+    })(),
+    stuhl = (x, y, s = 1) =>
+      `<g transform="translate(${x} ${y}) scale(${s})">${f('M-13-30q13-9 26 0l-2 24h-22z', '#c9ab78')}${f('M-14-6h28l-3 9h-22z', '#b8935a')}${l('M-10 3v13M10 3v13', 2)}</g>`,
+    kerze = (x, y, h) =>
+      `<circle cx="${x}" cy="${y - h - 7}" r="15" fill="#ffc94d" opacity=".35"/>${f(`M${x - 4} ${y}v-${h}h8v${h}z`, '#c4423a')}${f(`M${x} ${y - h - 15}q6 8 0 14-6-6 0-14z`, '#ffcf4a')}`;
+  // Szene ohne Risse, 480 mal 270
+  const szene = `<rect width="480" height="270" fill="#ead9b0"/>
+    <rect y="92" width="480" height="84" fill="#cdb27c"/><rect y="176" width="480" height="94" fill="#c9b6c9"/>
+    ${viele(26, i => l(`M${(i * 83) % 470} ${100 + ((i * 29) % 70)}l${6 + (i % 4) * 3} ${i % 2 ? 2 : -2}`, 1, '#a5854c'))}
+    ${l('M0 90h446M0 177h54M118 177h362', 3)}
+    ${l('M0 266h480', 2.4)}
+    ${f('M10 88V52h50v36z', '#c98a5f')}${viele(3, y => viele(3, x => l(`M${10 + x * 17 + (y % 2) * 8} ${52 + y * 12}v12M10 ${64 + y * 12}h50`, 1)))}
+    ${l('M76 88L88 44', 3.4)}${f('M82 42l14 4-4 16-14-5z', '#b9c0c6')}${f('M22 34q14-14 32 0z', '#8a5a33')}${l('M16 36h44', 3)}${o(100, 22, 12, '#fff3d0')}${l('M100 14v8l5 4', 1.6)}
+    ${e(182, 66, 44, 12, '#3f8a5a')}${l('M160 76l-6 12M204 76l6 12', 2.4)}${f('M150 58l14-3 3 8-14 3zM206 56l13 4-3 8-13-4z', '#fff')}${ding('rose', 183, 66, 1.5)}
+    ${o(300, 42, 29, '#2d3a63', 3)}${f('M308 24a17 17 0 1 0 8 27 20 20 0 0 1-8-27z', '#ffe08a')}${l('M271 42h58M300 13v58', 1.6)}${l('M284 84l18-10M300 72l6 6', 2)}${f('M296 66q8-2 12 6l-8 4z', '#b9c0c6')}
+    ${f('M392 22h62v28h-62z', '#f6ecd0')}${t(423, 44, 22, '30')}${l('M423 56v22M414 69l9 10 9-10', 3, '#b3261e')}${f('M372 62q-2 14 8 22 0-14-8-22z', '#3f8a5a')}
+    ${l(treppe, 3)}
+    ${viele(6, i => `<g transform="translate(${362 - i * 21} ${116 + i * 6.6}) rotate(-28) scale(.8)">${e(0, 0, 6, 3, INK)}${e(-8, 0.6, 2.4, 2, INK)}</g>`)}
+    ${t(178, 118, 21, '60?', '#b3261e', -8)}${viele(4, i => l(`M${128 + i * 5} 134v14`, 1.8))}${l('M125 146l24-10', 1.8)}${viele(4, i => l(`M${156 + i * 5} 128v14`, 1.8))}${l('M153 140l24-10', 1.8)}
+    ${f('M22 174v-44q20-26 40 0v44z', '#8b5a4a')}${o(54, 152, 2.6, '#e2b64a')}<path d="M8 112q30-14 70-2 14 12 4 30-24 8-58 2-24-8-16-30z" fill="#b3261e" opacity=".55"/>${t(44, 128, 13, 'Mitternacht', '#3a0d0a', -6)}
+    ${f('M380 98h84l-3 68h-84z', '#f6ecd0')}${viele(6, i => o(392, 108 + i * 10, 2.4) + t(428, 112 + i * 10, 10, '? ? ?', '#8a6a44'))}${o(422, 98, 3, '#b3261e')}
+    ${kerze(142, 262, 26)}${kerze(166, 262, 40)}${kerze(192, 262, 20)}${l('M126 263h84', 2.4)}
+    ${ding('rose', 40, 254, 1.7)}${viele(3, i => e(82 + i * 9, 258 - i * 5, 10, 3.6, ['#c4423a', '#3f6f9a', '#e2b64a'][i]))}${l('M20 214q30-16 74-6', 1.4, '#7a5a86')}
+    ${stuhl(256, 214, 0.95)}${stuhl(299, 208, 0.95)}${stuhl(342, 214, 0.95)}${ding('rose', 256, 208, 0.75)}${ding('koffer', 299, 192, 0.9)}${ding('kelle', 343, 206, 0.8)}
+    ${e(299, 244, 58, 14, '#5b4a86')}${ding('kerze', 284, 243, 0.9)}${ding('kranz', 316, 238, 0.8)}
+    ${stuhl(420, 236, 1.55)}${ding('spiegel', 420, 206, 1.7)}${l('M378 196l8 6M462 194l-8 6M372 222h10M468 222h-10', 1.6, '#7a5a86')}`;
+  // Risskanten zwischen den Feldern: für beide Nachbarn dieselbe Linie
+  const rnd = n => {
+      const x = Math.sin(n * 127.1) * 43758.5;
+      return x - Math.floor(x);
+    },
+    kante = (x0, y0, x1, y1, n) =>
+      Array.from({ length: 6 }, (_, i) => {
+        const q = i + 1 === 6 ? 0 : (rnd(n * 9 + i) - 0.5) * 11,
+          k = (i + 1) / 6,
+          steil = x0 === x1;
+        return [x0 + (x1 - x0) * k + (steil ? q : 0), y0 + (y1 - y0) * k + (steil ? 0 : q)];
+      }),
+    rand = (n, frei) => (frei ? null : n),
+    form = i => {
+      const x = (i % 4) * 120,
+        y = Math.floor(i / 4) * 90,
+        glatt = (a, b, c, d) => [[c, d]],
+        h = (r, c) => (r === 0 || r === 3 ? null : 10 + r * 4 + c),
+        v = (r, c) => (c === 0 || c === 4 ? null : 40 + r * 5 + c),
+        r = y / 90,
+        c = x / 120,
+        zug = (a, b, p, q, n) => (rand(n, n === null) === null ? glatt(a, b, p, q) : kante(a, b, p, q, n)),
+        um = l => l.slice(0, -1).reverse(),
+        oben = zug(x, y, x + 120, y, h(r, c)),
+        rechts = zug(x + 120, y, x + 120, y + 90, v(r, c + 1)),
+        unten = zug(x, y + 90, x + 120, y + 90, h(r + 1, c)),
+        links = zug(x, y, x, y + 90, v(r, c));
+      return [[x, y], ...oben, ...rechts, ...um(unten), [x, y + 90], ...um(links)].map(p => p.map(z => z.toFixed(1)).join(' ')).join('L');
+    };
+  let fertig = '';
+  /* n: so viele Stücke hast du, neu: dieses kommt gerade dazu (oder -1) */
+  return (n, neu = -1) => {
+    fertig =
+      fertig
+      || `<defs><g id="fallszene">${szene}</g>${TEIL.map(i => `<clipPath id="fallk${i}"><path d="M${form(i)}z"/></clipPath>`).join('')}</defs>`;
+    return `<svg class="fallbild" viewBox="-6 -6 492 282" aria-hidden="true">${fertig}${TEIL.map((i, s) =>
+      s < n
+        ? `<g class="fstk ${s === neu ? 'neu' : ''}"><g clip-path="url(#fallk${i})"><use href="#fallszene"/></g><path d="M${form(i)}z" fill="none" stroke="#fffaf0" stroke-width="1.6" stroke-opacity=".75"/></g>`
+        : `<g><path d="M${form(i)}z" fill="#00000026" stroke="#ffffff30" stroke-width="1.2" stroke-dasharray="5 4"/><text x="${(i % 4) * 120 + 60}" y="${Math.floor(i / 4) * 90 + 56}" text-anchor="middle" font-size="30" fill="#ffffff40" font-weight="700">?</text></g>`
+    ).join('')}</svg>`;
+  };
+}
+/* ---------- Notizbuch ---------- */
+function fallBuch(neu = -1) {
+  const f = life.fall;
+  if (!f) return;
+  const s = Fall.station(f),
+    tp = Fall.tipps(f, today()),
+    N = Fall.STATION.length;
+  sheet(
+    `<div class="fallbuch"><div class="flinks">${fallBild(f.n, neu)}<p class="fstand">${f.n === N ? 'Das Bild ist vollständig.' : `${f.n} von ${N} Stücken`}</p></div><div class="frechts"><b>Mein Notizbuch</b><ol class="fnotiz">${
+      Fall.STATION.slice(0, f.n)
+        .map((x, i) => `<li class="${i === neu ? 'neu' : ''}"><span class="ava">${face(x.wer)}</span><span>${x.notiz}</span></li>`)
+        .join('') || '<li class="leer">Hier steht bald, was du herausfindest.</li>'
+    }</ol>${
+      s
+        ? `<div class="fraetsel"><small>Wen fragst du als Nächstes?</small><q>${s.raetsel}</q>${tp.map((x, i) => `<p><b>Tipp ${i + 1}:</b> ${x}</p>`).join('')}${f.b === 1 ? `<p><b>${byId[s.wer].name}:</b> „${s.erst}“</p>` : ''}</div><p class="q">${
+            f.n || f.f
+              ? tp.length < 2
+                ? 'Neuer Tipp: morgen, oder wenn du den Falschen fragst.'
+                : 'In den Steckbriefen der Bots steht mehr über sie.'
+              : 'Hol die Person an deinen Tisch, tipp auf 🙂 und stell deine Frage. Sie ist golden.'
+          }</p>`
+        : ''
+    }</div></div>`
+  );
+  const el = $('sheet'),
+    li = el.querySelector('.fnotiz');
+  el.classList.add('fallweit');
+  li.scrollTop = li.scrollHeight;
+  if (f.b === 1 && s && s.bed === 'dunkel' && Fall.dunkel(new Date().getHours())) delete f.b;
+}
+/* Ein gefalteter Zettel unter deinen Karten: so fängt es an */
+function fallZettel() {
+  if (
+    life.fall
+    || !fallTisch()
+    || S.duel
+    || S.boss !== undefined
+    || S.handNo < 3
+    || Object.keys(tale.stars).length < 2
+    || !$('sheet').hidden
+    || !$('talk').hidden
+  )
+    return false;
+  Fall.an(life, today());
+  keepLife();
+  sfx('n_karte');
+  sheet(
+    `<div class="fallzettel"><small>Unter deinen Karten liegt ein Zettel.</small><p>Psst! Hier stimmt etwas nicht.</p><p>${Fall.STATION[0].raetsel}</p><p>Und sag es keinem!</p></div>`
+  );
+  const el = $('sheet'),
+    b = el.lastChild;
+  el.classList.add('fallweit');
+  b.textContent = 'Einstecken';
+  b.onclick = () => {
+    fallBuch();
+    fallZeichen();
+  };
+  return true;
+}
+/* Goldener Punkt am Emoji-Knopf, solange du in dieser Hand noch fragen kannst */
+function fallZeichen() {
+  const m = $('mood');
+  if (m) m.classList.toggle('hatspur', fallKann() && !fallSchon());
+}
+/* Der Teil der Leiste mit deinem Spruch. Wird von emoBar angehängt */
+function fallLeiste(el) {
+  el.classList.remove('mitspur');
+  if (!fallTisch() || !life.fall) return;
+  const s = Fall.station(life.fall),
+    x = document.createElement('div'),
+    schon = fallSchon();
+  x.className = 'fallfeld';
+  el.classList.add('mitspur');
+  x.innerHTML = `${
+    s
+      ? `<button class="ffrage" ${schon ? 'disabled' : ''}><small>${schon ? 'Nächste Hand wieder, sonst fällt es auf' : 'Leise fragen'}</small>„${s.frage}“</button>`
+      : ''
+  }<button class="fbuch">📓 Notizbuch <i>${life.fall.n}/${Fall.STATION.length}</i></button>`;
+  el.append(x);
+  x.querySelector('.fbuch').onclick = () => {
+    el.hidden = true;
+    fallBuch();
+  };
+  const q = x.querySelector('.ffrage');
+  if (q)
+    q.onclick = () => {
+      const l = S.players.map((p, i) => i).filter(i => i && byId[S.players[i].id]);
+      sfx('tap');
+      x.innerHTML = `<p class="fwen">Wen fragst du?</p><div class="fleute">${l.map(i => `<button data-w="${i}"><span class="ava">${face(S.players[i].id)}</span><b>${S.players[i].name}</b></button>`).join('')}</div>`;
+      x.querySelectorAll('[data-w]').forEach(
+        b =>
+          (b.onclick = () => {
+            el.hidden = true;
+            fallFrage(+b.dataset.w);
+          })
+      );
+    };
+}
+async function fallFrage(i) {
+  const s = Fall.station(life.fall),
+    tisch = S,
+    id = S.players[i].id,
+    da = () => S === tisch && $('setup').hidden && S.players[i] && S.players[i].id === id;
+  if (!s) return;
+  fallFrei = { s: S, h: S.handNo };
+  fallZeichen();
+  ruf(0, s.frage);
+  sfx('tap');
+  feel(i, 'think');
+  await wait(1500);
+  feel(i, '');
+  if (!da()) return;
+  const x = Fall.frag(life, id, { tag: today(), std: new Date().getHours(), typ: Talk.ARCH[id] });
+  if (!x) return;
+  keepLife();
+  if (x.art !== 'richtig') {
+    document.querySelectorAll('.quip').forEach(q => q.remove());
+    if (opts.chat === false) toast(`${byId[id].name}: ${x.text}`);
+    else ruf(i, x.text);
+    if (x.art === 'falsch' && life.fall.f <= 2) setTimeout(() => da() && toast('Neuer Tipp im Notizbuch'), 2600);
+    return;
+  }
+  sfx('n_punkt');
+  talk(
+    s.antwort.map(t => [id, t]),
+    x.ende ? 'Danke, Hans' : 'Merken',
+    () => {
+      sfx('n_karte');
+      if (x.ende) fallPreis();
+      fallBuch(x.neu);
+      if (x.ende) {
+        const b = $('sheet').lastChild;
+        b.textContent = 'Und die Mütze?';
+        b.onclick = fallMuetze;
+      }
+    }
+  );
+}
+function fallPreis() {
+  if (!Money.owns(purse, Fall.PREIS)) purse.own.push(Fall.PREIS);
+  Money.cash(purse, Story.reward(Story.LEVELS[24], factor()).chips);
+  bank();
+}
+function fallMuetze() {
+  const w = Object.assign({}, purse.wear, { hat: Fall.PREIS });
+  sheet(
+    `<div class="fallmuetze"><span class="ava">${Faces.me(w, purse.look)}</span><div><b>Spürnase</b><p>Diese Mütze gibt es nicht zu kaufen. Nur wer alle zwölf Stücke findet, bekommt sie.</p><p>Dazu ${full(Story.reward(Story.LEVELS[24], factor()).chips)} Chips von Hans, damit du den Mund hältst.</p><div class="btns"><button class="act go" id="fauf">Aufsetzen</button></div></div></div>`
+  );
+  sfx('win3');
+  effect('confetti');
+  $('sheet').lastChild.textContent = 'Später';
+  $('sheet').lastChild.className = 'act fold';
+  $('fauf').onclick = () => {
+    purse.wear = w;
+    bank();
+    $('sheet').hidden = true;
+    draw();
+  };
+}
+/* Nach jeder Hand: Bedingung „gewinn erst eine Hand“ */
+function fallNachHand() {
+  if (!fallTisch() || !life.fall || !S.result || !S.result.winners.some(w => !w.seat)) return;
+  const s = Fall.station(life.fall);
+  if (
+    !Fall.sieg(
+      life,
+      S.players.map(p => p.id)
+    )
+  )
+    return;
+  keepLife();
+  const i = S.players.findIndex(p => p.id === s.wer);
+  setTimeout(() => S.players[i] && S.players[i].id === s.wer && chat(i, 'talk', true, 'Na gut. Jetzt darfst du mich fragen.'), 1800);
+}
+/* Im Club liegt das Notizbuch auf dem Tisch, sobald du eins hast */
+function fallClub(C) {
+  if (!spurAn() || !life.fall) return;
+  const e = document.createElement('button'),
+    go = $('clubgo');
+  if (!go) return;
+  e.className = 'clubbuch';
+  e.setAttribute('aria-label', 'Dein Notizbuch');
+  e.innerHTML = `<svg viewBox="0 0 40 46"><path d="M5 4q0-3 3-3h27v38H9q-4 0-4 4z" fill="#6b2f22" stroke="#2e120b" stroke-width="1.4"/><path d="M5 43q0-4 4-4h26v5H9q-4 0-4-1z" fill="#f1e4c0" stroke="#2e120b" stroke-width="1.2"/><path d="M11 1v38" stroke="#4a1d13" stroke-width="2"/><rect x="15" y="8" width="16" height="10" rx="1.500" fill="#e8d3a0"/><circle cx="21" cy="12.500" r="2.800" fill="none" stroke="#4e3319" stroke-width="1.300"/><path d="M23 14.500l3 2.500" stroke="#4e3319" stroke-width="1.500" stroke-linecap="round"/><path d="M30 39v6l-2.500-2-2.500 2v-6z" fill="#d8322f"/></svg><i>${life.fall.n}/${Fall.STATION.length}</i>`;
+  go.parentNode.append(e);
+  e.onclick = () => {
+    sfx('n_karte');
+    fallBuch();
+  };
+}
 /* ---------- Der Film zur geheimen Runde ----------
    Läuft einmal, wenn Level 30 geschafft ist (reveal in 17_lernstory.js) oder beim ersten Besuch der geheimen Seite. Gemalt wird in geheimfilm.js, die Musik liegt
    in stimme/geheim.m4a, die vier Sätze sind dieselben wie in Nachtlevel.GRUSS. Antippen springt zum Ende, dort stehen Preise und Knöpfe */
@@ -13422,6 +13797,14 @@ function nachtGruss() {
 }
 // Der Film noch einmal, zum Beispiel für Freunde, die danebensitzen
 const nachtFilm = () => geheimFilm([['go', 'Zu den Nachtgästen', () => sfx('card')]]);
+// „Primus, Secundus und Tertius“: Gleiches am Anfang fällt weg
+const nachtLeute = ids => {
+  const n = ids.map(id => byId[id].name),
+    w = n[0].split(' ')[0],
+    alle = n.length > 1 && n.every(x => x.startsWith(w + ' ')),
+    k = alle ? n.map(x => x.slice(w.length + 1)) : n;
+  return k.length < 2 ? k[0] : `${k.slice(0, -1).join(', ')} und ${k[k.length - 1]}`;
+};
 const nachtBild = (id, zu) => `<span class="numriss ${zu ? 'zu' : ''}">${Faces.umriss(id)}</span>`;
 function nachtSeite(l, busy) {
   const LV = Story.LEVELS,
@@ -13447,7 +13830,7 @@ function nachtSeite(l, busy) {
         `<button class="${x.nacht ? 'nboss' : ''}" data-l="${x.id}" aria-pressed="${x.id === l.id}" ${Story.unlocked(tale, x.id) ? '' : 'disabled'}><span class="ava">${x.nacht && !Story.unlocked(tale, x.id) ? '<b class="q">?</b>' : face(x.who)}</span><span class="nt"><b>${x.nacht ? 'Boss' : num(x) + '. ' + x.title}</b><span>${starRow(tale.stars[x.id] || 0)}</span></span></button>`
     )
     .join('')}</div>
-  <div id="brief" class="box"><div><h3>${b ? `${b.name} <small>${b.type}</small>` : `${num(l)}. ${l.title}`}</h3>${
+  <div id="brief" class="box"><div><h3>${b ? `${b.name} <small>${b.type}</small>` : `${num(l)}. ${l.title} <small>gegen ${nachtLeute(l.foes)}</small>`}</h3>${
     b
       ? `<p class="nregel2"><i>${NBILD[b.id]}</i><span><b>${Nacht.REGEL[b.id][0]}:</b> ${Nacht.REGEL[b.id][1]}</span></p><p><b>Ziel:</b> Gewinn das Duell. Nach ${l.goal.duel} Händen zählt, wer mehr Chips hat.</p>`
       : nachtAufgabe(l)
@@ -14063,6 +14446,7 @@ const spurAn = () => !DEMO && !nachtAuf() && Object.keys(tale.stars).length > 0,
   };
 /* Am Tisch, vor einer neuen Hand */
 function spurTisch(bots) {
+  if (fallZettel()) return true;
   if (!spurAn() || S.online || S.team || S.story || !Spuren.darf(life, today(), tale.stars, nachtzeit())) return false;
   const x = Spuren.satz(
     life,
@@ -14175,6 +14559,7 @@ function spurSchatten(C, L) {
 /* Aufruf beim Betreten des Clubs. Liefert die Uhr zum Abstellen */
 function spurAuf(C, L) {
   if (!spurAn()) return 0;
+  fallClub(C);
   spurDing(C, L);
   const s = Spuren.stand(life, today());
   if (calm || s.s === today() || Math.random() > (nachtzeit() ? 0.5 : 0.22)) return 0;
@@ -19964,7 +20349,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798242512"></script>
+<script src="install.js?v=1798248981"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

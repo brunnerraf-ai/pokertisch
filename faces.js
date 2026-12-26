@@ -53,7 +53,16 @@
     kantig: 'M17.500 26c0-7 6-10.500 14.500-10.500S46.500 19 46.500 26v9c0 9-6 13.500-14.500 13.500S17.500 44 17.500 35z',
     herz: 'M17.300 29c0-8.600 6.400-13.400 14.700-13.400S46.700 20.400 46.700 29c0 7-3 12-7 15.500-2.500 2.200-5 3.700-7.700 3.700s-5.200-1.500-7.700-3.700c-4-3.500-7-8.500-7-15.500z'
   };
-  const face = id => (id === 'schatten' ? dunkel(schattenbild(0, 1)) : draw(FACES[id] || FACES.du, id, { live: 1, still: 1, sp: SP[id] }));
+  // Die Schatten der Bosse (sch_…): die Figur dahinter, abgedunkelt
+  const VOR = id => /^sch_/.test(id) && FACES[id.slice(4)] && id.slice(4),
+    schwarz = (id, still) =>
+      dunkel(draw(FACES[id], id, { live: 1, still, sp: Object.assign({}, SP[id], { eye: Object.assign({}, SP[id].eye, NACHTAUGE) }) }));
+  const face = id =>
+    id === 'schatten'
+      ? dunkel(schattenbild(0, 1))
+      : VOR(id)
+        ? schwarz(VOR(id), 1)
+        : draw(FACES[id] || FACES.du, id, { live: 1, still: 1, sp: SP[id] });
   // o.body ersetzt den gezeichneten Oberkörper, o.over liegt ganz oben, o.full zeichnet ohne Hintergrund und Rahmen
   function draw(f, id, o = {}) {
     const H = f.hc,
@@ -604,6 +613,8 @@
       '<path d="M20 21c0-16 6-13 12-11 6-2 12-5 12 11z" fill="#8a5a2b"/><path d="M20 19q12 4 24 0v5H20z" fill="#2b1a0c"/><path d="M5 18c10 8 44 8 54 0-3 11-51 11-54 0z" fill="#6d4420"/><path d="M20 18q12 4 24 0v3q-12 4-24 0z" fill="#2b1a0c"/>',
     panama:
       '<path d="M20 21c0-13 6-12 12-11 6-1 12-2 12 11z" fill="#efe3c2"/><path d="M20 17.500h24v4H20z" fill="#1d1d1f"/><ellipse cx="32" cy="22.500" rx="21" ry="3.800" fill="#e2d3ab"/><path d="M22 14h20M21 11h22" stroke="#cdbb8a" stroke-width=".6"/>',
+    spuernase:
+      '<path d="M18 23Q15 3 32 2.500 49 3 46 23q-14-5-28 0z" fill="#a9854f" stroke="#5d4322" stroke-width=".9"/><path d="M22 6.500q-3 8-2 15M28 3.500q-2 9-1.500 16.500M36 3.500q2 9 1.500 16.500M42 6.500q3 8 2 15M18 10q14-4 28 0M17.200 16q14.800-4.500 29.600 0" stroke="#7d5c2f" stroke-width="1.100" fill="none"/><path d="M20 9.500q12-3.500 24 0M19.500 13.500q12.500-4 25 0" stroke="#d9bd86" stroke-width=".7" fill="none"/><path d="M12 25.500q20-10.500 40 0-2 3.500-6 1.500-14-5.500-28 0-4 2-6-1.500z" fill="#8f6d3c" stroke="#5d4322" stroke-width=".9" stroke-linejoin="round"/><path d="M23 4.500q-7 1-7 11 5-1 8-7zM41 4.500q7 1 7 11-5-1-8-7z" fill="#b8945a" stroke="#5d4322" stroke-width=".8" stroke-linejoin="round"/><path d="M32 3.500q-6-6-8-1.500 1 4.500 8 1.500 6-6 8-1.500-1 4.500-8 1.500z" fill="#6b3a1e" stroke="#3a1d0c" stroke-width=".7" stroke-linejoin="round"/><circle cx="32" cy="3.300" r="1.500" fill="#3a1d0c"/>',
     fedora_red:
       '<path d="M19 21c0-16 5-15 13-12 8-3 13-4 13 12z" fill="#7a1022"/><path d="M19 18.500h26v4H19z" fill="#f2c14e"/><ellipse cx="32" cy="23" rx="22" ry="4" fill="#5d0c19"/><path d="M23 13q4-6 9-4" stroke="#fff" stroke-opacity=".2" stroke-width="2" fill="none"/>',
     tophat_gold:
@@ -1454,6 +1465,7 @@
   }
   const lively = (id, hat) => {
     if (id === 'schatten') return dunkel(schattenbild(0));
+    if (VOR(id)) return schwarz(VOR(id));
     const f = FACES[id] || FACES.du,
       sp = SP[id];
     if (sp) return draw(f, id, { live: 1, sp, over: sp.hat ? '' : HAT[hat] });

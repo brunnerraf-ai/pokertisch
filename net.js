@@ -91,6 +91,13 @@
     if (r.view) seen(r.view);
     return r;
   }
+  /* Weckt den Server, sobald jemand die Online-Seite öffnet. Nach einer Pause braucht er sonst beim ersten Tippen ein bis drei Sekunden */
+  let wach = 0;
+  const warm = () => {
+    if (FAKE || !meta || Date.now() - wach < 240000) return;
+    wach = Date.now();
+    call('warm').catch(() => {});
+  };
   /* ---------- Konto ---------- */
   const profile = async () => {
     if (FAKE) return fake('profile');
@@ -360,6 +367,7 @@
   window.Net = {
     rpc,
     call,
+    warm,
     login,
     choice,
     choose,

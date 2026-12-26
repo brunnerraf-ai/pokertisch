@@ -1,5 +1,6 @@
-/* Die 30 Level der geheimen Runde: sechs Kapitel, jedes gehört einem Boss. Vier Aufgaben mit eigener Regel (nachtregeln.js), dann das Duell (nacht.js).
-   Kennt keine Anzeige. fest: Chips bleiben von Hand zu Hand. heim: spielt schon beim Boss zu Hause (sonst erst ab dem dritten Level). blind: Der Trainer kann hier nicht helfen, weil er die Regel nicht kennt.
+/* Die 30 Level der geheimen Runde: sechs Kapitel, jedes gehört einem Boss. Erst vier Tische gegen sein Gefolge (GEFOLGE in bots.js), jeder mit eigener Regel (nachtregeln.js),
+   dann das Duell (nacht.js). Die letzten Gegner vor dem Finale sind die Schatten der fünf besiegten Bosse.
+   Kennt keine Anzeige. fest: Chips bleiben von Hand zu Hand. blind: Der Trainer kann hier nicht helfen, weil er die Regel nicht kennt.
    goal.max: so viele Hände hast du. goal.gut: bis so viele Hände gibt es 3 und 2 Sterne (bei bleib: so viel Gewinn, bei platz: so viel mal der Anfang) */
 (function (root) {
   'use strict';
@@ -12,51 +13,52 @@
       level: [
         {
           title: 'Rosen vor der Tür',
-          who: 'lisa',
+          who: 'gond',
           regel: 'rosen',
-          foes: ['lisa', 'gerda', 'susi'],
+          foes: ['gond', 'colombina', 'contessa'],
           goal: { art: 'pots', n: 7, max: 18, gut: [12, 15] },
           talk: [
-            ['lisa', 'Schau mal, eine Rose! Und da noch eine. Und … dreißig?'],
-            ['gerda', 'Von Casanova, Schätzchen. Wer eine Rose hat, kann einfach nichts verbergen.'],
-            ['susi', 'Ich zeige sowieso gern, was ich habe!']
+            ['gond', 'Willkommen in Venedig! Vorsicht, die Stufe ist nass. Und voller Rosen.'],
+            ['colombina', 'Die sind alle von Casanova. Wer eine bekommt, muss eine Karte zeigen. Hausregel!'],
+            ['gond', 'Er lässt ausrichten: Erst musst du an uns vorbei.']
           ]
         },
         {
           title: 'Der Liebesbrief',
-          who: 'clara',
+          who: 'colombina',
           regel: 'brief',
-          foes: ['clara', 'ben', 'lisa'],
+          foes: ['colombina', 'gond', 'contessa'],
           fest: true,
           stack: 60,
-          goal: { art: 'plus', n: 40, max: 16, gut: [8, 12] },
+          goal: { art: 'plus', n: 35, max: 16, gut: [8, 12] },
           talk: [
-            ['clara', 'Flaschenpost! „Mein Engel, hier sind die Karten deines Nachbarn.“ Kein Absender.'],
-            ['ben', 'Handschrift erkannt: Casanova. Wahrscheinlichkeit: 100 Prozent.'],
-            ['clara', 'Mal kriegt es den einen, mal den anderen. Lies genau, Landratte!']
+            ['colombina', 'Psst! Ein Briefchen. „Mein Engel, hier sind die Karten deines Nachbarn.“ Ohne Absender.'],
+            ['contessa', 'Ich erkenne die Handschrift. Mir schreibt er auf besserem Papier.'],
+            ['colombina', 'Mal kriegt es den einen, mal den anderen. Lies genau!']
           ]
         },
         {
           title: 'Herzenssache',
-          who: 'susi',
+          who: 'contessa',
           regel: 'herz',
-          foes: ['susi', 'jonas', 'gerda'],
+          foes: ['contessa', 'colombina', 'gelosi'],
           goal: { art: 'herz', n: 9, max: 22, gut: [12, 17] },
           talk: [
-            ['susi', 'Er sammelt Herzen. Wörtlich! Ich hab meins schon abgegeben.'],
-            ['jonas', 'Herzen steigen gerade im Kurs. Ich würde sammeln, solange welche auf dem Tisch liegen.']
+            ['contessa', 'Er sammelt Herzen. Meins hat er zweimal genommen und einmal zurückgegeben.'],
+            ['gelosi', 'HERZEN?! Wessen Herzen?!'],
+            ['contessa', 'Liegt eins auf dem Tisch, nehmen Sie es sich, Kindchen. Bevor er es tut.']
           ]
         },
         {
           title: 'Aus dem Fenster',
-          who: 'bruno',
+          who: 'gelosi',
           regel: 'erwischt',
-          foes: ['bruno', 'rolf', 'igor'],
+          foes: ['gelosi', 'gond', 'contessa'],
           goal: { art: 'pots', n: 7, max: 24, gut: [13, 17] },
           talk: [
-            ['bruno', 'WER WAR AUF MEINEM BALKON?!'],
-            ['igor', 'Der Kluge geht, bevor die Tür aufgeht.'],
-            ['rolf', '… Fenster.']
+            ['gelosi', 'WER WAR AUF MEINEM BALKON?!'],
+            ['gond', 'Der Kluge geht, bevor die Tür aufgeht, Signore. Meine Gondel wartet unten.'],
+            ['gelosi', 'Dreimal lasse ich mich nicht täuschen. Beim dritten Mal erkenne ich dich!']
           ]
         }
       ],
@@ -67,7 +69,7 @@
         goal: { duel: 20 },
         talk: [
           ['casanova', 'Psst. Ich bin durchs Fenster gekommen. Das mache ich immer so.'],
-          ['lisa', 'Vorsicht! Mir hat er beim Flop auch alles versprochen.'],
+          ['gelosi', 'DA IST ER! HALTET IHN! … Gut. Erst die Karten. Dann ich.'],
           ['casanova', 'Und ich meinte jedes Wort. Bis zum Turn.']
         ],
         win: [
@@ -82,52 +84,52 @@
       level: [
         {
           title: 'Der Koffer',
-          who: 'willi',
+          who: 'gino',
           regel: 'kasse',
-          foes: ['willi', 'karl', 'bruno'],
+          foes: ['gino', 'stella', 'zahl'],
           goal: { art: 'koffer', n: 3, max: 22, gut: [11, 16] },
           talk: [
-            ['willi', 'Da steht ein Koffer auf dem Tisch, Partner. Gehört einem gewissen Capot.'],
-            ['karl', 'Frank legt was rein. Frank hat Angst vor Koffer.'],
-            ['willi', 'Jeder zahlt. Aber wer am Ende die besten Karten zeigt, darf reingreifen.']
+            ['gino', 'Chicago, Hinterzimmer. Da steht ein Koffer. Frag nicht, was drin ist.'],
+            ['zahl', 'Laut Buch eins: Blumenzwiebeln.'],
+            ['gino', 'Jeder legt was rein. Wer am Ende die besten Karten zeigt, darf reingreifen. Sagt der Boss.']
           ]
         },
         {
           title: 'Ein Angebot',
-          who: 'nina',
+          who: 'stella',
           regel: 'bluff',
-          foes: ['nina', 'otto', 'rolf'],
-          goal: { art: 'bluff', n: 8, max: 18, gut: [12, 15] },
+          foes: ['stella', 'gino', 'zahl'],
+          goal: { art: 'bluff', n: 6, max: 18, gut: [11, 14] },
           talk: [
-            ['otto', 'Capot sagt, er macht uns ein Angebot. Ich nehme es an! Egal, welches!'],
-            ['nina', 'Er gewinnt seine meisten Pots, ohne je eine Karte zu zeigen. Statistisch faszinierend.'],
-            ['otto', 'Mach du mir bitte kein Angebot. Bitte.']
+            ['stella', 'Weißt du, wie Capot verhandelt, Schatz? Er macht ein Angebot, und alle gehen.'],
+            ['zahl', 'Neun von zehn Pots gewinnt er, ohne eine Karte zu zeigen. Ich führe darüber Buch. Beide Bücher.'],
+            ['stella', 'Mach es ihm nach. Applaus gibt es nur, wenn der Saal leer ist.']
           ]
         },
         {
           title: 'Kopfgeld',
-          who: 'clara',
+          who: 'schrank',
           regel: 'kopf',
-          foes: ['clara', 'willi', 'heidi', 'paul'],
-          goal: { art: 'kopf', n: 3, max: 20, gut: [10, 15] },
+          foes: ['schrank', 'gino', 'stella', 'zahl'],
+          goal: { art: 'kopf', n: 3, max: 22, gut: [11, 16] },
           talk: [
-            ['clara', 'Da hängt ein Steckbrief! Gesucht wird … oh. Das bin ja ich.'],
-            ['heidi', 'Auf mich war einmal eine Million ausgesetzt. Von mir selbst!'],
-            ['willi', 'Capot zahlt. Hol dir den, auf den er zeigt.']
+            ['schrank', 'Steckbrief. Der Boss setzt was aus. Auf einen von uns.'],
+            ['gino', 'Auf uns?! Wir arbeiten für ihn!'],
+            ['schrank', 'Eben. Er weiß, was wir kosten. Hol dir den, auf den er zeigt.']
           ]
         },
         {
           title: 'Zahltag',
-          who: 'jonas',
+          who: 'zahl',
           regel: 'rate',
-          foes: ['jonas', 'susi', 'paul'],
+          foes: ['zahl', 'schrank', 'stella'],
           fest: true,
           stack: 60,
           goal: { art: 'bleib', n: 0, max: 15, gut: [30, 12] },
           talk: [
-            ['jonas', 'Schlechte Nachricht: Dein Schutzgeld ist nicht steuerlich absetzbar.'],
-            ['jonas', 'Schlimmere Nachricht: Es steigt.'],
-            ['paul', 'Wir zahlen gern. Ich nicht. Doch!']
+            ['zahl', 'Ihr Schutzgeld ist fällig. Vor jeder Hand. Es ist leider nicht steuerlich absetzbar.'],
+            ['schrank', 'Und es steigt.'],
+            ['zahl', 'Bleiben Sie im Plus, dann sagen wir dem Boss, Sie wären bereit für ihn.']
           ]
         }
       ],
@@ -138,7 +140,7 @@
         goal: { duel: 22 },
         talk: [
           ['capot', 'Schöner Tisch. Wäre doch schade, wenn ihm etwas passiert.'],
-          ['kalle', 'Dem zahle ich seit Jahren Schutzgeld. In Erdnüssen.'],
+          ['schrank', 'Boss, das ist der, der den Koffer hat. Und das Kopfgeld. Und meinen Respekt.'],
           ['capot', 'Jede Hand ein kleiner Beitrag. Für deine Sicherheit. Vor mir.']
         ],
         win: [
@@ -153,53 +155,53 @@
       level: [
         {
           title: 'Es brodelt',
-          who: 'gerda',
+          who: 'stroh',
           regel: 'suppe',
-          foes: ['gerda', 'heidi', 'max'],
+          foes: ['stroh', 'kasimir', 'moos'],
           goal: { art: 'pots', n: 7, max: 18, gut: [12, 15] },
           talk: [
-            ['gerda', 'Riecht ihr das auch? Suppe! Und keiner von uns kocht.'],
-            ['max', 'Ich habe den Wald schon gerochen, da war er noch ein Busch. Das ist ihr Kessel.'],
-            ['heidi', 'Ich habe einmal einen Buben hineingeworfen, heraus kam ein König! Diesmal ist es wahr.']
+            ['stroh', 'Hallo! Du bist im Wald falsch abgebogen. Das machen alle. Kommt keiner zurück.'],
+            ['kasimir', 'Riechst du das? Sie kocht. Dann verwandelt sich hier alles. Gestern war ich kurz ein Teewagen.'],
+            ['stroh', 'Pass auf den Flop auf! Da kocht immer eine Karte mit!']
           ]
         },
         {
           title: 'Die Suppenkelle',
-          who: 'clara',
+          who: 'kasimir',
           regel: 'kelle',
-          foes: ['clara', 'jonas', 'karl'],
+          foes: ['kasimir', 'stroh', 'krahk'],
           fest: true,
           stack: 60,
           goal: { art: 'plus', n: 50, max: 16, gut: [7, 11] },
           talk: [
-            ['karl', 'Frank hat Kelle gefunden. Frank gibt dir Kelle.'],
-            ['jonas', 'Eine Karte abstoßen, eine neue holen. Das ist aktives Portfoliomanagement.'],
-            ['clara', 'Rein mit der faulen Karte! Aber wehe, die neue ist fauler.']
+            ['kasimir', 'Schau, was ich gefunden habe. Ihre Kelle. Sie sucht sie seit Dienstag.'],
+            ['krahk', 'Krah! Eine schlechte Karte rein, eine neue raus!'],
+            ['kasimir', 'Aber leise. Wenn sie es merkt, war es der Rabe.']
           ]
         },
         {
           title: 'Drei Zutaten',
-          who: 'heidi',
+          who: 'moos',
           regel: 'zutaten',
           deal: 'zutat',
-          foes: ['gerda', 'heidi', 'lisa'],
+          foes: ['moos', 'krahk', 'stroh'],
           goal: { art: 'zutaten', n: 3, max: 24, gut: [12, 17] },
           talk: [
-            ['gerda', 'Das Rezept klebte an der Tür. Ein Paar, zwei Paare und etwas Kräftiges.'],
-            ['heidi', 'Ich kenne die Suppe! Wer sie isst, bekommt Hühnerbeine.'],
-            ['lisa', 'Ich nehme lieber den Kuchen.']
+            ['moos', 'Hrrrm. Das Rezept steht in meiner Rinde. Ein Paar, zwei Paare und etwas Kräftiges.'],
+            ['stroh', 'Und was ist mit Salz?'],
+            ['moos', 'Salz hat sie. Dir fehlt der Rest. Such.']
           ]
         },
         {
           title: 'Vollmond',
-          who: 'max',
+          who: 'krahk',
           regel: 'mond',
-          foes: ['max', 'igor', 'karl', 'emma'],
+          foes: ['krahk', 'kasimir', 'moos', 'stroh'],
           goal: { art: 'mond', n: 4, max: 24, gut: [13, 18] },
           talk: [
-            ['max', 'Der Mond geht auf. Da verwandelt sich hier so einiges.'],
-            ['emma', 'Auf meinem Heimatplaneten haben wir vier Monde. Dort spielt niemand Poker.'],
-            ['igor', 'Was du festhältst, verändert sich. Halte es trotzdem fest.']
+            ['krahk', 'Krah! Der Mond geht auf. Jetzt hält hier nichts mehr seine Form.'],
+            ['moos', 'Hrrrm. Was du festhältst, verwandelt sich. Halt es trotzdem fest.'],
+            ['krahk', 'Der Schlüssel zum Haus gehört mir. Gewinnst du, darfst du dran riechen. Vielleicht aufschließen.']
           ]
         }
       ],
@@ -210,7 +212,7 @@
         goal: { duel: 22 },
         talk: [
           ['baba', 'Hereinspaziert! Das Haus beißt nicht. Es tritt nur.'],
-          ['gerda', 'Die hat mir mal Salz geliehen. Seitdem widerspricht mir meine Suppe.'],
+          ['krahk', 'Dreimal gekrächzt, Tür auf. Den Schlüssel will ich zurück! Krah!'],
           ['baba', 'Setz dich ans Feuer. Ich koche heute dein Blatt.']
         ],
         win: [
@@ -225,56 +227,57 @@
       level: [
         {
           title: 'Das Gegengift',
-          who: 'viktor',
+          who: 'ludmilla',
           regel: 'gift',
-          foes: ['viktor', 'max', 'ines'],
+          foes: ['ludmilla', 'fjodor', 'boris'],
           fest: true,
           stack: 25,
           goal: { art: 'plus', n: 25, max: 14, gut: [5, 9] },
           talk: [
-            ['viktor', 'Nicht trinken! … Zu spät. Bittermandel. Raisputin nimmt das zum Frühstück.'],
-            ['max', 'Ein guter Jahrgang.'],
-            ['viktor', 'Das Gegengift kostet doppelt so viel, wie du hast. Beeil dich.']
+            ['ludmilla', 'Willkommen im Winterpalast! Ein Tässchen Tee? … Oh. Sie haben schon getrunken.'],
+            ['fjodor', 'Bittermandel. Der Meister nimmt das zum Frühstück.'],
+            ['ludmilla', 'Das Gegengift kostet doppelt so viel, wie Sie dabeihaben. Trinken Sie langsam. Spielen Sie schnell.']
           ]
         },
         {
           title: 'Nur eine Kerze',
-          who: 'igor',
+          who: 'fjodor',
           regel: 'kerze',
-          foes: ['igor', 'nina', 'clara'],
+          foes: ['fjodor', 'petzow', 'ludmilla'],
           goal: { art: 'pots', n: 6, max: 18, gut: [11, 14] },
           talk: [
-            ['nina', 'Der Strom ist weg. Im ganzen Haus brennt genau eine Kerze.'],
-            ['igor', 'Eine Karte im Licht, eine im Dunkeln. So ist das ganze Leben.']
+            ['fjodor', 'Der Wind hat alle Lichter ausgeblasen. Bis auf mich.'],
+            ['petzow', 'Brumm. Ich sehe nur die Hälfte.'],
+            ['fjodor', 'Eine Karte im Licht, eine im Dunkeln. So ist das ganze Leben. Bitte nicht niesen.']
           ]
         },
         {
           title: 'Schau mich an',
-          who: 'toni',
+          who: 'petzow',
           regel: 'hypnose',
-          foes: ['toni', 'karl', 'jonas'],
+          foes: ['petzow', 'fjodor', 'ludmilla'],
           fest: true,
           stack: 60,
-          goal: { art: 'plus', n: 40, max: 18, gut: [6, 12] },
+          goal: { art: 'plus', n: 35, max: 18, gut: [6, 12] },
           talk: [
-            ['toni', 'Da war ein Bild mit zwei Augen. Und jetzt … will ich mitgehen. Immer.'],
-            ['karl', 'Frank … geht … mit.'],
-            ['jonas', 'Ich investiere. Alles. In alles.']
+            ['petzow', 'Eins, zwei, Tatze. Er hat mich nur kurz angeschaut. Das war am Dienstag.'],
+            ['ludmilla', 'Sehen Sie nicht hin, wenn seine Augen leuchten. Wir … gehen … dann … alle mit.'],
+            ['petzow', 'Brumm! Du kannst weggehen. Wir nicht. Nutz das!']
           ]
         },
         {
           title: 'Drei Leben',
-          who: 'willi',
+          who: 'boris',
           regel: 'kerzen',
-          foes: ['willi', 'ines', 'yuki'],
+          foes: ['boris', 'petzow', 'fjodor'],
           fest: true,
           weg: true,
           stack: 12,
           goal: { art: 'sturz', n: 3, max: 40, gut: [14, 22] },
           talk: [
-            ['willi', 'Zwölf Blinds für jeden. Kurze Lunte, Partner.'],
-            ['yuki', 'Du hast drei Leben. Ich hab nur eins. Das ist ein Bug.'],
-            ['ines', 'Ich hatte unendlich viele! Bis gestern!']
+            ['boris', 'HALT! Hinter dieser Tür sitzt er. Hier kommt keiner durch! Außer durch mich!'],
+            ['fjodor', 'Drei Kerzen brennen für dich. Für uns nur je eine. Das ist sehr knapp gerechnet.'],
+            ['boris', 'Kurze Stapel, schnelle Entscheidung. So kämpft die Garde!']
           ]
         }
       ],
@@ -285,7 +288,7 @@
         goal: { duel: 25 },
         talk: [
           ['raisputin', 'Gift. Eiswasser. Eine sehr lange Treppe. Alles schon versucht worden.'],
-          ['igor', 'Sein Geist ist unruhig. Und sehr laut.'],
+          ['ludmilla', 'Sieben Tassen, Meister. Sieben! Ich habe langsam kein Geschirr mehr.'],
           ['raisputin', 'Und jetzt kommst du. Mit Karten. Schau mir in die Augen. Du willst mitgehen.']
         ],
         win: [
@@ -300,54 +303,54 @@
       level: [
         {
           title: 'Eilmarsch',
-          who: 'sophia',
+          who: 'legio1',
           regel: 'marsch',
-          foes: ['sophia', 'viktor', 'hans'],
+          foes: ['legio1', 'legio2', 'legio3'],
           fest: true,
           stack: 40,
           goal: { art: 'platz', n: 2, max: 16, gut: [1.8, 1] },
           talk: [
-            ['sophia', 'Trompeten. Ich hasse Trompeten.'],
-            ['hans', 'Die Legion marschiert, und die Blinds marschieren mit.'],
-            ['sophia', 'Wer zu lange wartet, wird überrannt. Frag Gallien.']
+            ['legio1', 'Ave! Primus, Secundus, Tertius. Du stehst der Legion im Weg.'],
+            ['legio2', 'Ich hab die Trommel! Wenn ich trommle, steigen die Blinds!'],
+            ['legio3', 'Alle vier Hände. Wer zu lange wartet, wird überrannt. Frag Gallien.']
           ]
         },
         {
           title: 'Brot und Spiele',
-          who: 'leo',
+          who: 'gladi',
           regel: 'gross',
-          foes: ['leo', 'clara', 'heidi'],
+          foes: ['gladi', 'legio2', 'legio3'],
           goal: { art: 'gross', n: 3, max: 22, gut: [11, 16] },
           talk: [
-            ['leo', 'Achtzigtausend Zuschauer, und jeder will ein großes Finale.'],
-            ['clara', 'Bei kleinen Pots werfen die mit Brot!'],
-            ['leo', 'Dann schreib ihnen ein Kapitel, das sie nicht vergessen.']
+            ['gladi', 'WILLKOMMEN IN DER ARENA! Achtzigtausend! Alle wegen mir!'],
+            ['legio2', 'Bei kleinen Pots werfen die mit Brot! Hartem Brot!'],
+            ['gladi', 'Also gib ihnen einen GROSSEN Pot! Sonst gibt es Daumen runter!']
           ]
         },
         {
           title: 'Die Belagerung',
-          who: 'willi',
+          who: 'grantus',
           regel: 'belagert',
           seat: 'bb',
           deal: 'defend',
-          foes: ['willi', 'sophia', 'jonas'],
+          foes: ['grantus', 'legio1', 'legio3'],
           goal: { art: 'mauer', n: 0, max: 15, gut: [4, 2] },
           talk: [
-            ['willi', 'Wir haben dich umstellt, Partner. Von allen Seiten.'],
-            ['sophia', 'Eine gute Festung gibt nicht jede Mauer auf. Und hält nicht jede.'],
-            ['jonas', 'Belagerungen sind teuer. Vor allem für dich.']
+            ['grantus', 'DU BIST UMSTELLT! VON ALLEN SEITEN! … Wer hat die Leiter vergessen? PRIMUS!'],
+            ['legio1', 'Fünf Mauern hast du. Wir haben Zeit. Und leider auch Befehle.'],
+            ['grantus', 'Nicht jede Mauer ist es wert! Das sage ich dir als … WARUM HELFE ICH DIR?!']
           ]
         },
         {
           title: 'Provinzen',
-          who: 'vera',
+          who: 'intrigus',
           regel: 'provinz',
-          foes: ['leo', 'vera', 'viktor', 'aylin'],
+          foes: ['intrigus', 'grantus', 'gladi', 'legio1'],
           goal: { art: 'provinz', n: 4, max: 18, gut: [8, 12] },
           talk: [
-            ['vera', 'Vier Provinzen. Vier Köpfe. Kein Bündnis.'],
-            ['aylin', 'Er teilt, dann herrscht er. Sieh mich an, wenn ich mit dir rede.'],
-            ['viktor', 'Die letzte Provinz ist immer die schwerste. Meistens ist es Vera.']
+            ['intrigus', 'Mein Freund! Vier Provinzen, vier Statthalter. Einer davon bin zufällig ich.'],
+            ['grantus', 'TEILE UND HERRSCHE! So steht es im Handbuch!'],
+            ['intrigus', 'Nehmen Sie allen etwas ab. Den anderen zuerst, wenn ich bitten darf. Dann bringe ich Sie zu ihm.']
           ]
         }
       ],
@@ -358,8 +361,8 @@
         goal: { duel: 24 },
         talk: [
           ['caesar', 'Ich kam. Ich sah deinen Stapel. Den Rest kennst du.'],
-          ['sophia', 'Oh nein. Der schon wieder.'],
-          ['caesar', 'Kleopatra! Du schuldest mir noch einen Teppich.']
+          ['grantus', 'IMPERATOR! Die Legion ist … äh … verhindert.'],
+          ['caesar', 'Dann mache ich es selbst. Wie immer.']
         ],
         win: [
           ['caesar', 'Auch du?!'],
@@ -373,51 +376,50 @@
       level: [
         {
           title: 'Der Spiegelsaal',
-          heim: true,
-          who: 'vera',
+          who: 'sch_casanova',
           regel: 'saal',
-          foes: ['vera'],
+          foes: ['sch_casanova'],
           goal: { art: 'saal', n: 3, max: 18, gut: [8, 13] },
           talk: [
-            ['vera', 'Dreh dich nicht um. … Zu spät.'],
-            ['vera', 'Hier haben alle das gleiche Blatt. Es gewinnt, wer länger hinschaut.']
+            ['sch_casanova', 'Dreh dich nicht um. … Zu spät. Ich bin, was du von Casanova übrig gelassen hast.'],
+            ['sch_casanova', 'Hier haben alle das gleiche Blatt. Es gewinnt, wer länger hinschaut.']
           ]
         },
         {
           title: 'Der Nachahmer',
-          who: 'paul',
+          who: 'sch_raisputin',
           regel: 'nach',
-          foes: ['paul'],
+          foes: ['sch_raisputin'],
           fest: true,
           stack: 100,
           goal: { art: 'plus', n: 150, max: 16, gut: [5, 9] },
           talk: [
-            ['paul', 'Guten Abend. … Guten Abend!'],
-            ['paul', 'Irgendetwas macht mir alles nach. Oder ich ihm. Und jetzt mache ich dir alles nach.'],
+            ['sch_raisputin', 'Guten Abend. … Guten Abend. Ich übe noch.'],
+            ['sch_raisputin', 'Checkst du, checke ich. Erhöhst du, erhöhe ich. Ich war einmal ein Mönch. Jetzt bin ich nur noch das, was du tust.'],
             ['hans', 'Wer nur kopiert, merkt nie, wann er besser aufhören sollte.']
           ]
         },
         {
           title: 'Licht aus',
-          who: 'yuki',
+          who: 'sch_baba',
           regel: 'dunkel',
-          foes: ['yuki', 'fatima', 'aylin'],
-          goal: { art: 'pots', n: 7, max: 18, gut: [11, 14] },
+          foes: ['sch_baba', 'sch_capot', 'sch_casanova'],
+          goal: { art: 'pots', n: 6, max: 18, gut: [11, 14] },
           talk: [
-            ['yuki', 'Irgendwer hat die Anzeige gehackt. Und zwar nicht ich!'],
-            ['fatima', 'Komisch. Du hast heute zwei Schatten. Einer davon schaut in deine Karten.'],
-            ['aylin', 'Merk dir, was du siehst. Es bleibt nicht lange.']
+            ['sch_baba', 'Das Feuer ist aus. Der Kessel ist kalt. Aber sehen kann ich noch.'],
+            ['sch_capot', 'Drei gegen einen, im Dunkeln. Rein geschäftlich.'],
+            ['sch_baba', 'Merk dir, was du siehst, Kindchen. Es bleibt nicht lange.']
           ]
         },
         {
           title: 'Nie zweimal',
-          who: 'hans',
+          who: 'sch_caesar',
           regel: 'nie',
-          foes: ['hans', 'viktor', 'sophia'],
-          goal: { art: 'pots', n: 7, max: 18, gut: [12, 15] },
+          foes: ['sch_caesar', 'sch_raisputin', 'sch_capot'],
+          goal: { art: 'pots', n: 6, max: 18, gut: [12, 15] },
           talk: [
-            ['hans', 'Dein Schatten kennt jede deiner Gewohnheiten. Also gewöhn sie dir ab.'],
-            ['viktor', 'Sie checken immer am Turn. Wussten Sie das? Er weiß es.'],
+            ['sch_caesar', 'Auch du? Schon wieder du? Dann weiß ich, was du tun wirst. Du tust immer dasselbe.'],
+            ['hans', 'Er kennt jede deiner Gewohnheiten. Also gewöhn sie dir ab.'],
             ['hans', 'Mach nie zweimal das Gleiche. Dann läuft er ins Leere.']
           ]
         }

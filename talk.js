@@ -46,7 +46,8 @@
     });
   }
   // Weitere eigene Züge aus sprueche2.js dazunehmen (dort heißt das eigene All-in shove)
-  for (const id of ((root.Bots || {}).NACHT || []).map(b => b.id)) LINES[id] = LINES[id] || {}; // die Nachtgäste stehen ganz in sprueche3.js
+  // die Nachtgäste stehen ganz in sprueche3.js, ihr Gefolge in sprueche4.js
+  for (const id of ((root.Bots || {}).NACHT || []).concat((root.Bots || {}).GEFOLGE || []).map(b => b.id)) LINES[id] = LINES[id] || {};
   for (const id in LINES) {
     const M = ((root.Sprueche || {}).MORE || {})[id] || {};
     KEYS.forEach(k => {
@@ -74,6 +75,11 @@
   'sophia sina aurelio blanche magnus max caesar capot'.split(' ').forEach(id => (ARCH[id] = 'royal'));
   'casanova baba'.split(' ').forEach(id => (ARCH[id] = 'cocky'));
   'raisputin schatten'.split(' ').forEach(id => (ARCH[id] = 'cool'));
+  'gond stroh petzow moos legio2'.split(' ').forEach(id => (ARCH[id] = 'warm'));
+  'colombina gelosi stella gladi krahk kasimir legio1 boris grantus'.split(' ').forEach(id => (ARCH[id] = 'cocky'));
+  'schrank legio3 sch_casanova sch_capot sch_baba sch_raisputin sch_caesar'.split(' ').forEach(id => (ARCH[id] = 'cool'));
+  'zahl gino fjodor'.split(' ').forEach(id => (ARCH[id] = 'clever'));
+  'contessa ludmilla intrigus'.split(' ').forEach(id => (ARCH[id] = 'royal'));
   const SOC = {
     warm: {
       greet: 'Hallo zusammen!/Schön, dass ihr da seid!/Auf eine lustige Runde!',

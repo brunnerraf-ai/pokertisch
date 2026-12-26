@@ -148,13 +148,30 @@
   };
   const openWidth = (dealt, position) => Math.min(0.92, 0.27 * B.WIDTH[clamp(dealt, 2, 10)] * (1 + (position - 0.5) * 0.8));
 
+  /* Die Gewinnchance ist der teure Teil. Für dieselbe Entscheidung wird sie nur einmal ausgerechnet: am Tisch schon, während du überlegst (askMe).
+     Die Tageshand rechnet mit festem Zufall und merkt sich deshalb nichts */
+  let merk = { k: '', eq: 0 };
+  function chance(s, seat, it) {
+    if (s.day) return equity(s, seat, it);
+    const k = JSON.stringify([
+      seat,
+      s.handNo,
+      s.street,
+      s.currentBet,
+      s.board,
+      !!s.hard,
+      s.players.map(p => [p.id, p.hole, p.folded, p.bet, p.stack, p.pre, p.hits, p.paid, p.acted, p.last])
+    ]);
+    if (merk.k !== k) merk = { k, eq: equity(s, seat, it) };
+    return merk.eq;
+  }
   function study(s) {
     const L = P.legal(s),
       v = P.botView(s),
       seat = L.seat,
       opp = s.players.filter((p, i) => i !== seat && !p.folded),
       n = opp.length;
-    const eq = equity(s, seat, n > 5 ? 1200 : 2000),
+    const eq = chance(s, seat, n > 5 ? 1200 : 2000),
       need = L.toCall / (L.pot + L.toCall),
       fair = 1 / (n + 1);
     const raiseEV = to => {

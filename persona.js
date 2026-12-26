@@ -352,10 +352,187 @@
       'Wo du bist, bin ich auch.',
       'vera',
       'lisa'
+    ],
+    // Das Gefolge der Bosse, nur in der geheimen Runde
+    gond: [
+      'Rudert seit dreißig Jahren verliebte Paare durch Venedig. Hat dabei jedes Mal selbst geweint.',
+      'Bube-Zehn in einer Farbe, „zwei Ruder“',
+      'Setzt er leise, ohne zu singen, wird es ernst',
+      'Der Weg ist das Lied.',
+      'colombina',
+      'gelosi'
+    ],
+    colombina: [
+      'Spielt seit ihrem siebten Lebensjahr Theater. Seitdem hat niemand mehr erfahren, was sie wirklich denkt.',
+      'Dame-Bube, „ich und meine zweite Rolle“',
+      'Klingeln die Glöckchen, blufft sie. Oder sie will, dass du das denkst',
+      'Das Gesicht ist auch nur ein Kostüm.',
+      'gond',
+      'contessa'
+    ],
+    contessa: [
+      'Vier Mal verwitwet, jedes Mal reicher. Empfängt nur noch maskiert, aus Rücksicht auf die Gäste.',
+      'Zwei Damen',
+      'Gähnt, wenn sie gewinnt',
+      'Haltung ist alles. Der Rest ist Schmuck.',
+      'ludmilla',
+      'gelosi'
+    ],
+    gelosi: [
+      'Kaufmann, Ehemann, schlechter Schläfer. Sucht seit drei Jahren einen Herrn mit Rose und schnellem Schritt.',
+      'König-Dame. Und kein Bube weit und breit',
+      'Wird laut, wenn er unsicher ist. Also immer',
+      'Ich habe Schritte gehört!',
+      'schrank',
+      'gond'
+    ],
+    gino: [
+      'Botenjunge des größten Blumenladens von Chicago. Seine Sträuße sind schwer. Manche haben einen Griff.',
+      'Ass-Fünf, „eine Nelke mit Stiel“',
+      'Zupft an der Blüte, wenn er lügt',
+      'Sag es mit Blumen. Dann war es niemand.',
+      'stella',
+      'zahl'
+    ],
+    schrank: [
+      'Passt auf den Boss auf, seit er zwölf ist. Damals war er schon so groß.',
+      'Zwei Zehnen. „Sieht stabil aus“',
+      'Er hat keine Miene, die sich verziehen könnte',
+      'Rein kommt jeder. Einmal.',
+      'stella',
+      'kasimir'
+    ],
+    zahl: [
+      'Zwei Bücher, vier Bleistifte, kein Vorname. Kennt jede Zahl der Stadt und verrät keine.',
+      'Ass-König, „das geht glatt auf“',
+      'Rechnet mit den Lippen. Bei einem Monster stehen sie still',
+      'Was nicht im Buch steht, gibt es nicht.',
+      'gino',
+      'schrank'
+    ],
+    stella: [
+      'Die Stimme des Kellers. Wenn sie das leise Lied singt, gehen alle schnell nach Hause.',
+      'Dame-Zehn in Herz',
+      'Summt sie, hat sie etwas',
+      'Der letzte Ton gehört mir.',
+      'schrank',
+      'contessa'
+    ],
+    stroh: [
+      'Steht seit vierzig Jahren im selben Feld und hat noch nie eine Krähe verscheucht. Dafür kennt er sie alle beim Namen.',
+      'Irgendwelche. „Hauptsache zwei“',
+      'Er weiß selbst nicht, was er hat',
+      'Kopf voll Stroh, Herz auch.',
+      'krahk',
+      'kasimir'
+    ],
+    kasimir: [
+      'Schwarzer Kater, zweihundert Jahre alt, acht Leben übrig. Das neunte ging bei einem Bluff drauf.',
+      'Sieben-Sechs in Pik, „schwarz auf schwarz“',
+      'Zuckt die Schwanzspitze, kommt gleich die Kralle',
+      'Ich verliere nicht. Ich lasse gewinnen.',
+      'schrank',
+      'stroh'
+    ],
+    moos: [
+      'War schon da, bevor der Wald da war. Spricht selten, wächst viel.',
+      'Vier-Fünf in einer Farbe, „da kann noch was wachsen“',
+      'Fehlt ihm noch eine Karte, wird er sehr geduldig',
+      'Gut Ding will Wurzeln.',
+      'stroh',
+      'ludmilla'
+    ],
+    krahk: [
+      'Sammelt Löffel, Orden und Schlüssel. Einer davon passt in die Tür des Hauses, und er sagt nicht, welcher.',
+      'Zwei Könige. „Sie glänzen“',
+      'Legt den Kopf schief, wenn er zuschnappt',
+      'Was glänzt, ist meins.',
+      'stroh',
+      'kasimir'
+    ],
+    ludmilla: [
+      'Schenkt im Winterpalast den Tee aus. Von ihren Gästen hat sich noch nie einer beschwert. Hinterher.',
+      'Pik-Dame, der Rest ist ihr gleich',
+      'Sie lächelt immer. Bei guten Karten lächelt sie mehr',
+      'Noch ein Schlückchen?',
+      'contessa',
+      'boris'
+    ],
+    fjodor: [
+      'Trägt das einzige Licht im Palast auf dem Kopf. Hat ein Schweigegelübde abgelegt, es beginnt morgen.',
+      'Zwei Asse, „das Licht und sein Spiegel“',
+      'Flackert die Kerze, atmet er schneller',
+      'Wer glaubt, der callt.',
+      'petzow',
+      'ludmilla'
+    ],
+    petzow: [
+      'Tanzte früher freiwillig. Seit er dem falschen Mönch in die Augen sah, kann er nicht mehr aufhören.',
+      'Acht-Acht, „zwei Honigtöpfe“',
+      'Tanzt er schneller, hat er was',
+      'Brumm heißt ja.',
+      'fjodor',
+      'boris'
+    ],
+    boris: [
+      'Elf Jahre Leibgarde, elf Jahre dieselbe Tür. Er nimmt seinen Beruf ernst, der Beruf ihn nicht.',
+      'König-Bube, „Zar und Leibwache“',
+      'Schlägt die Hacken zusammen, bevor er blufft',
+      'Vorwärts! Wohin, sehen wir dann.',
+      'grantus',
+      'petzow'
+    ],
+    legio1: [
+      'Erste Reihe, erste Kohorte, erstes Loch in der Sandale. Hat ganz Gallien von vorn gesehen.',
+      'Ass-Zehn. „X, wie wir Römer sagen“',
+      'Seufzt, bevor er den Befehl ausführt',
+      'Einer muss ja vorne stehen.',
+      'legio2',
+      'gladi'
+    ],
+    legio2: [
+      'Trommler der zweiten Reihe. Schreibt jeden Tag seiner Mutter und lässt die Schlachten weg.',
+      'Zwei Zweien, „das bin ja ich!“',
+      'Er strahlt. Man sieht es bis Karthago',
+      'Wartet auf mich!',
+      'legio1',
+      'grantus'
+    ],
+    legio3: [
+      'Dritte Reihe, dreiunddreißig Dienstjahre, keine Schramme. Man sollte ihn öfter fragen, wie er das macht.',
+      'Neun-Acht in einer Farbe, von hinten kommend',
+      'Sagt er mehr als drei Wörter, ist es ein Bluff',
+      'Wer hinten steht, lacht zuletzt.',
+      'legio2',
+      'intrigus'
+    ],
+    gladi: [
+      'Achtundsechzig Siege, ein Löwe namens Mausi, null gelesene Bücher. Der Liebling der oberen Ränge.',
+      'Zwei Asse. „Links und rechts“, er zeigt auf seine Arme',
+      'Lässt die Muskeln spielen, wenn er nichts hat',
+      'Daumen hoch oder gar nicht!',
+      'legio2',
+      'intrigus'
+    ],
+    intrigus: [
+      'Sitzt seit zwanzig Jahren im Senat, immer eine Reihe hinter dem, der gerade fällt.',
+      'Dame-Bube, „die reden wenigstens miteinander“',
+      'Je freundlicher er wird, desto schlimmer für dich',
+      'Ich war immer dagegen. Leise.',
+      'contessa',
+      'grantus'
+    ],
+    grantus: [
+      'Zenturio. Hat eine Stimme, vor der sich Alpenpässe öffnen, und ein weiches Herz, das niemand sehen darf.',
+      'König-Dame, „der Feldherr und seine Verstärkung“',
+      'Flüstert er plötzlich, hat er ein Monster',
+      'RUHE IN DEN REIHEN!',
+      'boris',
+      'legio2'
     ]
   };
   const KINDS = ['greet', 'idle', 'tease', 'grudge', 'praise', 'allin', 'glad', 'sad', 'slow', 'caller', 'raiser'];
-  const X = typeof module !== 'undefined' && module.exports ? require('./sprueche3.js') : root.Sprueche || { NEW: {}, MORE: {} };
+  const X = typeof module !== 'undefined' && module.exports ? require('./sprueche4.js') : root.Sprueche || { NEW: {}, MORE: {} };
   const INFO = {},
     OWN = {};
   for (const id in WHO) {
@@ -369,7 +546,19 @@
     for (const M of [X.NEW[id], X.MORE[id]]) for (const k in M || {}) OWN[id][k] = (OWN[id][k] || []).concat(M[k]);
   }
   OWN.dg = X.MORE.dg || {}; // alle Doppelgänger teilen sich diese Sprüche, {z} = ihr Vorbild
+  // Die Schatten der fünf Bosse: ein Steckbrief, eine Stimme, {z} ist das Original
+  const BOSS = { casanova: 'Casanova', capot: 'Al Capot', baba: 'Baba Jaga', raisputin: 'Raisputin', caesar: 'Cäsar' };
+  for (const id in BOSS) {
+    OWN['sch_' + id] = X.MORE.sch || {};
+    INFO['sch_' + id] = Object.assign({}, INFO[id], {
+      bio: `Was von ${BOSS[id]} übrig blieb, als du gewonnen hast. Er kennt den Abend noch genau. Du auch?`,
+      motto: 'Das Licht geht. Ich bleibe.',
+      friend: 'schatten',
+      rival: id
+    });
+  }
   const DG = /^dg_/,
+    SCH = /^sch_/,
     self = id => (DG.test(id) ? 'dg' : id);
   /* Zeigt eine Figur am Flop ihre echte Laune? open: ehrlich, fake: genau andersherum, mask: sagt irgendwas */
   const FACE = {};
@@ -407,6 +596,7 @@
       o = Object.assign({ z: id.slice(3) }, typeof o === 'object' && o ? o : { n: o });
       id = 'dg';
     }
+    if (SCH.test(id)) o = Object.assign({ z: BOSS[id.slice(4)] }, typeof o === 'object' && o ? o : { n: o });
     return has(id, kind)
       ? fill(
           draw(id + kind, OWN[id][kind]),
