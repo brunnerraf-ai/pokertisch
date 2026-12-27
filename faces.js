@@ -1378,7 +1378,7 @@
     const { l, u, f } = parts(wear, look);
     return limbs(l, u, f, live);
   }
-  const langarm = (l, u) => (u ? !u[7] || !!u[8] : ['hoodie', 'turtle'].includes(l.top));
+  const langarm = (l, u) => (u ? (!u[7] || !!u[8]) && !u.kurz : ['hoodie', 'turtle'].includes(l.top));
   const kurzarm = (wear, look) => {
     const { l, u } = parts(wear, look);
     return !langarm(l, u);
@@ -1463,6 +1463,34 @@
     const f = FACES[id],
       [u, hinten = ''] = GALA[id];
     return `<span class="tall">${draw(Object.assign({}, f, { c: u[0], x: f.x + (['sina', 'blanche'].includes(id) ? ' fem' : '') }), id, { live: 1, tall: 1, sp: SP[id], body: limbs({ k: f.k, top: '' }, u, f, 1).replace(/(<ellipse[^>]*>)/, '$1' + hinten), cloth: LAPEL(u, f.k) + (id === 'blanche' ? '<path d="M16 54q3-6 9-6 2 7 7 8.500 5-1.500 7-8.500 6 0 9 6-3 5-7 4-3 4-9 4t-9-4q-4 1-7-4z" fill="#fff" stroke="#c7dfea" stroke-width=".8"/>' : '') })}</span>`;
+  }
+  /* Jeder Bot als ganze Figur (Steckbrief). Was er von der Brust abwärts trägt, steht in ganz.js, die Bosse haben ihre Garderobe in GALA */
+  const KLEID = (root.Sonder || {}).KLEID || {};
+  function ganz(id) {
+    const wer = VOR(id) || id,
+      rahmen = t => `<svg viewBox="-3 -9 70 130" aria-hidden="true">${t}</svg>`; // Platz für hohe Hüte und was sie in der Hand halten
+    if (wer === 'schatten') {
+      const { wear, look } = selbst();
+      return dunkel(figure(Object.assign({}, wear, { glasses: '' }), look));
+    }
+    const f = FACES[wer];
+    if (!f) return '';
+    const g = KLEID[wer] || {},
+      sp = Object.assign({}, SP[wer], wer === id ? {} : { eye: Object.assign({}, (SP[wer] || {}).eye, NACHTAUGE) }),
+      [u, hinten = ''] = GALA[wer] || [
+        Object.assign([g.c || f.c, '', '', g.hose || '#2b3040', g.schuh || '#1a1410', '', g.vorn || '', g.rock || '', !!g.rock && !g.kurz], g),
+        ''
+      ],
+      vorn = GALA[wer] ? LAPEL(u, f.k) : (g.ohne ? '' : (SP[wer] || {}).cloth || '') + (typeof g.vorn === 'function' ? g.vorn(f.k) : g.vorn || ''),
+      t = draw(Object.assign({}, f, { c: u[0], hk: g.hand }), wer, {
+        full: true,
+        live: 1,
+        still: 1,
+        sp,
+        body: limbs({ k: g.bein || f.k, top: '' }, u, Object.assign({}, f, { c: u[0], hk: g.hand }), 0).replace(/(<ellipse[^>]*>)/, '$1' + hinten),
+        cloth: vorn
+      });
+    return wer === id ? rahmen(t) : dunkel(rahmen(t));
   }
   // Bots mit Festmütze: große Frisuren und eigene Hüte verschwinden darunter
   const UNDER = {
@@ -1574,6 +1602,8 @@
     PROP,
     stand,
     boss,
+    ganz,
+    grund: id => (FACES[VOR(id) || id] || FACES.du).b,
     lively,
     meLive,
     LIGHT,

@@ -1030,6 +1030,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .two2 p{margin:0 0 calc(var(--u)*.7)}
 .two2>div:first-child p{margin:calc(var(--u)*.9) 0 0}
 #stage.tall #sheet.ist-two2{width:calc(var(--u)*50)}
+/* Steckbrief mit ganzer Figur: links die Bühne über die volle Höhe, rechts der Text */
+#sheet#sheet.ist-ganz{width:calc(var(--u)*68);padding-left:calc(var(--u)*23.500);min-height:calc(var(--u)*39);display:flex;flex-direction:column}
+#sheet#sheet.ist-ganz>*{flex:none}
+#sheet#sheet.ist-ganz>.act:last-child{margin-top:auto}
+#sheet#sheet.ist-ganz>:nth-last-child(2){margin-bottom:calc(var(--u)*1)}
+#sheet#sheet.ist-ganz.ist-two2{width:calc(var(--u)*95)}
+.ganz{position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*21.500);overflow:hidden;border-radius:inherit;border-top-right-radius:0;border-bottom-right-radius:0;background:radial-gradient(ellipse 60% 9% at 50% 91%,#0006,#0000),radial-gradient(ellipse 75% 55% at 50% 38%,#ffffff52,#0000 70%),linear-gradient(#0000 62%,#0007),var(--gb)}
+.ganz::after{content:"";position:absolute;inset:0;box-shadow:inset calc(var(--u)*-1) 0 calc(var(--u)*2) #0004;pointer-events:none}
+#sheet .ganz .fig{position:absolute;inset:calc(var(--u)*1.200) 0 calc(var(--u)*1);height:auto;margin:0;animation:ganzDa .45s cubic-bezier(.2,.8,.3,1.15) both}
+.ganz .fig svg{display:block;width:100%;height:100%;max-height:calc(var(--u)*41);transform-origin:50% 96%;animation:ganzAtem 3.600s ease-in-out .5s infinite alternate}
+@keyframes ganzDa{from{opacity:0;transform:translateY(calc(var(--u)*3)) scale(.94)}}
+@keyframes ganzAtem{to{transform:scaleY(1.012)}}
+#stage.calm .ganz *{animation:none!important}
+.ganz .fig.dgx::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#9ff0ff2e 0 1px,#0000 1px 5px),linear-gradient(200deg,#7deaff55,#0000 45%,#4ac0ff44)}
 .seg.seven{grid-template-columns:repeat(7,minmax(0,1fr))}
 #chap.seven button{font-size:calc(var(--u)*1.45)}
 #chap .moon{border-radius:calc(var(--u)*.7);box-shadow:0 0 0 1px #9d7bff,0 0 calc(var(--u)*1.2) #9d7bff66}
@@ -3179,66 +3193,67 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798331739"></script>
-<script src="rooms.js?v=1798331739"></script>
-<script src="sound.js?v=1798331739"></script>
-<script src="music.js?v=1798331739"></script>
-<script src="bots.js?v=1798331739"></script>
-<script src="doppel.js?v=1798331739"></script>
-<script src="figuren.js?v=1798331739"></script>
-<script src="figuren_nacht.js?v=1798331739"></script>
-<script src="figuren_gefolge.js?v=1798331739"></script>
-<script src="faces.js?v=1798331739"></script>
-<script src="mimik.js?v=1798331739"></script>
-<script src="leben.js?v=1798331739"></script>
-<script src="foyer.js?v=1798331739"></script>
-<script src="backs.js?v=1798331739"></script>
-<script src="effekte.js?v=1798331739"></script>
-<script src="effekte_watt.js?v=1798331739"></script>
-<script src="effekte_klein.js?v=1798331739"></script>
-<script src="effekte_gross.js?v=1798331739"></script>
-<script src="effekte_feste.js?v=1798331739"></script>
-<script src="auftritt.js?v=1798331739"></script>
-<script src="nachtraeume.js?v=1798331739"></script>
-<script src="auftritt_nacht.js?v=1798331739"></script>
-<script src="festraeume.js?v=1798331739"></script>
-<script src="feste.js?v=1798331739"></script>
-<script src="kurier.js?v=1798331739"></script>
-<script src="spuren.js?v=1798331739"></script>
-<script src="fall.js?v=1798331739"></script>
-<script src="frackszene.js?v=1798331739"></script>
-<script src="coach.js?v=1798331739"></script>
-<script src="lessons.js?v=1798331739"></script>
-<script src="glossar.js?v=1798331739"></script>
-<script src="sprueche.js?v=1798331739"></script>
-<script src="sprueche2.js?v=1798331739"></script>
-<script src="sprueche3.js?v=1798331739"></script>
-<script src="sprueche4.js?v=1798331739"></script>
-<script src="persona.js?v=1798331739"></script>
-<script src="talk.js?v=1798331739"></script>
-<script src="memory.js?v=1798331739"></script>
-<script src="stats.js?v=1798331739"></script>
-<script src="check.js?v=1798331739"></script>
-<script src="money.js?v=1798331739"></script>
-<script src="career.js?v=1798331739"></script>
-<script src="spielzeit.js?v=1798331739"></script>
-<script src="daily.js?v=1798331739"></script>
-<script src="watten.js?v=1798331739"></script>
-<script src="wattbots.js?v=1798331739"></script>
-<script src="wattblatt.js?v=1798331739"></script>
-<script src="wattraum.js?v=1798331739"></script>
-<script src="wattmenu.js?v=1798331739"></script>
-<script src="wattwort.js?v=1798331739"></script>
-<script src="wattspiel.js?v=1798331739"></script>
-<script src="watttalk.js?v=1798331739"></script>
-<script src="nachtregeln.js?v=1798331739"></script>
-<script src="nacht.js?v=1798331739"></script>
-<script src="nachtlevel.js?v=1798331739"></script>
-<script src="geheimfilm.js?v=1798331739"></script>
-<script src="story.js?v=1798331739"></script>
-<script src="supabase.js?v=1798331739"></script>
-<script src="net.js?v=1798331739"></script>
-<script src="storyfilm.js?v=1798331739"></script>
+<script src="engine.js?v=1798333690"></script>
+<script src="rooms.js?v=1798333690"></script>
+<script src="sound.js?v=1798333690"></script>
+<script src="music.js?v=1798333690"></script>
+<script src="bots.js?v=1798333690"></script>
+<script src="doppel.js?v=1798333690"></script>
+<script src="figuren.js?v=1798333690"></script>
+<script src="figuren_nacht.js?v=1798333690"></script>
+<script src="figuren_gefolge.js?v=1798333690"></script>
+<script src="ganz.js?v=1798333690"></script>
+<script src="faces.js?v=1798333690"></script>
+<script src="mimik.js?v=1798333690"></script>
+<script src="leben.js?v=1798333690"></script>
+<script src="foyer.js?v=1798333690"></script>
+<script src="backs.js?v=1798333690"></script>
+<script src="effekte.js?v=1798333690"></script>
+<script src="effekte_watt.js?v=1798333690"></script>
+<script src="effekte_klein.js?v=1798333690"></script>
+<script src="effekte_gross.js?v=1798333690"></script>
+<script src="effekte_feste.js?v=1798333690"></script>
+<script src="auftritt.js?v=1798333690"></script>
+<script src="nachtraeume.js?v=1798333690"></script>
+<script src="auftritt_nacht.js?v=1798333690"></script>
+<script src="festraeume.js?v=1798333690"></script>
+<script src="feste.js?v=1798333690"></script>
+<script src="kurier.js?v=1798333690"></script>
+<script src="spuren.js?v=1798333690"></script>
+<script src="fall.js?v=1798333690"></script>
+<script src="frackszene.js?v=1798333690"></script>
+<script src="coach.js?v=1798333690"></script>
+<script src="lessons.js?v=1798333690"></script>
+<script src="glossar.js?v=1798333690"></script>
+<script src="sprueche.js?v=1798333690"></script>
+<script src="sprueche2.js?v=1798333690"></script>
+<script src="sprueche3.js?v=1798333690"></script>
+<script src="sprueche4.js?v=1798333690"></script>
+<script src="persona.js?v=1798333690"></script>
+<script src="talk.js?v=1798333690"></script>
+<script src="memory.js?v=1798333690"></script>
+<script src="stats.js?v=1798333690"></script>
+<script src="check.js?v=1798333690"></script>
+<script src="money.js?v=1798333690"></script>
+<script src="career.js?v=1798333690"></script>
+<script src="spielzeit.js?v=1798333690"></script>
+<script src="daily.js?v=1798333690"></script>
+<script src="watten.js?v=1798333690"></script>
+<script src="wattbots.js?v=1798333690"></script>
+<script src="wattblatt.js?v=1798333690"></script>
+<script src="wattraum.js?v=1798333690"></script>
+<script src="wattmenu.js?v=1798333690"></script>
+<script src="wattwort.js?v=1798333690"></script>
+<script src="wattspiel.js?v=1798333690"></script>
+<script src="watttalk.js?v=1798333690"></script>
+<script src="nachtregeln.js?v=1798333690"></script>
+<script src="nacht.js?v=1798333690"></script>
+<script src="nachtlevel.js?v=1798333690"></script>
+<script src="geheimfilm.js?v=1798333690"></script>
+<script src="story.js?v=1798333690"></script>
+<script src="supabase.js?v=1798333690"></script>
+<script src="net.js?v=1798333690"></script>
+<script src="storyfilm.js?v=1798333690"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -3529,7 +3544,7 @@ function dgProfile(b, short) {
   const f = palOf(b.id),
     v = (life.dgv || {})[f.name],
     nm = esc(f.name);
-  return `<div class="prof"><span class="ava dgx">${dgFace(b.id)}</span><div><h3>${esc(b.name)}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Spielt Hände', b.vpip, '', 's')}${bar('Macht Druck', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Geht mit', b.sticky, '', 's')}<p>${f.self ? `Spielt so wie du. Gelernt aus deinen ${full(b.hands)} Händen, und er lernt weiter mit. Freunde können gegen ihn antreten, auch wenn du offline bist.` : `Spielt so wie ${nm}. Gelernt aus ${full(b.hands)} echten Händen.`}</p><p><b>${f.self ? 'Deine Schwäche' : 'Schwäche'}:</b> ${b.flaw}.</p><p class="q">${f.self ? 'So spielen andere dagegen: ' : ''}${b.tip}</p>${f.self ? dgReport() : v ? `<p><b>An deinem Tisch:</b> ${full(v.h)} ${v.h === 1 ? 'Hand' : 'Hände'}, er hat ${bbs(v.z)} gemacht. Große Pots: du ${v.y}, er ${v.g}.</p>` : ''}`;
+  return `${short ? '' : buehneVon(f, ' dgx')}<div class="prof">${short ? `<span class="ava dgx">${dgFace(b.id)}</span>` : ''}<div><h3>${esc(b.name)}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Spielt Hände', b.vpip, '', 's')}${bar('Macht Druck', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Geht mit', b.sticky, '', 's')}<p>${f.self ? `Spielt so wie du. Gelernt aus deinen ${full(b.hands)} Händen, und er lernt weiter mit. Freunde können gegen ihn antreten, auch wenn du offline bist.` : `Spielt so wie ${nm}. Gelernt aus ${full(b.hands)} echten Händen.`}</p><p><b>${f.self ? 'Deine Schwäche' : 'Schwäche'}:</b> ${b.flaw}.</p><p class="q">${f.self ? 'So spielen andere dagegen: ' : ''}${b.tip}</p>${f.self ? dgReport() : v ? `<p><b>An deinem Tisch:</b> ${full(v.h)} ${v.h === 1 ? 'Hand' : 'Hände'}, er hat ${bbs(v.z)} gemacht. Große Pots: du ${v.y}, er ${v.g}.</p>` : ''}`;
 }
 const dgIntro = () => {
   const n = Doppel.stats(mem).n,
@@ -6678,6 +6693,9 @@ function mateHand() {
     });
   keepMem();
 }
+/* Ganze Figur auf einer kleinen Bühne, links im Fenster neben dem Steckbrief (3_design.css, .ganz) */
+const buehne = (bild, farbe, aura = '') => `<div class="ganz" style="--gb:${farbe || '#7fb4d9'}"><span class="fig ${aura}">${bild}</span></div>`,
+  buehneVon = (p, zusatz = '') => buehne(Faces.figure(p.wear || {}, p.look || {}), (p.look || {}).b, ((p.wear || {}).aura || '') + zusatz);
 const potZeile = n => (potOf(n) ? `<p><b>Größter gewonnener Pot:</b> ${full(potOf(n))} Chips</p>` : '');
 function person(p, note = '') {
   // p: {name, look, wear, lvl, card}
@@ -6685,7 +6703,7 @@ function person(p, note = '') {
     r = (mem.p || {})[p.name],
     self = p.ich || (p.name === purse.name && !p.other),
     nm = esc(p.name);
-  return `<div class="two2"><div><div class="prof"><span class="ava ${auraClass(p.wear || {})}">${Faces.me(p.wear || {}, p.look || {})}</span><div><h3>${nm}</h3><span>${c && c.n >= 20 ? c.type : Career.title(p.lvl)}</span><br><em>${c && c.stars ? stars(c.stars) + ' ' + LEVELS[c.stars] : 'Level ' + p.lvl}</em>${p.there ? `<br><small class="there"><i class="dot ${p.there === 'gerade online' ? 'on' : ''}"></i>${p.there}</small>` : ''}</div></div>${c ? bar('Spielt Hände', c.vpip, '', 's') + bar('Macht Druck', c.aggr, '', 's') + bar('Blufft', c.bluff, '', 's') + bar('Geht mit', c.sticky, '', 's') : `<p>${note || `Noch keine Werte. Sie erscheinen, sobald ${self ? 'du' : nm} mit der neuen Version ein paar Hände gespielt ${self ? 'hast' : 'hat'}.`}</p>`}</div>
+  return `${buehneVon(p)}<div class="two2"><div><div class="prof"><div><h3>${nm}</h3><span>${c && c.n >= 20 ? c.type : Career.title(p.lvl)}</span><br><em>${c && c.stars ? stars(c.stars) + ' ' + LEVELS[c.stars] : 'Level ' + p.lvl}</em>${p.there ? `<br><small class="there"><i class="dot ${p.there === 'gerade online' ? 'on' : ''}"></i>${p.there}</small>` : ''}</div></div>${c ? bar('Spielt Hände', c.vpip, '', 's') + bar('Macht Druck', c.aggr, '', 's') + bar('Blufft', c.bluff, '', 's') + bar('Geht mit', c.sticky, '', 's') : `<p>${note || `Noch keine Werte. Sie erscheinen, sobald ${self ? 'du' : nm} mit der neuen Version ein paar Hände gespielt ${self ? 'hast' : 'hat'}.`}</p>`}</div>
     <div><p><b>Level ${p.lvl}</b>, ${Career.title(p.lvl)}${c ? `<br>${full(c.n)} ${c.n === 1 ? 'Hand' : 'Hände'} gespielt` : ''}</p>${potZeile(p.pot)}${c && c.n < 20 ? '<p class="q">Erst wenige Hände, die Werte sind noch ungenau.</p>' : ''}${c ? (c.flaw ? `<p><b>Schwäche:</b> ${c.flaw[0]}.</p><p class="q">${self ? 'So spielen andere dagegen: ' : ''}${c.flaw[1]}</p>` : `<p><b>Schwäche:</b> ${c.stars ? 'Keine klare gefunden.' : 'Noch unbekannt.'}</p>`) : ''}${
       p.cups && Object.keys(p.cups).length
         ? `<p><b>Pokale:</b> ${[3, 2, 1]
@@ -7271,7 +7289,7 @@ const profile = (b, short) =>
     ? dgProfile(b, short)
     : istNacht(b.id) && !nachtAuf()
       ? `<div class="prof"><span class="ava">${face(b.id)}</span><div><h3>${b.name}</h3><span>${b.type}</span></div></div><p>Über diesen Gast weiß hier niemand etwas. Gesehen wurde er bisher nur nachts.</p>`
-      : `${short ? '' : '<div class="two2"><div>'}<div class="prof"><span class="ava">${face(b.id)}</span><div><h3>${b.name}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Spielt Hände', b.vpip, '', 's')}${bar('Macht Druck', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Geht mit', b.sticky, '', 's')}${short ? `<p>${Persona.INFO[b.id].bio}</p><p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p>` : `<p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p></div><div>${about(b.id)}</div></div>`}`;
+      : `${short ? '' : buehne(Faces.ganz(b.id), Faces.grund(b.id)) + '<div class="two2"><div>'}<div class="prof">${short ? `<span class="ava">${face(b.id)}</span>` : ''}<div><h3>${b.name}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Spielt Hände', b.vpip, '', 's')}${bar('Macht Druck', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Geht mit', b.sticky, '', 's')}${short ? `<p>${Persona.INFO[b.id].bio}</p><p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p>` : `<p><b>Schwäche:</b> ${b.flaw}.</p><p class="q">${b.tip}</p></div><div>${about(b.id)}</div></div>`}`;
 const versusHTML = (hole, board, mark) =>
   `<div class="vs">${Coach.versus(hole, board)
     .map((x, i) => `<div class="${i + 1 === mark ? 'me' : ''}">${pc(x).replace(' %', '')}<i style="height:${x * 80}%"></i>${i + 1}</div>`)
@@ -8653,7 +8671,7 @@ const HOW = {
   aura_legend: 'Nur für den Sieg über den Diamantkönig (Story-Level 25)',
   aura_shadow: 'Geheim. Wer die Story schafft, kommt der Sache näher',
   spuernase: 'Nur für Spürnasen. Manchmal liegt am Tisch mehr als nur Karten',
-  frack: 'Nur für Meisterdetektive. Es beginnt mit einem Zettel unter deinen Karten'
+  frack: 'Nur für Meisterdetektive. Ab Level 15 liegt ein Zettel unter deinen Karten'
 };
 const SOURCE = {
   earn: ['Erfolg', 'Nur durch Spielen'],
@@ -12815,7 +12833,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798331739';
+const BUILD = '1798333690';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -13263,7 +13281,9 @@ function pawnShop() {
 /* ---------- Die Spur: Notizbuch, goldener Spruch in der Leiste, zerrissenes Bild (Rätsel und Regeln in fall.js) ----------
    Nur am eigenen Pokertisch */
 let fallFrei = null; // Hand, in der schon gefragt wurde
-const fallOffen = () => !DEMO && Object.keys(tale.stars).length > 0 && (spurAn() || !Fall.fertig(life.fall)); // auch nach Level 30, bis alle Stücke da sind
+const storyBosse = () => Story.LEVELS.filter(l => l.goal.duel && tale.stars[l.id]).length,
+  fallReif = () => Fall.reif(Career.level(life.xp).level, storyBosse(), life.fall);
+const fallOffen = () => !DEMO && fallReif() && (spurAn() || !Fall.fertig(life.fall)); // auch nach Level 30, bis alle Stücke da sind
 const fallTisch = () => fallOffen() && !!S && !S.online && !S.team && !S.story && !S.day && !S.watt && !S.guide && !S.nacht,
   fallSchon = () => !!fallFrei && fallFrei.s === S && fallFrei.h === S.handNo,
   fallKann = () => fallTisch() && !!Fall.station(life.fall);
@@ -13390,17 +13410,7 @@ function fallBuch(neu = -1) {
 }
 /* Ein gefalteter Zettel unter deinen Karten: so fängt es an */
 function fallZettel() {
-  if (
-    life.fall
-    || !fallTisch()
-    || S.duel
-    || S.boss !== undefined
-    || S.handNo < 3
-    || Object.keys(tale.stars).length < 2
-    || !$('sheet').hidden
-    || !$('talk').hidden
-  )
-    return false;
+  if (life.fall || !fallTisch() || S.duel || S.boss !== undefined || S.handNo < 3 || !$('sheet').hidden || !$('talk').hidden) return false;
   Fall.an(life, today());
   keepLife();
   sfx('n_karte');
@@ -18198,7 +18208,7 @@ const wBond = id => {
   return `<div class="us wbond"><b>${b.name}</b><span class="stufen">${n.map((_, k) => `<u class="${k <= b.s ? 'an' : ''}"></u>`).join('')}</span><span>${b.shows}${b.next ? ` Noch ${wPl(b.next, 'gemeinsame Partie', 'gemeinsame Partien')} bis zur nächsten Stufe.` : ''}</span></div>`;
 };
 const wProf = (b, mate, short) =>
-  `<div class="prof"><span class="ava">${face(b.id)}</span><div><h3>${b.name}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Erhöht', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Hält', b.sticky, '', 's')}${bar('Merkt sich', b.level / 5, '', 's')}<p>${wTrait(b).join(' ')}</p>${mate ? wBond(b.id) : short ? '' : `<p>${Persona.INFO[b.id] ? Watttalk.clean(Persona.INFO[b.id].bio) || '' : ''}</p>`}`;
+  `${buehne(Faces.ganz(b.id), Faces.grund(b.id))}<div class="prof"><div><h3>${b.name}</h3><span>${b.type}</span><br><em>${stars(b.level)} ${LEVELS[b.level]}</em></div></div>${bar('Erhöht', b.aggr, '', 's')}${bar('Blufft', b.bluff * 2, '', 's')}${bar('Hält', b.sticky, '', 's')}${bar('Merkt sich', b.level / 5, '', 's')}<p>${wTrait(b).join(' ')}</p>${mate ? wBond(b.id) : short ? '' : `<p>${Persona.INFO[b.id] ? Watttalk.clean(Persona.INFO[b.id].bio) || '' : ''}</p>`}`;
 const wProfile = (id, mate) => {
   const b = byId[id],
     w = watt.bond[id];
@@ -20536,6 +20546,7 @@ function schutzHinweis() {
     setz($('sheet'), 'tour', hat('sheet', '#tour'));
     setz($('sheet'), 'spseg', hat('sheet', '#spseg'));
     setz($('sheet'), 'two2', hat('sheet', '.two2'));
+    setz($('sheet'), 'ganz', hat('sheet', '.ganz'));
     setz($('six'), 'pick', hat('six', '.pick'));
   };
   const a = new MutationObserver(lage),
@@ -20750,7 +20761,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798331739"></script>
+<script src="install.js?v=1798333690"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

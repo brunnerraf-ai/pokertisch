@@ -228,7 +228,10 @@
     f.b = 2;
     return true;
   }
-  const api = { STATION, AUSREDE, PREIS, FRACK, TRUHEN, UEBERGABE, an, fertig, station, tipps, frag, sieg, dunkel };
+  // Ab wann das Notizbuch auftaucht: Level 15 oder zwei besiegte Bosse der Story. Wer schon ein Stück gefunden hat, behält es
+  const AB = { level: 15, bosse: 2 },
+    reif = (level, bosse, f) => level >= AB.level || bosse >= AB.bosse || !!(f && f.n > 0);
+  const api = { AB, reif, STATION, AUSREDE, PREIS, FRACK, TRUHEN, UEBERGABE, an, fertig, station, tipps, frag, sieg, dunkel };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Fall = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
