@@ -3,6 +3,11 @@
 (function (root) {
   'use strict';
   const NEUES = [
+    [
+      '2026-12-27',
+      'Lisa erklärt mit Stimme',
+      'Jede Erklärung wird jetzt vorgelesen. Zu laut oder schon bekannt? Der Lautsprecher in der Blase schaltet sie stumm.'
+    ],
     ['2026-12-27', 'Chat am Online-Tisch', 'Tipp auf die blaue Sprechblase. Zum Warten gibt es fertige Sprüche: „Karte oder ein Stück Holz!“'],
     [
       '2026-12-27',
