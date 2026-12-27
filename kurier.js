@@ -3,6 +3,11 @@
 (function (root) {
   'use strict';
   const NEUES = [
+    [
+      '2026-12-27',
+      'Kleiderschrank und Frisur',
+      'Im Kleiderschrank siehst du jetzt, wie selten ein Teil ist. Und der Mittelscheitel fällt endlich ins Gesicht.'
+    ],
     ['2026-12-27', 'Von Kopf bis Fuß', 'Tipp auf einen Gegner oder Freund: Du siehst jetzt die ganze Figur, mit Kleidung bis zu den Schuhen.'],
     ['2026-12-26', 'Ein Frack für Meisterdetektive', 'Wer alle zwölf Stücke im Notizbuch hat, bekommt von Hans etwas, das es in keinem Shop gibt.'],
     ['2026-12-26', 'Ruhiger und flüssiger', 'Der Hintergrund steht jetzt still, Tische ruckeln weniger, und online hilft ein Funkloch-Schutz.'],
