@@ -3,11 +3,7 @@
 (function (root) {
   'use strict';
   const NEUES = [
-    [
-      '2026-12-27',
-      'Chat am Online-Tisch',
-      'Schreibt euch beim Pokern und Watten: Tipp auf die blaue Sprechblase. Beim Watten geht es auch nur an den Partner.'
-    ],
+    ['2026-12-27', 'Chat am Online-Tisch', 'Tipp auf die blaue Sprechblase. Zum Warten gibt es fertige Sprüche: „Karte oder ein Stück Holz!“'],
     [
       '2026-12-27',
       'Watten wie im Wirtshaus',
