@@ -649,7 +649,391 @@
     )
   ];
   NACHT.forEach(b => (b.nacht = true));
-  const byId = Object.fromEntries(BOTS.concat(BOSSES, NACHT).map(b => [b.id, b]));
+  /* Das Gefolge der sechs Bosse: gibt es nur in der geheimen Runde. Jeder spielt oft so wie sein Boss (oft = Anteil der Züge nach dem Flop, siehe ZUG).
+     Wer beim Gefolge aufpasst, kennt den Boss schon, bevor er kommt. Mit harden wird hier nichts mehr verändert */
+  const G = (id, boss, oft, ...w) => Object.assign(B(id, w[0], 5, ...w.slice(1)), { gefolge: boss, oft });
+  const GEFOLGE = [
+    // Casanova: Venedig
+    G(
+      'gond',
+      'casanova',
+      0.35,
+      'Gondoliere Enzo',
+      0.38,
+      0.6,
+      0.55,
+      0.12,
+      0.56,
+      '',
+      'Singt, rudert, zahlt',
+      'Rudert jeden Pot zu Ende',
+      'Blufft man ihn, singt er einfach weiter. Setz deine guten Hände groß.',
+      '🎶 😭 😉'
+    ),
+    G(
+      'colombina',
+      'casanova',
+      0.5,
+      'Colombina',
+      0.38,
+      0.74,
+      0.76,
+      0.32,
+      0.38,
+      '',
+      'Spielt jede Rolle',
+      'Blufft am liebsten am Flop',
+      'Am Flop übertreibt sie gern. Bleib mit einem Paar dabei.',
+      '🎭 😱 😜'
+    ),
+    G(
+      'contessa',
+      'casanova',
+      0.3,
+      'Contessa Rosalba',
+      0.27,
+      0.78,
+      0.62,
+      0.14,
+      0.35,
+      'trap',
+      'Vornehm und gefährlich',
+      'Tut gelangweilt, wenn sie stark ist',
+      'Checkt sie und zahlt dann, hat sie meistens etwas Gutes.',
+      '🥂 😒 😌'
+    ),
+    G(
+      'gelosi',
+      'casanova',
+      0.25,
+      'Signor Gelosi',
+      0.35,
+      0.84,
+      0.86,
+      0.28,
+      0.48,
+      '',
+      'Der eifersüchtige Ehemann',
+      'Sieht überall Verrat und erhöht dagegen',
+      'Er erhöht aus Wut. Mit guten Karten lässt du ihn einfach machen.',
+      '😤 🤬 😏'
+    ),
+    // Al Capot: Chicago
+    G(
+      'gino',
+      'capot',
+      0.4,
+      'Blumen-Gino',
+      0.38,
+      0.64,
+      0.62,
+      0.2,
+      0.46,
+      '',
+      'Liefert Blumen. Und anderes',
+      'Kleine Einsätze sind bei ihm fast immer schwach',
+      'Setzt er klein, dann erhöhe.',
+      '🌷 😰 😏'
+    ),
+    G(
+      'stella',
+      'capot',
+      0.5,
+      'Stella Swing',
+      0.34,
+      0.78,
+      0.74,
+      0.3,
+      0.38,
+      '',
+      'Sängerin im Keller',
+      'Große Auftritte, manchmal ohne Text',
+      'Ihre riesigen Einsätze sind Monster oder gar nichts. Warte auf eine gute Hand.',
+      '🎤 😤 💋'
+    ),
+    G(
+      'schrank',
+      'capot',
+      0.3,
+      'Der Schrank',
+      0.22,
+      0.74,
+      0.74,
+      0.06,
+      0.48,
+      '',
+      'Leibwächter',
+      'Setzt nur, wenn er etwas hat',
+      'Setzt er groß, leg weg. Setzt er gar nicht, nimm den Pot.',
+      '😐 😑 👊'
+    ),
+    G(
+      'zahl',
+      'capot',
+      0.45,
+      'Zahlen-Ede',
+      0.27,
+      0.8,
+      0.62,
+      0.16,
+      0.36,
+      '',
+      'Führt zwei Bücher',
+      'Bezahlt nur, was sich rechnet',
+      'Setz so viel, dass die Rechnung für ihn nicht mehr aufgeht.',
+      '🧮 😓 🤓'
+    ),
+    // Baba Jaga: der Wald
+    G(
+      'stroh',
+      'baba',
+      0.4,
+      'Strohkopf',
+      0.44,
+      0.45,
+      0.5,
+      0.12,
+      0.58,
+      '',
+      'Vogelscheuche',
+      'Hat keinen Kopf für Quoten',
+      'Nicht bluffen. Er zahlt, weil er vergessen hat, dass man aussteigen darf.',
+      '🌾 😵 😁'
+    ),
+    G(
+      'kasimir',
+      'baba',
+      0.4,
+      'Kater Kasimir',
+      0.3,
+      0.7,
+      0.66,
+      0.24,
+      0.36,
+      'trap',
+      'Neun Leben, keine Reue',
+      'Spielt gern mit seiner Beute',
+      'Wird er ganz ruhig, liegt er auf der Lauer.',
+      '🐾 😾 😼'
+    ),
+    G(
+      'moos',
+      'baba',
+      0.6,
+      'Moosbart',
+      0.36,
+      0.55,
+      0.56,
+      0.12,
+      0.48,
+      '',
+      'Waldgeist',
+      'Wartet geduldig auf jede Straße',
+      'Mach es ihm teuer, solange ihm noch eine Karte fehlt.',
+      '🍄 🍂 🌳'
+    ),
+    G(
+      'krahk',
+      'baba',
+      0.4,
+      'Krahk der Rabe',
+      0.28,
+      0.82,
+      0.72,
+      0.2,
+      0.36,
+      '',
+      'Hütet den Schlüssel zum Haus',
+      'Nimmt alles, was glänzt',
+      'Er greift nach großen Pots. Gib ihm keinen umsonst.',
+      '🐦 😤 🗝️'
+    ),
+    // Raisputin: der Winterpalast
+    G(
+      'ludmilla',
+      'raisputin',
+      0.22,
+      'Hofdame Ludmilla',
+      0.3,
+      0.78,
+      0.68,
+      0.24,
+      0.36,
+      'trap',
+      'Schenkt den Tee ein',
+      'Lächelt, bevor es bitter wird',
+      'Ist sie nett zu dir, hat sie etwas in der Hand.',
+      '🍵 😒 😇'
+    ),
+    G(
+      'fjodor',
+      'raisputin',
+      0.22,
+      'Bruder Fjodor',
+      0.27,
+      0.7,
+      0.6,
+      0.14,
+      0.42,
+      '',
+      'Der Mönch mit der Kerze',
+      'Glaubt an gute Karten, nicht an Bluffs',
+      'Setzt er zweimal hintereinander, glaub ihm.',
+      '🕯️ 😟 🙏'
+    ),
+    G(
+      'petzow',
+      'raisputin',
+      0.3,
+      'Tanzbär Petzow',
+      0.46,
+      0.58,
+      0.62,
+      0.2,
+      0.56,
+      '',
+      'Tanzt seit der Hypnose',
+      'Geht zu oft mit',
+      'Mit guten Karten setzen, setzen, setzen. Bluffs versteht er nicht.',
+      '🐻 😿 🕺'
+    ),
+    G(
+      'boris',
+      'raisputin',
+      0.35,
+      'Gardist Boris',
+      0.34,
+      0.85,
+      0.84,
+      0.26,
+      0.44,
+      '',
+      'Leibgarde',
+      'Kennt nur eine Richtung: vorwärts',
+      'Er drückt immer. Such dir eine gute Hand und halt dagegen.',
+      '💂 😠 🎖️'
+    ),
+    // Cäsar: die Legion
+    G(
+      'legio1',
+      'caesar',
+      0.45,
+      'Legionär Primus',
+      0.3,
+      0.8,
+      0.7,
+      0.16,
+      0.42,
+      '',
+      'Erste Reihe',
+      'Setzt weiter, weil der Befehl so lautet',
+      'Er marschiert jede Runde vorwärts. Mit einem guten Paar bleibst du stehen.',
+      '🛡️ 😣 😤'
+    ),
+    G(
+      'legio2',
+      'caesar',
+      0.45,
+      'Legionär Secundus',
+      0.36,
+      0.74,
+      0.68,
+      0.22,
+      0.46,
+      '',
+      'Zweite Reihe',
+      'Will unbedingt auch mal nach vorn',
+      'Er übertreibt gern. Bezahl ihn mit ordentlichen Karten.',
+      '🥁 😵 🤗'
+    ),
+    G(
+      'legio3',
+      'caesar',
+      0.45,
+      'Legionär Tertius',
+      0.27,
+      0.82,
+      0.72,
+      0.18,
+      0.38,
+      '',
+      'Dritte Reihe, bester Überblick',
+      'Hört am River nicht rechtzeitig auf',
+      'Checke starke Hände zu ihm, er setzt sie für dich.',
+      '⚔️ 😑 😏'
+    ),
+    G(
+      'gladi',
+      'caesar',
+      0.35,
+      'Gladiator Brutalo',
+      0.4,
+      0.84,
+      0.88,
+      0.32,
+      0.5,
+      '',
+      'Liebling der Arena',
+      'Spielt für das Publikum',
+      'Er will große Pots. Gib ihm einen, wenn du gut bist.',
+      '💪 🤕 🏟️'
+    ),
+    G(
+      'intrigus',
+      'caesar',
+      0.35,
+      'Senator Intrigus',
+      0.27,
+      0.78,
+      0.64,
+      0.22,
+      0.35,
+      'trap',
+      'Lächelt mit Messer',
+      'Lässt andere die Arbeit machen',
+      'Checkt er freundlich, liegt der Dolch schon bereit.',
+      '🍇 😒 🗡️'
+    ),
+    G(
+      'grantus',
+      'caesar',
+      0.5,
+      'Zenturio Grantus',
+      0.3,
+      0.86,
+      0.8,
+      0.2,
+      0.4,
+      '',
+      'Brüllt die Befehle',
+      'Rückzug kennt er nicht',
+      'Er setzt Flop, Turn und River. Warte mit einer guten Hand bis zum Schluss.',
+      '🎖️ 😡 🛡️'
+    )
+  ];
+  /* Im letzten Kapitel kommen die fünf Bosse als Schatten zurück: gleiche Werte, aber sie spielen nicht jeden Zug wie das Original */
+  const SCHATTEN = {
+    casanova: 'Casanovas Schatten',
+    capot: 'Capots Schatten',
+    baba: 'Babas Schatten',
+    raisputin: 'Raisputins Schatten',
+    caesar: 'Cäsars Schatten'
+  };
+  for (const id in SCHATTEN) {
+    const v = NACHT.find(b => b.id === id);
+    GEFOLGE.push(
+      Object.assign({}, v, {
+        id: 'sch_' + id,
+        name: SCHATTEN[id],
+        nacht: false,
+        gefolge: id,
+        oft: 0.7,
+        type: 'Hat dir das Original nie verziehen',
+        mood: ['🌑', '😶', '😈']
+      })
+    );
+  }
+  const byId = Object.fromEntries(BOTS.concat(BOSSES, NACHT, GEFOLGE).map(b => [b.id, b]));
 
   /* Starthände von stark nach schwach (Simulation gegen 1 und gegen 4 Gegner) */
   const ORDER =
@@ -683,7 +1067,7 @@
   const HARD = {},
     mixIn = (x, y) => Math.round((x * 0.4 + y * 0.6) * 1000) / 1000;
   const harden = b =>
-    (b.nacht && b)
+    ((b.nacht || b.gefolge) && b)
     || HARD[b.id]
     || (HARD[b.id] = Object.assign({}, b, {
       level: 5,
@@ -864,8 +1248,8 @@
       river = v.street === 'river',
       size = v.toCall / Math.max(1, v.pot - v.toCall);
     if (v.toCall > 0) eq -= RESPECT[b.level] * Math.min(1.6, size + 0.4) * (v.oppAggression > 0.4 ? 0.5 : v.oppAggression < 0.16 ? 1.5 : 1);
-    if (b.nacht) {
-      const zug = ZUG[b.id]({
+    if (b.nacht || (b.gefolge && r() < b.oft)) {
+      const zug = ZUG[b.gefolge || b.id]({
         v,
         s,
         me: s.players[s.toAct],
@@ -903,7 +1287,7 @@
     if (n === 1 && !river && v.chips > v.toCall * 3 && r() < bluff * 0.22) return potRaise(0.8);
     return give;
   }
-  const api = { BOTS, BOSSES, NACHT, LEVELS, byId, harden, decide, percentile, WIDTH, ORDER };
+  const api = { BOTS, BOSSES, NACHT, GEFOLGE, LEVELS, byId, harden, decide, percentile, WIDTH, ORDER };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Bots = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

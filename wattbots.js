@@ -18,14 +18,15 @@
   function know(g, i, lv) {
     const gone = new Set(),
       has = g.players.map(() => []);
-    const own = g.players[i].hand;
+    const own = g.players[i].hand,
+      kr = {};
     const past = g.tricks.flatMap(t => t.l).concat(g.trick);
     past.forEach((x, k) => {
       if (lv > 2 || k >= past.length - g.n * (lv > 1 ? 2 : 1)) gone.add(x.c);
     }); // schwache Figuren vergessen alte Stiche
     for (const x of g.cut || [])
       if (x.by < 0) gone.add(x.c);
-      else if (x.by !== i && g.players[x.by].hand.length && !past.some(p => p.c === x.c) && lv > 1) has[x.by].push(x.c);
+      else if (x.by !== i && lv > 1) kr[x.by] = (kr[x.by] || 0) + 1; // er hat einen Kritischen behalten, aber welchen?
     const sg = {};
     for (const j of W.mates(g, i)) {
       const s = g.signs[j];
@@ -43,7 +44,8 @@
           t: s.t === undefined ? -1 : s.t - played.filter(c => k(c) === 'trumpf').length
         };
     }
-    return { i, own, gone, has, sg, size: g.players.map(p => p.hand.length), none: g.void || {} };
+    for (const j in kr) kr[j] = Math.max(0, kr[j] - past.filter(x => x.i === +j && krit(x.c)).length - has[j].filter(krit).length);
+    return { i, own, gone, has, kr, sg, size: g.players.map(p => p.hand.length), none: g.void || {} };
   }
   function sample(g, K, schlag, farbe) {
     // eine mögliche Verteilung der unbekannten Karten
@@ -57,6 +59,11 @@
         const k = pool.findIndex(f);
         return k < 0 ? -1 : pool.splice(k, 1)[0];
       };
+    for (const j in K.kr)
+      for (let q = 0; q < K.kr[j] && H[j].length < K.size[j]; q++) {
+        const c = take(krit);
+        if (c >= 0) H[j].push(c);
+      }
     for (const j in K.sg) {
       const z = K.sg[j],
         k = c => kind(c, schlag, farbe);
@@ -172,6 +179,7 @@
       }
       const w = st.trick[W.best(st.trick, st.schlag, st.farbe)].i,
         s = st.seite[w];
+      if (st.per) st.per[w]++;
       if (++st.won[s] >= 3) return s;
       st.trick = [];
       st.first = false;
@@ -278,6 +286,54 @@
     }
     return l.map((x, j) => ({ x, p: w[j] / n })).sort((a, b) => b.p - a.p);
   }
+  // Welchen Schlag würde jemand mit dieser Hand nehmen? Der, von dem er am meisten hat, bei Gleichstand der niedrigere
+  function quickSchlag(h) {
+    let b = 0,
+      bp = -1;
+    for (let r = 0; r < 8; r++) {
+      const v = h.filter(c => !krit(c) && rank(c) === r).length * 10 - r * 0.1;
+      if (v > bp) {
+        bp = v;
+        b = r;
+      }
+    }
+    return b;
+  }
+  /* Schlagwechsel: Gewinnchance der eigenen Seite mit und ohne Tausch. Der Ansager (i = fore) kennt seine Hand, der Geber die seine */
+  function rateWechsel(g, i, n, lv = 5) {
+    const K = know(g, i, lv),
+      se = seats(g),
+      A = g.fore,
+      D = g.dealer,
+      w = Array.from({ length: 9 }, () => 0); // je Schlag, den ich selbst ansage, dazu die Lage, in der ihn der andere ansagt
+    const v = w.slice(0, 8),
+      half = n >> 1;
+    for (let k = 0; k < n; k++) {
+      const H = sample(g, K, -1, -1),
+        spiel = (schlag, farbe) =>
+          playOut(
+            table(
+              g,
+              H.map(h => h.slice()),
+              { toAct: A, schlag, farbe, seite: se }
+            )
+          ) === se[i];
+      const er = i === A ? D : A;
+      for (let r = 0; r < 8; r++)
+        if (spiel(r, quickSuit(H[er], r))) {
+          w[r]++;
+          if (k < half) v[r]++;
+        }
+      const s = quickSchlag(H[er]);
+      if (spiel(s, quickSuit(H[i], s))) w[8]++;
+    }
+    const top = l => l.reduce((b, x, k) => (x > l[b] ? k : b), 0),
+      r = top(w.slice(0, 8)),
+      r1 = top(v),
+      a = (w[r1] - v[r1]) / (n - half), // mit der einen Hälfte ausgesucht, mit der anderen gemessen: sonst sieht das Beste aus acht zu gut aus
+      b = w[8] / n;
+    return i === A ? { ja: b, nein: a, r } : { ja: a, nein: b, r };
+  }
   const blur = (l, z) => l.map(x => Object.assign({}, x, { q: x.p + (rnd() + rnd() - 1) * z })).sort((a, b) => b.q - a.q);
 
   /* Hausverstand: Stichproben schwanken. Ist eine starke Karte kaum besser als eine billige, nimmt man die billige:
@@ -304,6 +360,45 @@
     return own(x.c) >= 700 && own(x.c) > own(low.c) && x.p - low.p < (lv > 4 ? 0.02 : 0.07) ? low : x;
   }
 
+  /* ---------- Absprache mit dem Partner ---------- */
+  // Was der Partner gesagt hat, verschiebt die eigene Rechnung
+  const HOERT = { nix: -0.12, viell: 0, eins: 0.05, zwei: 0.18 },
+    hoert = (g, i, lv) => (lv < 2 ? 0 : W.mates(g, i).reduce((s, j) => s + (HOERT[W.told(g, j)] || 0), 0));
+  /* Was sagt Bot i seinem Partner? {w: Stiche, r: Rat, falls ihr gerade gefragt seid}. Ehrlich gerechnet, schwache Figuren verschätzen sich */
+  function wort(g, i) {
+    const lv = who(g.players[i]).level,
+      K = know(g, i, lv),
+      se = seats(g),
+      n = Math.max(40, ITER[lv]),
+      von = g.phase === 'raise' ? (g.ask.turn ?? g.ask.by) : g.phase === 'leave' ? g.fore : g.toAct;
+    let a = 0,
+      b = 0,
+      win = 0;
+    for (let k = 0; k < n; k++) {
+      const st = table(g, sample(g, K, g.schlag, g.farbe), { toAct: von, seite: se });
+      st.per = se.map(() => 0);
+      if (playOut(st) === se[i]) win++;
+      if (st.per[i] > 0) a++;
+      if (st.per[i] > 1) b++;
+    }
+    const z = (rnd() - 0.5) * NOISE[lv],
+      z1 = a / n + z,
+      z2 = b / n + z,
+      o = { w: z2 > 0.62 ? 'zwei' : z1 > 0.82 ? 'eins' : z1 > 0.36 ? 'viell' : 'nix' };
+    if (W.asked(g, i)) {
+      const me = W.side(g, i),
+        op = W.points(g, 1 - me),
+        p = win / n + hoert(g, i, lv) + z,
+        weg = g.phase === 'leave' ? 2 : g.value,
+        um = g.phase === 'leave' ? g.value : g.ask.to;
+      if (op + weg >= g.target)
+        o.r = 'bleib'; // gehen hieße Partie verlieren
+      else if (g.phase === 'raise' && p > 0.76 && !W.tight(g, me) && g.ask.to < g.target) o.r = 'auf';
+      else o.r = um * (2 * p - 1) >= -weg ? 'bleib' : 'geh';
+    }
+    return o;
+  }
+
   /* Entscheidung für den Spieler, der dran ist */
   function decide(g, i = g.toAct) {
     const b = who(g.players[i]),
@@ -313,7 +408,15 @@
       my = W.points(g, me),
       op = W.points(g, 1 - me);
     if (g.phase === 'cut') return { type: 'cut', at: 6 + Math.floor(rnd() * 21) };
+    if (g.phase === 'wechsel') {
+      const q = rateWechsel(g, i, Math.max(40, n), lv);
+      return { type: q.ja - q.nein + (rnd() - 0.5) * NOISE[lv] > 0 ? 'tausch' : 'nein' };
+    }
     if (g.phase === 'schlag') {
+      if (W.canWechsel(g) && i === g.fore) {
+        const q = rateWechsel(g, i, Math.max(40, n), lv);
+        if (q.ja - q.nein + (rnd() - 0.5) * NOISE[lv] * 0.6 > -0.04) return { type: 'wechsel' }; // rechnerisch lohnt es sich nur in 3 von 100 Spielen. Mit schwacher Hand bieten sie es trotzdem an, etwa jedes sechste Mal
+      }
       const h = g.players[i].hand,
         l = blur(rateCall(g, i, Math.ceil(n * 0.8), lv), NOISE[lv] * 1.2);
       if (lv < 3 && rnd() < 0.5) {
@@ -328,12 +431,13 @@
     }
     if (g.phase === 'leave') {
       if (op + 2 >= g.target) return { type: 'stay' };
-      const p = chance(g, i, n * 2, lv) + (rnd() - 0.5) * NOISE[lv];
+      const p = chance(g, i, n * 2, lv) + hoert(g, i, lv) + (rnd() - 0.5) * NOISE[lv];
       return { type: p < 0.3 - 0.22 * b.sticky ? 'go' : 'stay' };
     }
     if (g.phase === 'raise') {
       if (op + g.value >= g.target) return { type: 'hold' }; // aufgeben hieße Partie verlieren
-      let p = chance(g, i, n * 2, lv) * (1 - 0.22 * (1 - (who(g.players[g.ask.by]).bluff || 0.15))) + (rnd() - 0.5) * NOISE[lv] * 1.5;
+      let p =
+        chance(g, i, n * 2, lv) * (1 - 0.22 * (1 - (who(g.players[g.ask.by]).bluff || 0.15))) + hoert(g, i, lv) + (rnd() - 0.5) * NOISE[lv] * 1.5;
       if (my + g.ask.to >= g.target) p += 0.05; // gewinnt man, ist die Partie gewonnen
       const sound = 1 / (2 * g.ask.to) + 0.05,
         mood = 0.5 - 0.45 * b.sticky,
@@ -343,7 +447,7 @@
       return { type: p > sound * (1 - w) + mood * w ? 'hold' : 'fold' };
     }
     const l = blur(rate(g, i, n, lv), NOISE[lv]),
-      p = Math.max(...l.map(x => x.p));
+      p = Math.max(...l.map(x => x.p)) + hoert(g, i, lv);
     if (g.toAct === i && W.canRaise(g, i) && !(g.tried && g.tried === g.handNo + '.' + g.tricks.length + '.' + i)) {
       const lost = op + g.value >= g.target && my + g.value < g.target,
         over = my + g.value >= g.target; // lost: verlieren hieße ohnehin Partie weg, dann kostet Erhöhen nichts
@@ -359,7 +463,7 @@
     }
     return { type: 'card', c: thrifty(g, i, l, lv).c, p };
   }
-  /* „Gehn ma!“ außer der Reihe: welcher Bot ruft, bevor der Nächste spielt? Selten und nur mit starken Karten. -1: keiner */
+  /* „Geht's ihr?“ außer der Reihe: welcher Bot ruft, bevor der Nächste spielt? Selten und nur mit starken Karten. -1: keiner */
   function ruft(g) {
     if (g.phase !== 'play') return -1;
     const l = g.players.map((_, i) => i).filter(i => i !== g.toAct && g.players[i].bot && W.canRaise(g, i));
@@ -368,7 +472,7 @@
         lv = b.level;
       if (rnd() > 0.05 + 0.13 * b.aggr) continue; // die meisten warten, bis sie dran sind
       if (W.points(g, side(g, i)) + g.value >= g.target) continue;
-      if (chance(g, i, ITER[lv], lv) > 0.84 - 0.2 * b.aggr + 0.05 * (g.value - 2) + (rnd() - 0.5) * NOISE[lv]) return i;
+      if (chance(g, i, ITER[lv], lv) + hoert(g, i, lv) > 0.84 - 0.2 * b.aggr + 0.05 * (g.value - 2) + (rnd() - 0.5) * NOISE[lv]) return i;
     }
     return -1;
   }
@@ -404,6 +508,28 @@
                 : `Mit ${W.SUITS[b.x]} werden deine Karten stärker.`;
       return { v, p: x.p, pb: b.p, did: name(x.x), best: name(b.x), why, a: { type: a.type, [a.type === 'schlag' ? 'r' : 's']: b.x } };
     }
+    if (['wechsel', 'tausch', 'nein'].includes(a.type)) {
+      const q = rateWechsel(g, i, n, 5),
+        geber = i === g.dealer,
+        will = a.type !== 'nein',
+        d = will ? q.nein - q.ja : q.ja - q.nein;
+      return {
+        v: grade(d, 0.04, 0.12),
+        p: will ? q.ja : q.nein,
+        pb: Math.max(q.ja, q.nein),
+        did: a.type === 'wechsel' ? 'Schlagwechsel anbieten' : will ? 'Schlagwechsel annehmen' : 'Schlagwechsel ablehnen',
+        best: geber ? (q.ja > q.nein ? 'Annehmen' : 'Ablehnen') : q.ja > q.nein ? 'Schlagwechsel anbieten' : `Selbst ${W.CALLS[q.r]} ansagen`,
+        why:
+          geber && q.ja > q.nein
+            ? `Wer den Schlag ansagt, ist meistens im Vorteil. ${W.CALLS[q.r]} passt gut zu deiner Hand.`
+            : geber
+              ? 'Mit deinen Karten ist es besser, wenn du die Farbe bestimmst.'
+              : q.ja > q.nein
+                ? 'Du hast für keinen Schlag gute Karten. Bestimm lieber die Farbe.'
+                : `Wer den Schlag ansagt, ist meistens im Vorteil. Gib das nur her, wenn du gar nichts hast.`,
+        a: geber ? { type: q.ja > q.nein ? 'tausch' : 'nein' } : q.ja > q.nein ? { type: 'wechsel' } : { type: 'schlag', r: q.r }
+      };
+    }
     if (a.type === 'hold' || a.type === 'fold') {
       const p = chance(g, i, n, 5),
         me = side(g, i),
@@ -420,13 +546,13 @@
         v,
         p,
         need,
-        did: a.type === 'hold' ? 'Halten' : 'Aufgeben',
-        best: best === 'hold' ? 'Halten' : 'Aufgeben',
+        did: a.type === 'hold' ? 'Bleiben' : 'Gehen',
+        best: best === 'hold' ? 'Bleiben' : 'Gehen',
         why: lost
-          ? 'Aufgeben hätte die ganze Partie verloren. Da musst du immer halten.'
+          ? 'Gehen hätte die ganze Partie verloren. Da musst du immer bleiben.'
           : best === 'hold'
-            ? `Aufgeben kostet sicher ${g.value} Punkte. Halten lohnt sich schon, wenn ihr etwa ${Math.round(need * 100)} von 100 Spielen gewinnt.`
-            : `Ihr gewinnt hier nur etwa ${Math.round(p * 100)} von 100 Spielen. Da ist Aufgeben billiger.`,
+            ? `Gehen kostet sicher ${g.value} Punkte. Bleiben lohnt sich schon, wenn ihr etwa ${Math.round(need * 100)} von 100 Spielen gewinnt.`
+            : `Ihr gewinnt hier nur etwa ${Math.round(p * 100)} von 100 Spielen. Da ist Gehen billiger.`,
         a: { type: best }
       };
     }
@@ -508,7 +634,7 @@
     }
     return { v, p: x.p, pb: b.p, did: N(a.c), best: N(b.c), why, a: { type: 'card', c: b.c }, c: a.c, cb: b.c };
   }
-  const api = { judge, decide, ruft, chance, rate, wantsSign, ITER, sample, know };
+  const api = { judge, decide, ruft, wort, chance, rate, rateWechsel, wantsSign, ITER, sample, know };
   if (node) module.exports = api;
   else root.WattBots = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
