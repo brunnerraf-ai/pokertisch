@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
-<title>Stimmen, Runde 3</title>
+<title>Casting: Wer spricht wen?</title>
 <style>
 @font-face{font-family:Barlow;src:url(../schrift-500.woff2);font-weight:500}
 @font-face{font-family:Barlow;src:url(../schrift-700.woff2);font-weight:700}
@@ -24,27 +24,32 @@ img{width:64px;height:64px;border-radius:50%;border:3px solid #2b4a3d}
 article.an img{border-color:#e8b84a}
 h2{font-size:21px;font-weight:700;line-height:1.2}
 article p{color:#d8dccf}
-.knoepfe{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:10px}
+.knoepfe{grid-column:1/-1;display:grid;gap:10px;margin-top:10px}
 .alt{background:#1c3a2e;color:#cfe0d5}
 .neu{background:#f2ead8;color:#14261e}
 .knoepfe button.an{background:#e8b84a;color:#2a1c00}
-</style>
+.wahl{display:grid;grid-template-columns:1fr auto;gap:8px}
+.wahl .hoer{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 14px;text-align:left;background:#1c3a2e;color:#f2ead8;min-height:60px}
+.hoer small{font-weight:500;font-size:16px;color:#b9cdc0}.hoer.an,.hoer.an small{background:#e8b84a;color:#2a1c00}
+.nimm{min-width:92px;background:none;border:2px solid #4b7362;color:#cfe0d5}.nimm[aria-pressed=true]{background:#f2ead8;border-color:#f2ead8;color:#14261e}
+#fertig{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));margin-top:14px;box-shadow:0 6px 24px #0009}#fertig:disabled{background:#2b4a3d;color:#b9cdc0;cursor:default}
+#hin{color:#d8dccf;margin-top:10px;min-height:1.4em}</style>
 </head>
 <body>
 <main>
-<header><h1>Stimmen, Runde 3</h1><p>Neu: menschliches Tempo, mehr Melodie, echter Atem und ein bisschen Raum.</p><div class="oben"><button class="alle" data-r="r3">Alle neuen abspielen</button></div></header>
+<header><h1>Casting</h1><p>Das sind fertige Hörproben von ElevenLabs, dem Programm hinter Lisas Tutorial-Stimme. Sie sagen noch nicht unsere Sätze. Hör rein und wähle je Figur eine Stimme.</p></header>
+<div id="liste"></div>
+<button class="alle" id="fertig" style="width:100%" disabled>Noch nichts gewählt</button><p id="hin" role="status"></p>
 </main>
 <script>
-const F=[['zeus','Zeus','Nur noch zehn Big Blinds? Ha! Da reicht ein einziger Blitz!'],['dracula','Graf Dracula','Im Big Blind hast du schon einen Tropfen gelassen. Und nun wollen wir alle davon trinken.'],['chris','Chris','Na, traust du dich? Letzte Woche habe ich hier alle abgezockt.'],['willi','Willi','Yeehaw! Ich erhöhe. Was machst du jetzt, Grünschnabel?'],['gerda','Oma Gerda','Ich gehe immer mit, Schätzchen. Man weiß ja nie!'],['nina','Nina','Vier Herz hast du, dreizehn gibt es. Bleiben neun. Das sind deine Outs.']];
-const m=document.querySelector('main'),a=new Audio(),alle=[...document.querySelectorAll('.alle')],name=alle.map(b=>b.textContent);let reihe=[],jetzt='',lauf='';
-for(const [id,n,t] of F){const e=document.createElement('article');e.id=id;e.innerHTML=`<img src="${id}.svg" alt="" width="64" height="64"><div><h2>${n}</h2><p>${t}</p></div><div class="knoepfe"><button class="alt" data-f="${id}_nat" aria-label="${n}, Runde 2">Runde 2</button><button class="neu" data-f="${id}_r3" aria-label="${n}, neu">Neu</button></div>`;m.append(e)}
-const knopf=f=>document.querySelector(`[data-f="${f}"]`);
-function zeig(){document.querySelectorAll('.an').forEach(x=>x.classList.remove('an'));if(jetzt){const b=knopf(jetzt);b.classList.add('an');b.closest('article').classList.add('an')}alle.forEach((b,i)=>b.textContent=lauf===b.dataset.r?'Stopp':name[i])}
-function halt(){a.pause();reihe=[];jetzt=lauf='';zeig()}
-function spiel(f){jetzt=f;a.src=f+'.m4a';a.play().catch(()=>jetzt===f&&halt());zeig()}
-a.onended=()=>{if(!reihe.length)return halt();const f=reihe.shift();knopf(f).closest('article').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>lauf&&spiel(f),500)};
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f,war=jetzt===f;halt();if(!war)spiel(f)});
-alle.forEach(b=>b.onclick=()=>{const w=b.dataset.r,war=lauf===w;halt();if(war)return;lauf=w;reihe=F.map(x=>x[0]+'_'+w);spiel(reihe.shift())});
+const C=[["zeus", "Zeus", [["g1jpii0iyvtRs8fqXsd1", "Helmut", "gewaltig, wie im Kinotrailer", "https://storage.googleapis.com/eleven-public-prod/database/workspace/f7bdadfcbeee4834b0ff20350eae8943/voices/g1jpii0iyvtRs8fqXsd1/K0bI3iMopEshg4gOoZie.mp3"], ["jPjMxBzkPlrGkkr7Q5I3", "Nicholas", "tief, lacht herzlich", "https://storage.googleapis.com/eleven-public-prod/database/workspace/7410bd56175b41b68c0acd8b45dcb442/voices/jPjMxBzkPlrGkkr7Q5I3/ae9aDyPGEf1xVjYGnsst.mp3"]]], ["dracula", "Graf Dracula", [["BxoyaO1xuQUNkP2tJIrR", "Victor", "dunkel, kalt, spöttisch", "https://storage.googleapis.com/eleven-public-prod/database/workspace/5de87f0bcf5b4493afcd114fe5acc1cc/voices/BxoyaO1xuQUNkP2tJIrR/UxmSXjQ5D93MT86WeIv0.mp3"], ["qUshSPhEV0CeAvEdLFJq", "Waldfried", "tief und theatralisch", "https://storage.googleapis.com/eleven-public-prod/database/workspace/6fbaacc6acce470b9be7661f91f8519c/voices/qUshSPhEV0CeAvEdLFJq/VLUvtdnslP4HWZoKBFuG.mp3"]]], ["chris", "Chris", [["aTaj6nXgCGGQxP6HgAWP", "Kaan", "frech, großspurig", "https://api.us.elevenlabs.io/v1/voices/aTaj6nXgCGGQxP6HgAWP/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI1ZTFhNTIxMjFiMDU0MzUxYTE2ZGE4YWM1NTM4YmQ5MiIsImZpbGVuYW1lIjoiUXBKQmpQeVJnWHdWN05NMm5FQm0ubXAzIiwidGltZXN0YW1wIjoxNzk4Mzc2NDAwMDAwMDAwfQ%3D%3D"], ["FFxOzjvwsscARJlhbn9n", "Philipp", "warm, vielseitig", "https://storage.googleapis.com/eleven-public-prod/database/workspace/573feb282e7045ff9d7e35e8268812d2/voices/FFxOzjvwsscARJlhbn9n/024877a6-a1fb-49fc-9213-3a24d02e94f6.mp3"]]], ["willi", "Willi", [["LvlM6UD7pLIgPGDeuuxU", "Kalle", "rau, laut, voller Energie", "https://storage.googleapis.com/eleven-public-prod/database/workspace/b28cc4a9d0384cf9857840644b429281/voices/LvlM6UD7pLIgPGDeuuxU/8CAhIK7WMiLdVh4CpsD9.mp3"], ["6H3bSMYtaOIq4PGDaXum", "Rufus", "tief, kratzig, verspielt", "https://storage.googleapis.com/eleven-public-prod/database/workspace/425946cbf7af42cd97cf21ddbc336ede/voices/6H3bSMYtaOIq4PGDaXum/GTrbHFmKJvdajMbNfJeA.mp3"]]], ["gerda", "Oma Gerda", [["SAOUP5N5SWWofScPAMW1", "Lisa", "82 Jahre, fröhlich, leicht rau", "https://storage.googleapis.com/eleven-public-prod/database/workspace/b66eed95dce547ca97ffd9dcab45ffbb/voices/SAOUP5N5SWWofScPAMW1/IoLfzvzVKGGdXBlVLEJu.mp3"], ["p2Wol3C7j3rHbfOrbL18", "Oma", "warm, erzählt gern", "https://api.us.elevenlabs.io/v1/voices/p2Wol3C7j3rHbfOrbL18/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiaXFadlA5dU9GWWZVdzBCc0RVUVJtSHlFSEEwMiIsImZpbGVuYW1lIjoiNklpOHd3UnZuMzJ6UmR3NWhLZWkubXAzIiwidGltZXN0YW1wIjoxNzk4Mzc2NDAwMDAwMDAwfQ%3D%3D"]]], ["nina", "Nina", [["oZ93adalcGPeqhpETMt5", "Kimi", "freundlich, etwas rau", "https://storage.googleapis.com/eleven-public-prod/database/workspace/5fecb720a9bc44e8a006c2bf7d7d01ef/voices/oZ93adalcGPeqhpETMt5/jtc4vSVehapx72vhLYFG.mp3"], ["Hd5gIq4mVkoFXV4qmsRZ", "Lotte", "frech, jung", "https://storage.googleapis.com/eleven-public-prod/database/workspace/1da06ea679a54975ad96a2221fe6530d/voices/Hd5gIq4mVkoFXV4qmsRZ/bb3ebe78-0c95-491e-82be-54103bbe07af.mp3"]]]];
+const L=document.getElementById('liste'),a=new Audio(),f=document.getElementById('fertig'),hin=document.getElementById('hin'),W={};let an=null;
+for(const [id,n,s] of C){const e=document.createElement('article');e.innerHTML=`<img src="${id}.svg" alt="" width="64" height="64"><div style="align-self:center"><h2>${n}</h2></div><div class="knoepfe">${s.map((x,i)=>`<div class="wahl"><button class="hoer" data-i="${i}">▶ ${x[1]}<small>${x[2]}</small></button><button class="nimm" data-i="${i}" aria-pressed="false" aria-label="${x[1]} für ${n} nehmen">Nehmen</button></div>`).join('')}<button class="nimm keine" data-i="9" aria-pressed="false">Keine von beiden</button></div>`;L.append(e);
+e.querySelectorAll('.hoer').forEach(b=>b.onclick=()=>{const war=an===b;stopp();if(war)return;an=b;b.classList.add('an');e.classList.add('an');hin.textContent='';a.src=s[b.dataset.i][3];a.play().catch(()=>{if(an===b){stopp();hin.textContent='Diese Hörprobe lädt gerade nicht. Versuch es gleich noch einmal.'}})});
+e.querySelectorAll('.nimm').forEach(b=>b.onclick=()=>{const j=b.getAttribute('aria-pressed')==='true';e.querySelectorAll('.nimm').forEach(x=>x.setAttribute('aria-pressed','false'));if(j)delete W[n];else{b.setAttribute('aria-pressed','true');W[n]=b.dataset.i==='9'?'keine von beiden':s[b.dataset.i][1]}const z=Object.keys(W).length;f.disabled=!z;f.textContent=z?`Auswahl kopieren (${z} von ${C.length})`:'Noch nichts gewählt'})}
+function stopp(){a.pause();document.querySelectorAll('.an').forEach(x=>x.classList.remove('an'));an=null}
+a.onended=stopp;
+f.onclick=async()=>{const t='Meine Stimmen:\n'+Object.entries(W).map(([k,v])=>k+': '+v).join('\n');try{await navigator.clipboard.writeText(t);hin.textContent='Kopiert. Füg es im Chat mit Claude ein.'}catch(e){hin.innerText=t}};
 </script>
 </body>
 </html>
