@@ -13,7 +13,6 @@
     ['2026-12-26', 'Ruhiger und flüssiger', 'Der Hintergrund steht jetzt still, Tische ruckeln weniger, und online hilft ein Funkloch-Schutz.'],
     ['2026-12-26', 'Wer hat den größten Pot?', 'Neuer Reiter in der Rangliste. Den größten Pot siehst du auch auf der Karte jedes Spielers.'],
     ['2026-12-26', 'Deine Spielzeit', 'Auf dem Schild unter deiner Figur steht jetzt, wie lange du schon spielst. Mehr unter Trophäen.'],
-    ['2026-12-26', 'Jetzt reden alle mit', 'Von Level 1 bis 30 hat jede Figur ihre eigene Stimme. Ton an, bevor du ein Level startest.'],
     ['2026-12-26', 'Online ohne Warten', 'Dein Zug steht jetzt sofort auf dem Tisch. Auch volle Tische laufen deutlich flüssiger.'],
     ['2026-12-26', 'Augen auf am Tisch', 'Manchmal liegt unter deinen Karten mehr als nur Karten. Dann lohnt sich ein Blick auf 🙂.'],
     ['2026-12-25', 'Hans hat eine neue Stimme', 'Er klingt jetzt wie der alte Kartenfuchs, der er ist. Anhören: Lernen, Story, „So geht’s“.'],
