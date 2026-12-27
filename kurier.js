@@ -5,6 +5,16 @@
   const NEUES = [
     [
       '2026-12-27',
+      'Chat am Online-Tisch',
+      'Schreibt euch beim Pokern und Watten: Tipp auf die blaue Sprechblase. Beim Watten geht es auch nur an den Partner.'
+    ],
+    [
+      '2026-12-27',
+      'Watten wie im Wirtshaus',
+      '„Geht’s ihr?“ „Wir gehen!“ Mit „Absprache“ sagt ihr euch, wie viele Stiche ihr macht. Neu ist auch der Schlagwechsel.'
+    ],
+    [
+      '2026-12-27',
       'Neue Stimmen in der Story',
       'Kalle, Vera, Zeus, Graf Dracula und alle anderen sprechen jetzt richtig. Am besten den Ton anmachen.'
     ],
@@ -38,7 +48,7 @@
       'Erklärungen aus',
       'Du kennst dich schon aus? Tipp bei Lisa auf „Nie mehr zeigen“ oder schalte sie oben rechts in den Optionen ab.'
     ],
-    ['2026-12-25', 'Watten', '„Gehn ma!“ geht jetzt jederzeit, auch wenn ein anderer dran ist. Online sucht ihr euch die Bots selbst aus.'],
+    ['2026-12-25', 'Watten', '„Geht’s ihr?“ geht jetzt jederzeit, auch wenn ein anderer dran ist. Online sucht ihr euch die Bots selbst aus.'],
     ['2026-12-25', 'Farben für jedes Handy', 'Karten sind jetzt immer weiß und alle Farben stimmen, auch wenn dein Browser im Dunkelmodus läuft.'],
     ['2026-12-25', 'Story mit Pause', 'App zu, mitten im Level? Kein Problem, unter Lernen spielst du genau dort weiter.'],
     ['2026-12-25', 'Alle Truhen auf einmal', 'Mehrere Boxen gesammelt? Mit „Alle aufmachen“ geht es ruckzuck.'],

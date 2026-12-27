@@ -26,23 +26,23 @@
       royal: '{f}, wie es sich gehört./{f}. Bitte sehr./Wir nehmen {f}.'
     },
     geh: {
-      warm: 'Geh ma? Auf {p}!/Ich trau mich: {p}!/Gehn ma auf {p}, ja?',
-      cocky: 'Gehn ma! {p}!/{p}! Oder habt’s Angst?/Raus mit euch! {p}!/Jetzt scheppert’s: {p}!',
-      cool: '{p}./Geh ma. {p}./{p}. Eure Entscheidung.',
+      warm: '{g} Sonst um {p}!/Ich trau mich: {p}!/{g} Wir hätten gern {p}.',
+      cocky: '{g} {p}!/{p}! Oder habt’s Angst?/Raus mit euch! {p}!/Jetzt scheppert’s: {p}!',
+      cool: '{p}./{g} {p}./{p}. Eure Entscheidung.',
       clever: '{p}. Die Rechnung ist eindeutig./Ich erhöhe auf {p}./{p}, mit gutem Grund.',
       royal: 'Wir verlangen {p}./{p}. Man darf gerne gehen./Erlauben Sie: {p}.'
     },
     halt: {
       warm: 'Na gut, schau ma halt./Ich halt! Hoffentlich passt das./Gspuit is gspuit!',
       cocky: 'Schau ma! Zeig her!/Gehalten! War das alles?/Halt ma locker./Da lach ich ja. Weiter!',
-      cool: 'Halt ma./Gehalten./Zeig./Weiter.',
+      cool: 'Wir bleiben./Gehalten./Zeig./Weiter.',
       clever: 'Halten. Das lohnt sich./Gehalten, knapp, aber richtig./Wir bleiben, ich habe nachgerechnet.',
       royal: 'Wir weichen nicht./Gehalten, natürlich./Spielen Sie weiter.'
     },
     fort: {
       warm: 'Na, da gehn ma lieber./Nehmt’s, ich gönn’s euch./Des is ma zu heiß./Mit den Karten? Na.',
       cocky: 'Geschenkt. Nur diesmal./Geht’s ruhig, ich hol mir’s zurück./Na schön, ein Almosen für euch.',
-      cool: 'Geh ma./Eure./Nächstes./Geschenkt.',
+      cool: 'Wir gehen./Eure./Nächstes./Geschenkt.',
       clever: 'Das wäre nicht vernünftig. Wir gehen./Zu geringe Chance, eure Punkte./Verlust begrenzen. Nächstes Spiel.',
       royal: 'Wir verzichten./Behalten Sie es./Nicht der Mühe wert.'
     },
@@ -140,7 +140,7 @@
   };
   const OWN = {
     heidi: {
-      geh: 'Auf der Kanonenkugel hab ich schon um {p} gespielt! Geh ma!',
+      geh: 'Auf der Kanonenkugel hab ich schon um {p} gespielt! {g}',
       stich: 'Diesen Stich habe ich einst dem Sultan abgenommen!',
       verloren: 'Ich habe absichtlich verloren. Ehrenwort eines Barons!',
       start: 'Ich wattete schon auf dem Mond, meine Lieben!',
@@ -254,7 +254,7 @@
     },
     gerda: {
       start: 'Ich hab Kuchen dabei. Wer verliert, spült ab.',
-      geh: 'Kinder, ich geh auf {p}!',
+      geh: 'Kinder, {p}! Traut ihr euch?',
       maxi: 'Der fesche König! Mein Liebling.',
       verloren: 'Ich hab die Brille nicht auf gehabt.'
     },
@@ -293,6 +293,15 @@
     ],
     pech: ['Die Runde geht auf euch, gell? Macht nix.', 'Bummerl! Da hilft nur eine Brezn.', 'Ich schreib’s an. Nächstes Mal gewinnt ihr.']
   };
+  /* Absprache: was einer seinem Partner klar sagt. z: {w: Stiche, r: Rat, f: Frage} wie in watten.js */
+  const WORT = {
+      nix: 'Ich habe nichts.',
+      viell: 'Vielleicht mache ich einen Stich.',
+      eins: 'Einen Stich mache ich sicher.',
+      zwei: 'Ich mache zwei Stiche!'
+    },
+    RAT = { geh: 'Gehen wir lieber.', bleib: 'Bleiben wir!', auf: 'Erhöhen wir!' };
+  const sag = z => (z.f ? 'Was hast du?' : [WORT[z.w], RAT[z.r]].filter(Boolean).join(' '));
   const last = {},
     pick = (k, l) => {
       let i = Math.floor(Math.random() * l.length);
@@ -320,5 +329,5 @@
     return null;
   };
   const resi = k => pick('resi' + k, RESI[k]);
-  root.Watttalk = { line, social, clean, resi, T, OWN };
+  root.Watttalk = { sag, line, social, clean, resi, T, OWN };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -56,6 +56,7 @@
       heben: true,
       maschine: true,
       deuten: true,
+      wechsel: true,
       hints: true
     }
   });
@@ -281,7 +282,13 @@
       { boss: 1 },
       'Kalle sitzt hier seit dreißig Jahren jeden Tag. Er erhöht gern und gibt nie auf.'
     ),
-    L('Unter Kastanien', ['heidi', 'susi'], 'nina', {}, 'Eine ganze Partie bis 11.'),
+    L(
+      'Unter Kastanien',
+      ['heidi', 'susi'],
+      'nina',
+      {},
+      'Eine ganze Partie bis 11. Neu ist der Schlagwechsel: Wer den Schlag ansagt, darf mit dem Geber tauschen.'
+    ),
     L('Unter vier Augen', ['jonas'], '', { n: 2, target: 9 }, 'Zu zweit: Du gegen Rico. Wer gibt, sagt die Farbe an, der andere den Schlag.'),
     L('Teures Pflaster', ['fatima', 'jonas'], 'nina', { rules: { basis: 3 } }, 'Heute zählt jedes Spiel von Anfang an 3 Punkte.'),
     L('Ohne Netz', ['igor', 'paul'], 'gerda', { rules: { deuten: false } }, 'Wieder ohne Zeichen und mit Gerda, die sich nicht alles merkt.'),
@@ -302,7 +309,9 @@
     L('Blindflug', ['aylin', 'viktor'], 'vera', { rules: { deuten: false } }, 'Gegen Medusa und Sherlock, ohne Zeichen.'),
     L('Bis fünfzehn', ['vera', 'leo'], 'viktor', { target: 15, score: [0, 3] }, 'Bis 15, und die anderen haben schon 3 Punkte.'),
     L('Der Wattkönig', ['magnus', 'blanche'], 'vera', { boss: 4 }, 'Magnus hat den Titel noch nie verloren. Hol ihn dir.')
-  ].map((x, i) => Object.assign(x, { id: i + 1, ch: Math.floor(i / 5), n: x.n || 4 }));
+  ].map((x, i) =>
+    Object.assign(x, { id: i + 1, ch: Math.floor(i / 5), n: x.n || 4, rules: Object.assign(i < 5 ? { wechsel: false } : {}, x.rules) })
+  ); // im ersten Kapitel noch ohne Schlagwechsel
   const open = (w, id) => id === 1 || !!w.tale[id - 1],
     starsFor = g => {
       const a = g.score[0],

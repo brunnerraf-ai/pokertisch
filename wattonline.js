@@ -58,7 +58,7 @@
       stake: num(o.stake, 0, M.STAKES.length - 1, 0),
       size: num(o.size, 2, 4, 4),
       target: o.target === 15 ? 15 : 11,
-      rules: { heben: o.heben !== false, maschine: o.maschine !== false, deuten: o.deuten !== false },
+      rules: { heben: o.heben !== false, maschine: o.maschine !== false, deuten: o.deuten !== false, wechsel: o.wechsel === true },
       strength: num(o.strength, 1, 5, 3),
       queue: [],
       G: null,
@@ -179,7 +179,7 @@
     });
     r.G = W.create(
       r.seats.map(x => ({ id: x.bot || 'u' + x.key, name: x.bot ? B.byId[x.bot].name : x.name, bot: !!x.bot })),
-      { target: r.target, rules: r.rules, dealer: last < 0 ? undefined : (last + 1) % r.size }
+      { target: r.target, rules: Object.assign({ wechsel: false }, r.rules), dealer: last < 0 ? undefined : (last + 1) % r.size }
     );
     flag(r);
   }
@@ -201,7 +201,19 @@
     run(r, now);
   }
 
-  const LEAD = { cut: 2600, schlag: 2100, farbe: 3400, raise: 1900, hold: 2100, fold: 1700, stay: 1200, go: 1500 };
+  const LEAD = {
+    cut: 2600,
+    wechsel: 1900,
+    tausch: 1700,
+    nein: 1500,
+    schlag: 2100,
+    farbe: 3400,
+    raise: 1900,
+    hold: 2100,
+    fold: 1700,
+    stay: 1200,
+    go: 1500
+  };
   function step(r, i, a, late) {
     // eine Handlung ausführen und als Bild festhalten
     const g = r.G,
@@ -233,7 +245,7 @@
     while (!['done', 'over'].includes(g.phase) && k++ < 400) {
       const f = r.frames[r.frames.length - 1];
       if (g.phase === 'play' && f && f.k === 'act' && f.a.type === 'card' && !f.ruf) {
-        f.ruf = 1; // nach jeder Karte einmal: ruft ein Bot „Gehn ma!“, der nicht dran ist?
+        f.ruf = 1; // nach jeder Karte einmal: ruft ein Bot „Geht's ihr?“, der nicht dran ist?
         const j = WB.ruft(g);
         if (j >= 0) {
           lead += step(r, j, { type: 'raise' });
@@ -243,6 +255,7 @@
       const i = g.toAct,
         x = r.seats[i];
       if (x.uid && !x.away) {
+        rat(r, i);
         r.deadline = now + lead + TURN;
         r.nextAt = 0;
         return;
@@ -258,6 +271,28 @@
       pay(r);
       r.nextAt = now + lead + REMATCH;
     } else r.nextAt = now + lead + 9000;
+  }
+  // Seid ihr gefragt, sagen die Bots auf deiner Seite gleich, was sie haben und was sie täten
+  function rat(r, i) {
+    const g = r.G;
+    if (!['raise', 'leave'].includes(g.phase)) return;
+    for (const j of W.mates(g, i)) if ((r.seats[j].bot || r.seats[j].away) && !((g.tells || {})[j] || {}).r) W.tell(g, j, WB.wort(g, j));
+  }
+  /* Ein Wort an den Partner: o = {w: Stiche, r: Rat, f: 1 = was hast du?}. Es liegt im Stand und zählt nicht als Bild: ein Zug, der gleichzeitig unterwegs ist, bleibt gültig */
+  function tell(r, uid, o) {
+    const i = seatOf(r, uid),
+      g = r.G;
+    if (i < 0 || !g || !o || ((g.tells || {})[i] || { n: 0 }).n >= 20) return false;
+    if (!W.tell(g, i, { w: o.w, r: o.r, f: o.f ? 1 : 0 })) return false;
+    if (o.f) for (const j of W.mates(g, i)) if (r.seats[j].bot || r.seats[j].away) W.tell(g, j, WB.wort(g, j));
+    return true;
+  }
+  // Schlüssel der Menschen auf deiner Seite. Vor dem Start zählt der Platz (0 und 2 gegen 1 und 3), zu dritt gibt es ihn erst mit dem Spiel
+  function partner(r, uid) {
+    const i = seatOf(r, uid);
+    if (i < 0 || r.size < 3 || (!r.G && r.size === 3)) return [];
+    const l = r.G ? W.mates(r.G, i) : [(i + 2) % 4];
+    return l.filter(j => r.seats[j] && r.seats[j].uid).map(j => r.seats[j].key);
   }
   function pay(r) {
     const g = r.G;
@@ -281,7 +316,7 @@
     if (t === 'schlag') return { type: t, r: a.r };
     if (t === 'farbe') return { type: t, s: a.s };
     if (t === 'cut') return { type: t, at: num(Math.round(a.at), 2, 30, 16) };
-    return ['raise', 'hold', 'fold', 'stay', 'go'].includes(t) ? { type: t } : fail('Ungültige Aktion');
+    return ['raise', 'hold', 'fold', 'stay', 'go', 'wechsel', 'tausch', 'nein'].includes(t) ? { type: t } : fail('Ungültige Aktion');
   }
   function act(r, uid, a, n, now) {
     const i = seatOf(r, uid),
@@ -291,7 +326,7 @@
     x.away = false;
     x.miss = 0;
     flag(r);
-    const ruf = !!g && g.phase === 'play' && !!a && a.type === 'raise' && W.canRaise(g, i); // „Gehn ma!“ darf man auch, wenn ein anderer dran ist
+    const ruf = !!g && g.phase === 'play' && !!a && a.type === 'raise' && W.canRaise(g, i); // „Geht's ihr?“ darf man auch, wenn ein anderer dran ist
     if (!g || (g.toAct !== i && !ruf) || (n !== undefined && n !== r.n)) return false;
     try {
       step(r, i, clean(a));
@@ -469,6 +504,8 @@
       start,
       act,
       sign,
+      tell,
+      partner,
       tick,
       ready,
       mood,

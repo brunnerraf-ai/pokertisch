@@ -65,14 +65,19 @@
       { z: 'blinde' }
     ],
     [
-      ['Gehn ma!', 'Gehn ma'],
-      'Gehn ma!',
-      'Damit <b>erhöhst</b> du: Das Spiel soll einen Punkt mehr zählen. Die anderen halten, geben auf oder erhöhen zurück („Vier!“). Geben sie auf, bekommt ihr sofort die Punkte von vorher.<br><br>Danach dürfen nur die anderen wieder erhöhen.'
+      ['Geht’s ihr?', 'Geht’s ihr', 'Gehst du?', 'Gehn ma'],
+      'Geht’s ihr?',
+      'Damit <b>erhöhst</b> du. „Wir gehen“ heißt: Ihr bekommt sofort die Punkte von vorher. „Wir bleiben“ heißt: Das Spiel zählt einen Punkt mehr. Sie können auch zurück erhöhen („Vier!“).<br><br>Danach dürfen nur die anderen wieder erhöhen.'
     ],
     [
-      ['Halten', 'halten', 'gehalten', 'Gehalten', 'Hält'],
-      'Halten',
-      'Jemand hat „Gehn ma!“ gesagt und du spielst trotzdem weiter. Das Spiel zählt jetzt einen Punkt mehr. Wer nicht hält, gibt dieses Spiel auf.'
+      ['Wir gehen', 'Ich gehe'],
+      'Gehen',
+      'Ihr gebt dieses Spiel auf. Die anderen bekommen die Punkte, die bis dahin galten, also meistens 2. Das ist billiger, als ein teures Spiel zu verlieren.'
+    ],
+    [
+      ['Wir bleiben', 'Ich bleibe', 'Halten', 'halten', 'gehalten', 'Gehalten', 'Hält'],
+      'Bleiben',
+      'Jemand hat „Geht’s ihr?“ gefragt und ihr spielt trotzdem weiter. Das Spiel zählt jetzt einen Punkt mehr. Manche sagen dazu auch halten.'
     ],
     [
       ['Gespannt', 'gespannt'],
@@ -93,7 +98,17 @@
     [
       ['Abheben', 'abheben', 'Heb ab', 'hebt ab'],
       'Abheben',
-      'Vor dem Austeilen teilt ein Spieler den Stapel in zwei Teile. Kommt dabei ein Kritischer nach unten, darf er ihn behalten.'
+      'Vor dem Austeilen teilt ein Spieler den Stapel in zwei Teile. Kommt dabei ein Kritischer nach unten, darf er ihn behalten. Die anderen sehen nur, dass er einen hat, aber nicht, welchen.'
+    ],
+    [
+      ['Schlagwechsel'],
+      'Schlagwechsel',
+      'Wer den Schlag ansagt, darf dem Geber den Tausch anbieten. Nimmt der an, sagt der <b>Geber</b> den Schlag an und der andere die <b>Farbe</b>. Gut, wenn man für keinen Schlag Karten hat.<br><br>Geht einmal je Spiel, nicht zu dritt.'
+    ],
+    [
+      ['Absprache', 'Absprachen', 'absprechen'],
+      'Absprache',
+      'Du sagst deinem Partner klar, was du hast: nichts, einen Stich sicher oder zwei Stiche. Du kannst ihn auch fragen, ob ihr gehen sollt.<br><br>Das hört nur er. Die Gegner sehen nur, dass ihr tuschelt.'
     ],
     [
       ['Maschine', 'Maschinen'],
@@ -115,7 +130,7 @@
     [
       ['Punkte'],
       'Punkte',
-      'Ein gewonnenes Spiel bringt <b>2 Punkte</b>. Nach jedem „Gehn ma!“, das gehalten wird, ist es einer mehr. Wer zuerst 11 (oder 15) hat, gewinnt die Partie.',
+      'Ein gewonnenes Spiel bringt <b>2 Punkte</b>. Fragt jemand „Geht’s ihr?“ und die anderen bleiben, ist es jedes Mal einer mehr. Wer zuerst 11 (oder 15) hat, gewinnt die Partie.',
       { still: true }
     ],
     [
@@ -149,7 +164,7 @@
       'Dieselbe Farbe legen, die zuerst gespielt wurde. Bei vielen Kartenspielen ist das Pflicht, <b>beim Watten nicht</b>. Du darfst jede Karte legen.'
     ],
     [['zugeben'], 'Zugeben', 'Eine Karte zu einem Stich dazulegen, den schon jemand angefangen hat.'],
-    [['Bluff', 'Blufft', 'blufft', 'bluffen'], 'Bluffen', 'Mit schlechten Karten „Gehn ma!“ sagen und hoffen, dass die anderen aufgeben.']
+    [['Bluff', 'Blufft', 'blufft', 'bluffen'], 'Bluffen', 'Mit schlechten Karten „Geht’s ihr?“ fragen und hoffen, dass die anderen gehen.']
   ];
   /* Karten zum Begriff. r, s: angesagter Schlag und Trumpf, ohne laufendes Spiel Zehner und Herz als Beispiel. Liefert Kartennummern, die stärkste zuerst */
   function karten(z, r = 3, s = 2) {

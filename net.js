@@ -82,7 +82,7 @@
     try {
       r = await slow(
         (async () => {
-          if (FAKE) return fake('fn', Object.assign({ op }, d), halt.signal);
+          if (FAKE) return fake('fn', Object.assign({ op, av: 2 }, d), halt.signal);
           const { data } = await sb.auth.getSession(),
             q = await fetch(URL0 + '/functions/v1/poker', {
               method: 'POST',
@@ -92,7 +92,7 @@
                 apikey: KEY0,
                 authorization: 'Bearer ' + (data.session ? data.session.access_token : '')
               },
-              body: JSON.stringify(Object.assign({ op }, d))
+              body: JSON.stringify(Object.assign({ op, av: 2 }, d)) // av: ab 2 kennt dieses Handy den Schlagwechsel
             });
           return q.json();
         })(),

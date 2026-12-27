@@ -695,6 +695,40 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .fxwer{position:absolute;right:calc(var(--u)*1.2);top:calc(var(--u)*1.2);z-index:37;white-space:nowrap;border-radius:99px;padding:calc(var(--u)*.7) calc(var(--u)*2);background:linear-gradient(#2b1a10f2,#140a05f2);box-shadow:0 0 0 calc(var(--u)*.14) #d8ad5c,0 calc(var(--u)*.4) calc(var(--u)*1.2) #000a;font-size:calc(var(--u)*2);color:#f4eddc;pointer-events:none;animation:fxwer 2.6s ease-out both}
 .fxwer b{color:#ffe08a}
 @keyframes fxwer{0%{opacity:0;transform:translateY(-60%)}10%,82%{opacity:1;transform:none}100%{opacity:0}}
+/* Chat am Online-Tisch: liegt fest über dem Bildschirm und dreht sich nicht mit */
+#plauschb{left:calc(var(--u)*6.8);bottom:calc(var(--u)*6.2);width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:50%;z-index:5;display:grid;place-items:center;color:#fff3d6;background:linear-gradient(#3fb4dc,#14608a);box-shadow:inset 0 1px 0 #ffffff59,0 3px 0 #0c0f12,0 5px 10px #000a}
+#plauschb[hidden]{display:none}
+#plauschb svg{width:62%;height:62%}
+.watten #plauschb{left:calc(var(--u)*24.4);bottom:auto;top:calc(var(--u)*.8)}
+#ochat i{right:calc(var(--u)*1.6)!important;top:calc(50% - var(--u)*1.15)!important}
+#plauschb i,#ochat i{position:absolute;right:calc(var(--u)*-.6);top:calc(var(--u)*-.5);min-width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);padding:0 calc(var(--u)*.5);border-radius:99px;background:#e0303f;color:#fff;font-style:normal;font-weight:700;font-size:calc(var(--u)*1.6);line-height:calc(var(--u)*2.3);text-align:center;box-shadow:0 0 0 2px #14171a}
+#plauschb i[hidden],#ochat i[hidden]{display:none}
+#ochat{position:relative}
+#plausch{position:fixed;left:0;top:0;bottom:0;z-index:95;width:min(48vw,440px);display:flex;flex-direction:column;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));background:linear-gradient(100deg,#12171c,#1b2228);box-shadow:1px 0 0 #ffffff26,8px 0 26px #000a;color:#f3f6f7;font-size:16px;line-height:1.25}
+#plausch[hidden]{display:none}
+#plausch form{display:flex;gap:8px;flex:none}
+#ptext{flex:1;min-width:0;height:42px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:16px;color:#14181b;background:#fffdf5}
+#plausch button{font:inherit;color:inherit}
+#plausch .psend{width:46px;height:42px;border-radius:12px;background:linear-gradient(#4db36b,#22713c);color:#fff;display:grid;place-items:center;flex:none}
+#plausch .psend svg{width:24px;height:24px}
+#plausch .pzu{width:42px;height:42px;border-radius:12px;background:#ffffff1f;font-size:18px;flex:none}
+#plausch .pziel{display:flex;gap:6px;flex:none}
+#plausch .pziel[hidden],#plausch .pdran[hidden],#plausch .pfehl[hidden]{display:none}
+#plausch .pfehl{margin:0;padding:7px 12px;border-radius:10px;background:#7a1f2a;font-weight:600;font-size:15px;flex:none}
+#plausch .pziel button{flex:1;min-height:34px;border-radius:99px;background:#ffffff17;font-weight:600;font-size:15px;padding:0 10px}
+#plausch .pziel button[aria-pressed=true]{background:#dff5e2;color:#12301b}
+#plausch .pdran{margin:0;padding:8px 12px;border-radius:10px;background:linear-gradient(#ffe28a,#e09a1c);color:#241803;font-weight:700;font-size:15px;flex:none}
+#plausch .pliste{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.pzeile{max-width:92%;background:#ffffff1c;border-radius:4px 14px 14px;padding:6px 11px 5px;overflow-wrap:anywhere}
+.pzeile button{display:block;background:none;padding:3px 0;margin:-3px 0;font-weight:700!important;color:#8fd4ff!important;font-size:14px!important}
+.pzeile span{display:block}
+.pzeile small{display:block;opacity:.72;font-size:12.500px}
+.pzeile.ich{align-self:flex-end;background:#2f6f9a;border-radius:14px 4px 14px 14px}
+.pzeile.nur{box-shadow:inset 0 0 0 1.500px #6fd08d}
+.pzeile.ich.nur{background:#2a6a42}
+#plausch .pleer,#plausch .pstumm{margin:4px 2px;opacity:.82;font-size:15px}
+#plausch .pstumm button{background:none;text-decoration:underline;font-weight:600;padding:6px 2px}
+@media (orientation:portrait){#plausch{width:100%;bottom:auto;height:min(62vh,520px);border-radius:0 0 18px 18px}}
 </style>
   <section id="setup">
     <header id="top"><button id="heim" aria-label="Zurück in den Clubraum" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 11.500L12 4l8.500 7.500M6 10v9.500h12V10M10 19.500v-5h4v5"/></svg></button><div class="seg" id="mode"><button data-v="play">Spielen</button><button data-v="online" id="onmode" hidden>Online</button><button data-v="train">Lernen</button><button data-v="shop">Shop</button><button data-v="career">Karriere</button></div><nav id="wnav" hidden></nav><button id="gift" aria-label="Gratis-Boxen öffnen" hidden></button><span id="cash"></span><button class="ava" id="self" aria-label="Avatar bearbeiten"></button><button class="set" id="getapp" aria-label="Als App aufs Handy holen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 7v7M9 11.500l3 3 3-3M10.500 18.500h3"/></svg></button><button class="set" id="gear" aria-label="Optionen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button></header>
@@ -2706,9 +2740,40 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #wzeichen[data-side=l],#wzeichen[data-side=r]{translate:-50% calc(var(--u)*6.4)}
 #wsage{position:absolute;right:calc(var(--u)*1);bottom:calc(var(--u)*8.6);background:linear-gradient(#2b2411f5,#0d0b06f7);box-shadow:0 0 0 1px #c9962f,0 4px 14px #000a;border-radius:calc(var(--u)*1.4);font-weight:600;font-size:calc(var(--u)*1.9);padding:calc(var(--u)*.6) calc(var(--u)*1.5);z-index:7;max-width:calc(var(--u)*33);text-align:center;width:max-content;line-height:1.15}
 #wsage[hidden]{display:none}
-/* Gehn ma? */
+/* Absprache mit dem Partner: Knopf links unten, Auswahl darüber, Schilder am Partner */
+#wzeichen .wort{background:#fffdf5;color:#17301d;box-shadow:0 0 0 calc(var(--u)*.16) #6fd08d,0 1px 3px #000a}
+#wzeichen .rat{background:linear-gradient(#f2f5f6,#cdd5d9);color:#1b2025}
+#wzeichen .r-geh{background:linear-gradient(#9a7148,#5a3518);color:#fff3dc}
+#wzeichen .r-bleib{background:linear-gradient(#7fd08d,#1f7a40);color:#fff}
+#wzeichen .r-auf{background:linear-gradient(#ff7a6b,#b3202b);color:#fff}
+#wredeb{position:absolute;left:calc(var(--u)*1);bottom:calc(var(--u)*16);height:calc(var(--u)*4.5);min-height:36px;padding:0 calc(var(--u)*1.3) 0 calc(var(--u)*1);display:flex;align-items:center;gap:calc(var(--u)*.6);border-radius:99px;font-weight:700;font-size:calc(var(--u)*1.95);line-height:1;color:#fff0d2;background:radial-gradient(ellipse at 40% 0,#3f8a55,#235a34 60%,#143a20);box-shadow:inset 0 0 0 calc(var(--u)*.14) #f7e6c466,0 calc(var(--u)*.3) calc(var(--u)*.7) #0009;z-index:5}
+#wredeb[hidden]{display:none}
+#wredeb svg{width:calc(var(--u)*2.7);height:calc(var(--u)*2.7);flex:none}
+#wredeb.gefragt{animation:wpuls 1s infinite}
+#wrede{position:absolute;pointer-events:auto;left:calc(var(--u)*1);bottom:calc(var(--u)*21.4);width:calc(var(--u)*49);z-index:11;padding:calc(var(--u)*1) calc(var(--u)*1.4) calc(var(--u)*1.4);display:grid;gap:calc(var(--u)*.8)}
+#wrede[hidden]{display:none}
+#wrede>b{font-size:calc(var(--u)*2.5);line-height:1.1}
+.wsaetze,.wraete{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:calc(var(--u)*.7)}
+#wrede button{min-height:max(38px,calc(var(--u)*5));border-radius:calc(var(--u)*.9);font-weight:700;font-size:calc(var(--u)*1.95);line-height:1.08;padding:calc(var(--u)*.4) calc(var(--u)*.9);background:linear-gradient(#fffdf4,#e2d5b6);color:#2b1a0c;box-shadow:0 calc(var(--u)*.3) 0 #8a6a3a,0 calc(var(--u)*.5) calc(var(--u)*.8) #0006}
+#wrede button[aria-pressed=true]{box-shadow:0 0 0 calc(var(--u)*.35) #2f8a4c,0 calc(var(--u)*.5) calc(var(--u)*.8) #0006}
+#wrede button:active{translate:0 2px}
+#wrede .wraete [data-r=geh]{background:linear-gradient(#8a6a48,#523619);color:#fff6dc}
+#wrede .wraete [data-r=bleib]{background:linear-gradient(#4da367,#1f6a3a);color:#fff6dc}
+#wrede .wraete [data-r=auf]{background:linear-gradient(#d8434b,#8a1a22);color:#fff6dc}
+#wrede .wfrag{background:linear-gradient(#4d9ad8,#1a4f86);color:#fff6dc;box-shadow:0 calc(var(--u)*.3) 0 #0e3454,0 calc(var(--u)*.5) calc(var(--u)*.8) #0006}
+#stage .quip.leise{background:#dff5e2;color:#12301b;box-shadow:0 0 0 2px #4fae6b,0 4px 12px #0008}
+/* Schlagwechsel */
+#wfrage .wtausch{display:block;margin:calc(var(--u)*1) auto 0;padding:calc(var(--u)*.6) calc(var(--u)*2);border-radius:99px;background:linear-gradient(#4a90c8,#1c5688);color:#fff;line-height:1.1;box-shadow:0 calc(var(--u)*.3) 0 #0e3454,0 calc(var(--u)*.5) calc(var(--u)*.8) #0008}
+#wfrage .wtausch b{display:block;font-size:calc(var(--u)*2)}
+#wfrage .wtausch small{font-size:calc(var(--u)*1.6);opacity:.92}
+#wfrage.wechsel{width:calc(var(--u)*58)}
+#stage>.wheb.zu .blk{box-shadow:0 0 calc(var(--u)*2) calc(var(--u)*.6) #ffd24d,0 calc(var(--u)*.6) calc(var(--u)*1.1) #000b}
+#stage>.wheb.zu .blk .card{--w:calc(var(--u)*10);--bw:calc(var(--u)*10);transform:none;margin:0}
+/* Geht’s ihr? */
 #wruf{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);text-align:center;z-index:9;width:max-content;max-width:90%}
 #wruf[hidden]{display:none}
+#wruf.heb{top:74%}
+#wruf.heb b{font-size:calc(var(--u)*5.2)}
 #wruf b{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1);font-size:calc(var(--u)*8.4);line-height:.95;font-weight:700;color:#fff3cf;text-shadow:0 calc(var(--u)*.25) 0 #6b2a08,0 calc(var(--u)*.5) 0 #3a1404,0 calc(var(--u)*.8) calc(var(--u)*1.4) #000}
 #wruf.die b{color:#ffd9cc}
 #wruf .wsym{width:calc(var(--u)*8);height:calc(var(--u)*8)}
@@ -3077,8 +3142,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .watten #wruf b{font-family:var(--wg);font-size:calc(var(--u)*10);letter-spacing:0}
 .watten #banner{font-family:var(--wf);font-size:calc(var(--u)*3.6);background:linear-gradient(#8a5c30,#5a3617)!important;color:#fff3d8;box-shadow:inset 0 0 0 calc(var(--u)*.16) #f7e6c455,0 calc(var(--u)*.6) calc(var(--u)*1.6) #000b!important}
 .watten #banner small{font-family:"Barlow Condensed",sans-serif}
-.watten #wfrage.box{background:radial-gradient(ellipse at 30% 10%,#fffaea,#f4e6c4 60%,#e6d2a4);color:#33200f;border-radius:calc(var(--u)*.8);box-shadow:inset 0 0 0 calc(var(--u)*.4) #f8edd0,inset 0 0 0 calc(var(--u)*.55) #2f6a3a77,0 calc(var(--u)*.8) calc(var(--u)*2.4) #000c}
-.watten #wfrage>b,.watten #wfrage h2{font-family:var(--wf);color:#8f1d25}
+.watten #wfrage.box,.watten #wrede.box{background:radial-gradient(ellipse at 30% 10%,#fffaea,#f4e6c4 60%,#e6d2a4);color:#33200f;border-radius:calc(var(--u)*.8);box-shadow:inset 0 0 0 calc(var(--u)*.4) #f8edd0,inset 0 0 0 calc(var(--u)*.55) #2f6a3a77,0 calc(var(--u)*.8) calc(var(--u)*2.4) #000c}
+.watten #wfrage>b,.watten #wrede>b,.watten #wfrage h2{font-family:var(--wf);color:#8f1d25}
 .watten #wfrage>b{font-size:calc(var(--u)*3.1)}
 .watten #wfrage p{color:#4a3219}
 .watten #wfrage .st{color:#33200f}
@@ -3200,67 +3265,67 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798388191"></script>
-<script src="rooms.js?v=1798388191"></script>
-<script src="sound.js?v=1798388191"></script>
-<script src="music.js?v=1798388191"></script>
-<script src="bots.js?v=1798388191"></script>
-<script src="doppel.js?v=1798388191"></script>
-<script src="figuren.js?v=1798388191"></script>
-<script src="figuren_nacht.js?v=1798388191"></script>
-<script src="figuren_gefolge.js?v=1798388191"></script>
-<script src="ganz.js?v=1798388191"></script>
-<script src="faces.js?v=1798388191"></script>
-<script src="mimik.js?v=1798388191"></script>
-<script src="leben.js?v=1798388191"></script>
-<script src="foyer.js?v=1798388191"></script>
-<script src="backs.js?v=1798388191"></script>
-<script src="effekte.js?v=1798388191"></script>
-<script src="effekte_watt.js?v=1798388191"></script>
-<script src="effekte_klein.js?v=1798388191"></script>
-<script src="effekte_gross.js?v=1798388191"></script>
-<script src="effekte_feste.js?v=1798388191"></script>
-<script src="auftritt.js?v=1798388191"></script>
-<script src="nachtraeume.js?v=1798388191"></script>
-<script src="auftritt_nacht.js?v=1798388191"></script>
-<script src="festraeume.js?v=1798388191"></script>
-<script src="feste.js?v=1798388191"></script>
-<script src="kurier.js?v=1798388191"></script>
-<script src="spuren.js?v=1798388191"></script>
-<script src="fall.js?v=1798388191"></script>
-<script src="frackszene.js?v=1798388191"></script>
-<script src="coach.js?v=1798388191"></script>
-<script src="lessons.js?v=1798388191"></script>
-<script src="glossar.js?v=1798388191"></script>
-<script src="sprueche.js?v=1798388191"></script>
-<script src="sprueche2.js?v=1798388191"></script>
-<script src="sprueche3.js?v=1798388191"></script>
-<script src="sprueche4.js?v=1798388191"></script>
-<script src="persona.js?v=1798388191"></script>
-<script src="talk.js?v=1798388191"></script>
-<script src="memory.js?v=1798388191"></script>
-<script src="stats.js?v=1798388191"></script>
-<script src="check.js?v=1798388191"></script>
-<script src="money.js?v=1798388191"></script>
-<script src="career.js?v=1798388191"></script>
-<script src="spielzeit.js?v=1798388191"></script>
-<script src="daily.js?v=1798388191"></script>
-<script src="watten.js?v=1798388191"></script>
-<script src="wattbots.js?v=1798388191"></script>
-<script src="wattblatt.js?v=1798388191"></script>
-<script src="wattraum.js?v=1798388191"></script>
-<script src="wattmenu.js?v=1798388191"></script>
-<script src="wattwort.js?v=1798388191"></script>
-<script src="wattspiel.js?v=1798388191"></script>
-<script src="watttalk.js?v=1798388191"></script>
-<script src="nachtregeln.js?v=1798388191"></script>
-<script src="nacht.js?v=1798388191"></script>
-<script src="nachtlevel.js?v=1798388191"></script>
-<script src="geheimfilm.js?v=1798388191"></script>
-<script src="story.js?v=1798388191"></script>
-<script src="supabase.js?v=1798388191"></script>
-<script src="net.js?v=1798388191"></script>
-<script src="storyfilm.js?v=1798388191"></script>
+<script src="engine.js?v=1798400593"></script>
+<script src="rooms.js?v=1798400593"></script>
+<script src="sound.js?v=1798400593"></script>
+<script src="music.js?v=1798400593"></script>
+<script src="bots.js?v=1798400593"></script>
+<script src="doppel.js?v=1798400593"></script>
+<script src="figuren.js?v=1798400593"></script>
+<script src="figuren_nacht.js?v=1798400593"></script>
+<script src="figuren_gefolge.js?v=1798400593"></script>
+<script src="ganz.js?v=1798400593"></script>
+<script src="faces.js?v=1798400593"></script>
+<script src="mimik.js?v=1798400593"></script>
+<script src="leben.js?v=1798400593"></script>
+<script src="foyer.js?v=1798400593"></script>
+<script src="backs.js?v=1798400593"></script>
+<script src="effekte.js?v=1798400593"></script>
+<script src="effekte_watt.js?v=1798400593"></script>
+<script src="effekte_klein.js?v=1798400593"></script>
+<script src="effekte_gross.js?v=1798400593"></script>
+<script src="effekte_feste.js?v=1798400593"></script>
+<script src="auftritt.js?v=1798400593"></script>
+<script src="nachtraeume.js?v=1798400593"></script>
+<script src="auftritt_nacht.js?v=1798400593"></script>
+<script src="festraeume.js?v=1798400593"></script>
+<script src="feste.js?v=1798400593"></script>
+<script src="kurier.js?v=1798400593"></script>
+<script src="spuren.js?v=1798400593"></script>
+<script src="fall.js?v=1798400593"></script>
+<script src="frackszene.js?v=1798400593"></script>
+<script src="coach.js?v=1798400593"></script>
+<script src="lessons.js?v=1798400593"></script>
+<script src="glossar.js?v=1798400593"></script>
+<script src="sprueche.js?v=1798400593"></script>
+<script src="sprueche2.js?v=1798400593"></script>
+<script src="sprueche3.js?v=1798400593"></script>
+<script src="sprueche4.js?v=1798400593"></script>
+<script src="persona.js?v=1798400593"></script>
+<script src="talk.js?v=1798400593"></script>
+<script src="memory.js?v=1798400593"></script>
+<script src="stats.js?v=1798400593"></script>
+<script src="check.js?v=1798400593"></script>
+<script src="money.js?v=1798400593"></script>
+<script src="career.js?v=1798400593"></script>
+<script src="spielzeit.js?v=1798400593"></script>
+<script src="daily.js?v=1798400593"></script>
+<script src="watten.js?v=1798400593"></script>
+<script src="wattbots.js?v=1798400593"></script>
+<script src="wattblatt.js?v=1798400593"></script>
+<script src="wattraum.js?v=1798400593"></script>
+<script src="wattmenu.js?v=1798400593"></script>
+<script src="wattwort.js?v=1798400593"></script>
+<script src="wattspiel.js?v=1798400593"></script>
+<script src="watttalk.js?v=1798400593"></script>
+<script src="nachtregeln.js?v=1798400593"></script>
+<script src="nacht.js?v=1798400593"></script>
+<script src="nachtlevel.js?v=1798400593"></script>
+<script src="geheimfilm.js?v=1798400593"></script>
+<script src="story.js?v=1798400593"></script>
+<script src="supabase.js?v=1798400593"></script>
+<script src="net.js?v=1798400593"></script>
+<script src="storyfilm.js?v=1798400593"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -9456,6 +9521,9 @@ const HELP = {
     ['.bigcode', 'Das ist der <b>Tisch-Code</b>. Den schicken deine Freunde unter „Bei Freunden mitspielen“ ein.'],
     ['#oshare', 'Oder tipp hier: Dann geht ein <b>Link</b> raus, mit dem sie direkt an deinen Tisch kommen.'],
     ['#lounge .folks', 'Hier siehst du, wer schon sitzt.'],
+    ...($('ochat')
+      ? [['#ochat', 'Im <b>Chat</b> schreibt ihr euch, hier und später am Tisch. Lesen können es nur die, die gerade dabei sind.']]
+      : []),
     [
       $('ogo') ? '#ogo' : null,
       $('ogo')
@@ -9884,6 +9952,7 @@ function heard(v) {
   const was = cur;
   cur = v;
   if (!v) {
+    plauschNetz();
     if (was) {
       collect();
       if (atTable()) {
@@ -9900,6 +9969,7 @@ function heard(v) {
   netSchlange();
   if (atTable() && v.state === 'table') {
     moodsNet();
+    if (v.watt && wm && v.n === wNetN) wTellNet(); // sonst erst nach den Bildern, die noch kommen
     if ((v.n > (v.watt ? wNetN : netN) || (v.watt && wm && v.s && wm.ids !== wSeats0(v.s))) && skip && S.asking) skip();
   }
   if (!$('setup').hidden && opts.mode === 'online') {
@@ -9910,6 +9980,7 @@ function heard(v) {
     if (was && was.code === v.code && was.state !== 'table' && v.state === 'table') return enter();
     if (!typing()) lounge();
   }
+  plauschNetz();
   ring();
 }
 function moodsNet() {
@@ -10609,6 +10680,7 @@ function lounge() {
     stackRight(el);
     loadPals();
     if ($('oshare')) $('oshare').onclick = share;
+    plauschLobby();
     $('oquit').onclick = cur.watt ? wNetLeave : quit;
     if (cur.watt) wLobbyOn();
     if ($('ogo')) $('ogo').onclick = () => ask4('start');
@@ -12843,7 +12915,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798388191';
+const BUILD = '1798400593';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -15993,6 +16065,215 @@ function kurier() {
     if (neu && !e.hidden && !e.querySelector('.blatt').scrollTop) kurier();
   });
 }
+/* ---------- Chat am Online-Tisch (Poker und Watten, auch schon in der Lobby) ----------
+   Nachrichten liegen im Stand des Tisches (server.js, say) und kommen mit jedem Bild. Lesen kann sie nur, wer beim Schreiben da war.
+   Das Fenster liegt über dem Tisch und dreht sich nicht mit: Hält man das Handy hochkant, schreibt man hochkant. Eingabe oben, damit die Tastatur sie nie verdeckt */
+const P_LANG = 140;
+let pStand = { code: '', n: 0 }, // bis zu dieser Nummer gemeldet
+  pNeu = 0,
+  pNur = '', // Name des Partners, wenn nur er es lesen soll
+  pFehlT = 0;
+document.body.insertAdjacentHTML(
+  'beforeend',
+  `<section id="plausch" aria-label="Chat" hidden><form><input id="ptext" maxlength="${P_LANG}" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-label="Nachricht"><button class="psend" aria-label="Senden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.500L21.500 12 3 3.500v6.500l12 2-12 2z" fill="currentColor"/></svg></button><button type="button" class="pzu" aria-label="Chat schließen">✕</button></form><div class="pziel" hidden><button data-p="0">An alle</button><button data-p="1"></button></div><p class="pdran" hidden></p><p class="pfehl" role="alert" hidden></p><div class="pliste" aria-live="polite"></div></section>`
+);
+$('hilf').insertAdjacentHTML(
+  'afterend',
+  '<button id="plauschb" aria-label="Chat öffnen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h14A2.500 2.500 0 0 1 21.500 6v8.500A2.500 2.500 0 0 1 19 17h-7.500L6.500 21.300V17H5a2.500 2.500 0 0 1-2.500-2.500V6A2.500 2.500 0 0 1 5 3.500z" fill="currentColor"/><path d="M7 8.300h10M7 12.100h6.500" stroke="#2b1a0c" stroke-width="1.700" stroke-linecap="round"/></svg><i hidden></i></button>'
+);
+const pFremd = () =>
+    (cur
+      ? (cur.people || [])
+          .filter(p => p && p.name && !p.bot)
+          .map(p => p.name)
+          .concat(cur.queue || [])
+      : []
+    ).filter(n => !Net.me || n !== Net.me.name),
+  pStumm = () => opts.stumm || [],
+  pListe = () => ((cur && cur.chat) || []).filter(m => m.ich || !pStumm().includes(m.w)),
+  pAm = () => $('setup').hidden && !!S && !!S.online;
+/* Sitzt auf deiner Seite ein Mensch? Dann gibt es „Nur für …“ */
+function pPartner() {
+  if (!cur || !cur.watt || cur.size < 3 || !cur.rules.deuten) return ''; // ohne Deuten auch kein Tuscheln
+  if (cur.state === 'lobby') {
+    const p = cur.size === 4 && cur.people[(cur.me.seat + 2) % 4];
+    return (p && !p.bot && p.name) || '';
+  }
+  if (cur.state !== 'table' || !cur.s) return '';
+  const p = cur.people[Wa.mates(cur.s, 0)[0]];
+  return (p && !p.bot && p.name) || '';
+}
+function plauschKnopf() {
+  // der Knopf am Tisch, mit der Zahl der ungelesenen Nachrichten
+  const b = $('plauschb'),
+    an = pAm() && pFremd().length > 0;
+  b.hidden = !an;
+  for (const e of [b, $('ochat')]) {
+    const i = e && e.querySelector('i');
+    if (!i) continue;
+    i.hidden = !pNeu;
+    i.textContent = pNeu > 9 ? '9+' : pNeu;
+  }
+  if (!cur || (!an && pAm())) plauschZu();
+}
+$('plauschb').onclick = () => plausch();
+function plausch() {
+  const el = $('plausch');
+  if (!el.hidden) return plauschZu();
+  if (!cur) return;
+  $('emotes').hidden = true;
+  el.hidden = false;
+  pNeu = 0;
+  plauschKnopf();
+  plauschDraw();
+  if (!pListe().length) $('ptext').focus();
+}
+function plauschZu() {
+  const el = $('plausch');
+  if (el.hidden) return;
+  $('ptext').blur();
+  el.hidden = true;
+  if (!$('setup').hidden && opts.mode === 'online') setTimeout(lounge, 300); // beim Tippen blieb die Lobby stehen
+}
+function plauschDraw() {
+  const el = $('plausch');
+  if (el.hidden) return;
+  const l = pListe(),
+    p = pPartner(),
+    z = el.querySelector('.pziel');
+  if (pNur !== p) pNur = ''; // zu dritt wechselt der Partner: nicht aus Versehen dem Gegner schreiben
+  z.hidden = !p;
+  z.lastChild.textContent = `Nur für ${p}`;
+  z.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', !!+b.dataset.p === !!pNur));
+  $('ptext').placeholder = pNur ? `Nur für ${p}` : 'Nachricht an alle am Tisch';
+  html(
+    el.querySelector('.pliste'),
+    (l
+      .slice()
+      .reverse()
+      .map(
+        m =>
+          `<div class="pzeile ${m.ich ? 'ich' : ''} ${m.p ? 'nur' : ''}">${m.ich ? '' : `<button data-w="${esc(m.w)}">${esc(m.w)}</button>`}<span>${esc(m.t)}</span><small>${m.p ? `nur ${m.ich ? 'dein Partner' : 'für dich'} · ` : ''}${new Date(m.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</small></div>`
+      )
+      .join('') || `<p class="pleer">Noch nichts geschrieben. Lesen können es nur die, die gerade am Tisch sitzen. Steht ihr auf, ist alles weg.</p>`)
+      + pStumm()
+        .filter(n => pFremd().includes(n))
+        .map(n => `<p class="pstumm">${esc(n)} ist stumm. <button data-auf="${esc(n)}">Wieder zeigen</button></p>`)
+        .join('')
+  );
+}
+$('plausch').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.classList.contains('pzu')) return plauschZu();
+  if (b.dataset.p) {
+    pNur = b.dataset.p === '1' ? pPartner() : '';
+    return plauschDraw();
+  }
+  if (b.dataset.auf) {
+    opts.stumm = pStumm().filter(n => n !== b.dataset.auf);
+    save();
+    return plauschDraw();
+  }
+  if (b.dataset.w) {
+    // Name antippen: fragen, ob stumm
+    const n = b.dataset.w;
+    if (b.dataset.sicher) {
+      opts.stumm = pStumm()
+        .filter(x => x !== n)
+        .concat(n)
+        .slice(-30);
+      save();
+      return plauschDraw();
+    }
+    b.dataset.sicher = 1;
+    b.textContent = `${n} stummschalten?`;
+    setTimeout(() => {
+      if (b.isConnected) {
+        delete b.dataset.sicher;
+        b.textContent = n;
+      }
+    }, 3500);
+  }
+});
+$('plausch').querySelector('form').onsubmit = async e => {
+  e.preventDefault();
+  const t = $('ptext').value.trim(),
+    nur = pNur;
+  if (!t || !cur) return;
+  $('ptext').value = '';
+  try {
+    await Net.call('chat', Object.assign({ room: cur.code, t }, nur && { p: nur }));
+    if (pAm()) (nur ? leise : ruf)(0, pKurz(t));
+    sfx('tap');
+  } catch (x) {
+    if (!$('ptext').value) $('ptext').value = t;
+    const f = $('plausch').querySelector('.pfehl');
+    f.textContent = x.message;
+    f.hidden = false;
+    clearTimeout(pFehlT);
+    pFehlT = setTimeout(() => (f.hidden = true), 3000);
+  }
+};
+// daneben tippen schließt den Chat
+document.addEventListener(
+  'pointerdown',
+  e => {
+    const el = $('plausch');
+    if (!el.hidden && !el.contains(e.target) && !$('plauschb').contains(e.target)) plauschZu();
+  },
+  true
+);
+const pKurz = t => ([...t].length > 72 ? [...t].slice(0, 70).join('').trim() + ' …' : t);
+/* Neues Bild vom Server: Nachrichten melden, die noch nicht zu sehen waren */
+function plauschNetz() {
+  if (!cur) {
+    pStand = { code: '', n: 0 };
+    pNeu = 0;
+    return plauschKnopf();
+  }
+  const l = cur.chat || [],
+    top = l.length ? l[l.length - 1].n : 0;
+  if (pStand.code !== cur.code) {
+    pStand = { code: cur.code, n: top };
+    pNeu = 0;
+  }
+  const neu = l.filter(m => m.n > pStand.n && !m.ich && !pStumm().includes(m.w));
+  pStand.n = Math.max(pStand.n, top);
+  if (neu.length) {
+    const auf = !$('plausch').hidden;
+    if (!auf) pNeu += neu.length;
+    for (const m of neu.slice(-3)) {
+      const i = pAm() ? (cur.people || []).findIndex(p => p && p.name === m.w) : -1;
+      if (i > 0 && seatEls[i]) (m.p ? leise : ruf)(i, pKurz(m.t));
+      else if (!auf) toast(`${m.w}: ${pKurz(m.t)}`);
+    }
+    sfx('turn');
+  }
+  plauschKnopf();
+  plauschDraw();
+}
+/* In der Lobby steht der Knopf in der Box mit dem Tisch */
+function plauschLobby() {
+  const q = $('oshare') || $('oquit');
+  if (!q || !pFremd().length) return;
+  q.insertAdjacentHTML(q.id === 'oshare' ? 'afterend' : 'beforebegin', '<button class="act call" id="ochat">Chat<i hidden></i></button>');
+  $('ochat').onclick = () => plausch();
+  plauschKnopf();
+}
+// Bist du dran, während der Chat offen ist, steht es oben im Fenster
+setInterval(() => {
+  const el = $('plausch');
+  if (cur || !$('plauschb').hidden) plauschKnopf();
+  if (el.hidden) return;
+  const d = el.querySelector('.pdran'),
+    an = pAm() && (S.watt ? !!wg && !!S.asking : !!S.asking);
+  if (d.hidden === an) {
+    d.hidden = !an;
+    d.textContent = 'Du bist dran! Tipp neben den Chat, dann bist du zurück am Tisch.';
+    if (an) vibr(60);
+  }
+}, 400);
 /* ---------- Siegeffekte am gestellten Tisch ansehen ----------
    Echter Raum, echte Karten, echte Auszahlung, aber nichts wird gespeichert, bewegt oder gezählt. Zwei Wege hierher:
    Shop, „Am Tisch ansehen“ (ein Effekt, danach zurück in den Shop) und die Seite mit ?probe=siege (alle neuen Effekte zum Durchtippen). */
@@ -16425,7 +16706,7 @@ const WKR = {
 document.body.insertAdjacentHTML('beforeend', Blatt.DEFS);
 $('info').insertAdjacentHTML(
   'beforebegin',
-  '<section id="watt" hidden><div id="wkruege"></div><div id="wstich"></div><div id="wtafel"></div><button id="wdeckel" class="wtipp" aria-label="Spielstand"></button><div id="wzeichen" hidden></div><div id="whand"></div><div id="wsage" role="status" hidden></div><div id="wfrage" class="box" hidden></div><div id="wresi" hidden></div><div id="wruf" hidden></div></section>'
+  '<section id="watt" hidden><div id="wkruege"></div><div id="wstich"></div><div id="wtafel"></div><button id="wdeckel" class="wtipp" aria-label="Spielstand"></button><div id="wzeichen" hidden></div><div id="whand"></div><div id="wsage" role="status" hidden></div><button id="wredeb" hidden></button><div id="wrede" class="box" hidden></div><div id="wfrage" class="box" hidden></div><div id="wresi" hidden></div><div id="wruf" hidden></div></section>'
 );
 $('wdeckel').dataset.g = Wattwort.who('Bierdeckel'); // Bierdeckel und Tafel erklären sich beim Antippen
 const wName = i => (i ? wg.players[i].name : 'Du'),
@@ -16519,7 +16800,7 @@ function wGone() {
   wm = wg = wPick = null;
   stage.classList.remove('watten', 'w2', 'wgeh');
   $('watt').hidden = true;
-  $('wfrage').hidden = $('wresi').hidden = $('wruf').hidden = true;
+  $('wfrage').hidden = $('wresi').hidden = $('wruf').hidden = $('wrede').hidden = $('wredeb').hidden = true;
   $('wstich').innerHTML = '';
   if (S && S.watt) {
     S = null;
@@ -16568,6 +16849,7 @@ function wDraw() {
   wTafel();
   wDeckel();
   wSigns();
+  wRedeKnopf();
 }
 /* Deine Karten. Vor der Ansage liegen sie verdeckt, wenn du weder ansagst noch gibst */
 function wHand() {
@@ -16692,7 +16974,7 @@ function wTafel() {
     r = g.schlag,
     f = g.farbe,
     on = r >= 0;
-  $('wtafel').hidden = g.phase === 'start' || g.phase === 'cut' || (!on && !['schlag', 'farbe'].includes(g.phase));
+  $('wtafel').hidden = g.phase === 'start' || g.phase === 'cut' || (!on && !['schlag', 'wechsel', 'farbe'].includes(g.phase));
   html(
     $('wtafel'),
     `<span class="wschl wtipp" data-g="${Wattwort.who('Schlag')}">${on ? `<b class="${r > 3 ? 'lang' : ''}">${r > 3 ? Wa.RANKS[r] : Wa.SHORT[r]}</b><small>Schlag</small>` : '<b>?</b><small>Schlag</small>'}</span><span class="wtr wtipp" data-g="${Wattwort.who('Trumpf')}">${f >= 0 ? Blatt.sym(f) : '<b>?</b>'}<small>${f >= 0 ? Wa.SUITS[f] : 'Trumpf'}</small></span><span class="wz wtipp v${Math.min(7, g.value)}" data-g="${Wattwort.who('Punkte')}"><b>${g.value}</b><small>Punkte</small></span>`
@@ -16759,14 +17041,18 @@ function wSigns() {
     el = $('wzeichen'),
     j = Wa.mates(g, 0)[0],
     l = j !== undefined && !wHush.sign && ['play', 'raise', 'leave'].includes(g.phase) ? wSignList(g, j) : [],
-    has = j !== undefined && g.signs && g.signs[j] && typeof g.signs[j] === 'object';
-  el.hidden = !has || wHush.sign || !['play', 'raise', 'leave'].includes(g.phase);
+    has = j !== undefined && g.signs && g.signs[j] && typeof g.signs[j] === 'object',
+    w = j === undefined ? '' : wWortSchild(g, j);
+  el.hidden = (!has && !w) || wHush.sign || !['play', 'raise', 'leave'].includes(g.phase);
   if (el.hidden) return;
   const [x, y] = WXY[g.n][j];
   el.style.left = x + '%';
   el.style.top = y + '%';
   el.dataset.side = g.n === 4 ? 'm' : x < 50 ? 'l' : 'r';
-  html(el, l.length ? l.map(([k, t]) => `<span class="k-${k}">${t}</span>`).join('') : '<span class="nix">nichts Starkes mehr</span>');
+  html(
+    el,
+    w + (l.length ? l.map(([k, t]) => `<span class="k-${k}">${t}</span>`).join('') : has && !w ? '<span class="nix">nichts Starkes mehr</span>' : '')
+  );
 }
 let wSayT = 0;
 function wSay(t, ms = 2400) {
@@ -17034,7 +17320,7 @@ function wDrink(i, tap) {
       }, 700);
   }
 }
-/* Herzschlag bei „Gehn ma?“ */
+/* Herzschlag bei „Geht’s ihr?“ */
 let wHeartT = 0;
 function wHeart(on, gap = 900) {
   clearTimeout(wHeartT);
@@ -17218,7 +17504,7 @@ async function wPlayOn() {
       await wCutTurn(on);
       continue;
     }
-    if (g.phase === 'schlag' || g.phase === 'farbe') {
+    if (['schlag', 'wechsel', 'farbe'].includes(g.phase)) {
       await wCallTurn(on);
       continue;
     }
@@ -17399,7 +17685,9 @@ async function wCutShow(on) {
     for (const x of g.cut) {
       const e = document.createElement('div');
       e.className = 'wheb one';
-      e.innerHTML = Blatt.card(x.c);
+      const zu = x.by > 0; // einen fremden Kritischen siehst du nur von hinten
+      e.innerHTML = zu ? wBack(x.by) : Blatt.card(x.c);
+      if (zu) e.classList.add('zu');
       stage.append(e);
       sfx('card');
       if (!calm)
@@ -17413,7 +17701,9 @@ async function wCutShow(on) {
       }
       sfx('win');
       shine(e.firstChild);
-      wRuf(x.by, Wa.KNAME[x.c] + '!', x.by ? `${esc(wName(x.by))} behält ihn` : 'Den darfst du behalten');
+      if (zu) wRuf(x.by, 'Ein Kritischer!', `${esc(wName(x.by))} behält ihn. Welcher es ist, bleibt geheim`);
+      else wRuf(x.by, Wa.KNAME[x.c] + '!', 'Den darfst du behalten. Die anderen sehen nicht, welcher es ist');
+      $('wruf').classList.add('heb'); // unter die Karte, deine Hand ist noch leer
       if (x.by) feel(x.by, '😄', 1800);
       await wait(1300 * opts.pace);
       wRufWeg();
@@ -17446,6 +17736,20 @@ function wCallPanel(what, end) {
     el = $('wfrage'),
     n = f => h.filter(c => c >= 0 && f(c)).length;
   el.className = 'box ruf ' + what;
+  if (what === 'wechsel') {
+    // der Ansager bietet dir als Geber den Schlagwechsel an
+    const n = esc(wName(g.fore));
+    el.innerHTML = `<b>${n} bietet dir den Schlagwechsel an</b><p>Nimmst du an, sagst <b>du</b> den Schlag an und ${n} die Farbe. Sonst bleibt es umgekehrt.</p><div class="duo"><button class="act fold" data-t="nein">Nein<small>${n} sagt den Schlag an</small></button><button class="act go" data-t="tausch">Annehmen<small>du sagst den Schlag an</small></button></div>`;
+    el.hidden = false;
+    el.querySelectorAll('button').forEach(
+      b =>
+        (b.onclick = () => {
+          sfx('tap');
+          end({ type: b.dataset.t });
+        })
+    );
+    return;
+  }
   el.innerHTML =
     what === 'schlag'
       ? `<b>Welchen Schlag sagst du an?</b><div class="acht">${[7, 6, 5, 4, 3, 2, 1, 0]
@@ -17453,7 +17757,9 @@ function wCallPanel(what, end) {
             const k = n(c => Wa.rank(c) === r);
             return `<button data-r="${r}" class="${k ? 'hab' : ''}"><b>${Wa.SHORT[r]}</b><small>${Wa.CALLS[r]}</small>${k ? `<i>${'●'.repeat(k)}</i>` : ''}</button>`;
           })
-          .join('')}</div>`
+          .join(
+            ''
+          )}</div>${Wa.legal(g, 0).wechsel ? `<button class="wtausch"><b>Schlagwechsel anbieten</b><small>${esc(wName(g.dealer))} sagt dann den Schlag an und du die Farbe</small></button>` : ''}`
       : `<b>Welche Farbe wird Trumpf?</b><div class="vier">${[0, 1, 2, 3]
           .map(s => {
             const k = n(c => Wa.suit(c) === s);
@@ -17461,7 +17767,13 @@ function wCallPanel(what, end) {
           })
           .join('')}</div>`;
   el.hidden = false;
-  el.querySelectorAll('button').forEach(
+  const tausch = el.querySelector('.wtausch');
+  if (tausch)
+    tausch.onclick = () => {
+      sfx('tap');
+      end({ type: 'wechsel' });
+    };
+  el.querySelectorAll('[data-r], [data-s]').forEach(
     b =>
       (b.onclick = () => {
         sfx('tap');
@@ -17481,7 +17793,7 @@ async function wCallTurn(on) {
     a = await wAsk(on, end => wCallPanel(what, end));
     if (!a) return;
   } else {
-    wTag(i, what === 'schlag' ? 'sagt den Schlag an' : 'sagt die Farbe an', 2600);
+    wTag(i, { schlag: 'sagt den Schlag an', wechsel: 'überlegt', farbe: 'sagt die Farbe an' }[what], 2600);
     await wThink(i, 700, 1400);
     if (!on()) return;
     a = wAi();
@@ -17493,8 +17805,9 @@ async function wCallTurn(on) {
 }
 async function wCalled(i, a, on) {
   // Ruf zeigen, nach der Farbe eigene Karten aufdecken und Zeichen geben
-  const g = wg,
-    schlag = a.type === 'schlag',
+  const g = wg;
+  if (['wechsel', 'tausch', 'nein'].includes(a.type)) return wGetauscht(i, a.type, on);
+  const schlag = a.type === 'schlag',
     word = schlag ? Wa.CALLS[a.r] : Wa.SUITS[a.s];
   keepWatt();
   sfx(schlag ? 'card' : 'bonus');
@@ -17519,6 +17832,22 @@ async function wCalled(i, a, on) {
       );
     await wSignTurn(on);
   }
+}
+async function wGetauscht(i, art, on) {
+  // Schlagwechsel angeboten, angenommen oder abgelehnt
+  const g = wg,
+    geber = g.dealer ? esc(wName(g.dealer)) : 'du',
+    vor = g.fore ? esc(wName(g.fore)) : 'du';
+  keepWatt();
+  sfx(art === 'nein' ? 'tap' : 'card');
+  if (art === 'wechsel') wRuf(i, 'Schlagwechsel?', g.dealer ? `${i ? vor : 'Du'} ${i ? 'fragt' : 'fragst'} ${geber}` : `${vor} fragt dich`);
+  else if (art === 'tausch')
+    wRuf(i, 'Schlagwechsel!', g.dealer ? `${geber} sagt den Schlag an, ${vor} die Farbe` : `Du sagst den Schlag an, ${vor} die Farbe`);
+  else wRuf(i, 'Kein Tausch', g.fore ? `${vor} sagt den Schlag an` : 'Du sagst den Schlag an');
+  if (i) feel(i, art === 'wechsel' ? '🤝' : art === 'tausch' ? '👍' : '🙅', 1500);
+  wDraw();
+  await wait(1150 * Math.max(0.6, opts.pace));
+  wRufWeg();
 }
 /* Deuten: Partner und Gegner geben ihre Zeichen, gleich nach der Ansage */
 const wFaces = z => [
@@ -17597,10 +17926,11 @@ async function wMySign(on) {
 async function wAskLeave(on) {
   const g = wg;
   wSay(`${g.n === 4 ? 'Ihr seid' : 'Du bist'} gespannt. Bleiben spielt um ${g.value} Punkte, Gehen kostet 2.`, 0);
+  wRat();
   const a = await wAsk(on, end =>
     buttons([
-      ['fold', 'Gehen', '2 Punkte weg', () => end({ type: 'go' })],
-      ['go', 'Bleiben', `um ${g.value} Punkte`, () => end({ type: 'stay' })]
+      ['fold', wWir(0)[0], '2 Punkte weg', () => end({ type: 'go' })],
+      ['go', wWir(0)[1], `um ${g.value} Punkte`, () => end({ type: 'stay' })]
     ])
   );
   wSay('');
@@ -17623,14 +17953,18 @@ async function wLeaveTurn(on) {
     a = wAi();
     if (a.type === 'go') {
       wSaid(i, 'fort');
-      wTag(i, 'geht', 2000, 'Fold');
+      wTag(i, wWir(i)[0], 2000, 'Fold');
       await wait(900 * opts.pace);
     } else wSaid(i, 'gspannt', {}, 0.5);
   }
   if (on()) Wa.act(g, a);
 }
 
-/* ---------- „Gehn ma!“ außer der Reihe ----------
+/* ---------- „Geht’s ihr?“ ----------
+   So fragt man, ob die anderen aufgeben. Antwort: „Wir gehen“, „Wir bleiben“ oder zurück erhöhen. Ist auf einer Seite nur einer, heißt es „Gehst du?“ und „Ich gehe“ */
+const wGeht = (i = 0) => (Wa.members(wg, 1 - Wa.side(wg, i)).length > 1 ? 'Geht’s ihr?' : 'Gehst du?'),
+  wWir = i => (Wa.members(wg, Wa.side(wg, i)).length > 1 ? ['Wir gehen', 'Wir bleiben'] : ['Ich gehe', 'Ich bleibe']);
+/* ---------- Der Ruf außer der Reihe ----------
    Nach der Ansage darf jeder jederzeit rufen. wWill merkt sich deinen Ruf, bis die laufende Bewegung fertig ist. wWeck bricht das Überlegen eines Bots ab */
 let wWill = 0,
   wWeck = null,
@@ -17647,7 +17981,7 @@ function wRufKnopf() {
   buttons([
     [
       'raise zwischen',
-      'Gehn ma!',
+      wGeht(),
       `auf ${g.value + 1} Punkte`,
       e => {
         e.currentTarget.disabled = true;
@@ -17689,7 +18023,7 @@ function wButtons() {
   if (L.raise && wPick)
     l.push([
       'raise',
-      'Gehn ma!',
+      wGeht(),
       `auf ${g.value + 1} Punkte`,
       () => {
         const f = wPick;
@@ -17830,7 +18164,7 @@ async function wAfter(on) {
   if (on()) wDraw();
 }
 
-/* ---------- Gehn ma? ---------- */
+/* ---------- Gefragt: gehen, bleiben oder zurück erhöhen ---------- */
 async function wRaised(i, on) {
   // Spiel friert ein
   const g = wg;
@@ -17845,12 +18179,12 @@ async function wRaised(i, on) {
     ] || String(g.ask.to);
   wRuf(
     i,
-    g.ask.k ? zahl[0].toUpperCase() + zahl.slice(1) + '!' : 'Gehn ma?',
+    g.ask.k ? zahl[0].toUpperCase() + zahl.slice(1) + '!' : wGeht(i),
     `${esc(i ? wName(i) : 'Du')} ${g.ask.k ? (i ? 'erhöht auf' : 'erhöhst auf') : i ? 'will um' : 'willst um'} ${g.ask.to} Punkte${g.ask.k ? '' : ' spielen'}`
   );
   if (i) {
     feel(i, 'raise', 1600);
-    wSaid(i, 'geh', { p: zahl });
+    wSaid(i, 'geh', { p: zahl, g: wGeht(i) });
   }
   g.players.forEach((p, j) => {
     if (j !== i) look(j, seatXY(i));
@@ -17860,10 +18194,11 @@ async function wRaised(i, on) {
 }
 const wAskRaise = on => {
   const g = wg;
+  wRat();
   return wAsk(on, end =>
     buttons([
-      ['fold', 'Aufgeben', `${wPl(g.value, 'Punkt', 'Punkte')} weg`, () => end({ type: 'fold' })],
-      ['go', 'Halten', `um ${g.ask.to} Punkte`, () => end({ type: 'hold' })],
+      ['fold', wWir(0)[0], `${wPl(g.value, 'Punkt', 'Punkte')} weg`, () => end({ type: 'fold' })],
+      ['go', wWir(0)[1], `um ${g.ask.to} Punkte`, () => end({ type: 'hold' })],
       ...(Wa.legal(g, 0).raise ? [['raise', `Auf ${g.ask.to + 1}!`, 'zurück erhöhen', () => end({ type: 'raise' })]] : [])
     ])
   );
@@ -17903,7 +18238,7 @@ async function wRaiseTurn(on) {
 async function wAnswer(i, by, a, to, old, on) {
   if (a.type === 'hold') {
     sfx('buy');
-    wTag(i, 'Gehalten!', 2200, 'Raise');
+    wTag(i, wWir(i)[1] + '!', 2200, 'Raise');
     if (i) {
       wSaid(i, 'halt');
       feel(i, '😤', 1500);
@@ -17911,10 +18246,10 @@ async function wAnswer(i, by, a, to, old, on) {
     wDraw();
     const z = $('wtafel').querySelector('.wz');
     if (z && !calm) z.animate([{ scale: 1 }, { scale: 1.5 }, { scale: 1 }], { duration: 420 });
-    wSay(`Gehalten. Das Spiel zählt jetzt ${to}.`, 2200);
+    wSay(`${i ? '' : 'Gut. '}Das Spiel zählt jetzt ${to} Punkte.`, 2200);
     await wait(800 * opts.pace);
   } else {
-    wTag(i, 'Aufgegeben', 2400, 'Fold');
+    wTag(i, wWir(i)[0], 2400, 'Fold');
     if (i) {
       wSaid(i, 'fort');
       feel(i, '😮‍💨', 1700);
@@ -17933,12 +18268,12 @@ const wWhy = r => {
   if (r.why === 'aufgabe')
     return me
       ? n === 2
-        ? 'Der Gegner hat aufgegeben'
-        : 'Die anderen haben aufgegeben'
+        ? 'Der andere ist gegangen'
+        : 'Die anderen sind gegangen'
       : n === 4
-        ? 'Ihr habt aufgegeben'
+        ? 'Ihr seid gegangen'
         : Wa.side(g, 0) !== r.side
-          ? 'Du hast aufgegeben'
+          ? 'Du bist gegangen'
           : '';
   if (r.why === 'gangen') return me ? 'Die anderen sind gegangen' : n === 4 ? 'Ihr seid gegangen' : 'Gegangen';
   const a = Wa.took(g, r.side),
@@ -18303,7 +18638,7 @@ function wStart(mode) {
   if (wOffen()) return toast('Spiel erst deine laufende Partie zu Ende');
   const s = watt.set,
     lot = mode === 'frei' ? 0 : wLot(),
-    rules = { heben: s.heben, maschine: s.maschine, deuten: s.deuten };
+    rules = { heben: s.heben, maschine: s.maschine, deuten: s.deuten, wechsel: s.wechsel };
   if (mode !== 'frei' && !lot) {
     if (Money.broke(purse)) return comeback();
     return toast(`Dafür brauchst du mindestens ${full(Money.least(opts.stake))} Chips`);
@@ -18342,7 +18677,7 @@ function wRules() {
   const s = watt.set,
     row = (k, t, x) => `<button class="schalt" data-k="${k}" aria-pressed="${!!s[k]}"><span><b>${t}</b><small>${x}</small></span><i></i></button>`;
   wSheet(
-    `<b>Regeln und Ort</b>${row('heben', 'Abheben', 'Liegt beim Abheben ein Kritischer unten, darf man ihn behalten.')}${row('deuten', 'Deuten', 'Partner zeigen sich mit dem Gesicht, was sie haben.')}${row('maschine', 'Maschine', 'Maxi, Belli und Spitz auf einer Hand gewinnen sofort.')}${row('hints', 'Hilfen an den Karten', 'Kleine Schilder zeigen Trumpf, Blinde und Kritische.')}<p>Ort</p><div class="seg worte">${['auto', ...W_ORTE()].map(k => `<button data-o="${k}" aria-pressed="${s.place === k}">${k === 'auto' ? 'Im Wechsel' : Rooms.NAMES[k]}</button>`).join('')}</div>${Wattraum.wiesn(new Date()) ? '' : '<p class="q">Das Festzelt macht im Herbst auf, von Mitte September bis Mitte Oktober.</p>'}`
+    `<b>Regeln und Ort</b>${row('heben', 'Abheben', 'Liegt beim Abheben ein Kritischer unten, darf man ihn behalten. Die anderen sehen nicht, welcher es ist.')}${row('wechsel', 'Schlagwechsel', 'Wer den Schlag ansagt, darf dem Geber anbieten zu tauschen: Dann sagt der Geber den Schlag an und er die Farbe.')}${row('deuten', 'Deuten und Absprache', 'Partner zeigen sich mit dem Gesicht, was sie haben, und sprechen sich ab.')}${row('maschine', 'Maschine', 'Maxi, Belli und Spitz auf einer Hand gewinnen sofort.')}${row('hints', 'Hilfen an den Karten', 'Kleine Schilder zeigen Trumpf, Blinde und Kritische.')}<p>Ort</p><div class="seg worte">${['auto', ...W_ORTE()].map(k => `<button data-o="${k}" aria-pressed="${s.place === k}">${k === 'auto' ? 'Im Wechsel' : Rooms.NAMES[k]}</button>`).join('')}</div>${Wattraum.wiesn(new Date()) ? '' : '<p class="q">Das Festzelt macht im Herbst auf, von Mitte September bis Mitte Oktober.</p>'}`
   );
   $('sheet').lastChild.textContent = 'Fertig';
   $('sheet')
@@ -18492,7 +18827,15 @@ function wTag1() {
   $('wdgo').onclick = () => {
     if (run) return wResume();
     if (watt.m && watt.m.mode !== 'frei') return toast('Spiel erst deine laufende Partie zu Ende');
-    wBegin({ mode: 'tag', players: pl, place: wRoom(), target: 99, rules: { heben: false, maschine: true, deuten: true }, dealer: 3, day: d });
+    wBegin({
+      mode: 'tag',
+      players: pl,
+      place: wRoom(),
+      target: 99,
+      rules: { heben: false, maschine: true, deuten: true, wechsel: false },
+      dealer: 3,
+      day: d
+    });
   };
   if ($('wdsh')) $('wdsh').onclick = () => wDayShare(D);
 }
@@ -18711,7 +19054,9 @@ function wTip() {
             ? { type: 'stay' }
             : g.phase === 'schlag'
               ? { type: 'schlag', r: 0 }
-              : { type: 'farbe', s: 0 };
+              : g.phase === 'wechsel'
+                ? { type: 'tausch' }
+                : { type: 'farbe', s: 0 };
   if (g.phase === 'cut') return toast('Abheben ist Glückssache');
   let c = WattBots.judge(G, 0, any);
   if (!c) return toast('Du hast nur noch eine Karte');
@@ -18721,7 +19066,7 @@ function wTip() {
     wHand();
   }
   wSheet(
-    `<b>Mein Tipp: ${c.best}</b><p>${c.why || 'Das ist hier die beste Wahl.'}</p>${c.pb !== undefined ? `<p>Damit gewinnt ihr etwa ${wPct(c.pb)} solchen Spielen.</p>` : `<p>Eure Chance: etwa ${wPct(c.p)}.</p>`}${up ? '<p><b>Eure Karten sind stark. Du kannst auch „Gehn ma!“ sagen.</b></p>' : ''}`
+    `<b>Mein Tipp: ${c.best}</b><p>${c.why || 'Das ist hier die beste Wahl.'}</p>${c.pb !== undefined ? `<p>Damit gewinnt ihr etwa ${wPct(c.pb)} solchen Spielen.</p>` : `<p>Eure Chance: etwa ${wPct(c.p)}.</p>`}${up ? '<p><b>Eure Karten sind stark. Du kannst auch „${wGeht()}“ fragen.</b></p>' : ''}`
   );
 }
 
@@ -18749,12 +19094,14 @@ function wReview(back) {
             a.type === 'card'
               ? `${n}. Stich`
               : a.type === 'raise'
-                ? 'Gehn ma!'
+                ? 'Geht’s ihr?'
                 : a.type === 'hold'
-                  ? 'Gehalten'
+                  ? 'Geblieben'
                   : a.type === 'fold'
-                    ? 'Aufgegeben'
-                    : '';
+                    ? 'Gegangen'
+                    : ['wechsel', 'tausch', 'nein'].includes(a.type)
+                      ? 'Tausch'
+                      : '';
         return `<div class="zeile ${c ? c.v : 'good'}"><span class="nr">${t}</span>${a.type === 'card' ? wMini(a.c) : ''}<p>${!c ? 'Letzte Karte.' : c.v === 'good' ? `<b>Gut.</b> Eure Chance: ${wPct(c.p)}.` : `<b>${c.v === 'close' ? 'Knapp' : 'Besser'}: ${c.best}.</b> ${c.why} <small>${wPct(c.p)}${c.pb !== undefined ? ` statt ${wPct(c.pb)}` : ''}</small>`}</p></div>`;
       })
       .join('') || '<p>Du hattest in diesem Spiel nichts zu entscheiden.</p>'
@@ -18815,25 +19162,36 @@ const wZeichen = () =>
     .map(([e, a, b]) => `<span><i>${e}</i><b>${a}</b><small>${b}</small></span>`)
     .join(
       ''
-    )}</div><p>Dein Partner macht das von selbst, seine Zeichen stehen dann unter ihm. Du deutest mit dem Knopf <b>Deuten</b>. Je öfter ihr zusammen spielt, desto mehr zeigt ihr euch.</p>`;
+    )}</div><p>Dein Partner macht das von selbst, seine Zeichen stehen dann unter ihm. Du deutest mit dem Knopf <b>Deuten</b>. Je öfter ihr zusammen spielt, desto mehr zeigt ihr euch.</p><p>Deutlicher geht es mit <b>Absprache</b> links unten: Frag deinen Partner, was er hat, oder sag ihm, wie viele Stiche du machst. Das hört nur er.</p>`;
 const WREGEL = [
   ['Ziel:', 'Wer drei von fünf Stichen holt, gewinnt das Spiel und bekommt 2 Punkte. Wer zuerst 11 (oder 15) hat, gewinnt die Partie.'],
   [
     'Ansagen:',
     'Links vom Geber wird der Schlag angesagt, zum Beispiel „Zehner“. Danach sagt der Geber die Trumpffarbe an. Die anderen beiden schauen ihre Karten erst danach an.'
   ],
+  [
+    'Schlagwechsel:',
+    'Wer den Schlag ansagt, darf dem Geber einmal je Spiel den Tausch anbieten. Nimmt der an, sagt der Geber den Schlag an und der andere die Farbe. Ausgespielt wird wie immer links vom Geber. Zu dritt gibt es das nicht.'
+  ],
   ['Kritische:', 'Maxi (Herz-König), Belli (Schellen-Sieben) und Spitz (Eichel-Sieben) stechen immer alles.'],
   ['Farbe bedienen:', 'musst du nicht. Du darfst jede Karte spielen.'],
   ['Trumpf oder Kritisch:', 'Kommt der Rechte beim ersten Stich heraus, müssen alle Trumpf oder einen Kritischen zugeben, wenn sie können.'],
   [
-    'Gehn ma:',
-    'Du erhöhst um einen Punkt. Nach der Ansage geht das jederzeit, auch wenn ein anderer dran ist. Die anderen halten, geben auf oder erhöhen gleich zurück. Danach dürfen nur sie wieder erhöhen.'
+    'Geht’s ihr:',
+    'So fragst du die anderen, ob sie aufgeben oder um einen Punkt mehr spielen. Nach der Ansage geht das jederzeit, auch wenn ein anderer dran ist. Sie sagen „Wir gehen“, „Wir bleiben“ oder erhöhen gleich zurück. Danach dürfen nur sie wieder erhöhen.'
+  ],
+  [
+    'Absprache:',
+    'Nach der Ansage dürfen Partner miteinander reden: Ich habe nichts, einen Stich sicher, zwei Stiche. Die Gegner sehen nur, dass ihr tuschelt.'
   ],
   [
     'Gespannt:',
     'Fehlen dir höchstens 2 Punkte, darfst du nicht mehr erhöhen und jedes Spiel zählt 3. Wer gespannt ist, darf nach der Ansage für 2 Punkte gehen.'
   ],
-  ['Abheben:', 'Liegt beim Abheben ein Kritischer unten, darf man ihn behalten. Der nächste gehört dem Geber.'],
+  [
+    'Abheben:',
+    'Liegt beim Abheben ein Kritischer unten, darf man ihn behalten. Der nächste gehört dem Geber. Die anderen sehen nur, dass einer behalten wird, aber nicht, welcher.'
+  ],
   ['Maschine:', 'Maxi, Belli und Spitz auf einer Hand gewinnen sofort.']
 ];
 
@@ -19037,10 +19395,13 @@ function wTips() {
             ? [
                 [
                   '#acts',
-                  'Gute Karten? Sag <b>Gehn ma!</b> Dann zählt das Spiel mehr oder die anderen geben auf. Mit <b>Deuten</b> zeigst du deinem Partner, was du hast.'
+                  `Gute Karten? Frag <b>${wGeht()}</b> Dann gehen die anderen, oder das Spiel zählt mehr. Mit <b>Deuten</b> zeigst du deinem Partner, was du hast.`
                 ]
               ]
             : []),
+          ...($('wredeb').hidden
+            ? []
+            : [['#wredeb', 'Mit <b>Absprache</b> redest du mit deinem Partner: Frag ihn, was er hat, oder sag ihm, wie viele Stiche du machst.']]),
           ['#wdeckel', 'Der <b>Bierdeckel</b>: oben die Punkte, darunter die Stiche in diesem Spiel. Drei Stiche gewinnen.'],
           [
             '#hilf',
@@ -19086,7 +19447,8 @@ const wTable = lot => {
     place: W_ORTE().includes(s.place) && Wattraum.IDS.includes(s.place) ? s.place : undefined,
     heben: s.heben,
     maschine: s.maschine,
-    deuten: s.deuten
+    deuten: s.deuten,
+    wechsel: s.wechsel
   };
 };
 function wJoinAsk(t, go) {
@@ -19317,6 +19679,7 @@ async function wNetPlay() {
       wBuild();
       wStich(true);
     } // jemand ist gegangen, ein Bot sitzt da
+    wTellNet();
     const g = wg,
       me = cur.people[0] || {};
     if (wGewollt()) {
@@ -19398,7 +19761,7 @@ async function wNetTurn(on) {
   if (!document.hidden) vibr(50);
   if (!(g.phase === 'play' && g.trick.length === 1)) sfx('turn');
   if (g.phase === 'cut') a = await wAskCut(on);
-  else if (g.phase === 'schlag' || g.phase === 'farbe') a = await wAsk(on, end => wCallPanel(g.phase, end));
+  else if (['schlag', 'wechsel', 'farbe'].includes(g.phase)) a = await wAsk(on, end => wCallPanel(g.phase, end));
   else if (g.phase === 'leave') a = await wAskLeave(on);
   else if (g.phase === 'raise') {
     if (!stage.classList.contains('wgeh')) {
@@ -19454,7 +19817,7 @@ async function wNetTurn(on) {
   }
 }
 async function wNetRuf(on) {
-  // „Gehn ma!“, während ein anderer dran ist. Der Server entscheidet, wer schneller war
+  // „Geht’s ihr?“, während ein anderer dran ist. Der Server entscheidet, wer schneller war
   const before = JSON.stringify(wg),
     n = cur.n;
   $('acts').innerHTML = '';
@@ -19534,7 +19897,7 @@ async function wFrame(f, on) {
     Wa.act(g, a, i);
   }
   if (a.type === 'cut') return wCutShow(on);
-  if (a.type === 'schlag' || a.type === 'farbe') return wCalled(i, a, on);
+  if (['schlag', 'farbe', 'wechsel', 'tausch', 'nein'].includes(a.type)) return wCalled(i, a, on);
   if (a.type === 'raise') return wRaised(i, on);
   if (a.type === 'hold' || a.type === 'fold') {
     wHeart(false);
@@ -19542,10 +19905,10 @@ async function wFrame(f, on) {
     return wAnswer(i, by, a, to, old, on);
   }
   if (a.type === 'go') {
-    wTag(i, 'geht', 2000, 'Fold');
+    wTag(i, wWir(i)[0], 2000, 'Fold');
     return wait(700);
   }
-  if (a.type === 'stay') return wTag(i, 'bleibt', 1600);
+  if (a.type === 'stay') return wTag(i, wWir(i)[1], 1600);
   if (f.s) $('wstich').querySelectorAll('.wst').length;
   wDraw();
   await wThrow(i, a.c, a.v || 0);
@@ -19921,11 +20284,15 @@ function wRegeln() {
       [22, 19, 3, 23].map(wMini).join('<em>›</em>')
     ],
     [
-      'Gehn ma?',
-      'Gute Karten? Sag <b>„Gehn ma!“</b>. Dann zählt das Spiel einen Punkt mehr. Die anderen halten, geben auf oder erhöhen zurück.',
-      '<span class="gm">Gehn ma!</span>'
+      'Geht’s ihr?',
+      'Gute Karten? Frag die anderen: <b>„Geht’s ihr?“</b> Sie sagen <b>„Wir gehen“</b> und geben auf, oder <b>„Wir bleiben“</b>, und das Spiel zählt einen Punkt mehr.',
+      '<span class="gm">Geht’s ihr?</span>'
     ],
-    ['Deuten', 'Partner zeigen sich mit dem Gesicht, was sie haben. Das ist beim Watten erlaubt!', '<span class="emo2">😘 😉 😜</span>']
+    [
+      'Deuten und reden',
+      'Partner zeigen sich mit dem Gesicht, was sie haben, und sprechen sich ab. Das ist beim Watten erlaubt!',
+      '<span class="emo2">😘 😉 😜</span>'
+    ]
   ];
   p.innerHTML = `<header class="wkopf"><h2>So geht Watten<small>Gepunktete Wörter kannst du antippen</small></h2><button class="act fold" id="wsp">Spickzettel</button><button class="act go" id="wue">Üben mit Trainer</button></header><div class="wblaetter">${K.map(([a, b, c], i) => `<div class="papier"><h3><i>${i + 1}</i><span>${a}</span></h3><p>${b}</p><div class="bsp">${c}</div></div>`).join('')}</div>`;
   $('wsp').onclick = () => wSpick();
@@ -20109,6 +20476,165 @@ const wListe = () =>
     .sort((a, b) => a.h.replace(/^(Der|Die) /, '').localeCompare(b.h.replace(/^(Der|Die) /, ''), 'de'))
     .map(g => `<span class="wtipp" data-g="${g.k}" role="button" tabindex="0">${g.h}</span>`)
     .join('')}</div>`;
+/* ---------- Watten: Absprache. Klare Worte an den Partner, die nur er hört. Regeln: watten.js (tell, told), was Bots sagen: wattbots.js (wort) ---------- */
+const W_STICHE = { nix: 'Ich habe nichts', viell: 'Vielleicht einen Stich', eins: 'Einen Stich sicher', zwei: 'Zwei Stiche' },
+  W_RAT = { geh: 'Gehen wir', bleib: 'Bleiben wir', auf: 'Erhöhen wir' };
+let wGehoert = { hand: '', n: {} }, // welche Worte schon gezeigt sind (online)
+  wGeraten = ''; // zu dieser Frage ging die Absprache schon von selbst auf
+const wMate = () => (wg ? Wa.mates(wg, 0)[0] : undefined),
+  wVor = i => esc(wName(i).split(' ')[0]);
+/* Schilder am Partner: was er gesagt hat */
+function wWortSchild(g, j) {
+  const w = Wa.told(g, j),
+    r = ((g.tells || {})[j] || {}).r;
+  return (
+    (w ? `<span class="wort">${{ nix: 'hat nichts', viell: 'vielleicht 1 Stich', eins: '1 Stich sicher', zwei: '2 Stiche' }[w]}</span>` : '')
+    + (r ? `<span class="rat r-${r}">${{ geh: 'will gehen', bleib: 'will bleiben', auf: 'will erhöhen' }[r]}</span>` : '')
+  );
+}
+function wRedeKnopf() {
+  // der Knopf links unten, solange man reden darf
+  const b = $('wredeb'),
+    g = wg,
+    an = !!g && Wa.canTell(g, 0);
+  if (!an) {
+    b.hidden = true;
+    return wRedeZu();
+  }
+  if (b.hidden) {
+    b.hidden = false;
+    b.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.500A2.500 2.500 0 0 1 5.500 3h9A2.500 2.500 0 0 1 17 5.500v5a2.500 2.500 0 0 1-2.500 2.500H9l-4 3.500V13a2 2 0 0 1-2-2z" fill="currentColor"/><path d="M19 8.200a2.300 2.300 0 0 1 2 2.300v5a2.500 2.500 0 0 1-2 2.450V21l-3.600-3H11a2.500 2.500 0 0 1-2.200-1.300L10 15h4.500A4.500 4.500 0 0 0 19 10.500z" fill="currentColor" opacity=".6"/></svg>Absprache';
+    b.onclick = () => wRede();
+  }
+  b.classList.toggle('gefragt', Wa.asked(g, 0));
+  if (!$('wrede').hidden && $('wrede').dataset.k !== wRedeK()) wRede(true);
+}
+const wRedeK = () => [wg.phase, Wa.asked(wg, 0), wg.toAct === 0, wMate()].join();
+function wRedeZu() {
+  $('wrede').hidden = true;
+}
+function wRede(neu) {
+  // Auswahl: was habe ich, was rate ich, was hast du?
+  const g = wg,
+    el = $('wrede'),
+    j = wMate();
+  if (!g || j === undefined || !Wa.canTell(g, 0)) return wRedeZu();
+  if (!el.hidden && !neu) return wRedeZu();
+  const n = wVor(j),
+    rat = Wa.asked(g, 0) && g.toAct !== 0, // er entscheidet, du rätst
+    ich = Wa.asked(g, 0) && g.toAct === 0,
+    mein = (g.tells || {})[0] || {},
+    jetzt = Wa.told(g, 0),
+    knopf = (o, k, an) =>
+      Object.entries(o)
+        .map(([w, t]) => `<button data-${k}="${w}" aria-pressed="${w === an}">${t}</button>`)
+        .join('');
+  el.dataset.k = wRedeK();
+  if (!neu) document.querySelectorAll('.quip').forEach(x => x.remove());
+  el.innerHTML = `<b>${rat ? `${n} antwortet gleich. Was meinst du?` : `Unter euch: du und ${n}`}</b>${rat ? `<div class="wraete">${knopf(Wa.legal(g, g.toAct).raise ? W_RAT : { geh: W_RAT.geh, bleib: W_RAT.bleib }, 'r', mein.r)}</div>` : ''}<div class="wsaetze">${knopf(W_STICHE, 'w', jetzt)}</div>${rat ? '' : `<button class="wfrag">${ich ? `${n}, was meinst du?` : `${n}, was hast du?`}</button>`}`;
+  el.hidden = false;
+  el.querySelectorAll('[data-w]').forEach(b => (b.onclick = () => wSag({ w: b.dataset.w }, !rat)));
+  el.querySelectorAll('[data-r]').forEach(b => (b.onclick = () => wSag({ r: b.dataset.r }, true)));
+  const f = el.querySelector('.wfrag');
+  if (f) f.onclick = () => wSag({ f: 1 }, true);
+}
+document.addEventListener(
+  'pointerdown',
+  e => {
+    // daneben tippen schließt die Auswahl
+    const el = $('wrede');
+    if (!el.hidden && !el.contains(e.target) && !$('wredeb').contains(e.target)) wRedeZu();
+  },
+  true
+);
+let wSagT = 0;
+function wSag(o, zu) {
+  const g = wg,
+    j = wMate();
+  if (!g || j === undefined) return wRedeZu();
+  if (Date.now() - wSagT < 350) return;
+  wSagT = Date.now();
+  if (zu) wRedeZu();
+  if (!Wa.tell(g, 0, o)) return;
+  sfx('tap');
+  keepWatt();
+  leise(0, Watttalk.sag(o));
+  look(0, seatXY(j));
+  if (!zu) wRede(true);
+  if (wm.online) return void Net.call('tell', Object.assign({ room: cur.code }, o)).catch(() => {});
+  if (o.f) return void setTimeout(() => wg === g && wBotSagt(j), 650);
+  setTimeout(() => {
+    if (wg !== g || !seatEls[j]) return;
+    feel(j, { nix: '😬', viell: '🤔', eins: '👍', zwei: '😎' }[o.w] || '👍', 1500);
+    wTag(j, 'hat verstanden', 1400, 'Call');
+  }, 500);
+}
+/* Sprechblase, die nur du siehst */
+function leise(i, t) {
+  if (!t) return;
+  ruf(i, t);
+  document.querySelectorAll(`.quip[data-i="${i}"]`).forEach(x => x.classList.add('leise'));
+}
+function wHoert(j, z, alt = {}) {
+  // der Partner hat etwas gesagt: nur das Neue vorlesen
+  const o = z.f ? { f: 1 } : z.r && z.r !== alt.r ? { r: z.r } : {};
+  if (!z.f && z.w && (z.w !== alt.w || z.s !== alt.s || !o.r)) o.w = z.w;
+  sfx('tap');
+  leise(j, Watttalk.sag(o));
+  wSigns();
+  if (z.f && folk(j) && $('wrede').hidden && $('wfrage').hidden) wRede();
+}
+function wBotSagt(j) {
+  // ein Bot als Partner antwortet dir
+  const g = wg;
+  if (!g || wm.online || !g.players[j].bot || !Wa.canTell(g, j)) return;
+  const alt = (g.tells || {})[j] || {},
+    z = Wa.tell(g, j, WattBots.wort(g, j));
+  if (!z) return;
+  keepWatt();
+  look(j, HERO);
+  wHoert(j, z, alt);
+}
+function wRat() {
+  // ihr seid gefragt, und du antwortest: der Partner sagt gleich, was er meint
+  const g = wg,
+    j = wMate();
+  if (j === undefined || !Wa.canTell(g, j)) return;
+  if (!wm.online)
+    return void setTimeout(
+      () => {
+        if (wg === g && Wa.asked(g, 0) && g.toAct === 0 && !((g.tells || {})[j] || {}).r) wBotSagt(j);
+      },
+      Math.max(350, 600 * opts.pace)
+    );
+  if (folk(j) && !folk(j).away) wTag(j, 'kann dir raten', 2600, 'Call');
+}
+/* Online: Die Worte liegen im Stand, nicht in den Bildern. Gezeigt werden sie, sobald alle Bilder davor zu sehen waren */
+function wTellNet() {
+  if (!wm || !wm.online || !wg || !cur || !cur.s || cur.s.handNo !== wg.handNo) return;
+  const hand = cur.code + (cur.games || 0) + '.' + wg.handNo,
+    neu = cur.s.tells || {};
+  if (wGehoert.hand !== hand) wGehoert = { hand, n: {} };
+  wg.tells = wg.tells || {};
+  for (const k in neu) {
+    const j = +k,
+      z = neu[k];
+    if (z.n <= (wGehoert.n[j] || 0)) continue;
+    wGehoert.n[j] = z.n;
+    if (!j) continue;
+    const alt = wg.tells[j] || {};
+    wg.tells[j] = Object.assign({}, z);
+    if (!Wa.mates(wg, 0).includes(j)) emoji(j, '💬', 1300);
+    else wHoert(j, z, alt.n < z.n ? alt : {});
+  }
+  const j = wMate(),
+    frage = hand + '.' + (wg.ask ? wg.ask.to : 'l');
+  if (Wa.asked(wg, 0) && wg.toAct !== 0 && wg.toAct === j && folk(j) && wGeraten !== frage) {
+    wGeraten = frage;
+    if ($('wrede').hidden) wRede(); // er antwortet für euch beide, du kannst ihm raten
+  }
+}
 /* ---------- Gemalte Bilder retten ----------
    Android wirft gemalte Bilder (canvas) weg, wenn der Speicher knapp wird oder man kurz in einer anderen App war. Raum und Tisch sind dann schwarz,
    alles andere bleibt. Chrome meldet das meistens (contextrestored). Zusätzlich wird nach jedem Zurückkommen und ab und zu ein Bildpunkt geprüft.
@@ -20830,7 +21356,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798388191"></script>
+<script src="install.js?v=1798400593"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
