@@ -5,6 +5,11 @@
   const NEUES = [
     [
       '2026-12-27',
+      'Neue Stimmen in der Story',
+      'Kalle, Vera, Zeus, Graf Dracula und alle anderen sprechen jetzt richtig. Am besten den Ton anmachen.'
+    ],
+    [
+      '2026-12-27',
       'Kleiderschrank und Frisur',
       'Im Kleiderschrank siehst du jetzt, wie selten ein Teil ist. Und der Mittelscheitel fällt endlich ins Gesicht.'
     ],
