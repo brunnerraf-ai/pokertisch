@@ -4,61 +4,40 @@
   const node = typeof module !== 'undefined' && module.exports,
     O = node ? require('./online.js') : root.Online,
     M = node ? require('./money.js') : root.Money,
-    WO = node ? require('./wattonline.js') : root.WattOnline;
+    WO = node ? require('./wattonline.js') : root.WattOnline,
+    Schnell = node ? require('./schnell.js') : root.Schnell;
   const T = r => (r && r.watt ? WO : O); // Watten-Tische haben ihre eigene Logik mit denselben Aufrufen
   const no = t => {
     const e = new Error(t);
     e.user = true;
     throw e;
   };
-  /* ---------- Chat am Tisch ----------
-     r.chat = [{n: laufende Nummer, k: Platzschlüssel, w: Name, t: Text, at, to: [Schlüssel], p: 1 = nur für den Partner}]
-     Lesen kann ihn nur, wer beim Schreiben am Tisch saß (to). Er steht nur im Stand des Tisches und verschwindet mit ihm */
-  const LANG = 140,
-    MERKT = 40;
-  const alle = r => (r.seats || []).concat(r.queue || []).filter(x => x && x.uid),
-    sauber = t =>
-      [
-        ...String(t || '')
-          .slice(0, 600)
-          .normalize('NFC')
-          .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ') // Umbrüche
-          .replace(/[\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '') // unsichtbare Zeichen, die Text umdrehen
-          .replace(/(\p{M}{2})\p{M}+/gu, '$1') // übereinandergestapelte Akzente
-          .replace(/\s+/g, ' ')
-          .trim()
-      ]
-        .slice(0, LANG)
-        .join('')
-        .trim();
-  function say(r, uid, text, nur, now) {
+  /* ---------- Schnellsprüche am Tisch ----------
+     Freien Text nimmt der Server nicht an, nur Kennungen aus schnell.js und Emojis aus dem Shop. So kann niemand etwas Eigenes schreiben, auch nicht mit einem umgebauten Handy.
+     r.chat = [{n: laufende Nummer, k: Platzschlüssel, w: Name, s: Kennung, an: Name im Spruch, at, to: [Schlüssel]}], verschwindet mit dem Tisch */
+  const MERKT = 8;
+  const EMO = new Set(M.ITEMS.filter(i => i.slot === 'emote').map(i => i.x.split(' ')[0]));
+  const alle = r => (r.seats || []).concat(r.queue || []).filter(x => x && x.uid);
+  function say(r, uid, id, an, now) {
     const l = alle(r),
       ich = l.find(x => x.uid === uid);
     if (!ich) no('Du sitzt nicht an diesem Tisch');
-    const t = sauber(text);
-    if (!t) return false;
-    const alt = r.chat || [],
+    if (!Schnell.kennt(id)) no('Diesen Spruch gibt es nicht. Lad das Spiel bitte einmal neu, dann hast du die neuen');
+    const alt = (r.chat || []).filter(m => m.s), // ohne die freien Nachrichten von vor dem 28.12.2026
       mein = alt.filter(m => m.k === ich.key && now - m.at < 15000);
-    if (mein.length >= 6 || (mein.length && now - mein[mein.length - 1].at < 700)) no('Einen Moment noch');
-    const m = { n: (r.chatN = (r.chatN || 0) + 1), k: ich.key, w: ich.name, t, at: now, to: l.map(x => x.key) };
-    if (nur && r.watt) {
-      if (!r.rules.deuten) no('An diesem Tisch wird nicht gedeutet, also auch nicht getuschelt');
-      const p = WO.partner(r, uid);
-      if (!p.length) no('Dein Partner ist ein Bot, er liest nicht mit');
-      if (typeof nur === 'string' && !l.some(x => p.includes(x.key) && x.name === nur)) no('Dein Partner hat gerade gewechselt'); // zu dritt nach jedem Spiel
-      m.p = 1;
-      m.to = [ich.key, ...p];
-    }
+    if (mein.length >= 5 || (mein.length && now - mein[mein.length - 1].at < 1000)) no('Einen Moment noch');
+    const m = { n: (r.chatN = (r.chatN || 0) + 1), k: ich.key, w: ich.name, s: id, at: now, to: l.map(x => x.key) };
+    if (Schnell.mitName(id) && l.some(x => x !== ich && x.name === an)) m.an = an; // nur wer wirklich am Tisch sitzt
     r.chat = alt.concat(m).slice(-MERKT);
   }
-  // Was ein Handy vom Tisch sieht: das Bild aus online.js oder wattonline.js, dazu der Chat
+  // Was ein Handy vom Tisch sieht: das Bild aus online.js oder wattonline.js, dazu die Sprüche
   function bild(r, uid, now) {
     const v = T(r).view(r, uid, now),
       ich = v && alle(r).find(x => x.uid === uid);
     if (ich && r.chat)
       v.chat = r.chat
-        .filter(m => m.to.includes(ich.key))
-        .map(m => Object.assign({ n: m.n, w: m.w, t: m.t, at: m.at }, m.p && { p: 1 }, m.k === ich.key && { ich: 1 }));
+        .filter(m => m.s && m.to.includes(ich.key))
+        .map(m => Object.assign({ n: m.n, w: m.w, s: m.s, t: Schnell.text(m.s, m.an), at: m.at }, m.k === ich.key && { ich: 1 }));
     return v;
   }
   // Stand laden, ändern, in einem Zug speichern. War jemand schneller, noch einmal von vorn.
@@ -141,12 +120,12 @@
       tick: r => T(r).tick(r, now),
       ready: r => T(r).ready(r, me.id, now),
       rebuy: r => T(r).rebuy(r, me.id, now, b.buy),
-      mood: r => T(r).mood(r, me.id, b.e),
+      mood: r => (EMO.has(b.e) ? T(r).mood(r, me.id, b.e) : false),
       dress: r => T(r).dress(r, u),
       help: r => T(r).help(r, me.id),
       sign: r => (r.watt ? WO.sign(r, me.id) : false),
       tell: r => (r.watt ? WO.tell(r, me.id, b) : false),
-      chat: r => say(r, me.id, b.t, b.p, now),
+      chat: r => say(r, me.id, b.s, b.an, now),
       seat: r => (r.watt ? WO.seat(r, me.id, b.k) : false),
       bot: r => (r.watt ? WO.bot(r, me.id, b.k, typeof b.id === 'string' ? b.id : '') : false),
       view: () => false
