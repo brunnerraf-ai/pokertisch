@@ -3,6 +3,7 @@
 (function (root) {
   'use strict';
   const NEUES = [
+    ['2026-12-28', 'Mehr für die Besten', 'Die Preise der Wochen-Rangliste wachsen jetzt kräftig mit deinem Level. Dazu gibt es Level-Truhen.'],
     [
       '2026-12-28',
       'Sprüche statt Chat',

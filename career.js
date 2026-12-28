@@ -250,6 +250,15 @@
       1 + level(xp).level * 0.5,
     DAY_PLUS = 1.08,
     dayPay = (c, n) => Math.round((n * DAY_PLUS * dayFactor(c.xp)) / 100) * 100,
+    /* Wochen-Rangliste, Platz 0 bis 2: der größte Preis der Woche, darum wächst er mit dem Quadrat des Levels. Level 1: 60.000, Level 14: 1,23 Mio., Level 50: 15 Mio.
+       Das ist so viel, wie alle Tagesaufgaben an einem Tag (Level 10) bis fünf Tagen (Level 50) bringen. Dazu 3, 2 oder 1 Level-Truhe */ weekPay = (
+      c,
+      i
+    ) => {
+      const n = (54000 + 6000 * level(c.xp).level ** 2) / 2 ** i,
+        auf = n < 1e5 ? 1000 : 10000;
+      return { chips: Math.round(n / auf) * auf, chests: 3 - i };
+    },
     times = (c, kind) => (kind === 'level' ? level(c.xp).level : bonusFactor(c.xp)),
     payBox = (c, kind, n) => Math.round((n * times(c, kind)) / 100) * 100,
     de = n => n.toLocaleString('de-DE');
@@ -649,6 +658,7 @@
     pay,
     dayPay,
     dayFactor,
+    weekPay,
     value,
     MAX,
     BACKS,
