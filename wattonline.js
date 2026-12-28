@@ -287,13 +287,6 @@
     if (o.f) for (const j of W.mates(g, i)) if (r.seats[j].bot || r.seats[j].away) W.tell(g, j, WB.wort(g, j));
     return true;
   }
-  // Schlüssel der Menschen auf deiner Seite. Vor dem Start zählt der Platz (0 und 2 gegen 1 und 3), zu dritt gibt es ihn erst mit dem Spiel
-  function partner(r, uid) {
-    const i = seatOf(r, uid);
-    if (i < 0 || r.size < 3 || (!r.G && r.size === 3)) return [];
-    const l = r.G ? W.mates(r.G, i) : [(i + 2) % 4];
-    return l.filter(j => r.seats[j] && r.seats[j].uid).map(j => r.seats[j].key);
-  }
   function pay(r) {
     const g = r.G;
     r.seats.forEach((x, i) => {
@@ -505,7 +498,6 @@
       act,
       sign,
       tell,
-      partner,
       tick,
       ready,
       mood,
