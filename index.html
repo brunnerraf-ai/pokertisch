@@ -1360,14 +1360,35 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .mb .p{background:#4fbf78}
 .mb .m{background:#e0564c}
 .pos .faint .bal,.pos .faint b{opacity:.45}
-.ci{position:relative;height:calc(var(--u)*4.4);margin:calc(var(--u)*.2) 0}
-.ci::before{content:"";position:absolute;left:0;right:0;top:calc(var(--u)*1.2);height:1px;background:#ffffff33}
-.ci i{position:absolute;top:calc(var(--u)*.6);height:calc(var(--u)*1.3);border-radius:9px;background:#8fa39a}
-.ci .p{background:#4fbf78}
-.ci .m{background:#e0564c}
-.ci u{position:absolute;top:calc(var(--u)*.35);width:calc(var(--u)*1.8);height:calc(var(--u)*1.8);margin-left:calc(var(--u)*-.9);border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0a0f0d}
-.ci s{position:absolute;top:0;height:calc(var(--u)*2.5);width:2px;margin-left:-1px;background:#fff}
-.ci small{position:absolute;top:calc(var(--u)*2.7);transform:translateX(-50%);font-size:calc(var(--u)*1.4);color:#cfe0d6}
+.ci{position:relative;height:calc(var(--u)*7.4);margin:calc(var(--u)*.5) 0}
+.ci em{position:absolute;top:0;height:calc(var(--u)*5);left:0;box-sizing:border-box;padding:0 calc(var(--u)*.7);font-style:normal;font-weight:700;font-size:calc(var(--u)*1.5);line-height:calc(var(--u)*2.1);white-space:nowrap}
+.ci em.m{background:#e0564c33;color:#ff9c92;border-radius:calc(var(--u)*.7) 0 0 calc(var(--u)*.7)}
+.ci em.p{right:0;background:#4fbf7833;color:#8fe3ab;text-align:right;border-radius:0 calc(var(--u)*.7) calc(var(--u)*.7) 0}
+.ci i{position:absolute;top:calc(var(--u)*2.8);height:calc(var(--u)*1.3);border-radius:9px;background:#a9bbb2}
+.ci i.p{background:#4fbf78}
+.ci i.m{background:#e0564c}
+.ci u{position:absolute;top:calc(var(--u)*2.55);width:calc(var(--u)*1.8);height:calc(var(--u)*1.8);margin-left:calc(var(--u)*-.9);border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0a0f0d}
+.ci s{position:absolute;top:0;height:calc(var(--u)*5.4);width:2px;margin-left:-1px;background:#fff}
+.ci small{position:absolute;top:calc(var(--u)*5.4);transform:translateX(-50%);font-weight:700;font-size:calc(var(--u)*1.7);color:#fff}
+.erk{display:flex;flex-direction:column;gap:calc(var(--u)*.55)}
+.erk>div{display:grid;grid-template-columns:calc(var(--u)*2.6) 1fr;gap:calc(var(--u)*.8)}
+.erk>div>:first-child{justify-self:center;margin-top:calc(var(--u)*.95)}
+#learn.chk .erk p{margin:0;font-size:calc(var(--u)*1.65);line-height:1.3}
+.erk b{color:#fff}
+.erk em{font-style:normal;font-weight:700;color:#fff}
+.erk i{width:calc(var(--u)*2.4);height:3px;border-radius:2px}
+.erk.ce i{height:calc(var(--u)*.9);margin-top:calc(var(--u)*.6)!important;border-radius:9px;background:#a9bbb2}
+.erk.ce u{width:calc(var(--u)*1.2);height:calc(var(--u)*1.2);margin-top:calc(var(--u)*.45)!important;border-radius:50%;background:#fff}
+.erk.ce s{width:2px;height:calc(var(--u)*1.7);margin-top:calc(var(--u)*.2)!important;background:#fff}
+#learn.chk .urt{display:grid;grid-template-columns:1fr 1.55fr;gap:calc(var(--u)*1.8);align-items:start;border-left:calc(var(--u)*.7) solid #8fa39a}
+#learn.chk .urt.bad{border-left-color:#e0564c}
+#learn.chk .urt.good{border-left-color:#4fbf78}
+.urt h3{margin:0 0 calc(var(--u)*.5)}
+.urt strong{display:block;font-size:calc(var(--u)*2.7);line-height:1.12;color:#fff}
+.urt .uh{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*.8)}
+.urt .uh h3,.urt .uh p{margin:0!important}
+#learn.chk .urt .tips{grid-template-columns:1fr 1fr!important}
+#stage.tall #learn.chk .urt{grid-template-columns:1fr}
 #learn.chk .hx button{height:calc(var(--u)*2.12)}
 #learn.chk .errs button em{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){
@@ -3262,69 +3283,70 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798486926"></script>
-<script src="rooms.js?v=1798486926"></script>
-<script src="sound.js?v=1798486926"></script>
-<script src="music.js?v=1798486926"></script>
-<script src="bots.js?v=1798486926"></script>
-<script src="doppel.js?v=1798486926"></script>
-<script src="figuren.js?v=1798486926"></script>
-<script src="figuren_nacht.js?v=1798486926"></script>
-<script src="figuren_gefolge.js?v=1798486926"></script>
-<script src="ganz.js?v=1798486926"></script>
-<script src="faces.js?v=1798486926"></script>
-<script src="mimik.js?v=1798486926"></script>
-<script src="leben.js?v=1798486926"></script>
-<script src="foyer.js?v=1798486926"></script>
-<script src="backs.js?v=1798486926"></script>
-<script src="effekte.js?v=1798486926"></script>
-<script src="effekte_watt.js?v=1798486926"></script>
-<script src="effekte_klein.js?v=1798486926"></script>
-<script src="effekte_gross.js?v=1798486926"></script>
-<script src="effekte_feste.js?v=1798486926"></script>
-<script src="auftritt.js?v=1798486926"></script>
-<script src="nachtraeume.js?v=1798486926"></script>
-<script src="auftritt_nacht.js?v=1798486926"></script>
-<script src="festraeume.js?v=1798486926"></script>
-<script src="feste.js?v=1798486926"></script>
-<script src="kurier.js?v=1798486926"></script>
-<script src="spuren.js?v=1798486926"></script>
-<script src="fall.js?v=1798486926"></script>
-<script src="frackszene.js?v=1798486926"></script>
-<script src="coach.js?v=1798486926"></script>
-<script src="lessons.js?v=1798486926"></script>
-<script src="glossar.js?v=1798486926"></script>
-<script src="sprueche.js?v=1798486926"></script>
-<script src="sprueche2.js?v=1798486926"></script>
-<script src="sprueche3.js?v=1798486926"></script>
-<script src="sprueche4.js?v=1798486926"></script>
-<script src="persona.js?v=1798486926"></script>
-<script src="talk.js?v=1798486926"></script>
-<script src="memory.js?v=1798486926"></script>
-<script src="stats.js?v=1798486926"></script>
-<script src="check.js?v=1798486926"></script>
-<script src="money.js?v=1798486926"></script>
-<script src="career.js?v=1798486926"></script>
-<script src="spielzeit.js?v=1798486926"></script>
-<script src="daily.js?v=1798486926"></script>
-<script src="watten.js?v=1798486926"></script>
-<script src="wattbots.js?v=1798486926"></script>
-<script src="wattblatt.js?v=1798486926"></script>
-<script src="wattraum.js?v=1798486926"></script>
-<script src="wattmenu.js?v=1798486926"></script>
-<script src="wattwort.js?v=1798486926"></script>
-<script src="wattspiel.js?v=1798486926"></script>
-<script src="watttalk.js?v=1798486926"></script>
-<script src="schnell.js?v=1798486926"></script>
-<script src="wasser.js?v=1798486926"></script>
-<script src="nachtregeln.js?v=1798486926"></script>
-<script src="nacht.js?v=1798486926"></script>
-<script src="nachtlevel.js?v=1798486926"></script>
-<script src="geheimfilm.js?v=1798486926"></script>
-<script src="story.js?v=1798486926"></script>
-<script src="supabase.js?v=1798486926"></script>
-<script src="net.js?v=1798486926"></script>
-<script src="storyfilm.js?v=1798486926"></script>
+<script src="engine.js?v=1798582364"></script>
+<script src="rooms.js?v=1798582364"></script>
+<script src="sound.js?v=1798582364"></script>
+<script src="music.js?v=1798582364"></script>
+<script src="bots.js?v=1798582364"></script>
+<script src="doppel.js?v=1798582364"></script>
+<script src="figuren.js?v=1798582364"></script>
+<script src="figuren_nacht.js?v=1798582364"></script>
+<script src="figuren_gefolge.js?v=1798582364"></script>
+<script src="ganz.js?v=1798582364"></script>
+<script src="faces.js?v=1798582364"></script>
+<script src="mimik.js?v=1798582364"></script>
+<script src="leben.js?v=1798582364"></script>
+<script src="foyer.js?v=1798582364"></script>
+<script src="backs.js?v=1798582364"></script>
+<script src="effekte.js?v=1798582364"></script>
+<script src="effekte_watt.js?v=1798582364"></script>
+<script src="effekte_klein.js?v=1798582364"></script>
+<script src="effekte_gross.js?v=1798582364"></script>
+<script src="effekte_feste.js?v=1798582364"></script>
+<script src="auftritt.js?v=1798582364"></script>
+<script src="nachtraeume.js?v=1798582364"></script>
+<script src="auftritt_nacht.js?v=1798582364"></script>
+<script src="festraeume.js?v=1798582364"></script>
+<script src="feste.js?v=1798582364"></script>
+<script src="kurier.js?v=1798582364"></script>
+<script src="spuren.js?v=1798582364"></script>
+<script src="fall.js?v=1798582364"></script>
+<script src="frackszene.js?v=1798582364"></script>
+<script src="coach.js?v=1798582364"></script>
+<script src="lessons.js?v=1798582364"></script>
+<script src="glossar.js?v=1798582364"></script>
+<script src="sprueche.js?v=1798582364"></script>
+<script src="sprueche2.js?v=1798582364"></script>
+<script src="sprueche3.js?v=1798582364"></script>
+<script src="sprueche4.js?v=1798582364"></script>
+<script src="persona.js?v=1798582364"></script>
+<script src="talk.js?v=1798582364"></script>
+<script src="memory.js?v=1798582364"></script>
+<script src="stats.js?v=1798582364"></script>
+<script src="urteil.js?v=1798582364"></script>
+<script src="check.js?v=1798582364"></script>
+<script src="money.js?v=1798582364"></script>
+<script src="career.js?v=1798582364"></script>
+<script src="spielzeit.js?v=1798582364"></script>
+<script src="daily.js?v=1798582364"></script>
+<script src="watten.js?v=1798582364"></script>
+<script src="wattbots.js?v=1798582364"></script>
+<script src="wattblatt.js?v=1798582364"></script>
+<script src="wattraum.js?v=1798582364"></script>
+<script src="wattmenu.js?v=1798582364"></script>
+<script src="wattwort.js?v=1798582364"></script>
+<script src="wattspiel.js?v=1798582364"></script>
+<script src="watttalk.js?v=1798582364"></script>
+<script src="schnell.js?v=1798582364"></script>
+<script src="wasser.js?v=1798582364"></script>
+<script src="nachtregeln.js?v=1798582364"></script>
+<script src="nacht.js?v=1798582364"></script>
+<script src="nachtlevel.js?v=1798582364"></script>
+<script src="geheimfilm.js?v=1798582364"></script>
+<script src="story.js?v=1798582364"></script>
+<script src="supabase.js?v=1798582364"></script>
+<script src="net.js?v=1798582364"></script>
+<script src="storyfilm.js?v=1798582364"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -12892,7 +12914,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798486926';
+const BUILD = '1798582364';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -15259,9 +15281,16 @@ const ANTIPS = {
     ['#learn .pos', 'Auch dein <b>Platz</b> ist wichtig. Am Button solltest du am meisten gewinnen, in den Blinds verliert fast jeder etwas.']
   ],
   5: [
+    [
+      '#learn .urt strong',
+      'Hier steht in einem Satz, <b>wie gut du spielst</b>. Rechts daneben siehst du, warum. Tipp auf ein Feld, dann siehst du mehr dazu.'
+    ],
     ['#cv', 'Die <b>goldene Linie</b> ist dein Ergebnis. Geht sie hoch, gewinnst du. Tipp auf eine Stelle, dann siehst du die Zahlen dazu.'],
-    ['#lg', 'Die <b>weiße Linie</b> zeigt, wo du mit normalem Glück wärst. Liegt Gold darüber, hattest du Glück bei All-ins.'],
-    ['#learn .ci', '<b>Bist du gut oder hattest du nur Glück?</b> Liegt die Null außerhalb des Balkens, ist dein Ergebnis kaum noch Zufall.']
+    ['#lg', 'Hier steht zu <b>jeder Linie</b>, was sie bedeutet und ob sie bei dir gut aussieht.'],
+    [
+      '#learn .ci',
+      '<b>Bist du gut oder hattest du nur Glück?</b> Links von der 0 ist Verlust, rechts Gewinn. Berührt der Balken die 0, kann es noch Zufall sein.'
+    ]
   ],
   drill: [
     ['#lesson .spot', 'Diese Hand hast du schon einmal gespielt, und zwar nicht gut. Karten, Pot und Gegner sind <b>genau wie damals</b>.'],
@@ -15274,7 +15303,7 @@ const ANTIPS = {
 };
 const anTips = again => {
   const k = $('learn').querySelector('.wait') ? 'wait' : anTab;
-  tips('an' + k, ANTIPS[k], again);
+  tips('an' + k + (k === 5 ? 'b' : ''), ANTIPS[k], again); // b: Verlauf seit 29.12. mit Urteil, deshalb einmal neu zeigen
 };
 const lessonOf = id => Lessons.LESSONS.find(l => l.id === id);
 function checkup() {
@@ -15322,7 +15351,7 @@ function checkup() {
     sfx('tap');
     go(+d.tab);
   });
-  on('[data-go]', d => go({ leaks: 1, errs: 2, pro: 3, hands: 4, trend: 5 }[d.go]));
+  on('[data-go]', d => go({ over: 0, leaks: 1, errs: 2, pro: 3, hands: 4, trend: 5 }[d.go]));
   on('[data-l]', d => lesson(lessonOf(+d.l)));
   on('[data-play]', () => {
     opts.mode = 'play';
@@ -21320,7 +21349,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798486926"></script>
+<script src="install.js?v=1798582364"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

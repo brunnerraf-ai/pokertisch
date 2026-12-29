@@ -611,7 +611,7 @@
           : `Mit normalem Glück hättest du etwa ${de(-r.luck)} Big Blinds mehr. Ein Teil deines Ergebnisses war also Pech.`,
         'trend'
       );
-    // Gegen diese Bots macht der Trainer beim Aufdecken klar Gewinn und verliert ohne Aufdecken rund 30 je 100 Hände (Blinds)
+    // Gegen diese Bots macht der Trainer beim Aufdecken klar Gewinn und verliert ohne Aufdecken rund 40 je 100 Hände (Blinds)
     if (r.total >= 150) {
       const a = (r.end.sd / r.total) * 100,
         b = (r.end.ns / r.total) * 100;
@@ -628,7 +628,7 @@
           6,
           'bad',
           'Du gibst viele Pots kampflos ab',
-          `Ohne Aufdecken verlierst du ${de(-b)} Big Blinds je 100 Hände. Normal sind etwa 30. Setz öfter selbst, statt zu warten.`,
+          `Ohne Aufdecken verlierst du ${de(-b)} Big Blinds je 100 Hände. Normal sind etwa 40. Setz öfter selbst, statt zu warten.`,
           'trend'
         );
     }

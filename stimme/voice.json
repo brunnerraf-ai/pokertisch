@@ -63,8 +63,6 @@
 "Hier schaltest du um: dein Gewinn, wie oft du die Hand gespielt hast, oder was der Trainer gemacht hätte.": "l62.m4a",
 "Auch dein Platz ist wichtig. Am Button solltest du am meisten gewinnen, in den Blinds verliert fast jeder etwas.": "l63.m4a",
 "Die goldene Linie ist dein Ergebnis. Geht sie hoch, gewinnst du. Tipp auf eine Stelle, dann siehst du die Zahlen dazu.": "l64.m4a",
-"Die weiße Linie zeigt, wo du mit normalem Glück wärst. Liegt Gold darüber, hattest du Glück bei All-ins.": "l65.m4a",
-"Bist du gut oder hattest du nur Glück? Liegt die Null außerhalb des Balkens, ist dein Ergebnis kaum noch Zufall.": "l66.m4a",
 "Diese Hand hast du schon einmal gespielt, und zwar nicht gut. Karten, Pot und Gegner sind genau wie damals.": "l67.m4a",
 "Jetzt entscheidest du neu. Danach erklärt dir der Trainer, was richtig ist und warum.": "l68.m4a",
 "Dein Temperament: Links im Blauen spielst du vorsichtig, rechts im Roten wagemutig.": "l69.m4a",
@@ -522,5 +520,8 @@
 "Der Bierdeckel: oben die Punkte, darunter die Stiche in diesem Spiel. Drei Stiche gewinnen.": "e7d1faa190.m4a",
 "Unsicher, was sticht? Das Fragezeichen zeigt dir die Reihenfolge, Zeichen und Regeln. Gepunktete Wörter kannst du überall antippen, dann werden sie erklärt.": "e7e6c43a88.m4a",
 "Wer den Tisch aufgemacht hat, startet das Spiel.": "e3d06bcf67.m4a",
-"Mit diesen Sprüchen redet ihr miteinander. Tipp einen an, und alle sehen ihn. Am Tisch findest du sie in der blauen Sprechblase.": "e31d488664.m4a"
+"Mit diesen Sprüchen redet ihr miteinander. Tipp einen an, und alle sehen ihn. Am Tisch findest du sie in der blauen Sprechblase.": "e31d488664.m4a",
+"Hier steht in einem Satz, wie gut du spielst. Rechts daneben siehst du, warum. Tipp auf ein Feld, dann siehst du mehr dazu.": "e5b273d433.m4a",
+"Hier steht zu jeder Linie, was sie bedeutet und ob sie bei dir gut aussieht.": "ef1e4a234e.m4a",
+"Bist du gut oder hattest du nur Glück? Links von der 0 ist Verlust, rechts Gewinn. Berührt der Balken die 0, kann es noch Zufall sein.": "e6b125ac49.m4a"
 }

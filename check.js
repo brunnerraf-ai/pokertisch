@@ -224,9 +224,56 @@
     ['ns', 'Ohne Aufdecken', '#199e70', ''],
     ['fair', 'Bei normalem Glück', '#e8ece9', '5 4']
   ];
+  // Das Urteil in Alltagssprache mit den Gründen, ganz oben im Verlauf
+  function verdict(u, c) {
+    const kachel = x => {
+      const t = x.go ? 'button' : 'div';
+      return `<${t} class="tipp ${x.kind}" ${x.go ? `data-go="${x.go}"` : ''}><i>${ICON[x.kind]}</i><b>${x.head}</b><span>${x.text}</span></${t}>`;
+    };
+    return `<section class="pan urt ${u.art}"><div class="uh"><h3>Was heißt das?</h3><strong>${u.kopf}</strong><p>${u.satz}</p>${u.tipp ? `<p class="q"><b>Das hilft dir am meisten:</b> ${u.tipp.text}</p><button class="mini go" data-l="${u.tipp.lesson}">Lektion ${u.tipp.lesson} üben</button>` : ''}</div><div class="uw"><h3>Warum?</h3><div class="tips">${u.warum.map(kachel).join('')}</div></div></section>`;
+  }
+  // Was die vier Linien bedeuten und wie sie bei dir aussehen
+  function lines(r, u) {
+    const je = x => `${sg(x)} je 100 Hände`,
+      L = [
+        [
+          'net',
+          'Alles zusammen. Steigt die Linie, gewinnst du.',
+          u.v > 15 ? ['besser', 'Du bist im Plus.'] : u.v < -15 ? ['schlechter', 'Du bist im Minus.'] : ['', 'Ungefähr null.']
+        ],
+        [
+          'sd',
+          'Nur Hände, in denen am Ende die Karten gezeigt wurden. Die Linie sollte steigen.',
+          u.sd > 20
+            ? ['besser', `Gut: ${je(u.sd)}.`]
+            : u.sd < -20
+              ? ['schlechter', `Zu oft mitgegangen: ${je(u.sd)}.`]
+              : ['', `Geht so: ${je(u.sd)}.`]
+        ],
+        [
+          'ns',
+          'Nur Hände, in denen vorher alle bis auf einen ausgestiegen sind. Ein kleines Minus ist normal, weil die Blinds Geld kosten.',
+          u.ns < -75 ? ['schlechter', `Zu viel: ${je(u.ns)}, normal sind etwa ${sg(-Urteil.BLINDS)}.`] : ['besser', `Normal: ${je(u.ns)}.`]
+        ],
+        [
+          'fair',
+          'So stündest du, wenn jedes All-in genau nach deiner Chance ausgegangen wäre.',
+          Math.abs(r.luck) < 5
+            ? ['', 'Fast gleich wie Gold: weder Glück noch Pech.']
+            : r.luck > 0
+              ? ['', `Gold liegt ${sg(r.luck).slice(1)} darüber: Du hattest Glück.`]
+              : ['', `Gold liegt ${sg(r.luck).slice(1)} darunter: Du hattest Pech.`]
+        ]
+      ];
+    return `<h3 class="sub">Was die Linien sagen</h3><div class="erk li">${L.map(([k, t, [cl, b]]) => {
+      const [, n, col, d] = LINE.find(l => l[0] === k);
+      return `<div>${strich(col, d)}<p><b>${n}:</b> ${t} <em class="${cl}">${b}</em></p></div>`;
+    }).join('')}</div>`;
+  }
   function course(c) {
     const r = c.r,
-      C = r.curve;
+      C = r.curve,
+      u = Urteil.from(r);
     let chart = note('Die Kurve kommt nach den ersten echten Händen.');
     if (C.length > 2) {
       const all = C.flatMap(p => LINE.map(l => p[l[0]])),
@@ -234,7 +281,7 @@
         lo = Math.min(-5, ...all),
         X = h => (h / r.total) * 300,
         Y = v => 4 + ((hi - v) / (hi - lo)) * 102;
-      chart = `<div class="cv" id="cv"><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="300" y1="${Y(0)}" y2="${Y(0)}" stroke="#ffffff40" vector-effect="non-scaling-stroke"/><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b84a" stop-opacity=".34"/><stop offset="1" stop-color="#e9b84a" stop-opacity=".03"/></linearGradient></defs><polygon points="0,${Y(0).toFixed(1)} ${C.map(p => X(p.h).toFixed(1) + ',' + Y(p.net).toFixed(1)).join(' ')} 300,${Y(0).toFixed(1)}" fill="url(#cg)"/>${LINE.slice()
+      chart = `<div class="cv" id="cv"><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">${u.fall ? `<rect x="${X(u.fall.a).toFixed(1)}" y="0" width="${(X(u.fall.b) - X(u.fall.a)).toFixed(1)}" height="110" fill="#e0564c" opacity=".38"/>` : ''}<line x1="0" x2="300" y1="${Y(0)}" y2="${Y(0)}" stroke="#ffffff40" vector-effect="non-scaling-stroke"/><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b84a" stop-opacity=".34"/><stop offset="1" stop-color="#e9b84a" stop-opacity=".03"/></linearGradient></defs><polygon points="0,${Y(0).toFixed(1)} ${C.map(p => X(p.h).toFixed(1) + ',' + Y(p.net).toFixed(1)).join(' ')} 300,${Y(0).toFixed(1)}" fill="url(#cg)"/>${LINE.slice()
         .reverse()
         .map(
           ([k, , col, dash]) =>
@@ -246,7 +293,7 @@
     }
     const strip = (L, min) =>
       L.some(x => x.c >= min) ? L.map(x => meter(x.n, x.v, x.c >= min ? x.c : 0)).join('') : note('Braucht noch mehr Hände.');
-    return `<div class="an two wideL"><section class="col">${box(`Deine Kurve${r.total ? ` über ${c.full(r.total)} Hände` : ''}`, chart + (C.length > 2 ? note('In Big Blinds. Tippe auf die Kurve für die Werte an der Stelle. „Mit Aufdecken“ sollte steigen. „Ohne Aufdecken“ fällt bei fast allen leicht, weil die Blinds dort abgehen.') : ''))}
+    return `${verdict(u, c)}<div class="an two wideL"><section class="col">${box(`Deine Kurve${r.total ? ` über ${c.full(r.total)} Hände` : ''}`, chart + (C.length > 2 ? note('Alles in Big Blinds. Tippe auf die Kurve, dann siehst du die Werte an dieser Stelle.') + lines(r, u) : ''))}
       ${box(
         'Letzte Sitzungen',
         r.ses.length
@@ -259,25 +306,33 @@
               .join('')}</div>`
           : note('Noch keine Sitzung.')
       )}</section>
-      <section class="col">${box('Glück oder Können?', chance(r.rate) + '<h3 class="sub">Glück bei All-ins</h3>' + (Math.abs(r.luck) < 1 ? '<p>Bei All-ins lief es bisher genau im Schnitt.</p>' : `<p class="big">Bei All-ins hattest du <b>${r.luck > 0 ? 'Glück' : 'Pech'}: ${sg(r.luck)} ${BB}</b></p>${note('Verglichen wird, was du nach deinen Chancen hättest bekommen müssen und was du bekommen hast.')}`))}
+      <section class="col">${box('Glück oder Können?', chance(r.rate, c) + '<h3 class="sub">Glück bei All-ins</h3>' + (Math.abs(r.luck) < 1 ? '<p>Bei All-ins lief es bisher genau im Schnitt.</p>' : `<p class="big">Bei All-ins hattest du <b>${r.luck > 0 ? 'Glück' : 'Pech'}: ${sg(r.luck)} ${BB}</b></p>${note('Verglichen wird, was du nach deinen Chancen hättest bekommen müssen und was du bekommen hast.')}`))}
       ${box('Score nach Dauer', strip(r.len, 20))}${box('Score nach Uhrzeit', strip(r.hours, 20))}
       ${box('Gegen wen du gewinnst', r.foes.length ? `<div class="foes">${(r.foes.length > 6 ? r.foes.slice(0, 3).concat(r.foes.slice(-3)) : r.foes).map(f => `<div>${f.bot ? `<span class="ava">${c.face(f.bot)}</span>` : '<span class="ava"></span>'}<span>${who(f, c)}</span><b class="${f.z >= 0 ? 'besser' : 'schlechter'}">${sg(f.z)}</b></div>`).join('')}</div>${note('Zusammen in Big Blinds, ab 10 gemeinsamen Händen.')}` : note('Kommt ab 10 gemeinsamen Händen.'))}</section></div>`;
   }
+  const strich = (col, d) => `<i style="${d ? `background:repeating-linear-gradient(90deg,${col} 0 4px,#0000 4px 7px)` : `background:${col}`}"></i>`;
   const legend = p =>
-    LINE.map(
-      ([k, n, col, d]) =>
-        `<span><i style="${d ? `background:repeating-linear-gradient(90deg,${col} 0 4px,#0000 4px 7px)` : `background:${col}`}"></i>${n} <b>${sg(p[k])}</b></span>`
-    ).join('') + `<span>nach Hand <b>${p.h}</b></span>`;
+    LINE.map(([k, n, col, d]) => `<span>${strich(col, d)}${n} <b>${sg(p[k])}</b></span>`).join('') + `<span>nach Hand <b>${p.h}</b></span>`;
 
-  // Durchschnitt je 100 Hände mit 95-%-Bereich
-  function chance(q) {
+  // Durchschnitt je 100 Hände mit 95-%-Bereich, jedes Zeichen im Bild wird darunter erklärt
+  function chance(q, c) {
     if (!q || q.n < 30) return note('Ob dein Ergebnis Können ist, zeigt sich nach etwa 100 Händen.');
     const a = Math.min(q.lo, 0),
       b = Math.max(q.hi, 0),
-      w = (b - a) * 1.08 || 1,
-      X = v => (((v - a) / w) * 100 + 3.7).toFixed(1),
-      f = x => sg(x);
-    return `<p class="big">Im Durchschnitt <b>${f(q.v)} ${BB}</b> je 100 Hände</p><div class="ci" role="img" aria-label="95-Prozent-Bereich von ${f(q.lo)} bis ${f(q.hi)}"><s style="left:${X(0)}%"></s><i class="${q.sure ? (q.v > 0 ? 'p' : 'm') : ''}" style="left:${X(q.lo)}%;width:${(((q.hi - q.lo) / w) * 100).toFixed(1)}%"></i><u style="left:${X(q.v)}%"></u><small style="left:${X(0)}%">0</small></div><p>${q.sure ? (q.v > 0 ? 'Dein Gewinn ist <b class="besser">statistisch signifikant</b>. Das ist kaum noch nur Glück.' : 'Dein Verlust ist <b class="schlechter">statistisch signifikant</b>. Das ist kaum nur Pech.') : 'Das kann <b>noch Zufall</b> sein. Mehr Hände machen es genauer.'}</p>${note(`95-%-Bereich: ${f(q.lo)} bis ${f(q.hi)}, aus ${q.n.toLocaleString('de-DE')} Händen.${q.n < 100 ? ' Ein Urteil gibt es ab 100 Händen.' : ' Entscheidend ist, ob die Null im Balken liegt.'}`)}`;
+      w = (b - a) * 1.24 || 1,
+      X = v => +(((v - a) / w) * 100 + 9.7).toFixed(1),
+      f = x => sg(x),
+      k = Urteil.noch(q),
+      minus = q.v < 0,
+      seite = minus ? 'links' : 'rechts',
+      chips = +(Math.abs(q.v) * c.bb).toPrecision(2);
+    const fazit =
+      q.n < 100
+        ? 'Für ein Urteil sind es noch zu wenige Hände. Ab 100 Händen siehst du hier mehr.'
+        : q.sure
+          ? `Der ganze Balken liegt ${seite} von der 0. Dein ${minus ? 'Verlust' : 'Gewinn'} ist also <b class="${minus ? 'schlechter' : 'besser'}">statistisch signifikant</b>: Das ist kaum noch ${minus ? 'Pech' : 'Glück'}.`
+          : `Die 0 liegt noch im Balken. Dein ${minus ? 'Verlust' : 'Gewinn'} kann also <b>noch Zufall</b> sein.${k ? ` Spielst du so weiter, weißt du es nach insgesamt etwa ${c.full(k)} Händen.` : ''}`;
+    return `<p class="big">Im Durchschnitt <b>${f(q.v)} ${BB}</b> je 100 Hände</p>${note(`An deinem Tisch (${c.stake}) sind das rund ${c.full(chips)} Chips ${minus ? 'Verlust' : 'Gewinn'}.`)}<div class="ci" role="img" aria-label="Durchschnitt ${f(q.v)}, möglicher Bereich von ${f(q.lo)} bis ${f(q.hi)}"><em class="m" style="width:${X(0)}%">Verlust</em><em class="p" style="left:${X(0)}%">Gewinn</em><i class="${q.sure ? (minus ? 'm' : 'p') : ''}" style="left:${X(q.lo)}%;width:${(((q.hi - q.lo) / w) * 100).toFixed(1)}%"></i><s style="left:${X(0)}%"></s><u style="left:${X(q.v)}%"></u><small style="left:${X(0)}%">0</small></div><div class="erk ce"><div><u></u><p><b>Der Punkt</b> bist du: ${f(q.v)}.</p></div><div><i></i><p><b>Der Balken</b> zeigt, wie weit Glück und Pech dein Ergebnis noch verschieben können: von ${f(q.lo)} bis ${f(q.hi)}.</p></div><div><s></s><p><b>Die 0</b> ist die Grenze. Links davon verlierst du auf Dauer, rechts davon gewinnst du.</p></div></div><p class="q"><b>Bei dir:</b> ${fazit}</p>${note(`95-%-Bereich aus ${c.full(q.n)} Händen. Je mehr Hände, desto kürzer wird der Balken. Dein Score hängt nicht am Glück, denn er bewertet jede Entscheidung einzeln.`)}`;
   }
 
   function wait(c) {
