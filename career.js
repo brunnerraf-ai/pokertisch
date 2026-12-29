@@ -628,6 +628,7 @@
     const item = left[Math.floor(P.rnd() * left.length)],
       chips = Math.max(0, floor - item.price);
     w.own.push(item.id);
+    (w.kiste || (w.kiste = {}))[item.id] = floor; // beim Verkauf gibt es höchstens so viel, siehe Money.worth
     w.chips += chips;
     return { tier, item: item.id, chips };
   }

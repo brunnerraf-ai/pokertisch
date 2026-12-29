@@ -581,6 +581,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #look .em{font-size:calc(var(--u)*9);line-height:1.5}
 #look h3{margin:0;font-size:calc(var(--u)*2.6);line-height:1.1}
 #look .act{margin-top:calc(var(--u)*1)}
+#look .paar{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7);width:100%;margin-top:calc(var(--u)*1);align-items:stretch}
+#look .paar>button{margin:0;width:100%;min-width:0;height:auto;min-height:calc(var(--u)*6);padding:0 calc(var(--u)*.5);font-size:calc(var(--u)*2);line-height:1.15}
+#look .sellb small{display:block;font-size:.8em;font-weight:500}
+#goods .leer{grid-column:1/-1;font-size:calc(var(--u)*1.9)}
+#shop.sale #slots{order:-2}
+#shop.sale #rankline{order:-1}
 .ways{display:grid;gap:calc(var(--u)*.8);margin-top:calc(var(--u)*1)}
 .ways button{text-align:left;background:#ffffff17;border-radius:calc(var(--u)*.9);padding:calc(var(--u)*1) calc(var(--u)*1.2);line-height:1.2}
 .ways b{display:block;font-size:calc(var(--u)*2.2);color:var(--gold)}
@@ -2124,7 +2130,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #look .probe .ava{position:absolute;left:50%;top:80%;width:calc(var(--u)*4);height:calc(var(--u)*4);transform:translate(-50%,-50%)}
 #look .set{flex:none;width:100%;margin-top:calc(var(--u)*.8)}
 .closet .bk,.closet .fxp{display:grid;place-items:center;background:#0b3a28 center/cover}
-#slots button{padding-left:calc(var(--u)*.6);padding-right:calc(var(--u)*.6)}
+#slots button{padding-left:calc(var(--u)*.4);padding-right:calc(var(--u)*.4);font-size:calc(var(--u)*1.66)}
 .tile .bk{height:calc(var(--u)*8);display:grid;place-items:center}
 #party .tile .bk .card{--w:calc(var(--u)*5)}
 .tile .fxp{display:block;width:88%;height:calc(var(--u)*7.4);border-radius:calc(var(--u)*.7);background:#0b3a28 center/cover;margin:auto}
@@ -3283,70 +3289,70 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798582910"></script>
-<script src="rooms.js?v=1798582910"></script>
-<script src="sound.js?v=1798582910"></script>
-<script src="music.js?v=1798582910"></script>
-<script src="bots.js?v=1798582910"></script>
-<script src="doppel.js?v=1798582910"></script>
-<script src="figuren.js?v=1798582910"></script>
-<script src="figuren_nacht.js?v=1798582910"></script>
-<script src="figuren_gefolge.js?v=1798582910"></script>
-<script src="ganz.js?v=1798582910"></script>
-<script src="faces.js?v=1798582910"></script>
-<script src="mimik.js?v=1798582910"></script>
-<script src="leben.js?v=1798582910"></script>
-<script src="foyer.js?v=1798582910"></script>
-<script src="backs.js?v=1798582910"></script>
-<script src="effekte.js?v=1798582910"></script>
-<script src="effekte_watt.js?v=1798582910"></script>
-<script src="effekte_klein.js?v=1798582910"></script>
-<script src="effekte_gross.js?v=1798582910"></script>
-<script src="effekte_feste.js?v=1798582910"></script>
-<script src="auftritt.js?v=1798582910"></script>
-<script src="nachtraeume.js?v=1798582910"></script>
-<script src="auftritt_nacht.js?v=1798582910"></script>
-<script src="festraeume.js?v=1798582910"></script>
-<script src="feste.js?v=1798582910"></script>
-<script src="kurier.js?v=1798582910"></script>
-<script src="spuren.js?v=1798582910"></script>
-<script src="fall.js?v=1798582910"></script>
-<script src="frackszene.js?v=1798582910"></script>
-<script src="coach.js?v=1798582910"></script>
-<script src="lessons.js?v=1798582910"></script>
-<script src="glossar.js?v=1798582910"></script>
-<script src="sprueche.js?v=1798582910"></script>
-<script src="sprueche2.js?v=1798582910"></script>
-<script src="sprueche3.js?v=1798582910"></script>
-<script src="sprueche4.js?v=1798582910"></script>
-<script src="persona.js?v=1798582910"></script>
-<script src="talk.js?v=1798582910"></script>
-<script src="memory.js?v=1798582910"></script>
-<script src="stats.js?v=1798582910"></script>
-<script src="urteil.js?v=1798582910"></script>
-<script src="check.js?v=1798582910"></script>
-<script src="money.js?v=1798582910"></script>
-<script src="career.js?v=1798582910"></script>
-<script src="spielzeit.js?v=1798582910"></script>
-<script src="daily.js?v=1798582910"></script>
-<script src="watten.js?v=1798582910"></script>
-<script src="wattbots.js?v=1798582910"></script>
-<script src="wattblatt.js?v=1798582910"></script>
-<script src="wattraum.js?v=1798582910"></script>
-<script src="wattmenu.js?v=1798582910"></script>
-<script src="wattwort.js?v=1798582910"></script>
-<script src="wattspiel.js?v=1798582910"></script>
-<script src="watttalk.js?v=1798582910"></script>
-<script src="schnell.js?v=1798582910"></script>
-<script src="wasser.js?v=1798582910"></script>
-<script src="nachtregeln.js?v=1798582910"></script>
-<script src="nacht.js?v=1798582910"></script>
-<script src="nachtlevel.js?v=1798582910"></script>
-<script src="geheimfilm.js?v=1798582910"></script>
-<script src="story.js?v=1798582910"></script>
-<script src="supabase.js?v=1798582910"></script>
-<script src="net.js?v=1798582910"></script>
-<script src="storyfilm.js?v=1798582910"></script>
+<script src="engine.js?v=1798583668"></script>
+<script src="rooms.js?v=1798583668"></script>
+<script src="sound.js?v=1798583668"></script>
+<script src="music.js?v=1798583668"></script>
+<script src="bots.js?v=1798583668"></script>
+<script src="doppel.js?v=1798583668"></script>
+<script src="figuren.js?v=1798583668"></script>
+<script src="figuren_nacht.js?v=1798583668"></script>
+<script src="figuren_gefolge.js?v=1798583668"></script>
+<script src="ganz.js?v=1798583668"></script>
+<script src="faces.js?v=1798583668"></script>
+<script src="mimik.js?v=1798583668"></script>
+<script src="leben.js?v=1798583668"></script>
+<script src="foyer.js?v=1798583668"></script>
+<script src="backs.js?v=1798583668"></script>
+<script src="effekte.js?v=1798583668"></script>
+<script src="effekte_watt.js?v=1798583668"></script>
+<script src="effekte_klein.js?v=1798583668"></script>
+<script src="effekte_gross.js?v=1798583668"></script>
+<script src="effekte_feste.js?v=1798583668"></script>
+<script src="auftritt.js?v=1798583668"></script>
+<script src="nachtraeume.js?v=1798583668"></script>
+<script src="auftritt_nacht.js?v=1798583668"></script>
+<script src="festraeume.js?v=1798583668"></script>
+<script src="feste.js?v=1798583668"></script>
+<script src="kurier.js?v=1798583668"></script>
+<script src="spuren.js?v=1798583668"></script>
+<script src="fall.js?v=1798583668"></script>
+<script src="frackszene.js?v=1798583668"></script>
+<script src="coach.js?v=1798583668"></script>
+<script src="lessons.js?v=1798583668"></script>
+<script src="glossar.js?v=1798583668"></script>
+<script src="sprueche.js?v=1798583668"></script>
+<script src="sprueche2.js?v=1798583668"></script>
+<script src="sprueche3.js?v=1798583668"></script>
+<script src="sprueche4.js?v=1798583668"></script>
+<script src="persona.js?v=1798583668"></script>
+<script src="talk.js?v=1798583668"></script>
+<script src="memory.js?v=1798583668"></script>
+<script src="stats.js?v=1798583668"></script>
+<script src="urteil.js?v=1798583668"></script>
+<script src="check.js?v=1798583668"></script>
+<script src="money.js?v=1798583668"></script>
+<script src="career.js?v=1798583668"></script>
+<script src="spielzeit.js?v=1798583668"></script>
+<script src="daily.js?v=1798583668"></script>
+<script src="watten.js?v=1798583668"></script>
+<script src="wattbots.js?v=1798583668"></script>
+<script src="wattblatt.js?v=1798583668"></script>
+<script src="wattraum.js?v=1798583668"></script>
+<script src="wattmenu.js?v=1798583668"></script>
+<script src="wattwort.js?v=1798583668"></script>
+<script src="wattspiel.js?v=1798583668"></script>
+<script src="watttalk.js?v=1798583668"></script>
+<script src="schnell.js?v=1798583668"></script>
+<script src="wasser.js?v=1798583668"></script>
+<script src="nachtregeln.js?v=1798583668"></script>
+<script src="nacht.js?v=1798583668"></script>
+<script src="nachtlevel.js?v=1798583668"></script>
+<script src="geheimfilm.js?v=1798583668"></script>
+<script src="story.js?v=1798583668"></script>
+<script src="supabase.js?v=1798583668"></script>
+<script src="net.js?v=1798583668"></script>
+<script src="storyfilm.js?v=1798583668"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -8511,6 +8517,26 @@ function sure(name, price, done) {
     done();
   };
 }
+// Etwas aus dem eigenen Besitz verkaufen, mit Rückfrage. Was es bringt, entscheidet Money.worth
+function sell(id) {
+  const i = Money.byId[id],
+    v = Money.worth(purse, id),
+    kiste = (purse.kiste || {})[id] === v,
+    weg = i.x === 'fest' && !Feste.open(id);
+  if (!v || !Money.owns(purse, id)) return;
+  sheet(
+    `<b>Wirklich verkaufen?</b><p><b>${i.name}</b> für <b style="color:var(--gold)">${full(v)} Chips</b></p><p>${purse.wear[i.slot] === id ? 'Du benutzt es gerade. ' : ''}${kiste ? 'Es kam aus einer Truhe, darum gibt es höchstens 80 % vom Preis der Truhe. ' : ''}${weg ? 'Zurückkaufen kannst du es erst, wenn das Fest wieder da ist.' : `Zurückkaufen kostet ${full(i.price)} Chips.`}</p><button class="act go" id="yes">Ja, verkaufen</button>`
+  );
+  cancel();
+  $('yes').onclick = () => {
+    $('sheet').hidden = true;
+    if (!Money.pawn(purse, id)) return;
+    sfx('buy');
+    toast(`${i.name} verkauft: +${full(v)} Chips`);
+    bank();
+    setup(true);
+  };
+}
 /* ---------- Der Clubraum kippt mit ----------
    Neigst du das Handy, verschieben sich Wand, Tisch und Vordergrund gegeneinander, als würdest du durch ein Fenster schauen.
    Gemessen wird die Schwerkraft (devicemotion). Die Ruhelage stellt sich von selbst auf deine Haltung ein.
@@ -8826,19 +8852,26 @@ const dress = i =>
         : `<span class="ava ${auraClass({ aura: i.slot === 'aura' ? i.id : '' })}">${Faces.me({ [i.slot]: i.id }, purse.look)}</span>`;
 function store() {
   const boxes = slotNow === 'boxes';
-  $('shop').classList.toggle('wide', boxes);
+  $('shop').classList.toggle('wide', boxes || (slotNow === 'sale' && !Money.goods(purse).length));
+  $('shop').classList.toggle('sale', slotNow === 'sale');
   $('look').hidden = boxes;
   const fest = slotNow === 'fest' && festNow();
   if (slotNow === 'fest' && !fest) slotNow = 'boxes';
   const finds = slotNow === 'finds',
-    list = finds
-      ? FOUND
-      : fest
-        ? [fest.gift, ...fest.items].map(id => Money.byId[id])
-        : cheap(Money.ITEMS.filter(i => i.slot === slotNow && !FOUND.includes(i) && (i.x !== 'fest' || Money.owns(purse, i.id))));
+    sale = slotNow === 'sale', // alles, was man verkaufen kann, das Wertvollste zuerst
+    list = sale
+      ? Money.goods(purse)
+      : finds
+        ? FOUND
+        : fest
+          ? [fest.gift, ...fest.items].map(id => Money.byId[id])
+          : cheap(Money.ITEMS.filter(i => i.slot === slotNow && !FOUND.includes(i) && (i.x !== 'fest' || Money.owns(purse, i.id))));
   if (list.length && !list.some(i => i.id === item)) item = list[0].id;
   $('slots').innerHTML = [['boxes', life.boxes + life.chests ? `Boxen (${life.boxes + life.chests})` : 'Boxen']]
-    .concat(festNow() ? [['fest', festNow().name]] : [], Object.entries(Money.SLOTS), [['finds', 'Funde']])
+    .concat(festNow() ? [['fest', festNow().name]] : [], Object.entries(Money.SLOTS), [
+      ['finds', 'Funde'],
+      ['sale', 'Verkaufen']
+    ])
     .map(([k, n]) => `<button data-k="${k}" ${k === 'fest' ? 'class="fest"' : ''} aria-pressed="${k === slotNow}">${n}</button>`)
     .join('');
   [...$('slots').children].forEach(
@@ -8867,7 +8900,7 @@ function store() {
     : list
         .map(
           i =>
-            `<button data-id="${i.id}" style="--t:${TC[i.tier]}" aria-pressed="${i.id === item}">${dress(i)}${i.name}<small>${Money.owns(purse, i.id) ? (purse.wear[i.slot] === i.id ? (Money.DECO.includes(i.slot) ? 'aktiv' : 'angezogen') : 'gehört dir') : srcOf(i) ? srcOf(i)[0] : fmt(i.price)}</small></button>`
+            `<button data-id="${i.id}" style="--t:${TC[i.tier]}" aria-pressed="${i.id === item}">${dress(i)}${i.name}<small>${sale ? '+' + fmt(Money.worth(purse, i.id)) : Money.owns(purse, i.id) ? (purse.wear[i.slot] === i.id ? (Money.DECO.includes(i.slot) ? 'aktiv' : 'angezogen') : 'gehört dir') : srcOf(i) ? srcOf(i)[0] : fmt(i.price)}</small></button>`
         )
         .join('');
   [...$('goods').children].forEach(
@@ -8877,14 +8910,25 @@ function store() {
         store();
       })
   );
+  if (sale)
+    $('rankline').innerHTML = list.length
+      ? `Zusammen wert: <b>${full(list.reduce((a, x) => a + Money.worth(purse, x.id), 0))} Chips</b>. Du bekommst die Hälfte vom Shop-Preis, bei Teilen aus Holz- und Goldtruhen höchstens 80 % vom Preis der Truhe.`
+      : '';
+  if (!list.length) {
+    $('goods').innerHTML =
+      '<p class="leer">Du hast gerade nichts zum Verkaufen. Belohnungen, Funde und die ersten drei Emotes bleiben immer bei dir.</p>';
+    $('look').hidden = true;
+    return;
+  }
   const i = Money.byId[item],
     own = Money.owns(purse, item),
     on = purse.wear[i.slot] === item,
     look = Object.assign({}, purse.wear, i.slot === 'emote' ? {} : { [i.slot]: item }),
     poor = purse.chips < i.price;
   const deco = Money.DECO.includes(i.slot),
-    label =
-      i.slot === 'emote'
+    label = sale
+      ? ''
+      : i.slot === 'emote'
         ? own
           ? ''
           : 'Kaufen'
@@ -8947,6 +8991,20 @@ function store() {
       );
   }
   $('look').classList.remove('fein');
+  if (own && Money.worth(purse, item)) {
+    const b = document.createElement('button');
+    b.className = 'sellb ' + (sale ? 'act go' : 'set');
+    b.innerHTML = `Verkaufen<small>+${sale ? full(Money.worth(purse, item)) + ' Chips' : fmt(Money.worth(purse, item))}</small>`;
+    b.onclick = () => sell(item);
+    const an = $('look').querySelector('.act'); // Anziehen und Verkaufen nebeneinander, damit beides ohne Wischen zu sehen ist
+    if (an) {
+      const paar = document.createElement('div');
+      paar.className = 'paar';
+      an.before(paar);
+      paar.append(an, b);
+    } else $('look').append(b);
+  }
+  if (sale) return;
   if (fest) festShop(fest, i, own);
   else if (finds)
     $('rankline').innerHTML =
@@ -9512,6 +9570,13 @@ const HELP = {
       'Unter <b>Funde</b> sammelst du lustige und seltene Teile, die es nur in Boxen gibt. Ein paar Auras bekommst du nur durch besondere Hände.'
     ]
   ],
+  sale: () => [
+    ['#goods', 'Hier kannst du deine Sachen <b>verkaufen</b>. Auf jedem Teil steht, was du dafür bekommst: die <b>Hälfte</b> vom Preis im Shop.'],
+    [
+      '#look .sellb',
+      'Kam ein Teil aus einer Holztruhe oder Goldtruhe, gibt es höchstens <b>80 %</b> von dem, was die Truhe gekostet hat. Belohnungen und Funde kannst du nicht verkaufen.'
+    ]
+  ],
   freunde: () => [
     [
       '#palbox',
@@ -9698,7 +9763,8 @@ function helpKey() {
   if (m === 'online') return !window.Net || !Net.me ? 'online0' : cur ? (cur.team ? 'teamraum' : 'room') : form.team ? 'team' : 'online';
   if (m === 'train') return opts.sub === 'story' ? 'story' : 'ueben';
   if (m === 'learn') return classTab === 'check' ? 'analyse' : 'lektion';
-  if (m === 'shop') return slotNow === 'boxes' ? 'shop' : ['aura', 'back', 'win', 'emote', 'finds', 'fest'].includes(slotNow) ? slotNow : 'kleidung';
+  if (m === 'shop')
+    return slotNow === 'boxes' ? 'shop' : ['aura', 'back', 'win', 'emote', 'finds', 'fest', 'sale'].includes(slotNow) ? slotNow : 'kleidung';
   if (m === 'career') return ['heute', 'album', 'bosse', 'look', ['antro', 'pokale', 'haende'][trTab], 'rang'][page] || 'heute';
   return '';
 }
@@ -12914,7 +12980,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798582910';
+const BUILD = '1798583668';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -13302,7 +13368,7 @@ function maker(draft) {
 }
 /* ---------- Comeback ---------- */
 function comeback() {
-  const stuff = purse.own.filter(id => Money.byId[id].price),
+  const stuff = Money.goods(purse),
     close = () => ($('sheet').hidden = true);
   sheet(
     `<b style="font-size:1.35em">Pleite? Such dir dein Comeback aus</b><div class="ways"><button><b>Pokerquiz</b>3 Fragen richtig beantworten: ${full(pay(Money.QUIZ))} Chips. So oft du willst.</button><button><b>Letzte Chance</b>Duell gegen BEN-7 mit geliehenen 3.000 Chips. Sieg ${full(pay(Money.DUEL.win))}, sonst ${full(pay(Money.DUEL.lose))}.</button><button ${stuff.length ? '' : 'disabled style="opacity:.4"'}><b>Pfandhaus</b>${stuff.length ? 'Verkaufe Kleidung und Emotes zum halben Preis.' : 'Du besitzt noch nichts zum Verkaufen.'}</button></div>`
@@ -13342,9 +13408,9 @@ function comeback() {
   if (stuff.length) b[2].onclick = pawnShop;
 }
 function pawnShop() {
-  const stuff = purse.own.filter(id => Money.byId[id].price);
+  const stuff = Money.goods(purse);
   sheet(
-    `<b>Pfandhaus</b> · du hast ${full(purse.chips)} Chips<div class="ways">${stuff.map(id => `<button data-id="${id}"><b>${Money.byId[id].name}</b>verkaufen für ${full(Money.worth(id))}</button>`).join('') || 'Alles verkauft.'}</div>`
+    `<b>Pfandhaus</b> · du hast ${full(purse.chips)} Chips<div class="ways">${stuff.map(i => `<button data-id="${i.id}"><b>${i.name}</b>verkaufen für ${full(Money.worth(purse, i.id))}</button>`).join('') || 'Alles verkauft.'}</div>`
   );
   $('sheet')
     .querySelectorAll('.ways button')
@@ -21349,7 +21415,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798582910"></script>
+<script src="install.js?v=1798583668"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

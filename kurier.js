@@ -3,6 +3,7 @@
 (function (root) {
   'use strict';
   const NEUES = [
+    ['2026-12-29', 'Kleider zu Chips', 'Im Shop kannst du deine Sachen jetzt jederzeit verkaufen, unter „Verkaufen“ oder direkt beim Teil.'],
     [
       '2026-12-29',
       'Wie gut spielst du wirklich?',

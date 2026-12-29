@@ -228,7 +228,21 @@
   ];
   const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
   const BASE = ['e_wave', 'e_thumb', 'e_down']; // Start-Emotes: Hallo, gut, schlecht
-  const fresh = () => ({ v: 1, chips: START, own: [...BASE], emo: [], wear: {}, paid: {}, day: '', got: 0, look: null, name: '', sat: {}, cred: [] }); // sat: Einkauf je Online-Platz, cred: schon gutgeschriebene Auszahlungen
+  const fresh = () => ({
+    v: 1,
+    chips: START,
+    own: [...BASE],
+    emo: [],
+    wear: {},
+    paid: {},
+    day: '',
+    got: 0,
+    look: null,
+    name: '',
+    sat: {},
+    cred: [],
+    kiste: {}
+  }); // kiste: Teile aus gekauften Truhen und was sie beim Verkauf höchstens bringen, sat: Einkauf je Online-Platz, cred: schon gutgeschriebene Auszahlungen
   // Spielername: Buchstaben, Ziffern, Leerzeichen und . _ - , höchstens 12 Zeichen
   const nick = t =>
     [
@@ -262,6 +276,7 @@
     w.name = nick(d.name);
     if (d.sat) for (const k of Object.keys(d.sat).slice(-20)) w.sat[k] = +d.sat[k] || 0;
     w.cred = (d.cred || []).slice(-60).map(String);
+    for (const id in d.kiste || {}) if (byId[id] && w.own.includes(id) && +d.kiste[id] > 0) w.kiste[id] = +d.kiste[id];
     return w;
   }
   const owns = (w, id) => w.own.includes(id);
@@ -295,6 +310,7 @@
       return false;
     w.chips -= i.price;
     w.own.push(id);
+    delete w.kiste[id];
     if (i.slot !== 'emote') w.wear[i.slot] = id;
     else {
       const b = bar(w);
@@ -324,11 +340,15 @@
     });
     return { points: p, name: STYLES[i][1], step: i, next: STYLES[i + 1] ? STYLES[i + 1][0] - p : 0 };
   }
-  const worth = id => Math.floor(byId[id].price / 2);
+  /* Verkaufen: die Hälfte vom Shop-Preis. Teile aus Holz- und Goldtruhen höchstens 80 % des Truhenpreises, sonst könnte man Truhen kaufen, alles verkaufen und hätte unendlich Chips.
+     Was keinen Preis hat (Belohnungen, Funde, Start-Emotes), ist unverkäuflich: 0 */
+  const worth = (w, id) => Math.min(Math.floor(byId[id].price / 2), (w.kiste || {})[id] || Infinity),
+    goods = w => ITEMS.filter(i => i.price && w.own.includes(i.id)).sort((a, b) => worth(w, b.id) - worth(w, a.id));
   function pawn(w, id) {
     if (!owns(w, id) || !byId[id].price) return 0;
-    const v = worth(id);
+    const v = worth(w, id);
     w.own = w.own.filter(x => x !== id);
+    if (w.kiste) delete w.kiste[id];
     if (w.wear[byId[id].slot] === id) delete w.wear[byId[id].slot];
     w.chips += v;
     return v;
@@ -406,6 +426,7 @@
     wear,
     style,
     worth,
+    goods,
     pawn,
     LOTS,
     lots,
