@@ -224,7 +224,7 @@
     ['ns', 'Ohne Aufdecken', '#199e70', ''],
     ['fair', 'Bei normalem Glück', '#e8ece9', '5 4']
   ];
-  // Das Urteil in Alltagssprache mit den Gründen, ganz oben im Verlauf
+  // Das Urteil in Alltagssprache mit den Gründen, direkt unter der Kurve
   function verdict(u, c) {
     const kachel = x => {
       const t = x.go ? 'button' : 'div';
@@ -265,7 +265,7 @@
               : ['', `Gold liegt ${sg(r.luck).slice(1)} darunter: Du hattest Pech.`]
         ]
       ];
-    return `<h3 class="sub">Was die Linien sagen</h3><div class="erk li">${L.map(([k, t, [cl, b]]) => {
+    return `<div class="erk li">${L.map(([k, t, [cl, b]]) => {
       const [, n, col, d] = LINE.find(l => l[0] === k);
       return `<div>${strich(col, d)}<p><b>${n}:</b> ${t} <em class="${cl}">${b}</em></p></div>`;
     }).join('')}</div>`;
@@ -293,7 +293,7 @@
     }
     const strip = (L, min) =>
       L.some(x => x.c >= min) ? L.map(x => meter(x.n, x.v, x.c >= min ? x.c : 0)).join('') : note('Braucht noch mehr Hände.');
-    return `${verdict(u, c)}<div class="an two wideL"><section class="col">${box(`Deine Kurve${r.total ? ` über ${c.full(r.total)} Hände` : ''}`, chart + (C.length > 2 ? note('Alles in Big Blinds. Tippe auf die Kurve, dann siehst du die Werte an dieser Stelle.') + lines(r, u) : ''))}
+    return `${box(`Deine Kurve${r.total ? ` über ${c.full(r.total)} Hände` : ''}`, chart + (C.length > 2 ? note('Alles in Big Blinds. Tippe auf die Kurve, dann siehst du die Werte an dieser Stelle.') : ''))}${verdict(u, c)}<div class="an two wideL"><section class="col">${C.length > 2 ? box('Was die Linien sagen', lines(r, u)) : ''}
       ${box(
         'Letzte Sitzungen',
         r.ses.length

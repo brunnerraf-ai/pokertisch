@@ -95,7 +95,7 @@
       sag(
         'bad',
         'Ein Absturz hat dich viel gekostet',
-        `Von Hand ${fall.a} bis ${fall.b} waren es ${sg(-fall.bb)} Big Blinds, unten rot markiert. Ohne diese Hände ${rest >= 0 ? 'wärst du im Plus' : `stündest du bei ${sg(rest)} statt ${sg(r.end.net)}`}.`
+        `Von Hand ${fall.a} bis ${fall.b} waren es ${sg(-fall.bb)} Big Blinds, oben rot markiert. Ohne diese Hände ${rest >= 0 ? 'wärst du im Plus' : `stündest du bei ${sg(rest)} statt ${sg(r.end.net)}`}.`
       );
     }
     if (n >= AB) {
