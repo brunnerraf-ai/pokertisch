@@ -641,9 +641,15 @@
   } // ältere Fehler verblassen
   const unlocked = (st, id) => id === 1 || !!st.stars[id - 1];
   // f: Staffelung nach Level. star: für jeden später verbesserten Stern
-  const reward = (l, f = 1) => ({
-    chips: Math.round((l.dark ? 100 : 50) * (l.chapter + 1) * (l.goal.duel ? 3 : 1) * f) * 100,
-    star: Math.round((l.dark ? 40 : 20) * (l.chapter + 1) * f) * 100,
+  /* Ab Level 31 wachsen die Chips mit dem Quadrat des Spielerlevels (lv), wie der Preis der Wochen-Rangliste: Level 10: 650.000, Level 25: 3,8 Mio, Level 40: 9,65 Mio, davon ein Anteil.
+     Vorher waren es auf Level 25 nur 46.000, das war dort nichts mehr wert (Rafael, 30.12.) */
+  const gross = lv => 50000 + 6000 * lv * lv,
+    rund = n => (n >= 100000 ? Math.round(n / 10000) * 10000 : Math.round(n / 1000) * 1000);
+  const reward = (l, f = 1, lv = 1) => ({
+    chips: l.dark
+      ? rund(gross(lv) * (l.goal.duel ? 0.5 + 0.1 * l.chapter : 0.13 + 0.03 * l.chapter))
+      : Math.round(50 * (l.chapter + 1) * (l.goal.duel ? 3 : 1) * f) * 100,
+    star: l.dark ? rund(gross(lv) * (l.goal.duel ? 0.1 : 0.04)) : Math.round(20 * (l.chapter + 1) * f) * 100,
     xp: (30 + 15 * l.chapter + (l.goal.duel ? 60 : 0)) * (l.dark ? 2 : 1)
   });
   const api = {

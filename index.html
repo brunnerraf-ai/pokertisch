@@ -1483,8 +1483,71 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #kurier .kk .card{--w:calc(var(--u)*4.600);box-shadow:0 0 0 1px #241d1444}
 #kurier .neu{background:#241d140f;padding:calc(var(--u)*.8)!important;border:calc(var(--u)*.16) solid #7a2a1a!important}
 #kurier .anz{font-style:italic}
+/* Spieler in der Zeitung */
+#kurier .eilm{margin:calc(var(--u)*.7) 0 0;padding:calc(var(--u)*.35) calc(var(--u)*1);background:#7a2a1a;color:#fff6e4;font-weight:600;font-size:calc(var(--u)*1.9)}
+#kurier .eilm b{margin-right:calc(var(--u)*.6);letter-spacing:.06em;text-transform:uppercase;font-size:.85em}
+#kurier .promi{display:grid;grid-template-columns:1.25fr 1fr 1fr;margin-top:calc(var(--u)*.9);border-bottom:calc(var(--u)*.3) double #241d14}
+#kurier .promi.p1{grid-template-columns:1fr}
+#kurier .promi.p2{grid-template-columns:1.2fr 1fr}
+#kurier .promi article{border:0;margin:0;padding:0 calc(var(--u)*1.3) calc(var(--u)*.9)}
+#kurier .promi article:first-child{padding-left:0}
+#kurier .promi article:last-child{padding-right:0}
+#kurier .promi article+article{border-left:calc(var(--u)*.12) solid #241d1466}
+#kurier .promi article:first-child h3{font-size:calc(var(--u)*3.2)}
+#kurier .promi article:first-child .foto{width:calc(var(--u)*11);height:calc(var(--u)*11)}
+#kurier .binich h3{color:#7a2a1a}
+#kurier .honb{display:inline-flex;align-items:center;gap:calc(var(--u)*.9);min-height:calc(var(--u)*4.7);margin-top:calc(var(--u)*.6);padding:calc(var(--u)*.4) calc(var(--u)*1.4);border-radius:calc(var(--u)*.8);background:linear-gradient(#ffe28a,#e09a1c);color:#241d14;font-weight:700;font-size:calc(var(--u)*1.8);line-height:1.05;box-shadow:0 calc(var(--u)*.35) 0 #9a6410;text-align:left}
+#kurier .honb b{white-space:nowrap}
+#kurier .bezahlt{display:inline-block;margin-top:calc(var(--u)*.7);padding:.1em .5em;border:calc(var(--u)*.22) solid #7a2a1a;border-radius:calc(var(--u)*.4);color:#7a2a1a;font-size:calc(var(--u)*1.7);rotate:-3deg}
+#kurier .frischb{animation:vkst .2s ease-in both}
+#kurier .coupon{display:flex;align-items:center;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*.9);padding:calc(var(--u)*.7) calc(var(--u)*1.4);border:calc(var(--u)*.22) dashed #241d14aa;background:#fffaf0}
+#kurier .coupon p{flex:1;font-size:calc(var(--u)*1.85);line-height:1.2}
+#kurier .coupon strong{flex:none;text-align:center;font:700 calc(var(--u)*3.1)/.95 'Wirtshaus',Georgia,serif;color:#7a2a1a}
+#kurier .coupon small{display:block;font-size:.5em}
+#kurier .fertig{background:#e4efd6;border-style:solid;border-color:#3f6b2a}
+#kurier .fertig strong{color:#3f6b2a}
 #kurier #kurierzu{position:absolute;right:calc(var(--u)*1);top:calc(var(--u)*1);width:calc(var(--u)*4.600);height:calc(var(--u)*4.600);border-radius:50%;background:#f7f1e0;color:#241d14;font-size:calc(var(--u)*3.400);font-weight:700;line-height:1;box-shadow:0 calc(var(--u)*.3) calc(var(--u)*1) #000}
 #coach h3 span.term{padding:0;border-radius:0;color:inherit}
+
+/* Diamanttruhe */
+.diaw{color:#8fe0ff}
+.cards4.fuenf{grid-template-columns:1.1fr 1.15fr 1fr 1fr 1fr}
+.cards4.fuenf .cards3x{padding-left:calc(var(--u)*.6)!important;padding-right:calc(var(--u)*.6)!important}
+.cards4.fuenf .say1{white-space:normal;line-height:1.05}
+.cards4.fuenf .nm{font-size:calc(var(--u)*2.15)}
+.cards4.fuenf .auf2 .act{font-size:calc(var(--u)*1.75)!important}
+#gift.dia svg,#clubbox.dia>svg{animation:diaglanz 2.4s ease-in-out infinite}
+@keyframes diaglanz{50%{transform:scale(1.07) rotate(-2deg)}}
+.dspl{display:flex;align-items:center;gap:calc(var(--u)*.7);height:calc(var(--u)*3.2);min-height:30px;padding:0 calc(var(--u)*1.1);border-radius:99px;background:#0d2742;box-shadow:inset 0 0 0 1px #8fe0ff66}
+.dspl svg{width:calc(var(--u)*2.6);height:calc(var(--u)*2.3)}
+.dspl i{width:calc(var(--u)*7);height:calc(var(--u)*.8);border-radius:9px;background:linear-gradient(90deg,#8fe0ff var(--v),#ffffff26 var(--v))}
+.nkopf .dspl b{font-size:calc(var(--u)*1.7);color:#c9f0ff;font-weight:600}
+.diaknopf{align-self:center;display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:calc(var(--u)*.5) calc(var(--u)*2.4) calc(var(--u)*.5) calc(var(--u)*1.2);border-radius:calc(var(--u)*1.4);background:linear-gradient(#dff7ff,#7cc4ee);color:#0d2742;font-weight:700;font-size:calc(var(--u)*2.4);line-height:1.05;text-align:left;box-shadow:0 0 calc(var(--u)*2.5) #8fe0ff88;animation:diaruf 1.6s ease-in-out infinite}
+.diaknopf svg{width:calc(var(--u)*6.6);height:calc(var(--u)*5.8);overflow:visible}
+.diaknopf small{display:block;font-size:.72em;font-weight:600}
+@keyframes diaruf{50%{transform:scale(1.035)}}
+#party.dia{background:radial-gradient(circle,#0f3a63e6 0,#050d1cf5 72%)}
+.diab{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.7)}
+.diasum{font-weight:700;font-size:calc(var(--u)*4.4);line-height:1;color:#ffe49a;text-shadow:0 2px 8px #000;min-height:1em}
+.diasum.gross{font-size:calc(var(--u)*5.6)}
+.diamitte .crate,.diamitte .crate svg{width:calc(var(--u)*18);height:calc(var(--u)*15.8);overflow:visible;display:block}
+.schloesser{display:flex;gap:calc(var(--u)*1.2)}
+.schloss{position:relative;width:calc(var(--u)*12.6);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.3);transition:opacity .25s}
+.schloss small{font-weight:600;font-size:calc(var(--u)*1.7);color:#c9f0ff}
+.schloss .stein{position:relative;display:grid;place-items:center;width:calc(var(--u)*9.4);height:calc(var(--u)*7.2)}
+.schloss .stein svg{width:100%;height:100%;overflow:visible}
+.schloss.auf .stein{width:auto;min-width:calc(var(--u)*9.4);padding:0 calc(var(--u)*1.1)}
+.schloss .stein b{font-size:calc(var(--u)*3.2);line-height:1;color:#fff;text-shadow:0 2px 6px #000;white-space:nowrap}
+.schloss:disabled:not(.auf):not(.dreht){opacity:.38}
+.schloss:not(:disabled){animation:diaruf 1s ease-in-out infinite}
+.schloss.dreht .stein,.schloss.auf .stein{border-radius:calc(var(--u)*1.2);background:#0d2742cc;box-shadow:inset 0 0 0 2px #8fe0ff}
+.schloss.auf .stein b{animation:pop .35s both}
+.schloss .stein i{position:absolute;left:50%;top:50%;width:calc(var(--u)*1.6);height:calc(var(--u)*1.6);background:#bdf0ff;clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%);animation:diasplit .6s ease-out both}
+.schloss .stein i:nth-of-type(1){--x:-7;--y:-5}.schloss .stein i:nth-of-type(2){--x:7;--y:-6}.schloss .stein i:nth-of-type(3){--x:-9;--y:1}.schloss .stein i:nth-of-type(4){--x:9;--y:2}.schloss .stein i:nth-of-type(5){--x:-5;--y:6}.schloss .stein i:nth-of-type(6){--x:5;--y:6}.schloss .stein i:nth-of-type(7){--x:0;--y:-8}.schloss .stein i:nth-of-type(8){--x:1;--y:8}
+@keyframes diasplit{to{transform:translate(calc(var(--x)*var(--u)),calc(var(--y)*var(--u))) rotate(200deg) scale(.3);opacity:0}}
+#party.dia .diatxt{margin:0;font-size:calc(var(--u)*2.1);font-weight:600}
+.dianame{font-weight:700;font-size:calc(var(--u)*3.6);line-height:1.05;text-shadow:0 2px 6px #000}
+.dianame b{display:block;width:max-content;margin:0 auto calc(var(--u)*.5);padding:calc(var(--u)*.35) calc(var(--u)*1.3);border-radius:99px;font-size:calc(var(--u)*1.9);background:#0b1626;box-shadow:inset 0 0 0 2px var(--c);text-shadow:none}
 
 /* Lebendige Figuren. Jede Figur besteht aus Ebenen, die der Grafikchip bewegt. --q ist ein Vierundsechzigstel der Breite */
 .fg{display:block;position:relative;width:100%;height:100%;container-type:inline-size}
@@ -3307,70 +3370,72 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798590978"></script>
-<script src="rooms.js?v=1798590978"></script>
-<script src="sound.js?v=1798590978"></script>
-<script src="music.js?v=1798590978"></script>
-<script src="bots.js?v=1798590978"></script>
-<script src="doppel.js?v=1798590978"></script>
-<script src="figuren.js?v=1798590978"></script>
-<script src="figuren_nacht.js?v=1798590978"></script>
-<script src="figuren_gefolge.js?v=1798590978"></script>
-<script src="ganz.js?v=1798590978"></script>
-<script src="faces.js?v=1798590978"></script>
-<script src="mimik.js?v=1798590978"></script>
-<script src="leben.js?v=1798590978"></script>
-<script src="foyer.js?v=1798590978"></script>
-<script src="backs.js?v=1798590978"></script>
-<script src="effekte.js?v=1798590978"></script>
-<script src="effekte_watt.js?v=1798590978"></script>
-<script src="effekte_klein.js?v=1798590978"></script>
-<script src="effekte_gross.js?v=1798590978"></script>
-<script src="effekte_feste.js?v=1798590978"></script>
-<script src="auftritt.js?v=1798590978"></script>
-<script src="nachtraeume.js?v=1798590978"></script>
-<script src="auftritt_nacht.js?v=1798590978"></script>
-<script src="festraeume.js?v=1798590978"></script>
-<script src="feste.js?v=1798590978"></script>
-<script src="kurier.js?v=1798590978"></script>
-<script src="spuren.js?v=1798590978"></script>
-<script src="fall.js?v=1798590978"></script>
-<script src="frackszene.js?v=1798590978"></script>
-<script src="coach.js?v=1798590978"></script>
-<script src="lessons.js?v=1798590978"></script>
-<script src="glossar.js?v=1798590978"></script>
-<script src="sprueche.js?v=1798590978"></script>
-<script src="sprueche2.js?v=1798590978"></script>
-<script src="sprueche3.js?v=1798590978"></script>
-<script src="sprueche4.js?v=1798590978"></script>
-<script src="persona.js?v=1798590978"></script>
-<script src="talk.js?v=1798590978"></script>
-<script src="memory.js?v=1798590978"></script>
-<script src="stats.js?v=1798590978"></script>
-<script src="urteil.js?v=1798590978"></script>
-<script src="check.js?v=1798590978"></script>
-<script src="money.js?v=1798590978"></script>
-<script src="career.js?v=1798590978"></script>
-<script src="spielzeit.js?v=1798590978"></script>
-<script src="daily.js?v=1798590978"></script>
-<script src="watten.js?v=1798590978"></script>
-<script src="wattbots.js?v=1798590978"></script>
-<script src="wattblatt.js?v=1798590978"></script>
-<script src="wattraum.js?v=1798590978"></script>
-<script src="wattmenu.js?v=1798590978"></script>
-<script src="wattwort.js?v=1798590978"></script>
-<script src="wattspiel.js?v=1798590978"></script>
-<script src="watttalk.js?v=1798590978"></script>
-<script src="schnell.js?v=1798590978"></script>
-<script src="wasser.js?v=1798590978"></script>
-<script src="nachtregeln.js?v=1798590978"></script>
-<script src="nacht.js?v=1798590978"></script>
-<script src="nachtlevel.js?v=1798590978"></script>
-<script src="geheimfilm.js?v=1798590978"></script>
-<script src="story.js?v=1798590978"></script>
-<script src="supabase.js?v=1798590978"></script>
-<script src="net.js?v=1798590978"></script>
-<script src="storyfilm.js?v=1798590978"></script>
+<script src="engine.js?v=1798592345"></script>
+<script src="rooms.js?v=1798592345"></script>
+<script src="sound.js?v=1798592345"></script>
+<script src="music.js?v=1798592345"></script>
+<script src="bots.js?v=1798592345"></script>
+<script src="doppel.js?v=1798592345"></script>
+<script src="figuren.js?v=1798592345"></script>
+<script src="figuren_nacht.js?v=1798592345"></script>
+<script src="figuren_gefolge.js?v=1798592345"></script>
+<script src="ganz.js?v=1798592345"></script>
+<script src="faces.js?v=1798592345"></script>
+<script src="mimik.js?v=1798592345"></script>
+<script src="leben.js?v=1798592345"></script>
+<script src="foyer.js?v=1798592345"></script>
+<script src="backs.js?v=1798592345"></script>
+<script src="effekte.js?v=1798592345"></script>
+<script src="effekte_watt.js?v=1798592345"></script>
+<script src="effekte_klein.js?v=1798592345"></script>
+<script src="effekte_gross.js?v=1798592345"></script>
+<script src="effekte_feste.js?v=1798592345"></script>
+<script src="auftritt.js?v=1798592345"></script>
+<script src="nachtraeume.js?v=1798592345"></script>
+<script src="auftritt_nacht.js?v=1798592345"></script>
+<script src="festraeume.js?v=1798592345"></script>
+<script src="feste.js?v=1798592345"></script>
+<script src="kurier.js?v=1798592345"></script>
+<script src="spuren.js?v=1798592345"></script>
+<script src="fall.js?v=1798592345"></script>
+<script src="frackszene.js?v=1798592345"></script>
+<script src="coach.js?v=1798592345"></script>
+<script src="lessons.js?v=1798592345"></script>
+<script src="glossar.js?v=1798592345"></script>
+<script src="sprueche.js?v=1798592345"></script>
+<script src="sprueche2.js?v=1798592345"></script>
+<script src="sprueche3.js?v=1798592345"></script>
+<script src="sprueche4.js?v=1798592345"></script>
+<script src="persona.js?v=1798592345"></script>
+<script src="talk.js?v=1798592345"></script>
+<script src="memory.js?v=1798592345"></script>
+<script src="stats.js?v=1798592345"></script>
+<script src="urteil.js?v=1798592345"></script>
+<script src="check.js?v=1798592345"></script>
+<script src="money.js?v=1798592345"></script>
+<script src="career.js?v=1798592345"></script>
+<script src="diamant.js?v=1798592345"></script>
+<script src="presse.js?v=1798592345"></script>
+<script src="spielzeit.js?v=1798592345"></script>
+<script src="daily.js?v=1798592345"></script>
+<script src="watten.js?v=1798592345"></script>
+<script src="wattbots.js?v=1798592345"></script>
+<script src="wattblatt.js?v=1798592345"></script>
+<script src="wattraum.js?v=1798592345"></script>
+<script src="wattmenu.js?v=1798592345"></script>
+<script src="wattwort.js?v=1798592345"></script>
+<script src="wattspiel.js?v=1798592345"></script>
+<script src="watttalk.js?v=1798592345"></script>
+<script src="schnell.js?v=1798592345"></script>
+<script src="wasser.js?v=1798592345"></script>
+<script src="nachtregeln.js?v=1798592345"></script>
+<script src="nacht.js?v=1798592345"></script>
+<script src="nachtlevel.js?v=1798592345"></script>
+<script src="geheimfilm.js?v=1798592345"></script>
+<script src="story.js?v=1798592345"></script>
+<script src="supabase.js?v=1798592345"></script>
+<script src="net.js?v=1798592345"></script>
+<script src="storyfilm.js?v=1798592345"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -3413,7 +3478,8 @@ const bank = () => {
 };
 const pay = n => Career.pay(life, n),
   dayPay = n => Career.dayPay(life, n),
-  factor = () => Career.bonusFactor(life.xp);
+  factor = () => Career.bonusFactor(life.xp),
+  storyPreis = l => Story.reward(l, factor(), Career.level(life.xp).level);
 // Chips am laufenden Tisch, die noch aufs Konto gehören
 const onTable = () => {
   const g = games.play;
@@ -3468,6 +3534,7 @@ const told = news => {
     const t = news.join();
     setTimeout(() => sfx(t.includes('Level ') ? 'level' : 'bonus'), 1500);
   }
+  presseStand();
   keepLife();
   bank();
 };
@@ -3551,7 +3618,9 @@ const safeLook = o => {
 // Größter gewonnener Pot aus einem fremden Spielstand: nur eine vernünftige Zahl zählt
 const potOf = x => (Number.isFinite(+x) && +x > 0 ? Math.min(1e15, Math.floor(+x)) : 0);
 const tidy = l =>
-  l.filter(f => f && typeof f.name === 'string').map(f => Object.assign(f, { look: safeLook(f.look), wear: safeLook(f.wear), pot: potOf(f.pot) }));
+  l
+    .filter(f => f && typeof f.name === 'string')
+    .map(f => Object.assign(f, { look: safeLook(f.look), wear: safeLook(f.wear), pot: potOf(f.pot), pr: Presse.sauber(f.pr) }));
 let board = (() => {
     try {
       const b = JSON.parse(localStorage.getItem(BOARDKEY));
@@ -3642,6 +3711,7 @@ function dgHand() {
   const mine = w.filter(x => !x.seat).reduce((a, x) => a + x.amount, 0);
   life.wk.h++;
   if (mine > life.wk.t) life.wk.t = mine;
+  presseHand(mine);
 }
 /* ---------- Karte im Gegner-Menü ---------- */
 const bbs = z => `${z > 0 ? '+' : z < 0 ? '−' : '±'}${full(Math.round(Math.abs(z)))} Big Blinds`;
@@ -3686,6 +3756,7 @@ async function loadBoard(force) {
       dgLoad();
       dgNews();
       weekPrize();
+      presseRuf();
     }
   } catch (e) {
     boardErr = e.message;
@@ -7634,11 +7705,15 @@ function setup(open) {
   stage.classList.toggle('four', opts.four);
   $('gear').onclick = options;
   Career.refill(life, today());
+  presseStand();
   keepLife();
   $('gift').hidden = false;
-  $('gift').classList.toggle('rest', !life.boxes);
-  $('gift').innerHTML = chest('daily') + (life.boxes ? `<b>${life.boxes}</b>` : '');
+  const dia = diaOffen(); // eine Diamanttruhe liegt immer vorn
+  $('gift').classList.toggle('rest', !dia && !life.boxes);
+  $('gift').classList.toggle('dia', !!dia);
+  $('gift').innerHTML = chest(dia ? 'dia' : 'daily') + (dia || life.boxes ? `<b>${dia || life.boxes}</b>` : '');
   $('gift').onclick = () => {
+    if (dia) return diaAuf();
     if (life.boxes) return unbox('daily');
     slotNow = 'boxes';
     opts.mode = 'shop';
@@ -8214,7 +8289,7 @@ function club() {
     <div class="ly nah"><span class="kegel" style="${pc({ x: L.ich.x - L.ich.w * 0.3, y: L.ich.y + L.ich.h * 0.78, w: L.ich.w * 1.6, h: L.ich.h * 0.34 })}"></span>${purse.wear.aura ? `<span class="glanz fig ${purse.wear.aura}" style="${pc(L.ich)}"><span class="ich fig">${Faces.stand(purse.wear, purse.look)}</span></span>` : ''}<button class="ich fig" data-b="ich fig" id="clubme" aria-label="Deine Figur ändern" style="${pc(L.ich)};${Mimik.temper('du')}">${Faces.stand(purse.wear, purse.look)}</button>
       <button class="namen" id="clubnm" style="left:${((L.heute.x + L.heute.w + 6) / L.w) * 100}%;top:${(352 - 27) / 3.6}%"><span class="rg" style="--v:${lv.need ? (lv.have / lv.need) * 100 : 100}%">${lv.level}</span><span>${purse.name || 'Du'}<small>${Career.title(lv.level)}<em class="uhr" title="Deine Spielzeit">${zeitBild}<span class="zeitw">${zeitText()}</span></em></small></span></button>
       <button class="tafel" id="clubheute" style="${pc(L.heute)}">${heute()}</button>
-      <button class="truhe ${life.boxes ? 'voll' : ''}" id="clubbox" style="${pc(L.truhe)}" aria-label="Boxen">${chest('daily')}<span class="schild">Boxen${life.boxes ? `<span class="neu">${life.boxes}</span>` : ''}</span></button>${gabenKnopf(L)}</div></div>
+      <button class="truhe ${diaOffen() || life.boxes ? 'voll' : ''} ${diaOffen() ? 'dia' : ''}" id="clubbox" style="${pc(L.truhe)}" aria-label="Boxen">${chest(diaOffen() ? 'dia' : 'daily')}<span class="schild">${diaOffen() ? 'Diamanttruhe' : 'Boxen'}${diaOffen() || life.boxes ? `<span class="neu">${diaOffen() || life.boxes}</span>` : ''}</span></button>${gabenKnopf(L)}</div></div>
     <div class="oben"><span class="geld">${tower('#d9a02b', 2)}${purse.chips >= 1e9 ? fmt(purse.chips) : full(purse.chips)}</span>${kurierKnopf()}${isApp() ? '' : `<button class="set ${opts.appSeen ? '' : 'neuer'}" id="clubapp" aria-label="Als App aufs Handy holen">${$('getapp').innerHTML.replace('<svg', '<svg class="i"')}</button>`}<button class="set" id="clubopt" aria-label="Optionen">${$('gear').innerHTML.replace('<svg', '<svg class="i"')}</button></div>${wKnopf()}<div class="nachtl"></div>`;
   C.classList.toggle('watt', isWatt());
   C.hidden = false;
@@ -8279,6 +8354,7 @@ function club() {
       maker();
     });
   $('clubbox').onclick = () => {
+    if (diaOffen()) return diaAuf();
     if (life.boxes) return unbox('daily');
     leaveClub($('clubbox'), () => {
       slotNow = 'boxes';
@@ -8868,7 +8944,7 @@ function store() {
   const g = gruppe(slotNow),
     U = GRUPPEN[g];
   if (U) zuletzt[g] = slotNow;
-  $('slots').innerHTML = [['boxes', life.boxes + life.chests ? `Boxen (${life.boxes + life.chests})` : 'Boxen']]
+  $('slots').innerHTML = [['boxes', life.boxes + life.chests + diaOffen() ? `Boxen (${life.boxes + life.chests + diaOffen()})` : 'Boxen']]
     .concat(festNow() ? [['fest', festNow().name]] : [], [
       ['kleid', GRUPPEN.kleid[0]],
       ['tisch', GRUPPEN.tisch[0]],
@@ -9008,6 +9084,7 @@ function store() {
       else
         return sure(i.name, i.price, () => {
           if (!Money.buy(purse, i.id)) return;
+          melden('kauf', i.id);
           sfx('buy');
           toast(i.name + ' gehört jetzt dir');
           bank();
@@ -11211,7 +11288,8 @@ const CRATE = {
   daily: ['#8f5bd6', '#4b2388', '#2a0f55', '#f2c14e'],
   level: ['#ffdf83', '#c98a1a', '#6e4506', '#fff3c4'],
   wood: ['#b57a43', '#744420', '#3a1d0a', '#c9d1d6'],
-  gold: ['#fff0b0', '#e0a22a', '#80530a', '#8fe3ff']
+  gold: ['#fff0b0', '#e0a22a', '#80530a', '#8fe3ff'],
+  dia: ['#f2fcff', '#7cc4ee', '#1f4f8c', '#ffe49a']
 };
 function chest(kind) {
   const [a, b, c, m] = CRATE[kind],
@@ -11220,7 +11298,7 @@ function chest(kind) {
     <path class="beamy" d="M18 44L-8-30h116L82 44z" fill="#fff6cf" fill-opacity=".4"/><path d="M8 42h72l12-7v36l-12 12H8z" fill="${c}"/><path d="M8 42h72v41H8z" fill="url(#${id})"/><path d="M80 42l12-7v36l-12 12z" fill="${c}"/><path d="M80 42l12-7v36l-12 12z" fill="#0003"/><path class="beamy" d="M10 42h70l10-6H20z" fill="#fffbe0"/>
     <path d="M18 42h7v41h-7zM63 42h7v41h-7z" fill="${m}"/><path d="M18 42h2v41h-2zM63 42h2v41h-2z" fill="#fff8"/><path d="M8 78h72v5H8z" fill="#0004"/>
     <g class="lid"><path d="M8 42V30Q8 12 26 12h48q18 0 18 15v8l-12 7z" fill="${c}"/><path d="M8 42V32Q8 15 24 15h40q16 0 16 17v10z" fill="url(#${id})"/><path d="M12 27q3-9 13-9h38q8 0 11 5" stroke="#fff" stroke-opacity=".6" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M18 42V17l7-2v27zM63 42V15l7 2.500V42z" fill="${m}"/><path d="M8 38h72v4H8z" fill="#0003"/>
-    <path d="M35 33h18v18q-9 7-18 0z" fill="${m}" stroke="#0005"/><g transform="translate(37.500 35.500) scale(.4)" fill="#15181a"><use href="#s0" width="32" height="32"/></g></g></svg>`;
+    ${kind === 'dia' ? `<svg x="28" y="24" width="32" height="32" viewBox="0 24 100 76">${EDEL}</svg><path d="M14 18l3 5 5 1-5 2-3 5-2-5-5-2 5-1zM74 10l2 4 4 1-4 2-2 4-2-4-4-2 4-1z" fill="#fff"/>` : `<path d="M35 33h18v18q-9 7-18 0z" fill="${m}" stroke="#0005"/><g transform="translate(37.500 35.500) scale(.4)" fill="#15181a"><use href="#s0" width="32" height="32"/></g>`}</g></svg>`;
 }
 /* Glücksband: zeigt, was drin sein kann, und bleibt genau auf dem Gewinn stehen. Der Gewinn steht vorher fest.
    Die Kacheln sind nach den echten Chancen gezogen, jede Klasse kommt einmal vorbei, aber nie absichtlich direkt neben dem Ziel. */
@@ -11432,6 +11510,145 @@ function unbox(kind) {
     kisteAuf(el, el.querySelector('.in'), kind, z, 1, show);
   };
 }
+/* ---------- Diamanttruhe ----------
+   Drei Schlösser, eins nach dem anderen antippen: erst Chips, dann der Faktor, dann springt die Truhe auf und das Teil kommt heraus. Regeln und Chancen: diamant.js */
+const diaOffen = () => Diamant.offen(life, tale.stars);
+const EDEL =
+    '<path d="M16 30h68l14 20-48 46L2 50z" fill="#8fe0ff"/><path d="M16 30l18 20 16-20zM50 30l16 20 18-20z" fill="#eafaff"/><path d="M2 50h32l16 46z" fill="#5fb8ee"/><path d="M98 50H66L50 96z" fill="#3f8fd0"/><path d="M34 50h32L50 96z" fill="#bdf0ff"/>',
+  edel = innen => `<svg viewBox="0 24 100 76" aria-hidden="true">${EDEL}${innen || ''}</svg>`,
+  SCHLUESSEL = '<circle cx="50" cy="54" r="7" fill="#0d2742"/><path d="M47 57h6l3 17H44z" fill="#0d2742"/>';
+// Klein an Knöpfen und in der Kopfzeile der Boxen-Seite
+const diaText = n => (n > 1 ? `${n} Diamanttruhen` : 'Diamanttruhe');
+function diaKnopf(n) {
+  return n ? `<button class="diaknopf" id="diaauf">${chest('dia')}<span>${diaText(n)}<small>Jetzt öffnen</small></span></button>` : '';
+}
+// danach: was kommt, wenn man fertig ist (sonst die Seite neu zeigen)
+function diaAuf(danach) {
+  wake();
+  const lv = Career.level(life.xp).level,
+    z = Diamant.oeffnen(life, purse, tale.stars, lv);
+  if (!z) return;
+  keepLife();
+  bank();
+  told(Career.track(life, purse, today(), { box: 1 }));
+  const el = $('party'),
+    i = z.item && Money.byId[z.item];
+  el.className = 'dark calmly dia';
+  el.style.setProperty('--p', '#8fe0ff');
+  el.style.setProperty('--glow', 1);
+  el.innerHTML = `<div class="rays"></div><canvas></canvas><div class="diab"><div class="diasum" id="diasum">Diamanttruhe</div><div class="diamitte"><div class="crate">${chest('dia')}</div></div><div class="schloesser">${['Chips', 'Faktor', 'Teil'].map((t, k) => `<button class="schloss" data-k="${k}" ${k ? 'disabled' : ''}><span class="stein">${edel(SCHLUESSEL)}</span><small>${t}</small></button>`).join('')}</div><p class="diatxt" id="diatxt">Drei Schlösser. Tipp das erste an.</p></div>`;
+  el.hidden = false;
+  sfx('crate');
+  vibr(30);
+  const S = [...el.querySelectorAll('.schloss')],
+    sum = $('diasum'),
+    txt = $('diatxt'),
+    da = () => !el.hidden && sum.isConnected,
+    kurz = calm ? 0.25 : 1;
+  const zaehl = (von, bis, ms) =>
+    new Promise(ok => {
+      const t0 = performance.now();
+      (function up(t) {
+        if (!da()) return ok();
+        const q = Math.min(1, Math.max(0, (t - t0) / ms));
+        sum.textContent = '+' + full(Math.round(von + (bis - von) * (1 - (1 - q) ** 3)));
+        q < 1 ? requestAnimationFrame(up) : ok();
+      })(t0);
+    });
+  const brich = (k, zeigt) => {
+    const b = S[k];
+    b.disabled = true;
+    b.classList.add('auf');
+    b.querySelector('.stein').innerHTML = `<b>${zeigt}</b>${calm ? '' : '<i></i>'.repeat(8)}`;
+    sfx('open');
+    vibr([20, 30, 40]);
+  };
+  const frei = (k, t) => {
+    S[k].disabled = false;
+    txt.textContent = t;
+  };
+  S[0].onclick = async () => {
+    brich(0, fmt(z.chips));
+    txt.textContent = `Chips für Level ${lv}`;
+    sfx('win2');
+    await zaehl(0, z.chips, 900 * kurz);
+    if (da()) frei(1, 'Das zweite Schloss vervielfacht deine Chips.');
+  };
+  S[1].onclick = async () => {
+    const b = S[1],
+      st = b.querySelector('.stein'),
+      L = Diamant.MAL.map(x => x[0]);
+    b.disabled = true;
+    b.classList.add('dreht');
+    txt.textContent = 'Wie viel mal …?';
+    // die Faktoren laufen durch, werden langsamer und bleiben auf dem gezogenen stehen
+    const n = calm ? 1 : 17 + L.indexOf(z.mal);
+    for (let k = 0; k <= n; k++) {
+      if (!da()) return;
+      st.innerHTML = `<b>×${k === n ? z.mal : L[k % L.length]}</b>`;
+      sfx('tick');
+      await wait(60 + (k / n) ** 3 * 330);
+    }
+    if (!da()) return;
+    b.classList.remove('dreht');
+    brich(1, '×' + z.mal);
+    sfx(z.mal >= 5 ? 'win3' : 'win2');
+    if (z.mal >= 5) {
+      el.style.setProperty('--glow', 3);
+      vibr([60, 40, 120]);
+      confetti(el.querySelector('canvas'), 'fireworks', 6000);
+    }
+    txt.textContent = z.mal === 10 ? 'Mal zehn! Mehr geht nicht!' : z.mal === 5 ? 'Mal fünf! Wahnsinn!' : `Mal ${z.mal === 3 ? 'drei' : 'zwei'}!`;
+    sum.classList.add('gross');
+    await zaehl(z.chips, z.chips * z.mal, 1200 * kurz);
+    if (da()) frei(2, 'Im letzten Schloss steckt ein Teil.');
+  };
+  S[2].onclick = async () => {
+    brich(2, i ? '✓' : fmt(z.statt));
+    el.querySelector('.crate').classList.add('open');
+    el.style.setProperty('--glow', 4);
+    sfx('big');
+    if (z.statt) await zaehl(z.chips * z.mal, z.summe, 700 * kurz);
+    await wait(650 * kurz);
+    if (!da()) return;
+    const n = diaOffen(),
+      col = i ? TC[i.tier] : '#8fe0ff';
+    el.classList.remove('calmly');
+    el.style.setProperty('--p', col);
+    confetti(el.querySelector('canvas'), i && i.tier === 3 ? 'fireworks' : 'confetti', 7000);
+    el.querySelector('.diab').innerHTML =
+      `${i ? `<div class="diabild">${bigArt(i, 17)}</div><div class="dianame"><b style="--c:${col}">${Money.TIERS[i.tier]}</b>${i.name}</div>` : `<div class="diamitte"><div class="crate open">${chest('dia')}</div></div><div class="dianame">Du hast schon jedes Teil. Dafür gibt es die Chips noch einmal.</div>`}<div class="diasum gross">+${full(z.summe)} Chips</div><div class="wahl2"><button class="act ${n ? 'call' : 'go'}" id="diafertig">Weiter</button>${n ? `<button class="act go" id="dianoch">${n > 1 ? `Noch ${n} öffnen` : 'Nächste öffnen'}</button>` : ''}</div>`;
+    if (i && i.slot === 'win') setTimeout(() => !el.hidden && $('diafertig') && playFx(i.id, [50, 48], [50, 24], 1), 500);
+    const zu = () => {
+      endFx();
+      el.className = '';
+      el.hidden = true;
+      el.innerHTML = '';
+    };
+    $('diafertig').onclick = e => {
+      e.stopPropagation();
+      zu();
+      danach ? danach() : setup(true);
+    };
+    if (n)
+      $('dianoch').onclick = e => {
+        e.stopPropagation();
+        zu();
+        diaAuf(danach);
+      };
+  };
+}
+// Was drin ist und woher man sie bekommt. Von den Nachtgästen steht nur etwas da, wenn man sie schon kennt
+function diaInfo() {
+  const lv = Career.level(life.xp).level,
+    q = n => fmt(Diamant.grund(lv) * n),
+    zeile = (c, t, o) => `<div class="oddrow" style="--c:${c}"><i></i><span>${t}</span><b>${o} %</b></div>`,
+    nacht = !!tale.stars[30],
+    s = Diamant.splitter(tale.stars);
+  sheet(
+    `<div class="oddhead"><b>Diamanttruhe</b><small class="inkl">${q(1)} Chips, wächst mit deinem Level</small></div><div class="oddlist">${Diamant.MAL.map(([m, o], k) => zeile(BC[k + 1], `mal ${m}: ${q(m)} Chips`, o)).join('')}${Diamant.TEIL.map(([t, o]) => zeile(TC[t], 'dazu ein Teil der Klasse ' + Money.TIERS[t], o)).join('')}</div><p><b>Zu kaufen gibt es sie nicht.</b> ${nacht ? `Jeder Stern bei den Nachtgästen ist ein <b>Splitter</b>, ${Diamant.SPLITTER} Splitter ergeben eine Truhe (gerade ${s % Diamant.SPLITTER} von ${Diamant.SPLITTER}). Dazu liegt eine bei jedem Boss, beim letzten sind es drei.` : 'Eine bewacht der Diamantkönig (Story-Level 25), eine liegt im letzten Level der Story.'}</p>`
+  );
+}
 /* ---------- Preise und Truhen ---------- */
 const bigArt = (i, h) =>
   i.slot === 'emote'
@@ -11498,9 +11715,13 @@ function boxPage() {
       purse.chips < c.price ? 'Dafür fehlen dir Chips' : k === 'gold' ? 'Bis Klasse Legendär' : 'Bis Klasse Luxus'
     )
   );
-  return `<div class="cards4">${free.concat(paid).join('')}</div><p class="foot"><span>Gratis-Boxen gibt es für Aufgaben, neue Level und starke Hände.</span><button class="more" id="boxhow">So bekommst du mehr</button></p>`;
+  // Nicht käuflich: Sie liegt nur hier, wenn man eine hat
+  const n = diaOffen(),
+    dia = n ? [card('dia', 'Diamanttruhe', 'Chips mal 2 bis 10', n, `<button class="act go" id="diaauf">Öffnen</button>`, 'Nicht zu kaufen')] : [];
+  return `<div class="cards4 ${n ? 'fuenf' : ''}">${dia.concat(free, paid).join('')}</div><p class="foot"><span>Gratis-Boxen gibt es für Aufgaben, neue Level und starke Hände.</span><button class="more" id="boxhow">So bekommst du mehr</button></p>`;
 }
 function boxOdds(k) {
+  if (k === 'dia') return diaInfo();
   // Chancen einer Box in Ruhe
   const K = Career.CHESTS[k],
     pct = o => String(o).replace('.', ',') + ' %',
@@ -11528,9 +11749,10 @@ function boxOdds(k) {
 }
 const boxHow = () =>
   sheet(
-    `<b>So bekommst du Boxen</b><h4>Tagesbox</h4><ul><li>3 gratis am Tag</li><li>1 je Tagesaufgabe, Lektion und Story-Level</li><li>1 für Flush oder Full House</li></ul><h4>Level-Truhe</h4><ul><li>1 bei jedem neuen Level</li><li>1, wenn du 3 Tagesaufgaben schaffst</li><li>1 je Wochenziel und an Tag 7 deiner Serie</li><li>für gewonnene Story-Duelle</li><li>1 für einen Vierling, 3 für einen Straight Flush</li></ul><p>Kaufen kannst du heute noch ${Career.left(life, 'daily')} Tagesboxen und ${Career.left(life, 'level')} Level-Truhen. Alles nur mit Spielchips, nie mit echtem Geld.</p>`
+    `<b>So bekommst du Boxen</b><h4>Tagesbox</h4><ul><li>3 gratis am Tag</li><li>1 je Tagesaufgabe, Lektion und Story-Level</li><li>1 für Flush oder Full House</li></ul><h4>Level-Truhe</h4><ul><li>1 bei jedem neuen Level</li><li>1, wenn du 3 Tagesaufgaben schaffst</li><li>1 je Wochenziel und an Tag 7 deiner Serie</li><li>für gewonnene Story-Duelle</li><li>1 für einen Vierling, 3 für einen Straight Flush</li></ul><h4>Diamanttruhe</h4><ul><li>nicht zu kaufen</li><li>eine beim Diamantkönig (Story-Level 25), eine im letzten Level der Story${tale.stars[30] ? '</li><li>eine je Boss der Nachtgäste und eine je 10 Sterne dort' : ''}</li></ul><p>Kaufen kannst du heute noch ${Career.left(life, 'daily')} Tagesboxen und ${Career.left(life, 'level')} Level-Truhen. Alles nur mit Spielchips, nie mit echtem Geld.</p>`
   );
 function boxWire(el) {
+  if ($('diaauf')) $('diaauf').onclick = () => diaAuf();
   el.querySelectorAll('[data-odds]').forEach(
     b =>
       (b.onclick = () => {
@@ -12646,7 +12868,7 @@ function storyMap() {
     RUN = LV.filter(x => !!x.dark === !!l.dark),
     sum = RUN.reduce((a, x) => a + (tale.stars[x.id] || 0), 0),
     busy = games.story && games.story.story === l.id && tour,
-    rw = Story.reward(l, factor());
+    rw = storyPreis(l);
   const T = Object.entries(Story.TOPICS).map(([k, [n, go]]) => {
       const s = tale.stats[k];
       return { n, go, q: s && s[1] >= 4 ? s[0] / s[1] : null };
@@ -12665,7 +12887,7 @@ function storyMap() {
         )
         .join('')}</div>
     <div id="skill"><b>Deine Stärken</b> <span style="color:#b9cdc0">${sum} von ${RUN.length * 3} Sternen</span><div>${T.map(t => bar(t.n, t.q || 0, t.q === null ? '–' : pc(t.q), weak && t === weak && t.q < 0.85 ? 'n' : '')).join('')}</div></div><div class="duo">${weak && weak.q < 0.85 && Story.unlocked(tale, weak.go) ? `<button class="set" id="weak">Schwäche üben: ${weak.n}</button>` : ''}</div></div>
-    <div><div id="brief" class="box"><h3>${num(l)}. ${l.title}</h3><p>${l.rule}</p><p><b>Ziel:</b> ${Story.goalText(l)} ${filmFrage(l)}</p>${l.lesson && Lessons.LESSONS[l.lesson - 1] ? `<p class="q">Dazu passt Lektion ${l.lesson}: <button id="tolearn" style="text-decoration:underline;color:var(--gold);font-weight:600">${Lessons.LESSONS[l.lesson - 1].title}${know.done[l.lesson] ? ' ✓' : ''}</button></p>` : ''}<p class="q">${{ tipp: 'Mit Tipps und Erklärungen.', after: 'Ohne Tipps, mit Erklärung nach jeder Entscheidung.', end: 'Ohne Hilfe. Auswertung erst am Ende.' }[l.help]} ${tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern: ${full(rw.star)} Chips.` : '') : `Belohnung: ${full(rw.chips)} Chips, ${rw.xp} Erfahrung.`}</p><button class="act go" id="go">${busy ? 'Weiterspielen' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button></div></div>`;
+    <div><div id="brief" class="box"><h3>${num(l)}. ${l.title}</h3><p>${l.rule}</p><p><b>Ziel:</b> ${Story.goalText(l)} ${filmFrage(l)}</p>${l.lesson && Lessons.LESSONS[l.lesson - 1] ? `<p class="q">Dazu passt Lektion ${l.lesson}: <button id="tolearn" style="text-decoration:underline;color:var(--gold);font-weight:600">${Lessons.LESSONS[l.lesson - 1].title}${know.done[l.lesson] ? ' ✓' : ''}</button></p>` : ''}<p class="q">${{ tipp: 'Mit Tipps und Erklärungen.', after: 'Ohne Tipps, mit Erklärung nach jeder Entscheidung.', end: 'Ohne Hilfe. Auswertung erst am Ende.' }[l.help]} ${tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern: ${full(rw.star)} Chips.` : '') : `Belohnung: ${full(rw.chips)} Chips, ${rw.xp} Erfahrung${Diamant.PREIS[l.id] ? ' und eine <b class="diaw">Diamanttruhe</b>' : ''}.`}</p><button class="act go" id="go">${busy ? 'Weiterspielen' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button></div></div>`;
   if ($('chap'))
     [...$('chap').children].forEach((b, i) => {
       if (i < Story.CHAPTERS.length)
@@ -12783,10 +13005,11 @@ function finale(l, c) {
   save();
   const first = !tale.stars[l.id],
     before = tale.stars[l.id] || 0,
-    rw = Story.reward(l, factor()),
+    rw = storyPreis(l),
     a = Story.accuracy(tour),
     el = $('talk'),
     next = Story.LEVELS[l.id];
+  const diaVor = diaOffen();
   if (c.win) {
     tale.stars[l.id] = Math.max(before, c.stars);
     keepTale();
@@ -12794,6 +13017,7 @@ function finale(l, c) {
     if (first) {
       Money.cash(purse, rw.chips);
       life[l.goal.duel ? 'chests' : 'boxes']++;
+      if (l.goal.duel && !c.unlucky) melden('duell', l.id); // nach Level 25 nimmt presse.js nichts mehr an
       told(Career.gain(life, purse, rw.xp).news);
       if (l.id === 25 && !Money.owns(purse, 'aura_legend')) {
         purse.own.push('aura_legend');
@@ -12816,14 +13040,20 @@ function finale(l, c) {
   const won = c.win && first ? Story.SECRETS.filter(x => x.need === l.id) : [],
     bad = tour.bad.sort((x, y) => x.x - y.x).slice(0, 3),
     stand = l.goal.art ? Nachtregeln.stand(tour, l, S) : '',
+    splitter =
+      l.dark && c.stars > before
+        ? ` · +${c.stars - before} Splitter (${Diamant.splitter(tale.stars) % Diamant.SPLITTER < c.stars - before ? 'Truhe voll!' : `${Diamant.splitter(tale.stars) % Diamant.SPLITTER} von ${Diamant.SPLITTER}`})`
+        : '',
+    diaNeu = diaOffen() > diaVor,
     result = () => {
       el.onclick = null;
-      el.innerHTML = `<div class="res"><h2>${c.win ? (c.unlucky ? 'Pech gehabt, stark gespielt' : 'Geschafft!') : 'Noch nicht ganz'}</h2><div>${starRow(c.stars, true)}</div><div style="font-size:calc(var(--u)*2.2)">${l.goal.art ? nachtErgebnis(l, c, stand) : tour.n ? pc(a) + ' richtige Entscheidungen' : ''}${c.win && first ? ` · +${full(rw.chips)} Chips · +${rw.xp} Erfahrung · 1 ${l.goal.duel ? 'Level-Truhe' : 'Box'}` : ''}${!c.win && l.goal.count ? `, nötig sind ${pc(l.pass)}` : ''}${c.win ? '' : ' ' + filmFrage(l)}${offen && !neu ? `<br>${byId[l.nacht].name} kommt erst an deinen Tisch, wenn du ${l.nacht === 'baba' ? 'sie' : 'ihn'} schlägst.` : ''}</div></div>${bad.length ? `<div class="err"><b>${c.win && c.stars === 3 ? 'Kleinigkeiten' : 'Das kannst du besser machen'}</b>${bad.map(b => `<p><b>${b.hand}:</b> ${b.did}${b.same ? '' : ', besser ' + b.best}. ${b.why}</p>`).join('')}</div>` : ''}<div class="btns">${neu ? `<button class="act go">${byId[l.nacht].name} freischalten</button>` : '<button class="act fold">Übersicht</button><button class="act call">Noch einmal</button>'}${neu ? '' : won.length ? `<button class="act go">${l.id === 30 ? 'Moment … was ist das?' : 'Geheimer Preis!'}</button>` : c.win && next ? '<button class="act go">Nächstes Level</button>' : ''}</div>`;
+      el.innerHTML = `<div class="res"><h2>${c.win ? (c.unlucky ? 'Pech gehabt, stark gespielt' : 'Geschafft!') : 'Noch nicht ganz'}</h2><div>${starRow(c.stars, true)}</div><div style="font-size:calc(var(--u)*2.2)">${l.goal.art ? nachtErgebnis(l, c, stand) : tour.n ? pc(a) + ' richtige Entscheidungen' : ''}${c.win && first ? ` · +${full(rw.chips)} Chips · +${rw.xp} Erfahrung · 1 ${l.goal.duel ? 'Level-Truhe' : 'Box'}` : ''}${splitter}${!c.win && l.goal.count ? `, nötig sind ${pc(l.pass)}` : ''}${c.win ? '' : ' ' + filmFrage(l)}${offen && !neu ? `<br>${byId[l.nacht].name} kommt erst an deinen Tisch, wenn du ${l.nacht === 'baba' ? 'sie' : 'ihn'} schlägst.` : ''}</div></div>${bad.length ? `<div class="err"><b>${c.win && c.stars === 3 ? 'Kleinigkeiten' : 'Das kannst du besser machen'}</b>${bad.map(b => `<p><b>${b.hand}:</b> ${b.did}${b.same ? '' : ', besser ' + b.best}. ${b.why}</p>`).join('')}</div>` : ''}${diaNeu ? diaKnopf(diaOffen()) : ''}<div class="btns">${neu ? `<button class="act go">${byId[l.nacht].name} freischalten</button>` : '<button class="act fold">Übersicht</button><button class="act call">Noch einmal</button>'}${neu ? '' : won.length ? `<button class="act go">${l.id === 30 ? 'Moment … was ist das?' : 'Geheimer Preis!'}</button>` : c.win && next ? '<button class="act go">Nächstes Level</button>' : ''}</div>`;
       el.hidden = false;
       sfx(c.win ? (c.stars === 3 ? 'win3' : 'win2') : 'lose');
       if (c.win && c.stars === 3) effect('confetti');
       const b = el.querySelectorAll('.btns button');
       tour = null;
+      if ($('diaauf')) $('diaauf').onclick = () => diaAuf(() => $('diaauf') && $('diaauf').remove());
       const danach = () => (won.length ? reveal(l, won, next) : ((lvNow = next ? next.id : l.id), setup(true)));
       if (neu) {
         b[0].onclick = () => nachtFrei(l.nacht, danach, won);
@@ -12961,7 +13191,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798590978';
+const BUILD = '1798592345';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -13410,7 +13640,7 @@ function sell(id, fertig) {
     weg = i.x === 'fest' && !Feste.open(id);
   if (!v || !Money.owns(purse, id)) return;
   sheet(
-    `<b>Wirklich verkaufen?</b><p><b>${i.name}</b> für <b style="color:var(--gold)">${full(v)} Chips</b></p><p>${kiste ? 'Es kam aus einer Truhe, darum gibt es höchstens 80 % vom Preis der Truhe. ' : ''}${weg ? 'Zurückkaufen kannst du es erst, wenn das Fest wieder da ist.' : `Zurückkaufen kostet ${full(i.price)} Chips.`}</p><button class="act go" id="yes">Ja, verkaufen</button>`
+    `<b>Wirklich verkaufen?</b><p><b>${i.name}</b> für <b style="color:var(--gold)">${full(v)} Chips</b></p><p>${kiste ? `Es kam aus einer Truhe, darum gibt es höchstens ${full(v)} Chips. ` : ''}${weg ? 'Zurückkaufen kannst du es erst, wenn das Fest wieder da ist.' : `Zurückkaufen kostet ${full(i.price)} Chips.`}</p><button class="act go" id="yes">Ja, verkaufen</button>`
   );
   cancel();
   $('yes').onclick = () => {
@@ -14324,13 +14554,14 @@ function nachtSeite(l, busy) {
     RUN = LV.filter(x => x.dark),
     KAP = Nacht.IDS.map(nachtLevel),
     sum = RUN.reduce((a, x) => a + (tale.stars[x.id] || 0), 0),
-    rw = Story.reward(l, factor()),
+    rw = storyPreis(l),
+    voll = Diamant.SPLITTER,
     frei = nachtFreie(),
     offen = c => Story.unlocked(tale, RUN.find(x => x.chapter === c).id),
     b = l.nacht && byId[l.nacht],
     el = $('tale');
   el.className = 'nachts';
-  el.innerHTML = `<div class="nkopf"><b>Die Nachtgäste</b>${DEMO ? '<span>Vorschau</span>' : `<span>${frei.length} von 6 gehören zu deiner Runde</span>`}<span>★ ${sum} von ${RUN.length * 3}</span><i class="weit"></i>${DEMO ? '<button class="set echt">Zum echten Spiel</button><button class="set" id="dstimmen">🔊 Stimmen</button><button class="set" id="dszene">▶ Film</button><button class="set" id="dneu">Von vorn</button>' : '<button class="set" id="nfilm">▶ Film</button>'}<button class="set" id="round">Zurück zu Runde 1</button></div>
+  el.innerHTML = `<div class="nkopf"><b>Die Nachtgäste</b>${DEMO ? '<span>Vorschau</span>' : `<span>${frei.length} von 6 gehören zu deiner Runde</span>`}<span>★ ${sum} von ${RUN.length * 3}</span><button class="dspl" id="dspl" aria-label="Diamanttruhe">${chest('dia')}<i style="--v:${((sum % voll) / voll) * 100}%"></i><b>${sum % voll} von ${voll} Splittern</b></button><i class="weit"></i>${DEMO ? '<button class="set echt">Zum echten Spiel</button><button class="set" id="dstimmen">🔊 Stimmen</button><button class="set" id="dszene">▶ Film</button><button class="set" id="dneu">Von vorn</button>' : '<button class="set" id="nfilm">▶ Film</button>'}<button class="set" id="round">Zurück zu Runde 1</button></div>
   <div class="nreihe">${KAP.map((x, i) => {
     const g = byId[x.nacht],
       hab = frei.includes(x.nacht),
@@ -14347,7 +14578,7 @@ function nachtSeite(l, busy) {
     b
       ? `<p class="nregel2"><i>${NBILD[b.id]}</i><span><b>${Nacht.REGEL[b.id][0]}:</b> ${Nacht.REGEL[b.id][1]}</span></p><p><b>Ziel:</b> Gewinn das Duell. Nach ${l.goal.duel} Händen zählt, wer mehr Chips hat.</p>`
       : nachtAufgabe(l)
-  }</div><div class="nstart"><button class="act go" id="go">${busy ? 'Weiterspielen' : b ? 'Duell starten' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button><p class="q">${b && !frei.includes(b.id) ? `Preis: ${b.name}${tale.stars[l.id] ? '' : ` und ${full(rw.chips)} Chips`}` : tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern ${full(rw.star)} Chips` : 'Alle Sterne geholt') : `${full(rw.chips)} Chips, ${rw.xp} Erfahrung`}</p></div></div></div>`;
+  }</div><div class="nstart"><button class="act go" id="go">${busy ? 'Weiterspielen' : b ? 'Duell starten' : tale.stars[l.id] ? 'Noch einmal' : 'Level starten'}</button><p class="q">${b && !frei.includes(b.id) ? `Preis: ${b.name}${tale.stars[l.id] ? '' : `, ${full(rw.chips)} Chips und <b class="diaw">${Diamant.PREIS[l.id] > 1 ? Diamant.PREIS[l.id] + ' Diamanttruhen' : 'eine Diamanttruhe'}</b>`}` : tale.stars[l.id] ? (tale.stars[l.id] < 3 ? `Je neuem Stern ${full(rw.star)} Chips und 1 <b class="diaw">Splitter</b>` : 'Alle Sterne geholt') : `<b>${full(rw.chips)} Chips</b>, ${rw.xp} Erfahrung,<br>bis zu 3 <b class="diaw">Splitter</b>`}</p></div></div></div>`;
   const zu = x => {
     lvNow = x.id;
     sfx('card');
@@ -14366,6 +14597,10 @@ function nachtSeite(l, busy) {
     .querySelectorAll('button')
     .forEach(q => (q.onclick = () => zu(LV[+q.dataset.l - 1])));
   if ($('nfilm')) $('nfilm').onclick = nachtFilm;
+  $('dspl').onclick = () => {
+    sfx('tap');
+    diaInfo();
+  };
   if (DEMO) demoKnoepfe();
   else nachtGruss();
 }
@@ -16192,7 +16427,7 @@ async function befriend(name) {
 const ZEITUNG =
   '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.500 9h6M7.500 12.500h6M7.500 16h3.500"/></svg>';
 const kurierMarke = () => today() + ' ' + Kurier.NEUES[0][1], // auch eine frische Nachricht am selben Tag macht den Punkt wieder rot
-  kurierNeu = () => life.kurier !== kurierMarke();
+  kurierNeu = () => life.kurier !== kurierMarke() || !!honorarOffen();
 const kurierKnopf = () => `<button class="set ${kurierNeu() ? 'neuer' : ''}" id="clubzeit" aria-label="Clubzeitung lesen">${ZEITUNG}</button>`;
 function kurier() {
   const e = $('kurier'),
@@ -16209,13 +16444,18 @@ function kurier() {
     art = (t, x, cls = '', bild = '') => `<article class="${cls}">${bild}<h3>${esc(t)}</h3><p>${esc(x)}</p></article>`,
     K = byId[A.klatsch[0]];
   e.innerHTML = `<div class="blatt"><header><span>Nr. ${A.nr}</span><h2>Pokertisch-Kurier</h2><span>${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</span></header>
-    <div class="spalten">${art(A.haupt.titel, A.haupt.text, 'gross', A.haupt.karten ? `<span class="kk">${A.haupt.karten.map(c => card(c)).join('')}</span>` : `<span class="ava foto">${Faces.me(purse.wear, purse.look)}</span>`)}${A.woche ? art(A.woche.titel, A.woche.text) : ''}${art(A.klatsch[1], A.klatsch[2], '', K ? `<span class="ava foto">${face(K.id)}</span>` : '')}${A.meldung ? art(A.meldung[0], A.meldung[1]) : ''}${A.neu.length ? `<article class="neu"><h4>Neu im Spiel</h4>${A.neu.map(n => `<p><b>${n[1]}.</b> ${n[2]}</p>`).join('')}</article>` : ''}<article><h4>Horoskop</h4>${A.horoskop.map(h => `<p><b class="${'♥♦'.includes(h[0]) ? 'rot' : ''}">${h[0]} ${h[1]}:</b> ${h[2]}</p>`).join('')}</article><article><h4>Wetter</h4><p>${A.wetter}</p></article><article><h4>Kleinanzeigen</h4>${A.anzeigen.map(a => `<p class="anz">${a}</p>`).join('')}</article><article><h4>Tipp des Tages</h4><p>${A.tipp}</p></article></div></div><button id="kurierzu" aria-label="Zeitung schließen">×</button>`;
+    ${presseTeil()}<div class="spalten">${art(A.haupt.titel, A.haupt.text, 'gross', A.haupt.karten ? `<span class="kk">${A.haupt.karten.map(c => card(c)).join('')}</span>` : `<span class="ava foto">${Faces.me(purse.wear, purse.look)}</span>`)}${A.woche ? art(A.woche.titel, A.woche.text) : ''}${art(A.klatsch[1], A.klatsch[2], '', K ? `<span class="ava foto">${face(K.id)}</span>` : '')}${A.meldung ? art(A.meldung[0], A.meldung[1]) : ''}${A.neu.length ? `<article class="neu"><h4>Neu im Spiel</h4>${A.neu.map(n => `<p><b>${n[1]}.</b> ${n[2]}</p>`).join('')}</article>` : ''}<article><h4>Horoskop</h4>${A.horoskop.map(h => `<p><b class="${'♥♦'.includes(h[0]) ? 'rot' : ''}">${h[0]} ${h[1]}:</b> ${h[2]}</p>`).join('')}</article><article><h4>Wetter</h4><p>${A.wetter}</p></article><article><h4>Kleinanzeigen</h4>${A.anzeigen.map(a => `<p class="anz">${a}</p>`).join('')}</article><article><h4>Tipp des Tages</h4><p>${A.tipp}</p></article></div></div><button id="kurierzu" aria-label="Zeitung schließen">×</button>`;
   e.hidden = false;
+  presseWire(e);
   e.onclick = v => {
     if (v.target !== e && v.target.id !== 'kurierzu') return; // daneben getippt oder auf das Kreuz
     e.hidden = true;
     e.innerHTML = '';
     sfx('card');
+    if (e.dataset.neu) {
+      delete e.dataset.neu;
+      setup(true);
+    }
   };
   if (da) return;
   sfx('turn');
@@ -16238,6 +16478,138 @@ function kurier() {
   loadBoard().then(neu => {
     if (neu && !e.hidden && !e.querySelector('.blatt').scrollTop) kurier();
   });
+}
+/* ---------- Spieler in der Clubzeitung ----------
+   Jedes Handy schreibt auf, was sein Spieler Besonderes geschafft hat (life.pr, Regeln und Texte in presse.js). world_board() bringt die Meldungen der anderen mit.
+   life.hon Tag des letzten Honorars, life.hruf Tag des letzten Hinweises, life.ps = [Level, Serie, Maschinen, Watten-Siege] beim letzten Blick,
+   life.kw = {d Tag, z Ziel in Big Blinds, n von wem, b bester Pot seitdem, ok geschafft}: die Wette des Tages gilt, sobald man die Zeitung aufschlägt */
+function melden(art, a, b) {
+  life.pr = Presse.merken(Presse.sauber(life.pr), today(), art, a, b);
+  keepLife();
+}
+// Level, Serie und Watten: der Vergleich mit dem letzten Blick reicht
+function presseStand() {
+  const alt = life.ps,
+    neu = [Career.level(life.xp).level, (life.run && life.run.n) || 0, watt.st.mach || 0, watt.st.w || 0];
+  if (alt && alt.join() === neu.join()) return;
+  life.ps = neu;
+  if (alt) {
+    if (neu[0] > alt[0]) melden('lv', neu[0]);
+    if (neu[1] > alt[1] && [7, 10, 14, 21, 30, 40, 50, 75, 100, 150, 200, 250, 300, 365].includes(neu[1])) melden('serie', neu[1]);
+    if (neu[2] > alt[2]) melden('mach', neu[2] - alt[2]);
+    if (neu[3] > alt[3]) melden('watt', neu[3] - alt[3]);
+  }
+  keepLife();
+}
+// Nach jeder echten Pokerhand, mine = eigener Gewinn
+function presseHand(mine) {
+  if (!mine) return;
+  const me = S.players[0],
+    bb = Math.round(mine / S.bb),
+    alle = (me.hole || []).concat(S.board || []),
+    k = life.kw;
+  if (bb >= 20) melden('pot', mine, Math.min(5000, bb));
+  if (!me.folded && alle.length === 7) {
+    const s = P.evaluate(alle),
+      art = s >> 16 === ((8 << 4) | 14) ? 9 : s >> 20;
+    if (art > 5) melden('blatt', art);
+  }
+  if (!k || k.d !== today() || k.ok) return;
+  k.b = Math.max(k.b || 0, bb);
+  if (bb > k.z) {
+    const n = Presse.gewinn(life);
+    k.ok = n;
+    purse.chips += n;
+    bank();
+    setTimeout(() => {
+      toast(`Wette des Kuriers gewonnen: ${bb} Big Blinds! +${full(n)} Chips`);
+      sfx('bonus');
+    }, 1800);
+  }
+  keepLife();
+}
+const presseLeute = () =>
+  [{ name: purse.name || 'Du', ich: 1, pr: life.pr, wk: life.wk, look: purse.look, wear: purse.wear }].concat(
+    board.all.map(f => ({ name: f.name, pr: f.pr, wk: f.wk, look: f.look, wear: f.wear }))
+  );
+const duellName = id => {
+  const l = Story.LEVELS[id - 1],
+    b = l && l.goal.duel && byId[l.foes[0]];
+  return b ? b.name : 'der Boss';
+};
+// Nur mit Konto und wenn die Liste von heute ist, sonst stünde man allein auf der Seite
+const presseHeute = () =>
+  window.Net && Net.me && !DEMO && board.all.length ? Presse.blatt(presseLeute(), today(), monday(), duellName) : { liste: [], eil: null };
+function honorarOffen() {
+  if (life.hon === today() || new Date(board.at || 0).toLocaleDateString('sv') !== today()) return null;
+  return presseHeute().liste.find(x => x.ich && x.platz !== undefined) || null;
+}
+// Nach dem Laden der Rangliste: Hinweis, einmal am Tag und nicht mitten in einer Hand
+function presseRuf() {
+  if (life.hruf === today() || $('setup').hidden || !honorarOffen()) return;
+  life.hruf = today();
+  keepLife();
+  toast('Du stehst heute in der Zeitung! Dein Honorar liegt bereit.');
+  const k = $('clubzeit');
+  if (k) k.classList.add('neuer');
+}
+function wetteHeute() {
+  const w = Presse.wette(presseLeute(), today()),
+    k = life.kw;
+  if (!k || k.d !== today() || (!k.ok && !k.n && w.n)) {
+    life.kw = Object.assign({ d: today(), b: (k && k.d === today() && k.b) || 0 }, w);
+    keepLife();
+  }
+  return life.kw;
+}
+/* Oberer Teil der Zeitung: Eilmeldung, bis zu drei Spieler, die Wette */
+function presseTeil() {
+  const B = presseHeute(),
+    P0 = presseLeute(),
+    geld = honorarOffen(),
+    k = wetteHeute(),
+    n = Presse.gewinn(life);
+  const bild = x => {
+    const p = P0.find(q => q.name === x.name) || {};
+    return `<span class="ava foto">${Faces.me(p.wear || {}, p.look || {})}</span>`;
+  };
+  const leute = B.liste.map(
+    x =>
+      `<article class="${x.ich ? 'binich' : ''}">${bild(x)}<h3>${esc(x.titel)}</h3><p>${esc(x.text)}</p>${
+        x.ich && x.platz !== undefined
+          ? geld
+            ? `<button class="honb" id="honb">Honorar abholen<b>${full(Presse.honorar(life, x.platz))} Chips</b></button>`
+            : life.hon === today()
+              ? '<b class="bezahlt">Honorar bezahlt</b>'
+              : ''
+          : ''
+      }</article>`
+  );
+  const wer = k.n
+    ? `<b>Wer überbietet ${esc(k.n)}?</b> Ein Pot mit ${full(k.bb)} Big Blinds war es ${k.wann}. ${k.z === k.bb ? 'Hol dir heute einen größeren' : `Hol dir heute einen mit mehr als <b>${full(k.z)}</b>`}`
+    : `<b>Gesucht: der Pot des Tages.</b> Hol dir heute einen mit mehr als <b>${full(k.z)} Big Blinds</b>`;
+  return `${B.eil ? `<p class="eilm"><b>Eilmeldung</b> ${esc(B.eil.titel)}</p>` : ''}${leute.length ? `<section class="promi p${leute.length}">${leute.join('')}</section>` : ''}<section class="coupon ${k.ok ? 'fertig' : ''}"><p>${
+    k.ok
+      ? `<b>Wette gewonnen!</b> Dein Pot: ${full(k.b)} Big Blinds. Die Redaktion zieht den Hut.${window.Net && Net.me ? ' Vielleicht stehst du morgen hier oben.' : ''}`
+      : `${wer}, dann zahlt die Redaktion.${k.b ? ` Dein bester bisher: ${full(k.b)}.` : ''}`
+  }</p><strong>${k.ok ? '+' + full(k.ok) : full(n)}<small>Chips</small></strong></section>`;
+}
+function presseWire(e) {
+  const b = $('honb');
+  if (!b) return;
+  b.onclick = () => {
+    const x = honorarOffen();
+    if (!x) return;
+    const n = Presse.honorar(life, x.platz);
+    life.hon = today();
+    purse.chips += n;
+    keepLife();
+    bank();
+    sfx('bonus');
+    toast(`Honorar: +${full(n)} Chips`);
+    b.outerHTML = '<b class="bezahlt frischb">Honorar bezahlt</b>';
+    e.dataset.neu = 1; // beim Schließen den Kontostand im Club erneuern
+  };
 }
 /* ---------- Siegeffekte am gestellten Tisch ansehen ----------
    Echter Raum, echte Karten, echte Auszahlung, aber nichts wird gespeichert, bewegt oder gezählt. Zwei Wege hierher:
@@ -21517,7 +21889,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798590978"></script>
+<script src="install.js?v=1798592345"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

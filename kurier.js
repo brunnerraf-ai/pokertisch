@@ -3,6 +3,11 @@
 (function (root) {
   'use strict';
   const NEUES = [
+    [
+      '2026-12-30',
+      'Du in der Zeitung',
+      'Großer Pot oder neues Level? Dann steht es morgen hier, mit Honorar für dich. Oben wartet jeden Tag eine Wette.'
+    ],
     ['2026-12-30', 'Kleider zu Chips', 'Im Kleiderschrank hat jedes Teil ein Preisschild. Tipp darauf und mach es zu Chips.'],
     [
       '2026-12-29',
