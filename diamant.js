@@ -10,19 +10,19 @@
   const PREIS = { 25: 1, 30: 1, 35: 1, 40: 1, 45: 1, 50: 1, 55: 1, 60: 3 },
     SPLITTER = 10,
     MAL = [
-      [2, 55],
-      [3, 30],
-      [5, 12],
+      [2, 60],
+      [3, 27],
+      [5, 10],
       [10, 3]
     ],
     TEIL = [
-      [2, 70],
-      [3, 30]
+      [2, 85],
+      [3, 15]
     ]; // [Klasse, Prozent]
   const splitter = st => Object.keys(st).reduce((a, k) => a + (+k > 30 ? st[k] || 0 : 0), 0),
     verdient = st => Object.keys(PREIS).reduce((a, k) => a + (st[k] ? PREIS[k] : 0), 0) + Math.floor(splitter(st) / SPLITTER),
     offen = (c, st) => Math.max(0, verdient(st) - (c.dia || 0)),
-    grund = lv => Math.round((500000 + 4000 * lv * lv) / 10000) * 10000;
+    grund = lv => Math.round((250000 + 2000 * lv * lv) / 10000) * 10000; // am 30.12. halbiert, die Truhe war zu stark
   const zieh = l => {
     let r = P.rnd() * 100;
     for (const [x, o] of l) if ((r -= o) < 0) return x;
@@ -46,7 +46,17 @@
     c.dia = (c.dia || 0) + 1; // zuletzt: geht vorher etwas schief, ist die Truhe nicht weg
     return { chips, mal, item, statt, summe: chips * mal + statt };
   }
-  const api = { PREIS, SPLITTER, MAL, TEIL, splitter, verdient, offen, grund, oeffnen };
+  // Für die Walze: eine Folge mit den echten Chancen, an Stelle ziel steht der gezogene Faktor
+  const folge = (n, ziel, mal) => Array.from({ length: n }, (_, i) => (i === ziel ? mal : zieh(MAL)));
+  // Nur zum Ansehen: echte Chancen, aber nichts wird gutgeschrieben
+  function probe(lv) {
+    const chips = grund(lv),
+      mal = zieh(MAL),
+      t = zieh(TEIL),
+      l = M.ITEMS.filter(x => x.tier === t && x.price && x.x !== 'fest');
+    return { chips, mal, item: l[Math.floor(P.rnd() * l.length)].id, statt: 0, summe: chips * mal };
+  }
+  const api = { probe, folge, PREIS, SPLITTER, MAL, TEIL, splitter, verdient, offen, grund, oeffnen };
   if (node) module.exports = api;
   else root.Diamant = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
