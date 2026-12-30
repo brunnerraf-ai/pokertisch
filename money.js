@@ -16,7 +16,16 @@
     ['Diamant', 1000000, 4, '#c79bff']
   ].map(([name, bb, min, color], id) => ({ id, name, bb, sb: bb / 2, buy: bb * 100, min, color }));
   const TIERS = ['Günstig', 'Mittel', 'Luxus', 'Legendär'];
-  const SLOTS = { hat: 'Kopf', glasses: 'Brille', chain: 'Kette', suit: 'Outfit', aura: 'Aura', back: 'Karten', win: 'Siege', emote: 'Emotes' },
+  const SLOTS = {
+      hat: 'Kopf',
+      glasses: 'Brille',
+      chain: 'Kette',
+      suit: 'Outfit',
+      aura: 'Aura',
+      back: 'Kartenrücken',
+      win: 'Siegeffekte',
+      emote: 'Emotes'
+    },
     DECO = ['back', 'win']; // DECO: Kartenrücken und Siegeffekte. Zählen nicht zum Stil, in Truhen selten (DECO_ODDS in career.js)
   const I = (id, slot, tier, price, name, x) => ({ id, slot, tier, price, name, x });
   const ITEMS = [
