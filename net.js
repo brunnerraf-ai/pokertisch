@@ -82,7 +82,7 @@
     try {
       r = await slow(
         (async () => {
-          if (FAKE) return fake('fn', Object.assign({ op, av: 2 }, d), halt.signal);
+          if (FAKE) return fake('fn', Object.assign({ op, av: 3 }, d), halt.signal);
           const { data } = await sb.auth.getSession(),
             q = await fetch(URL0 + '/functions/v1/poker', {
               method: 'POST',
@@ -92,7 +92,7 @@
                 apikey: KEY0,
                 authorization: 'Bearer ' + (data.session ? data.session.access_token : '')
               },
-              body: JSON.stringify(Object.assign({ op, av: 2 }, d)) // av: ab 2 kennt dieses Handy den Schlagwechsel
+              body: JSON.stringify(Object.assign({ op, av: 3 }, d)) // av: ab 2 kennt dieses Handy den Schlagwechsel
             });
           return q.json();
         })(),
@@ -359,6 +359,28 @@
       chan = null;
     }
   }
+  /* Live-Leitung für Nachrichten unter Freunden: meldet nur, dass etwas da ist. Fällt sie aus, bringt das Lebenszeichen die Post spätestens nach 20 Sekunden */
+  let brief = null;
+  function post(f) {
+    if (FAKE || !meta || brief) return;
+    const ich = (brief = {});
+    sb.auth
+      .getSession()
+      .then(({ data }) => {
+        if (brief !== ich) return;
+        if (!data.session) return void (brief = null);
+        sb.realtime.setAuth(data.session.access_token);
+        ich.k = sb
+          .channel('post-' + meta.id)
+          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: 'an=eq.' + meta.id }, () => f())
+          .subscribe();
+      })
+      .catch(() => (brief = null));
+  }
+  function postZu() {
+    if (brief && brief.k) sb.removeChannel(brief.k);
+    brief = null;
+  }
   const credits = async () => {
     if (FAKE) return fake('credits');
     const { data, error } = await slow(sb.from('credits').select('id,seat,amount'));
@@ -396,6 +418,8 @@
     sync,
     watch,
     unwatch,
+    post,
+    postZu,
     look,
     credits,
     ack,

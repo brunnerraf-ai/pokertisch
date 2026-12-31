@@ -456,7 +456,7 @@
       strong: mine && s.result.shown && mine.category >= 3 ? 1 : 0,
       clean: verdicts.length && !count(v => v.v === 'bad') ? 1 : 0,
       flop: (!me.folded && s.board.length >= 3) || verdicts.some(v => v.street && v.street !== 'preflop') ? 1 : 0,
-      river: !me.folded && s.board.length === 5 ? 1 : 0,
+      river: !me.folded && s.street === 'river' ? 1 : 0,
       pre: count(v => v.v === 'good' && v.street === 'preflop'),
       foldgood: count(v => v.v === 'good' && v.type === 'fold'),
       callgood: count(v => v.v === 'good' && v.type === 'call'),

@@ -490,6 +490,11 @@
       osc('sine', 1865, 0.045, 0.26, 0.08, { a: 0.002, wet: 1 });
       thud(0, 0.12, 150);
     },
+    // Neue Nachricht: zwei kurze helle Töne
+    post: () => {
+      mallet(784, 0, 0.17, 0.35);
+      mallet(1175, 0.09, 0.15, 0.55);
+    },
     turn: () => {
       mallet(392, 0, 0.15, 0.45);
       mallet(523, 0.11, 0.15, 0.6);

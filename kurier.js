@@ -4,6 +4,16 @@
   'use strict';
   const NEUES = [
     [
+      '2026-12-31',
+      'Der Spielesaal ist offen',
+      'Rechts im Club auf „Spiele“ tippen: Omaha, Kreuzpoker, Stirnpoker und fünf weitere. Allein oder online mit Freunden.'
+    ],
+    [
+      '2026-12-31',
+      'Zweimal laufen lassen',
+      'Alles drin? Dann such dir aus, ob der Rest der Karten einmal, zweimal oder viermal kommt. Jeder Lauf zählt seinen Teil.'
+    ],
+    [
       '2026-12-30',
       'Du in der Zeitung',
       'Großer Pot oder neues Level? Dann steht es morgen hier, mit Honorar für dich. Oben wartet jeden Tag eine Wette.'

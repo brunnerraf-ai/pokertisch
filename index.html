@@ -783,7 +783,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #stage{background:#08090a}
 #roomc,#tablec{inset:0;width:100%;height:100%;display:block}
 /* Menüs und Gespräche liegen direkt im Raum, der Tisch ist dann verdeckt */
-#stage#stage.ist-setup:not(.ist-voll)>:not(#film,#gfilm,#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#auftritt,#demo,#vorschau,.fx),#stage#stage.ist-voll>:not(#film,#gfilm,#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
+#stage#stage.ist-setup:not(.ist-voll)>:not(#film,#gfilm,#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#saal,#plausch,#toast,#guide,#gloss,#auftritt,#demo,#vorschau,.fx),#stage#stage.ist-voll>:not(#film,#gfilm,#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#saal,#plausch,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
 #stage#stage.ist-gate>#club{visibility:visible}
 #stage#stage.ist-gate>#club :is(.oben,.los,.schild,.tafel,.ich,.namen,.kegel){visibility:hidden}
 /* Poker-Menüs: ruhiger Filz statt Raum. So bleibt alles lesbar, und das Handy malt den Raum dahinter nicht mit */
@@ -2580,6 +2580,230 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 @keyframes gf-puls{50%{transform:scale(1.045)}}
 .calm #gfilm *,.calm #gfilm{animation:none!important}
 
+/* ---------- Andere Pokerspiele: Bretter am Tisch ---------- */
+/* Karten auf engen Brettern: Farbe steht neben der Zahl, damit man sie auch halb verdeckt lesen kann */
+#board:is(.b2,.b4,.kreuz) .card b{left:7%;top:2%;font-size:calc(var(--w)*.56)}
+#board:is(.b2,.b4,.kreuz) .card svg:nth-of-type(1){left:auto;right:6%;top:7%;width:34%}
+#board:is(.b2,.b4,.kreuz) .card svg:nth-of-type(2){width:50%;right:24%;bottom:7%}
+#board.b2{display:grid;grid-template-columns:repeat(5,auto);gap:calc(var(--u)*.7) calc(var(--u)*.5)}
+#board.b2>div{width:calc(var(--u)*4.7);height:calc(var(--u)*6.58);transform:none}
+#board.b2 .card{--w:calc(var(--u)*4.7)}
+#board.b4{display:grid;grid-template-columns:repeat(5,auto) calc(var(--u)*1.6) repeat(5,auto);gap:calc(var(--u)*.7) calc(var(--u)*.35)}
+#board.b4>div{width:calc(var(--u)*3.8);height:calc(var(--u)*5.32);transform:none}
+#board.b4 .card{--w:calc(var(--u)*3.8)}
+#board.kreuz{display:block;width:calc(var(--u)*27.4);height:calc(var(--u)*18.6);perspective:none}
+#board.kreuz>div{position:absolute;width:calc(var(--u)*4.6);height:calc(var(--u)*6.44);transform:none;left:calc(var(--u)*(11.4 + (var(--sp) - 3)*5.2));top:calc(var(--u)*(6.08 + (var(--ze) - 3)*3.04));z-index:var(--ze)}
+#board.kreuz .card{--w:calc(var(--u)*4.6)}
+#board.kreuz>div:empty{background:#0000001f}
+/* Kreuz mehrmals laufen lassen: mehrere Kreuze nebeneinander */
+#board.kreuz.b2{width:calc(var(--u)*46)}
+#board.kreuz.b2>div{left:calc(var(--u)*(9.3 + (var(--sp) - 3)*4.6 + var(--kr)*23.4))}
+#board.kreuz.b2 .card{--w:calc(var(--u)*4.3)}
+#board.kreuz.b4{width:calc(var(--u)*62)}
+#board.kreuz.b4>div{width:calc(var(--u)*3.1);height:calc(var(--u)*4.34);left:calc(var(--u)*(6.2 + (var(--sp) - 3)*3.05 + var(--kr)*15.6));top:calc(var(--u)*(6.4 + (var(--ze) - 3)*2.5))}
+#board.kreuz.b4 .card{--w:calc(var(--u)*3.1)}
+#stage[data-brett^=kreuz] #board{top:49.5%}
+#stage[data-brett^=kreuz] #pot{top:36%;left:33%}
+#stage:is([data-brett=b2],[data-brett=b4]) #board{top:50%}
+
+#stage:is([data-brett=b2],[data-brett=b4]).over #board{top:45%}
+#stage:is([data-brett=b2],[data-brett=b4]) #pot{top:29%}
+#stage#stage[data-brett^=kreuz].over #banner{top:64%;left:77%;max-width:calc(var(--u)*29)}
+#stage#stage:is([data-brett=b2],[data-brett=b4]).over #banner{top:66%;left:78%;max-width:calc(var(--u)*34)}
+/* Wer hat welches Brett */
+#brettz{position:absolute;left:50%;top:45%;z-index:3;width:0;height:0;pointer-events:none}
+#brettz span{position:absolute;display:block;white-space:nowrap;padding:calc(var(--u)*.35) calc(var(--u)*.9);border-radius:calc(var(--u)*.8);background:#0b1626e6;box-shadow:inset 0 0 0 1px #ffffff33;font-size:calc(var(--u)*1.45);line-height:1.12;color:#cfe0ee;transform:translateY(-50%);left:calc(var(--u)*13.6);top:calc(var(--u)*(var(--k)*7.28 - 3.64))}
+#brettz span b{display:block;font-size:1.15em;color:#fff}
+#brettz .mein{background:#5a3b06f0;box-shadow:inset 0 0 0 1.500px var(--gold)}
+#brettz .mein b{color:#ffe28a}
+#brettz.b4 span{font-size:calc(var(--u)*1.3);left:calc(var(--u)*21.4);top:calc(var(--u)*-3)}
+#brettz.b4 span:nth-child(2n+1){left:auto;right:calc(var(--u)*21.4);text-align:right}
+#brettz.b4 span:nth-child(n+3){top:calc(var(--u)*3)}
+#brettz.kreuz span{left:calc(var(--u)*(var(--k)*23.4 - 12));transform:translateX(-50%);top:calc(var(--u)*9.2)}
+/* Vier Handkarten */
+.hand.v4:not(.open) .card+.card{margin-left:calc(var(--u)*-2.1)}
+.seat:not(.hero) .hand.v4.open .card{--w:calc(var(--u)*4.4)}
+.seat:not(.hero) .hand.v4.open{gap:0}
+.seat:not(.hero) .hand.v4.open .card+.card{margin-left:calc(var(--u)*-1.5)}
+.hero .hand.v4 .card{--w:calc(var(--u)*5.9)}
+.hero .hand.v4{gap:0}
+.hero .hand.v4 .card+.card{margin-left:calc(var(--u)*-1)}
+/* Stirnpoker: die offenen Karten kleben an der Stirn, das Gesicht bleibt zu sehen */
+#stage.stirn .seat:not(.up):not(.hero) .hand.open{bottom:calc(100% - var(--u)*(var(--av,7)*.33));left:50%}
+#stage.stirn .seat:not(.up):not(.hero) .hand.open .card{--w:calc(var(--u)*3.1)}
+#stage.stirn .seat:not(.up):not(.hero) .tag{bottom:calc(var(--u)*-2.1);top:auto;z-index:2}
+#stage.stirn .seat:not(.up):not(.hero) .hand.open .card:nth-child(1){transform:rotate(-7deg)}
+#stage.stirn .seat:not(.up):not(.hero) .hand.open .card:nth-child(2){transform:rotate(7deg);margin-left:calc(var(--u)*-.6)}
+.sz{color:#ffe28a!important;font-weight:700!important}
+/* Frage beim All-in */
+#lauf{position:absolute;left:50%;top:62.5%;width:max-content;transform:translate(-50%,-50%);z-index:8;max-width:calc(var(--u)*64);padding:calc(var(--u)*.5) calc(var(--u)*2);border-radius:calc(var(--u)*1.4);text-align:center;background:linear-gradient(#2b2411fa,#0d0b06fa);box-shadow:0 0 0 2px #c9962f,0 0 calc(var(--u)*3) #f2c14e77,0 6px 22px #000c;animation:laufda .3s cubic-bezier(.2,1.4,.4,1) both}
+#lauf b{font-size:calc(var(--u)*2.4);color:#ffe28a}
+#lauf p{margin:calc(var(--u)*.2) 0 0;font-size:calc(var(--u)*1.7);line-height:1.2;color:#e9e2d0}
+@keyframes laufda{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}}
+#stage[data-brett^=kreuz] #lauf{left:77%;top:60%;max-width:calc(var(--u)*30)}
+/* Wundertüte: Ansage */
+.ansage{position:absolute;width:max-content;left:50%;top:47%;transform:translate(-50%,-50%);z-index:9;display:flex;align-items:center;gap:calc(var(--u)*1.6);padding:calc(var(--u)*1) calc(var(--u)*2.4) calc(var(--u)*1) calc(var(--u)*1.2);border-radius:calc(var(--u)*1.8);background:linear-gradient(120deg,#2c2a6bf7,#5a1238f7);box-shadow:0 0 0 2px #b9b9ff,0 0 calc(var(--u)*4) #7a7af0aa,0 8px 26px #000c;animation:laufda .4s cubic-bezier(.2,1.4,.4,1) both;pointer-events:none}
+.ansage .szene{width:calc(var(--u)*15)}
+.ansage small{font-size:calc(var(--u)*1.7);color:#d5d5ff}
+.ansage b{display:block;font-size:calc(var(--u)*4);line-height:1}
+.ansage p{margin:calc(var(--u)*.3) 0 0;font-size:calc(var(--u)*1.8);max-width:calc(var(--u)*30);line-height:1.15}
+.szene{display:block;width:100%;height:auto;overflow:visible;font-family:"Barlow Condensed","Roboto Condensed",sans-serif}
+
+/* ---------- Spielesaal ---------- */
+#saal{position:absolute;inset:0;z-index:23;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1.62fr) minmax(0,1fr);gap:calc(var(--u)*.9) calc(var(--u)*1.4);padding:calc(var(--u)*1) calc(var(--u)*1.6) calc(var(--u)*1.2) max(calc(var(--u)*1.6),env(safe-area-inset-left));background:radial-gradient(ellipse at 30% -10%,#5b2a86 0,#2a1450 34%,#120a26 68%,#07040f 100%);animation:saalda .25s ease-out both}
+@keyframes saalda{from{opacity:0;transform:scale(1.03)}}
+#saal header{grid-column:1/-1;display:flex;align-items:center;gap:calc(var(--u)*1.4)}
+#saal h1{margin:0;flex:1;font-size:calc(var(--u)*4);line-height:1;letter-spacing:.02em;color:#fff;text-shadow:0 0 calc(var(--u)*.5) #ff7ad9,0 0 calc(var(--u)*1.6) #ff3fc4,0 0 calc(var(--u)*3) #a020ff}
+#saal .geld{display:flex;align-items:center;gap:calc(var(--u)*.6);padding:0 calc(var(--u)*1.2);height:calc(var(--u)*4.4);border-radius:99px;background:#0007;color:#ffe28a;font-weight:700;font-size:calc(var(--u)*2.3)}
+#saal .geld svg{height:calc(var(--u)*2.6);width:auto}
+#saal #spzu{flex:none;width:calc(var(--u)*5);height:calc(var(--u)*4.6);min-width:44px;padding:0;display:grid;place-items:center}
+#spzu svg{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6)}
+.spregal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(calc(var(--u)*11.4),1fr);gap:calc(var(--u)*.9);overflow:auto;min-height:0;padding:calc(var(--u)*.4);margin:calc(var(--u)*-.4);scrollbar-width:none;touch-action:pan-y}
+.spk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:calc(var(--u)*.2);padding:calc(var(--u)*.5) calc(var(--u)*.4) calc(var(--u)*.6);border-radius:calc(var(--u)*1.3);background:radial-gradient(ellipse at 50% 15%,var(--f2) 0,var(--f1) 72%);box-shadow:inset 0 0 0 1px #ffffff2b,inset 0 1px 0 #ffffff55,0 calc(var(--u)*.4) calc(var(--u)*.9) #0008;transition:transform .15s}
+.spk .szene{flex:1;min-height:0;height:0;width:auto;max-width:100%}
+.spk b{font-size:calc(var(--u)*1.95);line-height:1;white-space:nowrap;text-shadow:0 1px 3px #000a}
+.spk[aria-pressed=true]{box-shadow:0 0 0 calc(var(--u)*.35) #fff,0 0 calc(var(--u)*2.2) var(--f2);transform:scale(1.03);z-index:1}
+.spk:active{transform:scale(.96)}
+.spk i{position:absolute;top:calc(var(--u)*.5);right:calc(var(--u)*.5);padding:.05em .55em;border-radius:99px;background:#1d8a4a;font-style:normal;font-weight:700;font-size:calc(var(--u)*1.35)}
+.spinfo{grid-column:span 2;display:flex;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.6) calc(var(--u)*1.2);border-radius:calc(var(--u)*1.3);text-align:left;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff2b;font-size:calc(var(--u)*1.55);line-height:1.18;color:#ddd3ea}
+.spinfo span{flex:1}
+.spinfo b{display:block;font-size:calc(var(--u)*2);color:#fff}
+.spinfo i{flex:none;position:relative;width:calc(var(--u)*5);height:calc(var(--u)*2.8);border-radius:99px;background:#0008;box-shadow:inset 0 0 0 1px #fff4;transition:background .2s}
+.spinfo i::after{content:"";position:absolute;top:12%;left:7%;height:76%;aspect-ratio:1;border-radius:50%;background:#cbbfda;transition:left .2s}
+.spinfo[aria-pressed=true] i{background:#1d9a52}
+.spinfo[aria-pressed=true] i::after{left:50%;background:#fff}
+.sprechts{display:flex;flex-direction:column;min-height:0;border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*.9) calc(var(--u)*1.5) calc(var(--u)*1.2);background:linear-gradient(#ffffff17,#ffffff0a);box-shadow:inset 0 0 0 1px #ffffff2e}
+.spb{flex:1 1 0;min-height:calc(var(--u)*5);display:grid;place-items:center;border-radius:calc(var(--u)*1.1);background:radial-gradient(ellipse at 50% 20%,var(--f2) 0,var(--f1) 75%);overflow:hidden}
+.spb .szene{height:100%;width:100%;max-height:calc(var(--u)*13)}
+.sprechts h2{margin:calc(var(--u)*.7) 0 calc(var(--u)*.3);font-size:calc(var(--u)*3);line-height:1}
+.sprechts ul,.spreg ul{margin:0;padding:0;list-style:none;display:grid;gap:calc(var(--u)*.45)}
+.sprechts li,.spreg li{position:relative;padding-left:calc(var(--u)*1.5);font-size:calc(var(--u)*1.75);line-height:1.18;color:#ece6f5}
+:is(.sprechts,.spreg) li::before{content:"";position:absolute;left:0;top:.42em;width:calc(var(--u)*.65);height:calc(var(--u)*.65);border-radius:1px;rotate:45deg;background:#ffd24d}
+:is(.sprechts,.spreg) li b{color:#ffe9a8}
+.spl{display:flex;gap:calc(var(--u)*.8);margin-top:calc(var(--u)*.9)}
+.spl .act{flex:1;min-width:0;padding-left:calc(var(--u)*.6);padding-right:calc(var(--u)*.6)}
+.spl .act small{white-space:nowrap}
+.spz{display:flex;align-items:center;gap:calc(var(--u)*1);width:100%;min-height:calc(var(--u)*6);padding:calc(var(--u)*.4) calc(var(--u)*1.2) calc(var(--u)*.4) calc(var(--u)*.6);border-radius:calc(var(--u)*1.1);background:linear-gradient(100deg,var(--f1),var(--f2));text-align:left;box-shadow:inset 0 0 0 1px #ffffff40}
+.spz .szene{width:calc(var(--u)*8.4);flex:none}
+.spz span{flex:1;min-width:0;line-height:1.1}
+.spz b{display:block;font-size:calc(var(--u)*2.2)}
+.spz small{font-size:calc(var(--u)*1.5);opacity:.92}
+.spz u{font-size:calc(var(--u)*1.7);text-underline-offset:.2em}
+.spreg{display:flex;gap:calc(var(--u)*1.6);align-items:center;text-align:left}
+.spreg>span{flex:none;width:calc(var(--u)*15)}
+.spreg h3{margin:0 0 calc(var(--u)*.5);font-size:calc(var(--u)*2.8)}
+
+/* ---------- Nachrichten unter Freunden ---------- */
+#plausch{position:absolute;inset:0;z-index:29;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);background:#10161f;animation:saalda .22s ease-out;text-align:left}
+#plausch aside{display:flex;flex-direction:column;min-height:0;background:linear-gradient(#1b2635,#141c28);padding:calc(var(--u)*1) calc(var(--u)*.9) calc(var(--u)*.9) max(calc(var(--u)*1.2),env(safe-area-inset-left));box-shadow:1px 0 0 #ffffff1c}
+#plausch aside header{display:flex;align-items:center;gap:calc(var(--u)*1);margin-bottom:calc(var(--u)*.7)}
+#plausch h1{flex:1;margin:0;font-size:calc(var(--u)*2.9);line-height:1}
+#plausch .set{flex:none;width:calc(var(--u)*5);height:calc(var(--u)*4.6);min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:calc(var(--u)*1);background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff26;font-size:calc(var(--u)*2.8);line-height:1;color:#fff}
+#plausch .set svg{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6)}
+#plleute{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:calc(var(--u)*.35);touch-action:pan-y;scrollbar-width:none}
+.plf{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.1);width:100%;min-height:max(calc(var(--u)*6),48px);padding:calc(var(--u)*.45) calc(var(--u)*.8);border-radius:calc(var(--u)*1.1);text-align:left;color:#fff;background:none}
+.plf[aria-pressed=true]{background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff2e}
+.plf .ava{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);box-shadow:0 0 0 calc(var(--u)*.28) var(--pf,#66717d)}
+.plf.weg .ava{opacity:.6}
+:is(.plf,#plkopf).spielt{--pf:#9ad64a;--pt:#b8ec70}
+:is(.plf,#plkopf).da{--pf:#4fb4ee;--pt:#86cdf7}
+.plf span:not(.ava){flex:1;min-width:0;line-height:1.12}
+.plf b{display:block;font-size:calc(var(--u)*2.1);white-space:nowrap}
+.plf small{display:block;font-size:max(calc(var(--u)*1.55),11px);color:var(--pt,#93a0ae);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plf em{display:block;font-style:normal;font-size:max(calc(var(--u)*1.45),10.500px);color:#c3ccd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plf>i,.plz{flex:none;display:grid;place-items:center;min-width:calc(var(--u)*2.5);height:calc(var(--u)*2.5);padding:0 .35em;border-radius:99px;background:#e2323f;color:#fff;font-style:normal;font-weight:700;font-size:calc(var(--u)*1.6);line-height:1}
+.plf .mini{min-width:44px;min-height:40px}
+.plf.plus{color:#c3ccd6}
+.plf.plus u{display:grid;place-items:center;width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;border:2px dashed #ffffff50;text-decoration:none;font-size:calc(var(--u)*2.8);line-height:1;flex:none}
+#pldran{flex:none;min-height:46px;margin-top:calc(var(--u)*.6);border-radius:calc(var(--u)*1.1);background:linear-gradient(#ffd76a,#d9951b);color:#2a1c03;font-weight:700;font-size:calc(var(--u)*2.2);animation:pldran 1s ease-in-out infinite alternate}
+#pldran[hidden]{display:none}
+@keyframes pldran{to{transform:scale(1.03)}}
+.calm #pldran{animation:none}
+#plraum{display:flex;flex-direction:column;min-width:0;min-height:0;padding:calc(var(--u)*1) max(calc(var(--u)*1.4),env(safe-area-inset-right)) calc(var(--u)*1) calc(var(--u)*1.4)}
+#plkopf{flex:none;display:flex;align-items:center;gap:calc(var(--u)*.9);padding-bottom:calc(var(--u)*.7);box-shadow:0 1px 0 #ffffff1c}
+#plprofil{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:calc(var(--u)*1.1);text-align:left;color:#fff;background:none}
+#plkopf .ava{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);box-shadow:0 0 0 calc(var(--u)*.28) var(--pf,#66717d)}
+#plkopf b{display:block;font-size:calc(var(--u)*2.4);line-height:1.05}
+#plkopf small{display:block;font-size:max(calc(var(--u)*1.6),11px);color:var(--pt,#93a0ae)}
+#plkopf .act{flex:none;height:calc(var(--u)*4.6);min-width:calc(var(--u)*11);font-size:calc(var(--u)*2)}
+#plpost{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:calc(var(--u)*.55);padding:calc(var(--u)*.9) calc(var(--u)*.4);touch-action:pan-y;overscroll-behavior:contain}
+#plpost>:first-child{margin-top:auto}
+#plpost h4{align-self:center;margin:calc(var(--u)*.3) 0;padding:.1em .9em;border-radius:99px;background:#ffffff12;color:#aeb9c5;font-size:calc(var(--u)*1.5);font-weight:600}
+#placht{align-self:center;min-height:40px}
+.plm{align-self:flex-start;max-width:78%;display:flex;align-items:flex-end;flex-wrap:wrap;gap:0 calc(var(--u)*.9);padding:calc(var(--u)*.6) calc(var(--u)*1.2);border-radius:calc(var(--u)*1.5) calc(var(--u)*1.5) calc(var(--u)*1.5) calc(var(--u)*.3);background:#26344a;color:#f1f5fa}
+.plm.ich{align-self:flex-end;border-radius:calc(var(--u)*1.5) calc(var(--u)*1.5) calc(var(--u)*.3) calc(var(--u)*1.5);background:#1f5f8f}
+.plm p{margin:0;min-width:0;font-size:max(calc(var(--u)*2),14px);line-height:1.22;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.plm time{margin-left:auto;font-size:max(calc(var(--u)*1.3),10px);color:#ffffff8c;line-height:1.4}
+.plm.pl-bild{flex-direction:column;align-items:center;background:none;padding:calc(var(--u)*.4) calc(var(--u)*1)}
+.pl-bild .ava{width:calc(var(--u)*9.5);height:calc(var(--u)*9.5);overflow:visible;background:none;box-shadow:none}
+.pl-bild b{position:relative;margin-top:calc(var(--u)*-1.4);padding:.05em .8em .12em;border-radius:99px;background:#ffd24d;color:#33210a;font-size:calc(var(--u)*2);line-height:1.2;transform:rotate(-3deg);box-shadow:0 2px 5px #0008}
+.pl-bild time{margin:.2em 0 0}
+.plm:is(.pl-chips,.pl-tisch){background:linear-gradient(110deg,#5a3d10,#8a6018)}
+.plm.auf{opacity:.8}
+.plgabe{display:flex;align-items:center;gap:calc(var(--u)*1.1)}
+.plgabe .szene{width:calc(var(--u)*5);flex:none}
+.pl-tisch .plgabe .szene{width:calc(var(--u)*8)}
+.plgabe span{font-size:calc(var(--u)*1.7);line-height:1.15}
+.plgabe b{display:block;font-size:calc(var(--u)*2.2)}
+.plgabe .mini{min-height:42px;padding:0 1.1em;font-size:calc(var(--u)*1.9)}
+.plhand>div{display:flex;gap:calc(var(--u)*.3)}
+.plhand .card{--w:calc(var(--u)*3.7);position:relative;flex:none}
+.plhand .mitte{margin-top:calc(var(--u)*.6)}
+.plhand .mitte .card{--w:calc(var(--u)*3)}
+.plhand .mitte small{font-size:calc(var(--u)*1.6);color:#c8d4e2}
+.plhand p{margin-top:calc(var(--u)*.5)}
+.plhand p b{color:#9ff08f}
+.plhand p b.minus{color:#ffb0a6}
+.plhand p small{margin-left:.6em;color:#c8d4e2}
+#plform{flex:none;display:flex;align-items:center;gap:calc(var(--u)*.8)}
+#plform .field{flex:1;min-width:0;height:calc(var(--u)*5);min-height:44px;border-color:#ffffff30;border-width:1px;background:#0006;font-weight:600}
+:is(#plplus,#plweg){flex:none;width:calc(var(--u)*5.4);height:calc(var(--u)*5);min-width:46px;min-height:44px;display:grid;place-items:center;border-radius:calc(var(--u)*1.1);background:#ffffff16;color:#fff;font-size:calc(var(--u)*3.4);line-height:1}
+#plweg{background:linear-gradient(#3fb4ee,#1c77b4)}
+#plweg svg{width:calc(var(--u)*2.8);height:calc(var(--u)*2.8)}
+#plplus[aria-expanded=true]{background:#ffd24d;color:#33210a}
+#plfach{flex:none;display:grid;gap:calc(var(--u)*.7);padding:calc(var(--u)*.7);margin-bottom:calc(var(--u)*.7);border-radius:calc(var(--u)*1.3);background:#ffffff0f}
+#plfach[hidden]{display:none}
+.plsticker{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*.4)}
+.plsticker button{display:flex;flex-direction:column;align-items:center;min-height:max(calc(var(--u)*7),48px);padding:calc(var(--u)*.2);border-radius:calc(var(--u)*1);background:none;color:#fff}
+.plsticker button:active{background:#ffffff1f}
+.plsticker .ava{width:calc(var(--u)*5);height:calc(var(--u)*5);overflow:visible;background:none;box-shadow:none}
+.plsticker b{margin-top:calc(var(--u)*-.6);position:relative;padding:0 .6em;border-radius:99px;background:#ffd24d;color:#33210a;font-size:calc(var(--u)*1.4);line-height:1.3;white-space:nowrap}
+.pltaten{display:flex;gap:calc(var(--u)*.8)}
+.pltaten .act{flex:1;height:calc(var(--u)*4.8);font-size:calc(var(--u)*2)}
+.pltaten .act:disabled{opacity:.45}
+.plstart{margin:auto;text-align:center;color:#c3ccd6;font-size:calc(var(--u)*2);line-height:1.25}
+.plstart p{margin:.3em 0}
+.klein{font-size:max(calc(var(--u)*1.6),12px)!important;color:#93a0ae}
+.plleer{margin:auto;text-align:center;max-width:calc(var(--u)*48);color:#c3ccd6;font-size:calc(var(--u)*1.9);line-height:1.25}
+.plleer>svg{width:calc(var(--u)*6);height:calc(var(--u)*6);color:#4fb4ee}
+.plleer h2{margin:0;font-size:calc(var(--u)*3.2);color:#fff}
+.plleer form{display:flex;gap:calc(var(--u)*.8)}
+.plleer .field{flex:1;min-width:0}
+/* Tastatur offen: nur die letzten Nachrichten und das Feld, ganz oben */
+#plausch.tippt{grid-template-columns:minmax(0,1fr)}
+#plausch.tippt :is(aside,#plkopf,#plfach,#plplus,.plleer>:not(form)){display:none}
+#plausch.tippt #plraum{padding-top:calc(var(--u)*.6)}
+#plausch.tippt #plpost{flex:none;height:calc(var(--u)*8.6)}
+#plausch.tippt .pl-bild .ava{width:calc(var(--u)*5);height:calc(var(--u)*5)}
+#plausch.tippt .plleer{margin:0 auto;width:100%}
+/* Hinweis oben */
+#plbar{position:absolute;left:50%;top:calc(var(--u)*1);z-index:63;translate:-50% 0;display:flex;align-items:center;gap:calc(var(--u)*1.1);min-height:46px;max-width:min(calc(var(--u)*46),70%);padding:calc(var(--u)*.6) calc(var(--u)*1.8) calc(var(--u)*.6) calc(var(--u)*1.2);border-radius:calc(var(--u)*1.5);background:#1b2a3df5;color:#fff;box-shadow:inset 0 0 0 1px #4fb4ee99,0 calc(var(--u)*.6) calc(var(--u)*2) #000a;text-align:left;animation:plbar .25s ease-out}
+#plbar.tief{top:calc(var(--u)*8.5)}
+@keyframes plbar{from{opacity:0;transform:translateY(calc(var(--u)*-4))}}
+.calm :is(#plbar,#plausch){animation:none}
+#plbar svg{flex:none;width:calc(var(--u)*2.8);height:calc(var(--u)*2.8);color:#4fb4ee}
+#plbar span{min-width:0;font-size:max(calc(var(--u)*1.8),13px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#plbar b{display:block}
+#clubpost{position:relative}
+#clubpost .plz{position:absolute;right:calc(var(--u)*-.9);top:calc(var(--u)*-.9)}
+#mood.hatpost::before{content:"";position:absolute;left:0;top:0;width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);border-radius:50%;background:#e2323f;box-shadow:0 0 0 1.500px #14171a}
+#emotes .plzeile{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.8);width:100%;height:calc(var(--u)*4.7);min-height:44px;font-weight:700;font-size:calc(var(--u)*1.9)}
+.plzeile svg{width:calc(var(--u)*2.4);height:calc(var(--u)*2.4)}
+.brief svg{width:1.5em;height:1.5em;display:block}
+#sheet .spinfo{width:100%;margin:calc(var(--u)*.6) 0;min-height:52px}
+.plmenge{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1)}
+.plliste{display:grid;gap:calc(var(--u)*.9);margin-top:calc(var(--u)*.8)}
+
 /* Feiertage: Hängeschild im Club, Reiter und Fortschritt im Shop */
 #club .festort{position:absolute;display:grid;grid-template-columns:calc(var(--u)*3.200) auto;gap:calc(var(--u)*.3) calc(var(--u)*.6);align-items:center;justify-content:center;text-align:left;padding:calc(var(--u)*.7) calc(var(--u)*.5) calc(var(--u)*.6);border-radius:calc(var(--u)*.9);line-height:1.050;color:#fff6e0;background:linear-gradient(160deg,var(--f1),var(--f2));box-shadow:0 0 0 calc(var(--u)*.18) #ffe08a,0 0 calc(var(--u)*2.200) var(--f3),0 calc(var(--u)*.7) calc(var(--u)*1.400) #000a;transform-origin:50% -60%;animation:pendel 4.500s steps(30,jump-none) infinite alternate;z-index:3}
 @keyframes pendel{from{transform:rotate(-1.300deg)}to{transform:rotate(1.300deg)}}
@@ -3375,73 +3599,75 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798594347"></script>
-<script src="rooms.js?v=1798594347"></script>
-<script src="sound.js?v=1798594347"></script>
-<script src="music.js?v=1798594347"></script>
-<script src="bots.js?v=1798594347"></script>
-<script src="doppel.js?v=1798594347"></script>
-<script src="figuren.js?v=1798594347"></script>
-<script src="figuren_nacht.js?v=1798594347"></script>
-<script src="figuren_gefolge.js?v=1798594347"></script>
-<script src="ganz.js?v=1798594347"></script>
-<script src="faces.js?v=1798594347"></script>
-<script src="mimik.js?v=1798594347"></script>
-<script src="leben.js?v=1798594347"></script>
-<script src="foyer.js?v=1798594347"></script>
-<script src="backs.js?v=1798594347"></script>
-<script src="effekte.js?v=1798594347"></script>
-<script src="effekte_watt.js?v=1798594347"></script>
-<script src="effekte_klein.js?v=1798594347"></script>
-<script src="effekte_gross.js?v=1798594347"></script>
-<script src="effekte_feste.js?v=1798594347"></script>
-<script src="auftritt.js?v=1798594347"></script>
-<script src="nachtraeume.js?v=1798594347"></script>
-<script src="auftritt_nacht.js?v=1798594347"></script>
-<script src="festraeume.js?v=1798594347"></script>
-<script src="feste.js?v=1798594347"></script>
-<script src="kurier.js?v=1798594347"></script>
-<script src="spuren.js?v=1798594347"></script>
-<script src="fall.js?v=1798594347"></script>
-<script src="frackszene.js?v=1798594347"></script>
-<script src="coach.js?v=1798594347"></script>
-<script src="lessons.js?v=1798594347"></script>
-<script src="glossar.js?v=1798594347"></script>
-<script src="sprueche.js?v=1798594347"></script>
-<script src="sprueche2.js?v=1798594347"></script>
-<script src="sprueche3.js?v=1798594347"></script>
-<script src="sprueche4.js?v=1798594347"></script>
-<script src="persona.js?v=1798594347"></script>
-<script src="talk.js?v=1798594347"></script>
-<script src="memory.js?v=1798594347"></script>
-<script src="stats.js?v=1798594347"></script>
-<script src="urteil.js?v=1798594347"></script>
-<script src="check.js?v=1798594347"></script>
-<script src="money.js?v=1798594347"></script>
-<script src="career.js?v=1798594347"></script>
-<script src="diamant.js?v=1798594347"></script>
-<script src="diamantshow.js?v=1798594347"></script>
-<script src="presse.js?v=1798594347"></script>
-<script src="spielzeit.js?v=1798594347"></script>
-<script src="daily.js?v=1798594347"></script>
-<script src="watten.js?v=1798594347"></script>
-<script src="wattbots.js?v=1798594347"></script>
-<script src="wattblatt.js?v=1798594347"></script>
-<script src="wattraum.js?v=1798594347"></script>
-<script src="wattmenu.js?v=1798594347"></script>
-<script src="wattwort.js?v=1798594347"></script>
-<script src="wattspiel.js?v=1798594347"></script>
-<script src="watttalk.js?v=1798594347"></script>
-<script src="schnell.js?v=1798594347"></script>
-<script src="wasser.js?v=1798594347"></script>
-<script src="nachtregeln.js?v=1798594347"></script>
-<script src="nacht.js?v=1798594347"></script>
-<script src="nachtlevel.js?v=1798594347"></script>
-<script src="geheimfilm.js?v=1798594347"></script>
-<script src="story.js?v=1798594347"></script>
-<script src="supabase.js?v=1798594347"></script>
-<script src="net.js?v=1798594347"></script>
-<script src="storyfilm.js?v=1798594347"></script>
+<script src="engine.js?v=1798732490"></script>
+<script src="modi.js?v=1798732490"></script>
+<script src="rooms.js?v=1798732490"></script>
+<script src="sound.js?v=1798732490"></script>
+<script src="music.js?v=1798732490"></script>
+<script src="bots.js?v=1798732490"></script>
+<script src="doppel.js?v=1798732490"></script>
+<script src="figuren.js?v=1798732490"></script>
+<script src="figuren_nacht.js?v=1798732490"></script>
+<script src="figuren_gefolge.js?v=1798732490"></script>
+<script src="ganz.js?v=1798732490"></script>
+<script src="faces.js?v=1798732490"></script>
+<script src="mimik.js?v=1798732490"></script>
+<script src="leben.js?v=1798732490"></script>
+<script src="foyer.js?v=1798732490"></script>
+<script src="backs.js?v=1798732490"></script>
+<script src="effekte.js?v=1798732490"></script>
+<script src="effekte_watt.js?v=1798732490"></script>
+<script src="effekte_klein.js?v=1798732490"></script>
+<script src="effekte_gross.js?v=1798732490"></script>
+<script src="effekte_feste.js?v=1798732490"></script>
+<script src="auftritt.js?v=1798732490"></script>
+<script src="nachtraeume.js?v=1798732490"></script>
+<script src="auftritt_nacht.js?v=1798732490"></script>
+<script src="festraeume.js?v=1798732490"></script>
+<script src="feste.js?v=1798732490"></script>
+<script src="kurier.js?v=1798732490"></script>
+<script src="spuren.js?v=1798732490"></script>
+<script src="fall.js?v=1798732490"></script>
+<script src="frackszene.js?v=1798732490"></script>
+<script src="coach.js?v=1798732490"></script>
+<script src="lessons.js?v=1798732490"></script>
+<script src="glossar.js?v=1798732490"></script>
+<script src="sprueche.js?v=1798732490"></script>
+<script src="sprueche2.js?v=1798732490"></script>
+<script src="sprueche3.js?v=1798732490"></script>
+<script src="sprueche4.js?v=1798732490"></script>
+<script src="persona.js?v=1798732490"></script>
+<script src="talk.js?v=1798732490"></script>
+<script src="memory.js?v=1798732490"></script>
+<script src="stats.js?v=1798732490"></script>
+<script src="urteil.js?v=1798732490"></script>
+<script src="check.js?v=1798732490"></script>
+<script src="money.js?v=1798732490"></script>
+<script src="career.js?v=1798732490"></script>
+<script src="diamant.js?v=1798732490"></script>
+<script src="diamantshow.js?v=1798732490"></script>
+<script src="presse.js?v=1798732490"></script>
+<script src="spielzeit.js?v=1798732490"></script>
+<script src="daily.js?v=1798732490"></script>
+<script src="watten.js?v=1798732490"></script>
+<script src="wattbots.js?v=1798732490"></script>
+<script src="wattblatt.js?v=1798732490"></script>
+<script src="wattraum.js?v=1798732490"></script>
+<script src="wattmenu.js?v=1798732490"></script>
+<script src="wattwort.js?v=1798732490"></script>
+<script src="wattspiel.js?v=1798732490"></script>
+<script src="watttalk.js?v=1798732490"></script>
+<script src="schnell.js?v=1798732490"></script>
+<script src="plausch.js?v=1798732490"></script>
+<script src="wasser.js?v=1798732490"></script>
+<script src="nachtregeln.js?v=1798732490"></script>
+<script src="nacht.js?v=1798732490"></script>
+<script src="nachtlevel.js?v=1798732490"></script>
+<script src="geheimfilm.js?v=1798732490"></script>
+<script src="story.js?v=1798732490"></script>
+<script src="supabase.js?v=1798732490"></script>
+<script src="net.js?v=1798732490"></script>
+<script src="storyfilm.js?v=1798732490"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -4456,6 +4682,9 @@ function build() {
     const a = e.querySelector('.ava');
     a.dataset.b = a.className;
   });
+  brettBau(true);
+  if ($('brettz')) $('brettz').remove();
+  laufWeg();
   [...$('board').children].forEach(e => {
     e._h = null;
     e.innerHTML = '';
@@ -4490,7 +4719,7 @@ const info = () => {
   html(
     $('info'),
     me.hole.length
-      ? `<b>${me.folded ? 'Du bist ausgestiegen' : nachtInfo() || P.describe(me.hole, veil === null ? S.board : S.board.slice(0, veil))}</b>${hud()}${S.online || S.probe !== undefined || !tour ? '' : filmFrage(saga())}`
+      ? `<b>${me.folded ? 'Du bist ausgestiegen' : nachtInfo() || (spielart(S) || S.mehr ? spielText(veil) : P.describe(me.hole, veil === null ? S.board : S.board.slice(0, veil)))}</b>${hud()}${S.online || S.probe !== undefined || !tour ? '' : filmFrage(saga())}`
       : ''
   );
 };
@@ -4498,6 +4727,7 @@ function draw() {
   fallZeichen();
   if (S.watt) return wDraw();
   stage.classList.toggle('over', S.phase === 'done');
+  stage.classList.toggle('stirn', S.art === 'stirn');
   const r = S.phase === 'done' ? S.result : null,
     hit = new Set(r && r.shown ? r.winners.flatMap(w => w.five) : []);
   const mark = c => (!hit.size ? '' : hit.has(c) ? 'hit' : 'off');
@@ -4509,17 +4739,14 @@ function draw() {
     el.className =
       'seat' + (i ? '' : ' hero') + (p.folded ? ' gone' : '') + (S.phase === 'bet' && S.toAct === i ? ' turn' : '') + (won ? ' win' : '');
     const open = i === 0 || (p.hole.length && p.hole.every(c => c >= 0));
-    if (open && i) el.classList.add('up');
+    if (open && i && (S.art !== 'stirn' || S.reveal || S.phase === 'done')) el.classList.add('up');
     if (S.nacht) nachtSitz(i, el);
     const hand = el.querySelector('.hand');
-    hand.className = 'hand' + (open && i ? ' open' : '');
+    hand.className = 'hand' + (open && i ? ' open' : '') + (p.hole.length > 3 ? ' v4' : '');
     html(hand, i && p.folded && !bare ? '' : p.hole.map(c => card(c, mark(c), i)).join(''));
-    const name = i && open && r && r.shown && !p.folded && v.board.length === 5;
+    const name = i && open && r && r.shown && !p.folded && !r.bretter && r.hands[i];
     el.querySelector('.pill').classList.toggle('hn', !!name);
-    html(
-      el.querySelector('.pill i'),
-      name ? shortHand(P.handName(P.evaluate(p.hole.concat(v.board)))) : p.allIn && !p.stack && S.phase !== 'done' ? 'All-in' : fmt(p.stack)
-    );
+    html(el.querySelector('.pill i'), name ? shortHand(name) : p.allIn && !p.stack && S.phase !== 'done' ? 'All-in' : fmt(p.stack));
     const tag = el.querySelector('.tag'),
       o = odds && S.phase !== 'done' ? odds[i] : undefined,
       t = won ? '+' + fmt(won.amount) : o !== undefined ? o + ' %' : p.last;
@@ -4533,7 +4760,7 @@ function draw() {
   const auf = seatEls.filter((e, i) => i && e.classList.contains('up')),
     breit = auf.map(e => e.querySelector('.pill').offsetWidth);
   auf.forEach((e, k) => e.style.setProperty('--pw', breit[k] + 'px'));
-  [...$('board').children].forEach((e, i) => html(e, v.board[i] === undefined ? '' : card(v.board[i], mark(v.board[i]))));
+  brettZeichnen(v);
   const pot = P.potTotal(S);
   $('pot').hidden = !pot;
   html($('pot'), heap(pot) + 'Pot ' + fmt(pot));
@@ -4560,12 +4787,16 @@ function draw() {
     $('banner').className = !one && wl.length > 1 ? 'many' : '';
     html(
       $('banner'),
-      one
-        ? `${wl.length > 3 ? wl.length + ' Spieler' : wl.slice(0, -1).map(nm).join(', ') + ' und ' + nm(wl[wl.length - 1])} teilen ${fmt(wl.reduce((a, w) => a + w.amount, 0))}: ${wl[0].name}${small}` // geteilter Pot in einer Zeile
-        : wl
-            .slice(0, 3)
-            .map(w => `${nm(w)} gewinn${w.seat ? 't' : 'st'} ${fmt(w.amount)}${w.name ? ': ' + w.name : ''}`)
-            .join('<br>') + (wl.length < 3 ? small : '')
+      r.bretter
+        ? brettSieg(r)
+        : one
+          ? `${wl.length > 3 ? wl.length + ' Spieler' : wl.slice(0, -1).map(nm).join(', ') + ' und ' + nm(wl[wl.length - 1])} teilen ${fmt(wl.reduce((a, w) => a + w.amount, 0))}: ${wl[0].name}${small}` // geteilter Pot in einer Zeile
+          : wl
+              .slice(0, 3)
+              .map(w => `${nm(w)} gewinn${w.seat ? 't' : 'st'} ${fmt(w.amount)}${w.name ? ': ' + w.name : ''}`)
+              .join('<br>')
+            + (wl.length < 3 ? small : '')
+            + siebenSatz(r)
     );
   }
   posture();
@@ -4772,7 +5003,7 @@ function confetti(cv, kind, ms) {
 function party(r) {
   // Vierling, Straight Flush, Royal Flush
   const w = r.shown && r.winners.slice().sort((a, b) => b.category - a.category)[0];
-  if (!w || w.category < 7) return Promise.resolve();
+  if (!w || w.category < (S.art === 'wild' ? 8 : 7)) return Promise.resolve(); // mit Jokern ist ein Vierling nichts Besonderes
   const royal = w.name === 'Royal Flush',
     el = $('party');
   el.classList.remove('calmly', 'dark');
@@ -4780,8 +5011,8 @@ function party(r) {
     ms = royal ? 6500 : 4500;
   return new Promise(done => {
     el.style.setProperty('--p', royal ? '#e0202f' : w.category === 8 ? '#a437e0' : '#1f7fe0');
-    el.innerHTML = `<div class="rays"></div><canvas></canvas><div class="in"><h2>${royal ? 'ROYAL FLUSH' : w.category === 8 ? 'STRAIGHT FLUSH' : 'VIERLING'}</h2><div class="cards">${w.five
-      .slice()
+    el.innerHTML = `<div class="rays"></div><canvas></canvas><div class="in"><h2>${royal ? 'ROYAL FLUSH' : w.category === 9 ? 'FÜNFLING' : w.category === 8 ? 'STRAIGHT FLUSH' : 'VIERLING'}</h2><div class="cards">${w.five
+      .slice(0, 5)
       .sort((a, b) => P.rank(b) - P.rank(a))
       .map(c => card(c))
       .join('')}</div><p>${w.seat ? n + ' gewinnt' : 'Du gewinnst'} ${fmt(w.amount)}</p></div>`;
@@ -4861,6 +5092,7 @@ function emoBar() {
     emoWahl();
   };
   fallLeiste(el);
+  plLeiste(el);
 }
 function emoWahl() {
   // am Tisch aussuchen, welche 8 Emojis in der Leiste sind
@@ -4917,9 +5149,9 @@ const hud = () => {
   if (S.guide) return 'Einführung';
   if (S.probe !== undefined) return 'Vorschau, es zählt nichts';
   if (S.team && S.online) return teamHud();
-  if (S.online) return `Tisch ${S.online}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`;
+  if (S.online) return `${spielart(S) ? SPIELNAME(S) + ', ' : ''}Tisch ${S.online}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`;
   const l = saga();
-  if (!l || !tour) return `Hand ${S.handNo}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`;
+  if (!l || !tour) return `${spielart(S) ? SPIELNAME(S) + ', ' : ''}Hand ${S.handNo}, Blinds ${fmt(S.sb)}/${fmt(S.bb)}`;
   const g = l.goal;
   if (g.art)
     return `Geheim ${num(l)}: ${Nachtregeln.stand(tour, l, S)}, Hand ${Math.min(g.max, tour.hands + (tour.letzte === S.handNo ? 0 : 1))}/${g.max}`;
@@ -5090,7 +5322,7 @@ async function squeeze(c, on) {
 }
 // Wie löst sich die Spannung auf? 1 gut für dich, -1 schlecht, 0 du bist nicht dabei
 const riverEnd = () => {
-  if (!S || S.players[0].folded || S.board.length < 5) return 0;
+  if (!S || S.players[0].folded || S.board.length < P.ganz(S)) return 0;
   const o = chances(S.board);
   return !o || o[0] === undefined ? 0 : o[0] >= 50 ? 1 : -1;
 };
@@ -5105,17 +5337,15 @@ async function openBoard(had, slow, on = () => true) {
 }
 async function turnBoard(had, slow, on) {
   const loud = S.players[0].folded ? 0.45 : S.reveal ? 1.15 : 0.8,
-    l = [...$('board').children]
-      .slice(had, S.board.length)
-      .map(e => e.firstChild)
-      .filter(Boolean);
+    l = neueKarten(had),
+    river = S.reveal && S.street === 'river'; // gleich merken: wer mittendrin aufsteht, hat kein S mehr
   if (!l.length) return;
   lookAll([50, 47]);
   if (calm) {
     sfx('card');
     return sfx('rise', { k: had ? Math.min(4, had) : 2, v: loud });
   }
-  if (slow) return squeeze(l[0], on);
+  if (slow && l.length === 1) return squeeze(l[0], on);
   const q = Math.max(0.32, speed());
   l.forEach(c => {
     c.style.visibility = 'hidden';
@@ -5129,7 +5359,7 @@ async function turnBoard(had, slow, on) {
   await Promise.all(
     l.map((c, k) =>
       wait(k * 130 * q).then(() => {
-        sfx('rise', { k: Math.min(4, had + k), v: loud, all: S.reveal && had === 4, end: S.reveal && had === 4 ? riverEnd() : 0 });
+        sfx('rise', { k: Math.min(4, had + k), v: loud, all: river, end: river && S ? riverEnd() : 0 });
         return turnUp(c, b[k], 130 * q);
       })
     )
@@ -5772,7 +6002,8 @@ const TELLIF = {
 function tellNow(i) {
   const p = i && S && S.players[i],
     f = p && TELLIF[p.id];
-  if (!f || folk(i) || p.folded || bare || S.guide || S.phase === 'done' || S.reveal || !p.hole || p.hole.length < 2 || p.hole[0] < 0) return '';
+  if (!f || S.art || folk(i) || p.folded || bare || S.guide || S.phase === 'done' || S.reveal || !p.hole || p.hole.length < 2 || p.hole[0] < 0)
+    return '';
   const k = [S.handNo, S.street, p.id].join();
   if (tellRoll.k !== S.handNo) tellRoll = { k: S.handNo };
   if (tellRoll[k] === undefined) tellRoll[k] = Math.random() < 0.8;
@@ -5895,8 +6126,17 @@ function ringClock(sec, i = 0, all = sec) {
 /* All-in: Der Raum wird dunkel, die Chancen laufen mit */
 function chances(board) {
   // Anteil am Pot in % je Spieler, der noch dabei ist
-  const l = S.players.map((p, i) => (!p.folded && p.hole && p.hole.length === 2 && p.hole[0] >= 0 ? i : -1)).filter(i => i >= 0);
-  if (l.length < 2 || S.players.some((p, i) => !p.folded && !p.out && (p.hole || []).length === 2 && !l.includes(i))) return null;
+  const l = S.players.map((p, i) => (!p.folded && p.hole && p.hole.length > 1 && p.hole[0] >= 0 ? i : -1)).filter(i => i >= 0);
+  if (l.length < 2 || S.players.some((p, i) => !p.folded && !p.out && (p.hole || []).length > 1 && !l.includes(i))) return null;
+  if (S.art || S.mehr) {
+    const q = P.anteile(
+      S,
+      l,
+      P.bretterVon(S).map(b => b.slice(0, board.length)),
+      S.art === 'omaha' ? 500 : 900
+    );
+    return Object.fromEntries(l.map((i, j) => [i, q[j] > 0 && q[j] < 1 ? 1 : q[j] < 100 && q[j] > 99 ? 99 : Math.round(q[j])]));
+  }
   const used = new Set(board.concat(...l.map(i => S.players[i].hole))),
     deck = [],
     win = l.map(() => 0),
@@ -5987,13 +6227,10 @@ function endDrama() {
   }
 }
 async function drama(had, was, on) {
-  const cards = [...$('board').children]
-      .slice(had, S.board.length)
-      .map(e => e.firstChild)
-      .filter(Boolean),
+  const cards = neueKarten(had),
     mine = !S.players[0].folded,
     q = opts.pace * (mine ? 1 : 0.6),
-    last = S.board.length === 5;
+    last = S.street === 'river';
   if (!calm)
     cards.forEach(c => {
       c.style.visibility = 'hidden';
@@ -6226,7 +6463,7 @@ async function playOn() {
       }
       if (!on()) return;
       const before = S.players[i].bet,
-        seen = i === 0 && !nachtBlind() ? (S.day ? Daily.seeded(S, () => Coach.analyse(S, a)) : Coach.analyse(S, a)) : null;
+        seen = i === 0 && !spielart(S) && !nachtBlind() ? (S.day ? Daily.seeded(S, () => Coach.analyse(S, a)) : Coach.analyse(S, a)) : null;
       if (seen && S.day) S.day.moves.push({ st: S.street, did: seen.did, best: seen.best, same: seen.same, v: seen.v });
       if (seen && real()) Memory.own(mem, { toCall: seen.toCall, type: a.type, street: seen.street, pair: seen.pair });
       if (seen && !S.guide) judge(seen, real(), tipAt === S.handNo + S.street);
@@ -6256,6 +6493,11 @@ async function playOn() {
       await acted(i, before);
       if (verdict && on() && !(saga() && saga().help === 'end')) await explain(verdict);
     } else if (S.phase === 'advance') {
+      const oft = laufDarf();
+      if (oft) {
+        await laufFrage(on, oft);
+        if (!on()) return;
+      }
       await wait(350 * speed());
       if (!on()) return;
       const bets = S.players.map((p, i) => [p.bet, i]).filter(b => b[0]),
@@ -6265,9 +6507,10 @@ async function playOn() {
       allIn0(had, was);
       let news = null;
       if (S.phase === 'done') {
-        if (!S.guide) handOver(real());
+        if (!S.guide && !spielart(S)) handOver(real());
+        plHand();
         remember();
-        news = S.day && S.day.again ? [] : Career.combo(life, S, purse);
+        news = spielart(S) || (S.day && S.day.again) ? [] : Career.combo(life, S, purse);
         if (S.day) news.push(...dayDone());
         if (!train() && !(S.day && S.day.again)) {
           news.push(...Career.hand(life, purse, today(), S, S.mine || []).news, ...festHand());
@@ -6337,6 +6580,8 @@ async function playOn() {
       save();
       draw();
       tableLife();
+      await spielAnsage();
+      if (!on()) return;
       await dealHands();
       if (S.nacht && on()) await nachtGabe(gabe);
     }
@@ -6521,7 +6766,7 @@ const preCan = () => {
     && !S.reveal
     && !me.folded
     && !me.allIn
-    && (me.hole || []).length === 2
+    && (me.hole || []).length > 1
     && $('setup').hidden
     && (!me.acted || prePay() > 0)
   );
@@ -6882,7 +7127,7 @@ function mateHand() {
   // Online-Hand vorbei: eigene Werte und gemeinsame Hände merken
   const me = S.players[0],
     w = S.result.winners[0];
-  if (!(me.hole || []).length) return;
+  if (spielart(S) || !(me.hole || []).length) return;
   Memory.ownHand(mem, played, today());
   trophies();
   dgHand();
@@ -7016,7 +7261,7 @@ const keepMem = () => {
     localStorage.setItem(MEMKEY, JSON.stringify(mem));
   } catch (e) {}
 };
-const real = () => S && !train() && !S.online && !S.guide && !S.day && S.mode !== 'online'; // nur echte Hände gegen Bots zählen für ihr Gedächtnis
+const real = () => S && !spielart(S) && !train() && !S.online && !S.guide && !S.day && S.mode !== 'online'; // nur echte Hände gegen Bots zählen für ihr Gedächtnis
 const facts = () => {
   if (real())
     S.know = Memory.forTable(
@@ -7215,7 +7460,7 @@ function flopTalk() {
     if (k && all.length && Math.random() < 0.3) return later(700, () => say(anyOf(all), k));
   }
   const bots = botSeats().filter(i => !S.players[i].folded && !S.players[i].allIn && (S.players[i].hole || []).length === 2);
-  if (!bots.length || Math.random() > 0.3) return;
+  if (S.art || !bots.length || Math.random() > 0.3) return;
   const i = bots[Math.floor(Math.random() * bots.length)],
     p = S.players[i],
     B3 = S.board.map(P.rank),
@@ -8279,7 +8524,7 @@ function club() {
   const los = () =>
     isWatt()
       ? wClubLos()
-      : `<button class="act go" id="clubgo">${run ? 'Weiterspielen' : Money.broke(purse) && !g ? 'Comeback starten' : 'Karten geben'}<small>${run ? `Hand ${g.handNo}, ${fmt(g.players[0].stack)} Chips` : `Blinds ${fmt(st.sb)}/${fmt(st.bb)}`}</small></button>${run ? `<div class="reihe"><button class="setz" id="clubset"><em>Neuer Tisch</em></button><button class="setz raus" id="clubout"><span>${g.duel ? 'Duell abbrechen' : 'Tisch verlassen'}</span>${g.duel ? '' : `<em>${fmt(onTable())} auszahlen</em>`}</button></div>` : `<button class="setz" id="clubset"><span style="color:${st.color}">${st.name}</span><i>|</i><span>${n} Gegner</span><i>|</i><span>${lot ? 'Einkauf ' + fmt(lot) : Rooms.NAMES[nextRoom()]}</span><em>Ändern</em></button>`}`;
+      : `<button class="act go" id="clubgo">${run ? 'Weiterspielen' : Money.broke(purse) && !g ? 'Comeback starten' : 'Karten geben'}<small>${run ? `${spielart(g) ? spielVon(g.mix ? 'mix' : g.art).name : 'Hand ' + g.handNo}, ${fmt(g.players[0].stack)} Chips` : `Blinds ${fmt(st.sb)}/${fmt(st.bb)}`}</small></button>${run ? `<div class="reihe"><button class="setz" id="clubset"><em>Neuer Tisch</em></button><button class="setz raus" id="clubout"><span>${g.duel ? 'Duell abbrechen' : 'Tisch verlassen'}</span>${g.duel ? '' : `<em>${fmt(onTable())} auszahlen</em>`}</button></div>` : `<button class="setz" id="clubset"><span style="color:${st.color}">${st.name}</span><i>|</i><span>${n} Gegner</span><i>|</i><span>${lot ? 'Einkauf ' + fmt(lot) : Rooms.NAMES[nextRoom()]}</span><em>Ändern</em></button>`}`;
   leinwandFrei(C, [...clubBilder.values()]); // die gemerkten Räume hängen selbst im Club und bleiben ganz
   C.innerHTML = `<div class="kam"><div class="ly fern"><canvas id="clubr"></canvas><canvas id="clubl"></canvas>
     <button class="ort" data-go="online" style="${pc(L.online)}" id="clubtuer" aria-label="Online spielen">${door()}</button>
@@ -8300,7 +8545,7 @@ function club() {
       <button class="namen" id="clubnm" style="left:${((L.heute.x + L.heute.w + 6) / L.w) * 100}%;top:${(352 - 27) / 3.6}%"><span class="rg" style="--v:${lv.need ? (lv.have / lv.need) * 100 : 100}%">${lv.level}</span><span>${purse.name || 'Du'}<small>${Career.title(lv.level)}<em class="uhr" title="Deine Spielzeit">${zeitBild}<span class="zeitw">${zeitText()}</span></em></small></span></button>
       <button class="tafel" id="clubheute" style="${pc(L.heute)}">${heute()}</button>
       <button class="truhe ${diaOffen() || life.boxes ? 'voll' : ''} ${diaOffen() ? 'dia' : ''}" id="clubbox" style="${pc(L.truhe)}" aria-label="Boxen">${chest(diaOffen() ? 'dia' : 'daily')}<span class="schild">${diaOffen() ? 'Diamanttruhe' : 'Boxen'}${diaOffen() || life.boxes ? `<span class="neu">${diaOffen() || life.boxes}</span>` : ''}</span></button>${gabenKnopf(L)}</div></div>
-    <div class="oben"><span class="geld">${tower('#d9a02b', 2)}${purse.chips >= 1e9 ? fmt(purse.chips) : full(purse.chips)}</span>${kurierKnopf()}${isApp() ? '' : `<button class="set ${opts.appSeen ? '' : 'neuer'}" id="clubapp" aria-label="Als App aufs Handy holen">${$('getapp').innerHTML.replace('<svg', '<svg class="i"')}</button>`}<button class="set" id="clubopt" aria-label="Optionen">${$('gear').innerHTML.replace('<svg', '<svg class="i"')}</button></div>${wKnopf()}<div class="nachtl"></div>`;
+    <div class="oben"><span class="geld">${tower('#d9a02b', 2)}${purse.chips >= 1e9 ? fmt(purse.chips) : full(purse.chips)}</span>${plClubHTML()}${kurierKnopf()}${isApp() ? '' : `<button class="set ${opts.appSeen ? '' : 'neuer'}" id="clubapp" aria-label="Als App aufs Handy holen">${$('getapp').innerHTML.replace('<svg', '<svg class="i"')}</button>`}<button class="set" id="clubopt" aria-label="Optionen">${$('gear').innerHTML.replace('<svg', '<svg class="i"')}</button></div>${wKnopf()}<div class="nachtl"></div>`;
   C.classList.toggle('watt', isWatt());
   C.hidden = false;
   C.classList.remove('weg');
@@ -8373,6 +8618,7 @@ function club() {
       setup(true);
     });
   };
+  if ($('clubpost')) $('clubpost').onclick = () => plausch();
   $('clubopt').onclick = options;
   if ($('clubgabe')) $('clubgabe').onclick = bescherung;
   $('clubzeit').onclick = kurier;
@@ -8403,7 +8649,7 @@ function club() {
         setup(true);
       });
     if ($('clubout')) $('clubout').onclick = askLeave;
-    $('wechsel').onclick = wWechsel;
+    $('wechsel').onclick = () => spielesaal();
     const auf = () => {
       opts.mode = 'play';
       leaveClub($('clubgo'), () => (isWatt() ? (wOffen() ? wResume() : wStart(watt.set.mode)) : run ? $('resume').onclick() : $('start').onclick()));
@@ -9941,7 +10187,7 @@ function spick() {
   );
 }
 $('hilf').onclick = () => {
-  if (S) S.watt ? wSpick() : spick();
+  if (S) S.watt ? wSpick() : spielart(S) ? spielRegeln() : spick();
 };
 // Erste echte Hand am Tisch: kurz zeigen, was es hier alles gibt. Nur ohne Bedenkzeit und nur, wenn man in Ruhe dran ist
 function tableTips() {
@@ -10016,7 +10262,7 @@ let cur = null,
   netBusy = false,
   knocked = '',
   moodN = {},
-  form = { stake: 0, size: 6, fill: true, strength: 1, team: 0, nacht: [] },
+  form = { stake: 0, size: 6, fill: true, strength: 1, team: 0, nacht: [], art: '' },
   sentAt = 0;
 const serverNow = () => Net.now(),
   ring = () => {
@@ -10300,6 +10546,8 @@ async function playNet() {
           if (S.team) teamIntro();
           note('Karten gegeben');
           tableLife();
+          await spielAnsage();
+          if (!on()) return;
           await dealHands();
         }
       } else if (f.k === 'act') {
@@ -10339,12 +10587,13 @@ async function playNet() {
         if (!on()) return;
         if (S.phase === 'done' && S.result) {
           note('Ergebnis');
+          plHand();
           if (S.team) played = false;
-          else {
+          else if (!spielart(S)) {
             handOver(true);
             mateHand();
           }
-          told(Career.combo(life, S, purse));
+          if (!spielart(S)) told(Career.combo(life, S, purse));
           told([...Career.hand(life, purse, today(), S, mine).news, ...festHand()]);
           mine = [];
           await bigWord();
@@ -10373,7 +10622,8 @@ async function playNet() {
         toast('Zeit abgelaufen');
         continue;
       }
-      const seen = Coach.analyse(S, a);
+      const seen = spielart(S) ? null : Coach.analyse(S, a);
+      if (spielart(S) && S.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true;
       if (seen && !S.team) {
         Memory.own(mem, { toCall: seen.toCall, type: a.type, street: seen.street, pair: seen.pair });
         if (seen.street === 'preflop' && (a.type === 'call' || a.type === 'raise')) played = true;
@@ -10413,6 +10663,7 @@ function idle() {
   // Knöpfe, wenn gerade niemand auf mich wartet
   const me = S.players[0],
     p = cur.people[0] || {};
+  if (laufNetz()) return;
   if (S.phase === 'bet' && S.toAct === 0 && S.sentN === netN && !p.away) return buttons([['fold', 'Wird gesendet …', '', () => {}]]);
   if (S.team && (S.phase === 'done' || cur.team.over))
     return p.away && !cur.team.over ? buttons([['go', 'Ich bin wieder da', 'du setzt gerade aus', () => ask4('ready')]]) : teamIdle();
@@ -10484,7 +10735,7 @@ async function quit() {
 async function share() {
   const c = inviteCode();
   await sendLink(
-    `Spiel mit mir ${cur.watt ? 'Watten' : 'Poker'}! Tisch-Code: ${cur.code}${c ? `. Neu dabei? Einladungscode: ${c}` : ''}`,
+    `Spiel mit mir ${cur.watt ? 'Watten' : cur.art ? spielVon(cur.art).name : 'Poker'}! Tisch-Code: ${cur.code}${c ? `. Neu dabei? Einladungscode: ${c}` : ''}`,
     invLink(c, cur.code),
     `<b>Tisch-Code: ${cur.code}</b>`
   );
@@ -10503,7 +10754,13 @@ async function joinRoom(code) {
   if (t.mine) return go();
   if (t.watt) return wJoinAsk(t, go);
   if (t.team) return joinTeam(t, go);
-  chooseBuy(t.stake, t.hostName ? `Tisch von ${t.hostName}` : 'Tisch ' + t.code, `${x.name}, Blinds ${fmt(x.sb)}/${fmt(x.bb)}`, 'Mitspielen', go);
+  chooseBuy(
+    t.stake,
+    t.hostName ? `Tisch von ${t.hostName}` : 'Tisch ' + t.code,
+    `${t.art ? spielVon(t.art).name + ', ' : ''}${x.name}, Blinds ${fmt(x.sb)}/${fmt(x.bb)}`,
+    'Mitspielen',
+    go
+  );
 }
 /* Freundesliste: wer ist online, einladen, dazusetzen */
 let pals = [],
@@ -10563,6 +10820,8 @@ function renderPals() {
           : `<button class="mini go" data-inv="${f.id}">Einladen</button>`;
       if (!at && f.room) btn = `<button class="mini" data-sit="${f.room}">Dazusetzen</button>` + btn;
     } else if (f.state === 'freund' && !at && byId[Doppel.idOf(f.name)]) btn = `<button class="mini" data-dg="${esc(f.name)}">Doppelgänger</button>`;
+    if (f.state === 'freund' && plAn())
+      btn = `<button class="mini brief" data-pl="${f.id}" aria-label="${esc(f.name)} schreiben">${PLBRIEF}</button>` + btn;
     return `<div class="pal">${dot}${f.state === 'freund' ? `<button class="who" data-who="${esc(f.name)}"><b>${f.name}</b><span>${where} · Werte ansehen</span></button>` : `<b>${f.name}</b><span>${where}</span>`}${btn}<button class="mini x" data-del="${f.id}" aria-label="Entfernen">×</button></div>`;
   };
   el.innerHTML = pals.length
@@ -10623,6 +10882,7 @@ function renderPals() {
         setTimeout(renderPals, 60500);
       })
   );
+  el.querySelectorAll('[data-pl]').forEach(b => (b.onclick = () => plausch(b.dataset.pl)));
   el.querySelectorAll('[data-sit]').forEach(b => (b.onclick = () => joinRoom(b.dataset.sit)));
   el.querySelectorAll('[data-del]').forEach(
     b =>
@@ -10684,7 +10944,7 @@ async function beat() {
     mehr = !!seite || askN++ % 3 === 0;
   let r = null;
   try {
-    r = await Net.rpc('puls', { here: cur ? cur.code : null, mehr });
+    r = await Net.rpc('puls', Object.assign({ here: cur ? cur.code : null, mehr }, plDa && { was: plTut() }));
   } catch (e) {}
   if (!r) return;
   const i = (r.inv || []).find(x => !invSeen.has(x.id) && !(cur && cur.code === x.room));
@@ -10692,6 +10952,7 @@ async function beat() {
     invSeen.add(i.id);
     invite(i);
   }
+  if (r.post) plEin(r.post);
   if (r.on) {
     oncN = r.on;
     oncAt = Date.now();
@@ -10843,7 +11104,7 @@ function lounge() {
         ? wLobby(lobby, wait4, err, off) + palBox()
         : cur.team
           ? teamLobby(lobby, err, off) + palBox()
-          : `<div class="box"><p>Tisch-Code</p><div class="bigcode">${cur.code}</div><p>${STAKES[cur.stake].name}, Blinds ${fmt(STAKES[cur.stake].sb)}/${fmt(STAKES[cur.stake].bb)}, dein Einkauf ${fmt(cur.me.buy)}. ${cur.fill ? `Bots füllen auf ${cur.size} Plätze auf.` : 'Ohne Bots.'}</p><button class="act call" id="oshare">Freunde einladen</button></div>
+          : `<div class="box"><p>Tisch-Code</p><div class="bigcode">${cur.code}</div><p>${cur.art ? `<b>${spielVon(cur.art).name}</b>, ` : ''}${STAKES[cur.stake].name}, Blinds ${fmt(STAKES[cur.stake].sb)}/${fmt(STAKES[cur.stake].bb)}, dein Einkauf ${fmt(cur.me.buy)}. ${cur.fill ? `Bots füllen auf ${cur.size} Plätze auf.` : 'Ohne Bots.'}</p><button class="act call" id="oshare">Freunde einladen</button></div>
       <div class="box"><h3>${lobby ? 'Am Tisch' : wait4 ? 'Gleich geht es los' : 'Du sitzt am Tisch'}</h3>${people(cur.people.concat())}${wait4 ? '<p>Du bist ab der nächsten Hand dabei.</p>' : ''}${err}${lobby ? (cur.host ? `<button class="act go" id="ogo" ${off || (!cur.fill && cur.people.length < 2 ? 'disabled' : '')}>Karten geben<small>Freunde können auch später dazukommen</small></button>` : `<p>${cur.hostName} startet das Spiel.</p>`) : wait4 ? '' : `<button class="act go" id="oback">Zurück an den Tisch</button>`}<button class="act fold" id="oquit" ${off}>Tisch verlassen<small>Chips kommen zurück auf dein Konto</small></button></div>${palBox()}`);
     stackRight(el);
     loadPals();
@@ -10862,6 +11123,7 @@ function lounge() {
     seg = (k, l) =>
       `<div class="seg">${l.map(([v, t, d]) => `<button data-f="${k}" data-v="${v}" aria-pressed="${form[k] === v}" ${d ? 'disabled' : ''}>${t}</button>`).join('')}</div>`;
   if (form.strength < st.min) form.strength = st.min;
+  if (form.art) form.size = Math.min(form.size, P.MAXLEUTE);
   const lot = Money.fit(form.stake, opts.lot, purse.chips);
   el.innerHTML =
     onc()
@@ -10873,9 +11135,9 @@ function lounge() {
         ? wForm(seg)
         : form.team
           ? TEAMRULE
-          : `<div class="lab"><span>Plätze</span>${seg(
+          : `${spielZeile()}<div class="lab"><span>Plätze</span>${seg(
               'size',
-              [2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => [n, n])
+              [2, 3, 4, 5, 6, 7, 8, 9, 10].filter(n => !form.art || n <= P.MAXLEUTE).map(n => [n, n])
             )}</div>${seg('fill', [
               [true, 'Bots füllen auf'],
               [false, 'Nur Freunde']
@@ -10895,6 +11157,12 @@ function lounge() {
   $('ocode').oninput = e => {
     joinCode = e.target.value;
   };
+  if ($('spzeile'))
+    $('spzeile').onclick = () =>
+      spielesaal(id => {
+        form.art = id;
+        lounge();
+      });
   tipOnline();
   el.querySelectorAll('[data-f]').forEach(
     b =>
@@ -13214,7 +13482,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798594347';
+const BUILD = '1798732490';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -16405,6 +16673,7 @@ function askBar(f) {
     $('setup').hidden
     || ['sheet', 'party', 'talk', 'maker', 'guide', 'lesson', 'gate'].some(id => !$(id).hidden)
     || ($('invbar') && !$('invbar').hidden)
+    || plOffen() // dort steht die Anfrage oben in der Liste
   )
     return;
   askedNow.add(f.id);
@@ -16502,6 +16771,630 @@ function kurier() {
     if (neu && !e.hidden && !e.querySelector('.blatt').scrollTop) kurier();
   });
 }
+/* ---------- Nachrichten unter Freunden (#plausch) ----------
+   Links die Freunde mit Status wie bei Steam (grün spielt, blau ist da, grau offline), rechts das Gespräch. Freien Text gibt es nur zwischen bestätigten Freunden,
+   Schimpfwörter übermalt plausch.js beim Schicken und beim Anzeigen. Am Tisch selbst bleibt es bei den Schnellsprüchen.
+   Neue Post kommt mit dem Lebenszeichen (beat() alle 20 Sekunden, Feld post) und sofort über die Live-Leitung (Net.post).
+   plDa: Der Server kennt die Nachrichten schon (er schickt das Feld post). Ohne das bleibt hier alles unsichtbar */
+let plDa = false,
+  plNeu = {}, // ungelesen: id des Freundes -> { n, name, id der letzten Nachricht, art, t }
+  plLeute = [],
+  plWer = null, // geöffnetes Gespräch
+  plPost = [], // seine Nachrichten
+  plAlles = false, // ältere gibt es nicht mehr
+  plStill = false, // ich habe Nachrichten ganz ausgeschaltet
+  plGesehen = 0, // bis zu dieser Nummer schon oben angezeigt
+  plLetzte = null, // letzte eigene Hand zum Zeigen
+  plGast = null, // wird eingeladen, sobald mein Tisch steht
+  plAt = 0,
+  plAsk = 0,
+  plFach = false,
+  plBarT = 0;
+const plZahl = () => Object.values(plNeu).reduce((a, x) => a + x.n, 0),
+  plAn = () => plDa && !!(window.Net && Net.me),
+  plOffen = () => !!$('plausch'),
+  plFreund = id => plLeute.find(f => f.id === id),
+  PLBRIEF =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4.500 4h15A2.500 2.500 0 0 1 22 6.500v8a2.500 2.500 0 0 1-2.500 2.500H11l-5 4v-4H4.500A2.500 2.500 0 0 1 2 14.500v-8A2.500 2.500 0 0 1 4.500 4z"/><path d="M7.500 10.500h.01M12 10.500h.01M16.500 10.500h.01" stroke-width="2.800"/></svg>';
+// Kennwort für das, was man gerade macht. „-“ heißt unsichtbar
+function plTut() {
+  if (opts.unsicht) return '-';
+  if (cur) return cur.watt ? 'watten' : cur.art || 'poker';
+  if (!$('setup').hidden || !S) return 'club';
+  if (S.watt) return 'watten';
+  if (train()) return opts.sub === 'story' ? 'story' : 'lernen';
+  return S.mix ? 'mix' : S.art || 'poker';
+}
+function plMacht(f) {
+  if (!f.online) return wasHere(f.seen);
+  if (f.room && cur && f.room === cur.code) return 'sitzt bei dir am Tisch';
+  const s = SPIELE.find(x => x.id === f.tut),
+    t =
+      f.tut === 'club'
+        ? 'im Club'
+        : f.tut === 'story'
+          ? 'spielt die Story'
+          : f.tut === 'lernen'
+            ? 'übt gerade'
+            : f.tut === 'poker'
+              ? 'spielt Poker'
+              : s
+                ? 'spielt ' + s.name
+                : 'online';
+  return f.room ? `${t === 'online' ? 'spielt' : t} am Online-Tisch` : t;
+}
+const plFarbe = f => (!f.online ? 'weg' : f.room || !['club', undefined, null, ''].includes(f.tut) ? 'spielt' : 'da'),
+  plBild = f => `<span class="ava">${Faces.me(f.wear || {}, f.look || {})}</span>`,
+  // Sticker: das lebende Gesicht mit Mimik. Bewegen dürfen sich nur die neuesten
+  plKopfbild = (f, mimik, lebt) =>
+    `<span class="ava ${Mimik.face(mimik).replace(lebt ? /$^/ : / ?\ba-\w+/, '')}">${Faces.meLive(f.wear || {}, f.look || {})}</span>`,
+  plIch = () => ({ wear: purse.wear, look: purse.look });
+/* ---------- Öffnen und schließen ---------- */
+function plausch(id) {
+  if (!plAn()) return;
+  $('emotes').hidden = true;
+  if ($('askok')) $('invbar').hidden = true;
+  plBarZu();
+  let e = $('plausch');
+  if (!e) {
+    e = document.createElement('div');
+    e.id = 'plausch';
+    e.innerHTML = `<aside><header><button class="set" id="plzu" aria-label="Zurück">${PFEIL}</button><h1>Freunde</h1><button class="set" id="plopt" aria-label="Einstellungen für Nachrichten">${$('gear').innerHTML}</button></header><div id="plleute"></div><button id="pldran" hidden>Du bist dran!</button></aside><section id="plraum"></section>`;
+    stage.append(e);
+    $('plzu').onclick = () => {
+      sfx('tap');
+      plSchluss();
+    };
+    $('pldran').onclick = plSchluss;
+    $('plopt').onclick = plEinstellen;
+    $('plleute').onclick = plTipp;
+    sfx('turn');
+  }
+  const wartet = Object.keys(plNeu);
+  plWer = id || (wartet.includes(plWer) ? plWer : wartet[0]) || plWer;
+  if (plWer) plRaum();
+  plMalen();
+  plLaden().then(() => {
+    // ohne Auswahl gleich das oberste Gespräch öffnen
+    if (!plOffen() || (plWer && plFreund(plWer))) return plWer && plLesen();
+    const f = Plausch.sortiert(plLeute).find(x => x.state === 'freund');
+    plWer = f ? f.id : null;
+    plRaum();
+    plMalen();
+    if (f) plLesen();
+  });
+}
+function plSchluss() {
+  const e = $('plausch');
+  if (!e) return;
+  if (document.activeElement && e.contains(document.activeElement)) document.activeElement.blur();
+  e.remove();
+  plFach = false;
+  plPunkt();
+}
+async function plLaden() {
+  plAt = Date.now();
+  try {
+    const r = await Net.rpc('chat_leute');
+    if (!r) return;
+    plStill = !!r.aus;
+    plLeute = (r.l || []).map(f => Object.assign(f, { look: safeLook(f.look), wear: safeLook(f.wear) }));
+    takePals(plLeute.map(f => ({ id: f.id, name: f.name, state: f.state, online: f.online, room: f.room, seen: f.seen })));
+    plNeu = {};
+    for (const f of plLeute) if (f.n) plNeu[f.id] = { n: f.n, name: f.name };
+  } catch (e) {
+    toast(e.message);
+  }
+  plMalen();
+  plKopf();
+  plPunkt();
+}
+/* ---------- Linke Spalte ---------- */
+function plMalen() {
+  const e = $('plleute');
+  if (!e) return;
+  const l = Plausch.sortiert(plLeute);
+  e.innerHTML =
+    l
+      .map(f =>
+        f.state === 'freund'
+          ? `<button class="plf ${plFarbe(f)}" data-id="${f.id}" aria-pressed="${f.id === plWer}">${plBild(f)}<span><b>${esc(f.name)}${f.aus ? ' 🔕' : ''}</b><small>${esc(plMacht(f))}</small>${f.last ? `<em>${esc(Plausch.kurz(f.last))}</em>` : ''}</span>${f.n ? `<i>${f.n > 9 ? '9+' : f.n}</i>` : ''}</button>`
+          : `<div class="plf weg">${plBild(f)}<span><b>${esc(f.name)}</b><small>${f.state === 'anfrage' ? 'möchte dein Freund sein' : 'Anfrage gesendet'}</small></span>${f.state === 'anfrage' ? `<button class="mini go" data-ja="${f.id}">Ja</button><button class="mini" data-nein="${f.id}">Nein</button>` : ''}</div>`
+      )
+      .join('') + `<button class="plf plus" data-plus aria-pressed="${plWer === null}"><u>+</u><span><b>Freund hinzufügen</b></span></button>`;
+}
+async function plTipp(e) {
+  const b = e.target.closest('button');
+  if (!b) return;
+  sfx('tap');
+  if (b.dataset.ja || b.dataset.nein) {
+    try {
+      await Net.rpc('friend_answer', { other: b.dataset.ja || b.dataset.nein, yes: !!b.dataset.ja });
+      if (b.dataset.ja) toast('Ihr seid jetzt Freunde');
+    } catch (x) {
+      toast(x.message);
+    }
+    return plLaden();
+  }
+  plFach = false;
+  plPost = [];
+  plAlles = false;
+  plWer = b.dataset.id || null;
+  plRaum();
+  plMalen();
+  if (plWer) plLesen();
+}
+/* ---------- Rechte Seite: das Gespräch ---------- */
+function plRaum() {
+  const e = $('plraum');
+  if (!e) return;
+  if (!plWer) {
+    e.innerHTML = `<div class="plleer">${PLBRIEF}<h2>Schreib deinen Freunden</h2><p>Gib den Spielernamen ein, mit dem sich dein Freund angemeldet hat. Sobald er zustimmt, könnt ihr euch schreiben.</p><form id="plneu"><input class="field" maxlength="12" placeholder="Spielername" aria-label="Freund hinzufügen" autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="act call">Hinzufügen</button></form></div>`;
+    plTastatur(e.querySelector('input'));
+    $('plneu').onsubmit = async v => {
+      v.preventDefault();
+      const i = $('plneu').querySelector('input'),
+        n = i.value.trim();
+      if (!n) return;
+      i.blur();
+      try {
+        const r = await Net.rpc('friend_add', { who: n });
+        i.value = '';
+        toast(r === 'freunde' ? `Du und ${n} seid jetzt Freunde` : r === 'schon' ? `${n} ist schon dein Freund` : `Anfrage an ${n} gesendet`);
+      } catch (x) {
+        toast(x.message);
+      }
+      plLaden();
+    };
+    return;
+  }
+  e.innerHTML = `<header id="plkopf"></header><div id="plpost" aria-live="polite"></div><div id="plfach" hidden></div><form id="plform"><button type="button" id="plplus" aria-label="Sticker, Geschenk, Einladung, Hand" aria-expanded="false">+</button><input class="field" id="pltext" maxlength="${Plausch.MAX}" placeholder="Nachricht" aria-label="Nachricht schreiben" autocomplete="off" enterkeyhint="send"><button id="plweg" aria-label="Abschicken"><svg viewBox="0 0 24 24"><path d="M3 20.500l18.500-8.500L3 3.500l2.200 6.700L14 12l-8.800 1.800z" fill="currentColor"/></svg></button></form>`;
+  plKopf();
+  plZeigen(true);
+  plTastatur($('pltext'));
+  $('plplus').onclick = () => {
+    sfx('tap');
+    plFach = !plFach;
+    plFachMalen();
+  };
+  // Beim Antippen des Knopfs bliebe sonst die Tastatur nicht offen
+  $('plweg').onpointerdown = v => v.preventDefault();
+  $('plform').onsubmit = v => {
+    v.preventDefault();
+    const i = $('pltext'),
+      t = Plausch.sauber(i.value);
+    if (!t) return;
+    i.value = '';
+    plSchick('text', t);
+  };
+}
+/* Tastatur offen: Am Handy im Querformat bleibt nur das obere Drittel frei. Dann stehen nur die letzten Nachrichten und das Feld da, ganz oben */
+function plTastatur(i) {
+  const auf = an => {
+    const e = $('plausch');
+    if (!e) return;
+    e.classList.toggle('tippt', an && matchMedia('(pointer:coarse)').matches);
+    plUnten();
+  };
+  i.onfocus = () => auf(true);
+  i.onblur = () =>
+    setTimeout(() => auf(!!document.activeElement && document.activeElement.matches && document.activeElement.matches('#plausch input')), 60);
+}
+function plKopf() {
+  const e = $('plkopf'),
+    f = plFreund(plWer);
+  if (!e || !f) return;
+  const hier = cur && f.room === cur.code;
+  e.className = plFarbe(f);
+  e.innerHTML = `<button id="plprofil">${plBild(f)}<span><b>${esc(f.name)}</b><small>${esc(plMacht(f))}</small></span></button>${
+    hier ? '' : f.room && !cur ? '<button class="act go" id="pldazu">Dazusetzen</button>' : '<button class="act go" id="pllad">Einladen</button>'
+  }<button class="set" id="plmehr" aria-label="Mehr">⋯</button>`;
+  $('plprofil').onclick = () => showPerson({ name: f.name, look: f.look, wear: f.wear, there: plMacht(f) }, true);
+  if ($('pllad')) $('pllad').onclick = () => plEinladen(f);
+  if ($('pldazu')) $('pldazu').onclick = () => plHin(f.room);
+  $('plmehr').onclick = () => plMehr(f);
+}
+const plUnten = () => {
+  const e = $('plpost');
+  if (e) e.scrollTop = e.scrollHeight;
+};
+function plHandBild(x) {
+  const s = spielVon(x.a);
+  return `<div class="plhand"><div>${x.h.map(c => card(c)).join('')}</div><div class="mitte">${x.b.map(c => card(c)).join('') || '<small>Ohne Flop entschieden</small>'}</div><p><b class="${x.g < 0 ? 'minus' : ''}">${x.g > 0 ? '+' : x.g < 0 ? '−' : '±'}${full(Math.abs(x.g))}</b> ${esc(x.n)}${x.a === 'holdem' ? '' : `<small>${s.name}</small>`}</p></div>`;
+}
+function plBlase(m, i) {
+  const x = Plausch.lesen(m),
+    f = m.ich ? plIch() : plFreund(plWer) || {};
+  let t = '<p>Diese Nachricht kann dein Spiel noch nicht zeigen. Lade es einmal neu.</p>';
+  if (x)
+    t =
+      x.art === 'text'
+        ? `<p>${esc(x.t)}</p>`
+        : x.art === 'bild'
+          ? `${plKopfbild(f, x.mimik, i > plPost.length - 4)}<b>${x.t}</b>`
+          : x.art === 'hand'
+            ? plHandBild(x)
+            : x.art === 'chips'
+              ? `<div class="plgabe">${PLGABE}<span><b>${full(x.n)} Chips</b>${m.ich ? (m.weg ? 'ausgepackt' : 'noch nicht ausgepackt') : m.weg ? 'ausgepackt' : 'Ein Geschenk für dich'}</span>${!m.ich && !m.weg ? `<button class="mini go" data-nimm="${m.id}">Auspacken</button>` : ''}</div>`
+              : `<div class="plgabe">${spielVon(x.spiel).bild}<span><b>${spielVon(x.spiel).name}</b>${m.ich ? 'Einladung an deinen Tisch' : 'Komm an meinen Tisch!'}</span>${!m.ich && Date.now() - new Date(m.at) < 108e5 && !(cur && cur.code === x.code) ? `<button class="mini go" data-hin="${x.code}">Mitspielen</button>` : ''}</div>`;
+  return `<div class="plm ${m.ich ? 'ich' : ''} ${x ? 'pl-' + x.art : ''} ${m.weg ? 'auf' : ''}">${t}<time>${m.id ? Plausch.uhr(m.at) : '…'}</time></div>`;
+}
+const PLGABE =
+  '<svg class="szene" viewBox="0 0 40 40"><path d="M5 17h30v19H5z" fill="#c8202f"/><path d="M3 10.500h34v8H3z" fill="#e23c4b"/><path d="M17 10.500h6V36h-6z" fill="#ffd24d"/><path d="M20 10c-3-8-13-8-11-2 1 3 7 2.500 11 2zM20 10c3-8 13-8 11-2-1 3-7 2.500-11 2z" fill="none" stroke="#ffd24d" stroke-width="2.800"/></svg>';
+function plZeigen(unten) {
+  const e = $('plpost');
+  if (!e) return;
+  const tief = unten || e.scrollHeight - e.scrollTop - e.clientHeight < 60,
+    f = plFreund(plWer);
+  let tag = '';
+  e.innerHTML =
+    (plAlles || plPost.length < 40 ? '' : '<button class="mini" id="placht">Ältere Nachrichten</button>')
+    + (plPost.length
+      ? plPost
+          .map((m, i) => {
+            const d = Plausch.tag(m.at || Date.now());
+            const k = d === tag ? '' : `<h4>${d}</h4>`;
+            tag = d;
+            return k + plBlase(m, i);
+          })
+          .join('')
+      : `<div class="plstart"><p>Noch keine Nachrichten${f ? ' mit ' + esc(f.name) : ''}. Sag Servus oder schick einen Sticker.</p><p class="klein">Schreiben können dir nur bestätigte Freunde. Nachrichten löschen sich nach 30 Tagen.</p></div>`);
+  if ($('placht')) $('placht').onclick = plAelter;
+  e.onclick = v => {
+    const b = v.target.closest('button');
+    if (!b) return;
+    if (b.dataset.nimm) plNimm(b, +b.dataset.nimm);
+    if (b.dataset.hin) plHin(b.dataset.hin);
+  };
+  if (tief) plUnten();
+}
+async function plLesen() {
+  const id = plWer,
+    my = ++plAsk;
+  try {
+    const l = await Net.rpc('chat_list', { other: id });
+    if (my !== plAsk || !plOffen()) return;
+    const neu = (l || []).length && (!plPost.length || l[l.length - 1].id !== plPost[plPost.length - 1].id),
+      alt = plPost.filter(m => m.id && l.length && m.id < l[0].id); // schon nachgeladene ältere behalten
+    if ((l || []).length < 40 && !alt.length) plAlles = true;
+    plPost = alt.concat(
+      l || [],
+      plPost.filter(m => !m.id)
+    );
+    delete plNeu[id];
+    const f = plFreund(id);
+    if (f) {
+      f.n = 0;
+      const z = plPost[plPost.length - 1];
+      if (z) f.last = z;
+    }
+    if (neu || !plPost.length || $('plpost').childElementCount < 1 || plPost.some(m => m.art === 'chips')) plZeigen(neu);
+    plMalen();
+    plPunkt();
+  } catch (e) {
+    toast(e.message);
+  }
+}
+async function plAelter() {
+  const id = plWer,
+    e = $('plpost'),
+    h = e.scrollHeight;
+  try {
+    const l = (await Net.rpc('chat_list', { other: id, vor: plPost[0].id })) || [];
+    if (id !== plWer || !plOffen()) return;
+    plAlles = l.length < 40;
+    plPost = l.concat(plPost);
+    plZeigen();
+    e.scrollTop = e.scrollHeight - h;
+  } catch (x) {
+    toast(x.message);
+  }
+}
+/* Schicken: gleich zu sehen, das Netz kommt hinterher. Klappt es nicht, verschwindet die Nachricht und der Text steht wieder im Feld */
+async function plSchick(art, t, an = plWer) {
+  const m = { ich: true, art, t, at: new Date().toISOString() },
+    hier = () => plWer === an && plOffen();
+  if (hier()) {
+    plPost.push(m);
+    plZeigen(true);
+  }
+  sfx('tap');
+  try {
+    const r = await Net.rpc('chat_send', { other: an, k: art, x: t });
+    if (!r) throw new Error('Keine Verbindung zum Server');
+    Object.assign(m, r);
+    const f = plFreund(an);
+    if (f) f.last = m;
+    if (hier()) {
+      plZeigen(true);
+      plMalen();
+    }
+    return true;
+  } catch (e) {
+    plPost = plPost.filter(x => x !== m);
+    toast(e.message);
+    if (hier()) {
+      plZeigen(true);
+      if (art === 'text' && $('pltext') && !$('pltext').value) $('pltext').value = t;
+    }
+    return false;
+  }
+}
+/* ---------- Fach mit Stickern, Geschenk und Hand ---------- */
+function plFachMalen() {
+  const e = $('plfach');
+  if (!e) return;
+  e.hidden = !plFach;
+  $('plplus').setAttribute('aria-expanded', plFach);
+  if (!plFach) return;
+  e.innerHTML = `<div class="plsticker">${Object.entries(Plausch.BILDER)
+    .map(([k, b]) => `<button data-bild="${k}">${plKopfbild(plIch(), b[0])}<b>${b[1]}</b></button>`)
+    .join(
+      ''
+    )}</div><div class="pltaten"><button class="act call" id="plchips">Chips schenken</button><button class="act call" id="plzeig" ${plLetzte ? '' : 'disabled'}>Letzte Hand zeigen</button></div>`;
+  const zu = () => {
+    plFach = false;
+    plFachMalen();
+  };
+  e.querySelectorAll('[data-bild]').forEach(
+    b =>
+      (b.onclick = () => {
+        zu();
+        plSchick('bild', b.dataset.bild);
+      })
+  );
+  $('plchips').onclick = () => {
+    zu();
+    plSchenken();
+  };
+  $('plzeig').onclick = () => {
+    zu();
+    plSchick('hand', JSON.stringify(plLetzte));
+  };
+  plUnten();
+}
+function plSchenken() {
+  const f = plFreund(plWer);
+  if (!f) return;
+  const id = f.id,
+    l = Plausch.CHIPS.filter(n => n <= purse.chips);
+  if (!l.length) return toast('Dafür brauchst du mindestens 1.000 Chips');
+  sheet(
+    `<b>Chips für ${esc(f.name)}</b><p>Du hast ${full(purse.chips)} Chips. Sie gehen von deinem Konto ab. Drei Geschenke am Tag sind möglich.</p><div class="plmenge">${l.map(n => `<button class="act go" data-n="${n}">${full(n)}</button>`).join('')}</div>`
+  );
+  $('sheet')
+    .querySelectorAll('[data-n]')
+    .forEach(
+      b =>
+        (b.onclick = async () => {
+          const n = +b.dataset.n;
+          $('sheet').hidden = true;
+          if (n > purse.chips) return;
+          purse.chips -= n; // erst abziehen: so kann man dieselben Chips nicht zweimal ausgeben
+          bank();
+          if (await plSchick('chips', String(n), id)) sfx('buy');
+          else purse.chips += n;
+          bank();
+        })
+    );
+}
+async function plNimm(b, mid) {
+  b.disabled = true;
+  try {
+    const n = +(await Net.rpc('chat_take', { mid })) || 0,
+      m = plPost.find(x => x.id === mid);
+    if (m) m.weg = true;
+    if (n) {
+      purse.chips += n;
+      bank();
+      sfx('bonus');
+      toast(`+${full(n)} Chips`);
+    } else toast('Das Geschenk ist schon ausgepackt');
+    plZeigen();
+  } catch (e) {
+    b.disabled = false;
+    toast(e.message);
+  }
+}
+// Nach jeder echten Hand gemerkt, zum Zeigen im Gespräch. Übungen, Tageshand und die Gäste der Nacht bleiben draußen
+function plHand() {
+  const me = S && S.players[0];
+  if (!plDa || !S.result || S.guide || S.day || train() || !(me.hole || []).length || me.hole.some(c => c < 0) || S.players.some(p => istNacht(p.id)))
+    return;
+  const w = (S.result.winners || []).filter(x => !x.seat).reduce((a, x) => a + x.amount, 0),
+    n = me.folded ? 'Ausgestiegen' : S.board.length < 3 ? '' : spielart(S) || S.mehr ? P.text(S, me.hole, S.board) : P.describe(me.hole, S.board);
+  plLetzte = Plausch.hand({ h: me.hole, b: S.board, g: w - me.total, a: S.art || 'holdem', n });
+}
+/* ---------- Einladen, dazusetzen ---------- */
+async function plEinladen(f) {
+  if (!cur) {
+    // erst den Tisch aufmachen, dann geht die Einladung von selbst raus
+    plGast = { id: f.id, name: f.name, bis: Date.now() + 6e5 };
+    plSchluss();
+    opts.mode = 'online';
+    save();
+    setup(true);
+    return toast(`Mach einen Tisch auf, ${f.name} wird dann eingeladen`);
+  }
+  try {
+    await Net.rpc('invite_send', { other: f.id, here: cur.code });
+    if (await plSchick('tisch', `${cur.code}|${cur.watt ? 'watten' : cur.art || 'holdem'}`, f.id)) toast(`Einladung an ${f.name} geschickt`);
+  } catch (e) {
+    toast(e.message);
+  }
+}
+function plHin(code) {
+  if (cur) return toast('Verlass erst deinen jetzigen Tisch');
+  plSchluss();
+  if (opts.mode !== 'online') {
+    opts.mode = 'online';
+    save();
+    setup(true);
+  }
+  joinRoom(code);
+}
+/* ---------- Einstellungen ---------- */
+const plSchalter = (id, an, t, p) => `<button class="spinfo" id="${id}" aria-pressed="${an}"><span><b>${t}</b>${p}</span><i></i></button>`;
+function plEinstellen() {
+  sfx('tap');
+  sheet(
+    `<b>Nachrichten</b>${plSchalter('plan', !plStill, 'Nachrichten bekommen', 'Aus heißt: Niemand kann dir schreiben.')}${plSchalter('plsicht', !opts.unsicht, 'Online zu sehen', 'Aus heißt: Für deine Freunde bist du offline.')}<p class="klein">Schreiben können dir nur Freunde, die du bestätigt hast. Schimpfwörter werden übermalt, Nachrichten löschen sich nach 30 Tagen.</p>`
+  );
+  $('plan').onclick = async () => {
+    try {
+      await Net.rpc('chat_mute', { other: null, aus: !plStill });
+      plStill = !plStill;
+      sfx('tap');
+      if ($('plan')) $('plan').setAttribute('aria-pressed', !plStill);
+    } catch (e) {
+      toast(e.message);
+    }
+  };
+  $('plsicht').onclick = () => {
+    opts.unsicht = !opts.unsicht;
+    save();
+    sfx('tap');
+    $('plsicht').setAttribute('aria-pressed', !opts.unsicht);
+    beat();
+  };
+}
+function plMehr(f) {
+  sfx('tap');
+  sheet(
+    `<b>${esc(f.name)}</b><div class="plliste"><button class="act" id="plm1">${f.aus ? 'Wieder Nachrichten bekommen' : 'Nachrichten von ihm blockieren'}</button><button class="act" id="plm2">Verlauf bei euch beiden löschen</button><button class="act raise" id="plm3">Freund entfernen</button></div>`.replace(
+      'von ihm',
+      'von ' + esc(f.name)
+    )
+  );
+  const tu = async (fn, a, t) => {
+    try {
+      await Net.rpc(fn, a);
+      $('sheet').hidden = true;
+      toast(t);
+    } catch (e) {
+      return toast(e.message);
+    }
+    return true;
+  };
+  $('plm1').onclick = async () => {
+    if (
+      await tu('chat_mute', { other: f.id, aus: !f.aus }, f.aus ? `${f.name} kann dir wieder schreiben` : `${f.name} kann dir nicht mehr schreiben`)
+    )
+      plLaden();
+  };
+  const sicher = (t, ja, fn) => {
+    sheet(`<b>${t}</b><p>Das lässt sich nicht rückgängig machen.</p><button class="act raise" id="plja">${ja}</button>`);
+    $('plja').onclick = fn;
+  };
+  $('plm2').onclick = () =>
+    sicher(`Verlauf mit ${esc(f.name)} löschen?`, 'Löschen', async () => {
+      if (!(await tu('chat_clear', { other: f.id }, 'Verlauf gelöscht'))) return;
+      plPost = [];
+      delete f.last;
+      plMalen();
+      plLesen();
+      plZeigen(true);
+    });
+  $('plm3').onclick = () =>
+    sicher(`${esc(f.name)} entfernen?`, 'Entfernen', async () => {
+      if (!(await tu('friend_remove', { other: f.id }, `${f.name} ist nicht mehr in deiner Liste`))) return;
+      plWer = null;
+      plPost = [];
+      plRaum();
+      plLaden();
+    });
+}
+/* ---------- Neue Post ---------- */
+// aus dem Lebenszeichen: l = je Freund Zahl und letzte ungelesene Nachricht
+function plEin(l) {
+  if (!plDa) {
+    plDa = true;
+    if (!$('club').hidden) plClubKnopf();
+    Net.post(plLive);
+  }
+  plNeu = {};
+  for (const x of l) if (!(plOffen() && x.von === plWer && !document.hidden)) plNeu[x.von] = x;
+  const neu = l.filter(x => x.id > plGesehen).sort((a, b) => b.id - a.id);
+  if (neu.length) plGesehen = neu[0].id;
+  if (plOffen()) {
+    if (l.some(x => x.von === plWer)) plLesen();
+    if (neu.length || Date.now() - plAt > 45000) plLaden();
+    if (neu.some(x => x.von === plWer)) sfx('post');
+  } else {
+    const m = neu.find(x => x.art !== 'tisch'); // für Einladungen gibt es schon den Balken mit „Mitspielen“
+    if (m) plBar(m);
+  }
+  plPunkt();
+}
+// Über die Live-Leitung: gleich das Lebenszeichen vorziehen, es bringt Namen und Zahlen mit
+let plLiveT = 0;
+function plLive() {
+  clearTimeout(plLiveT);
+  plLiveT = setTimeout(beat, 150);
+}
+const plBarZu = () => {
+  clearTimeout(plBarT);
+  if ($('plbar')) $('plbar').remove();
+};
+function plBar(m) {
+  plBarZu();
+  if (stage.classList.contains('ist-film') || !$('gate').hidden) return;
+  const e = document.createElement('button');
+  e.id = 'plbar';
+  if ($('invbar') && !$('invbar').hidden) e.className = 'tief'; // darüber fragt schon jemand etwas
+  e.innerHTML = `${PLBRIEF}<span><b>${esc(m.name)}${m.n > 1 ? ` (${m.n})` : ''}</b>${esc(Plausch.kurz(m))}</span>`;
+  e.onclick = () => plausch(m.von);
+  stage.append(e);
+  sfx('post');
+  plBarT = setTimeout(plBarZu, 6000);
+}
+// Rote Zahl am Knopf im Club und Punkt am Smiley am Tisch
+const plClubText = () => {
+  const n = plZahl();
+  return PLBRIEF.replace('<svg', '<svg class="i"') + (n ? `<b class="plz">${n > 9 ? '9+' : n}</b>` : '');
+};
+const plClubHTML = () => (plAn() ? `<button class="set" id="clubpost" aria-label="Nachrichten">${plClubText()}</button>` : '');
+function plClubKnopf() {
+  // der Club steht schon, wenn die erste Antwort vom Server kommt
+  const o = $('club').querySelector('.oben');
+  if (!o || $('clubpost') || !plAn()) return;
+  o.querySelector('.geld').insertAdjacentHTML('afterend', plClubHTML());
+  $('clubpost').onclick = () => plausch();
+}
+function plPunkt() {
+  const n = plZahl();
+  if ($('clubpost')) $('clubpost').innerHTML = plClubText();
+  $('mood').classList.toggle('hatpost', n > 0);
+}
+// Zeile in der Emoji-Leiste am Tisch
+function plLeiste(el) {
+  if (!plAn()) return;
+  const n = plZahl();
+  el.querySelector('.wahl').insertAdjacentHTML(
+    'beforebegin',
+    `<button class="plzeile">${PLBRIEF}Nachrichten${n ? `<b class="plz">${n > 9 ? '9+' : n}</b>` : ''}</button>`
+  );
+  el.querySelector('.plzeile').onclick = () => plausch();
+}
+/* Bei offenem Gespräch am Tisch: Bescheid geben, wenn man dran ist. Und die wartende Einladung verschicken, sobald der Tisch steht */
+setInterval(() => {
+  if (plGast && cur) {
+    const g = plGast;
+    plGast = null;
+    if (g.bis > Date.now()) plEinladen(g);
+  }
+  const b = $('pldran');
+  if (!b) return;
+  const g = $('setup').hidden && S && (S.watt ? wg : S),
+    dran = !!g && g.toAct === 0 && (S.watt ? !['done', 'over', 'start'].includes(g.phase) : g.phase === 'bet');
+  if (dran && b.hidden) sfx('tick');
+  b.hidden = !dran;
+}, 700);
+document.addEventListener('visibilitychange', () => {
+  if (!plAn()) return;
+  if (document.hidden) Net.postZu();
+  else Net.post(plLive);
+});
 /* ---------- Spieler in der Clubzeitung ----------
    Jedes Handy schreibt auf, was sein Spieler Besonderes geschafft hat (life.pr, Regeln und Texte in presse.js). world_board() bringt die Meldungen der anderen mit.
    life.hon Tag des letzten Honorars, life.hruf Tag des letzten Hinweises, life.ps = [Level, Serie, Maschinen, Watten-Siege] beim letzten Blick,
@@ -16807,7 +17700,7 @@ async function schauWatt(id) {
   weg();
 }
 /* ---------- Schnellsprüche am Online-Tisch (Poker und Watten, auch schon in der Lobby) ----------
-   Sprechblase antippen, Spruch antippen, fertig. Freien Text gibt es nicht. Die Sätze stehen in schnell.js, der Server prüft die Kennung (server.js, say).
+   Sprechblase antippen, Spruch antippen, fertig. Freien Text gibt es am Tisch nicht (nur unter Freunden, 20_plausch.js). Die Sätze stehen in schnell.js, der Server prüft die Kennung (server.js, say).
    Das Fenster öffnet sich gleich bei der Lage, die gerade passt. Solange es offen ist, wechselt nichts von selbst: Sonst tippt man daneben */
 let sprStand = { code: '', n: 0 }, // bis zu dieser Nummer gezeigt
   sprLage = '',
@@ -17007,6 +17900,475 @@ function sitzZurueck(z) {
   setup(false);
   play();
   return true;
+}
+/* ---------- Andere Pokerspiele am Tisch ----------
+   Regeln in modi.js. Hier: das Brett in seinen Formen (eine Reihe, Kreuz, zwei oder vier Bretter), die Frage beim All-in und was am Ende auf dem Schild steht.
+   In #board liegen die Plätze flach nebeneinander, brettOrt sagt zu jedem, welches Brett und welche Karte er zeigt */
+let brettOrt = [0, 1, 2, 3, 4].map(i => [0, i]),
+  brettForm = '';
+const SPIELNAME = s => (s.mix ? 'Wundertüte: ' : '') + ((P.art(s) || {}).name || 'Texas Hold’em'),
+  spielart = s => !!(s && (s.art || s.mix)); // zählt nicht für Statistik, Rangliste und Trainer
+// Spalte und Zeile im Raster: Kreuz 5 x 5, sonst Reihen zu fünf
+const KREUZORT = [
+  [1, 3],
+  [5, 3],
+  [3, 1],
+  [3, 5],
+  [2, 3],
+  [4, 3],
+  [3, 2],
+  [3, 4],
+  [3, 3]
+];
+function brettBau(leer) {
+  const n = 1 + ((S.mehr || []).length || 0),
+    form = S.art === 'kreuz' ? 'kreuz' + (n > 1 ? ' b' + n : '') : n > 1 ? 'b' + n : '';
+  if (form === brettForm && !leer) return;
+  const b = $('board'),
+    neu = form !== brettForm;
+  brettForm = form;
+  b.className = form;
+  stage.dataset.brett = form;
+  if (!neu) return;
+  brettOrt = [];
+  let h = '';
+  for (let k = 0; k < n; k++)
+    for (let i = 0; i < P.ganz(S); i++) {
+      brettOrt.push([k, i]);
+      if (S.art === 'kreuz') h += `<div style="--sp:${KREUZORT[i][0]};--ze:${KREUZORT[i][1]};--kr:${k}"></div>`;
+      else if (n > 1) h += `<div style="grid-area:${n > 2 ? (k >> 1) + 1 : k + 1}/${i + 1 + (n > 2 && k % 2 ? 6 : 0)}"></div>`;
+      else h += '<div></div>';
+    }
+  b.innerHTML = h;
+}
+const plaetzeBrett = () => [...$('board').children].slice(0, brettOrt.length);
+// Karten, die seit had dazugekommen sind, auf allen Brettern
+const neueKarten = had =>
+  plaetzeBrett()
+    .filter((e, k) => brettOrt[k][1] >= had && brettOrt[k][1] < S.board.length)
+    .map(e => e.firstChild)
+    .filter(Boolean);
+function brettZeichnen(v) {
+  brettBau();
+  const L = P.bretterVon(v),
+    r = S.phase === 'done' && S.result && S.result.shown ? S.result : null,
+    hell = L.map((_, k) => (!r ? null : new Set(r.bretter ? Object.values(r.bretter[k].five).flat() : r.winners.flatMap(w => w.five))));
+  plaetzeBrett().forEach((e, j) => {
+    const [k, i] = brettOrt[j],
+      c = L[k] && L[k][i];
+    html(e, c === undefined ? '' : card(c, !hell[k] || !hell[k].size ? '' : hell[k].has(c) ? 'hit' : 'off'));
+  });
+  // Wer hat welches Brett? Kleine Schilder daneben
+  let z = $('brettz');
+  if (!r || !r.bretter) return void (z && z.remove());
+  if (!z) {
+    z = document.createElement('div');
+    z.id = 'brettz';
+    $('board').after(z);
+  }
+  z.className = brettForm;
+  html(
+    z,
+    r.bretter
+      .map((b, k) => {
+        const l = Object.keys(b.won)
+          .sort((x, y) => b.won[y] - b.won[x])
+          .map(i => (+i ? S.players[i].name : 'Du'));
+        return `<span class="${b.won[0] ? 'mein' : ''}" style="--k:${k}"><b>${l.slice(0, 2).map(esc).join(' und ')}${l.length > 2 ? ' …' : ''}</b>${shortHand(b.hands[Object.keys(b.won)[0]])}</span>`;
+      })
+      .join('')
+  );
+}
+// Zeile unten links: was habe ich gerade?
+function spielText(n) {
+  const me = S.players[0];
+  if (S.art === 'stirn' && S.phase !== 'done' && !S.reveal) return 'Deine Karten sehen nur die anderen';
+  const L = P.bretterVon(S).map(b => (n === null ? b : b.slice(0, n)));
+  if (L.length === 1 || !L[0].length) return P.text(S, me.hole, L[0]);
+  if (L.length > 2) return P.text(S, me.hole, L[0].slice(0, S.ab || 0)) || 'Vier Läufe';
+  const [a, b] = S.art === 'kreuz' ? ['Links', 'Rechts'] : ['Oben', 'Unten'];
+  return L.map((x, k) => `${k ? b : a} ${shortHand(P.text(S, me.hole, x).split(/, (senk|waage)/)[0])}`).join(', ');
+}
+// Text im Siegerschild, wenn es mehrere Bretter gab
+function brettSieg(r) {
+  const n = r.bretter.length,
+    wort = S.lauf > 1 ? 'Läufe' : 'Bretter',
+    wl = r.winners.slice().sort((a, b) => b.amount - a.amount),
+    zahl = w => r.bretter.filter(b => b.won[w.seat]).length,
+    nm = w => (w.seat ? esc(S.players[w.seat].name) : 'Du');
+  if (wl.length === 1)
+    return `${nm(wl[0])} gewinn${wl[0].seat ? 't' : 'st'} ${fmt(wl[0].amount)}<small>${n === 2 ? 'Beide' : 'Alle vier'} ${wort}!</small>`;
+  return wl
+    .slice(0, 3)
+    .map(w => `${nm(w)} gewinn${w.seat ? 't' : 'st'} ${fmt(w.amount)}: ${zahl(w)} von ${n} ${wort}n`)
+    .join('<br>');
+}
+const siebenSatz = r =>
+  r.praemie
+    ? `<small class="sz">Sieben-Zwei! ${r.praemie.seat ? esc(S.players[r.praemie.seat].name) + ' bekommt' : 'Du bekommst'} ${fmt(r.praemie.summe)} extra</small>`
+    : '';
+
+/* ---------- Zweimal laufen lassen ---------- */
+const laufDarf = () =>
+  S === games.play && !S.online && !S.duel && S.boss === undefined && !S.guide && !S.players[0].folded && opts.laufen !== false && P.laufGeht(S);
+const LAUFWORT = { 1: 'Einmal', 2: 'Zweimal', 4: 'Viermal' };
+function laufKnoepfe(max, wahl) {
+  const e = $('lauf') || document.createElement('div');
+  e.id = 'lauf';
+  e.innerHTML = `<b>Alles ist drin! Wie oft soll der Rest laufen?</b><p>Zweimal heißt: Die fehlenden Karten kommen doppelt, jeder Lauf zählt den halben Pot.</p>`;
+  stage.append(e);
+  sfx('bonus');
+  vibr(40);
+  const weg = k => {
+    e.remove();
+    $('acts').innerHTML = '';
+    wahl(k);
+  };
+  buttons(
+    [1, 2, 4]
+      .filter(k => k <= max)
+      .map(k => [
+        k === 1 ? 'fold' : k === 2 ? 'go' : 'call',
+        LAUFWORT[k],
+        k === 1 ? 'wie immer' : `${k} × ${k === 2 ? 'ein halber' : 'ein viertel'} Pot`,
+        () => weg(k)
+      ])
+  );
+}
+const laufWeg = () => $('lauf') && $('lauf').remove();
+async function laufFrage(on, max) {
+  const k = await new Promise(ok => laufKnoepfe(max, ok));
+  if (!on()) return laufWeg();
+  S.lauf = k;
+  S.gefragt = 1;
+  if (k > 1) note(`Der Rest läuft ${LAUFWORT[k].toLowerCase()}`);
+  save();
+}
+/* Online stellt der Server die Frage (cur.frage), gezeigt wird sie, wenn alle Bilder der Hand gelaufen sind */
+function laufNetz() {
+  const f = cur && cur.frage;
+  if (!f || !S || S.phase !== 'advance') {
+    laufWeg();
+    return false;
+  }
+  if (f.dabei && !f.mein) {
+    if (!$('lauf')) laufKnoepfe(f.max, k => ask4('lauf', { k }));
+    return true;
+  }
+  laufWeg();
+  buttons([['fold', 'Wie oft laufen?', 'Die anderen überlegen', () => {}]]);
+  return true;
+}
+
+/* ---------- Anfang der Hand ---------- */
+// Wundertüte: groß ansagen, was jetzt gespielt wird
+async function spielAnsage() {
+  if (!S.mix) return;
+  const x = SPIELE.find(q => q.id === (S.art || 'holdem'));
+  const e = document.createElement('div');
+  e.className = 'ansage';
+  e.innerHTML = `<span>${x.bild}</span><div><small>Diese Hand</small><b>${x.name}</b><p>${x.kurz}</p></div>`;
+  stage.append(e);
+  sfx('rise', { k: 3, v: 0.8 });
+  const zu = () => e.remove();
+  setTimeout(() => done1(e.animate([{ opacity: 1 }, { opacity: 0, translate: '0 -14px' }], { duration: 300, fill: 'forwards' })).then(zu), 2300);
+  await wait(calm ? 300 : 1500);
+}
+/* ---------- Spielesaal: hier stehen alle Spiele ----------
+   Ein neues Spiel (zum Beispiel Blackjack) braucht nur einen Eintrag in SPIELE: id, name, kurz, regeln, bild, farbe [dunkel, hell], dazu los() und wenn es online geht netz(). Den Rest macht diese Seite */
+const kbild = (x, y, w, dreh, t, s, o = '') => {
+    // kleine Karte für die Bilder, x/y Mitte
+    const h = w * 1.4,
+      rot = s === 1 || s === 2;
+    return `<g transform="translate(${x} ${y}) rotate(${dreh})" ${o}><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${w * 0.12}" fill="#fdfbf5" stroke="#0005" stroke-width=".6"/><text x="${-w * 0.4}" y="${-h / 2 + w * 0.5}" font-size="${w * 0.5}" font-weight="700" fill="${rot ? '#c8202f' : '#15181a'}">${t}</text><svg x="${-w * 0.16}" y="${-h * 0.06}" width="${w * 0.56}" height="${w * 0.56}" viewBox="0 0 32 32" fill="${rot ? '#c8202f' : '#15181a'}"><use href="#s${s}"/></svg></g>`;
+  },
+  kzu = (x, y, w, dreh) =>
+    `<g transform="translate(${x} ${y}) rotate(${dreh})"><rect x="${-w / 2}" y="${-w * 0.7}" width="${w}" height="${w * 1.4}" rx="${w * 0.12}" fill="#8f1d2b" stroke="#f4f1ea" stroke-width="${w * 0.08}"/></g>`,
+  szene = t => `<svg class="szene" viewBox="0 0 100 62" aria-hidden="true">${t}</svg>`,
+  SCHIMMER = '<ellipse cx="50" cy="56" rx="38" ry="4" fill="#0006"/>';
+const SPIELE = [
+  {
+    id: 'holdem',
+    name: 'Texas Hold’em',
+    kurz: 'Das Original: zwei Karten auf der Hand, fünf in der Mitte.',
+    farbe: ['#0f4a30', '#2f9e68'],
+    regeln: [
+      'Zwei Karten nur für dich, fünf in der Mitte für alle.',
+      'Die besten fünf aus allen sieben Karten zählen.',
+      'Hier zählt jede Hand für Rangliste, Pokale und deine Statistik.'
+    ],
+    bild: szene(SCHIMMER + kbild(39, 31, 27, -10, 'A', 0) + kbild(62, 31, 27, 9, 'A', 1))
+  },
+  {
+    id: 'watten',
+    name: 'Watten',
+    kurz: 'Das bayerische Kartenspiel im Wirtshaus.',
+    farbe: ['#4a2a0e', '#c98a3a'],
+    regeln: ['Zu zweit, zu dritt oder zwei gegen zwei.', 'Drei von fünf Stichen gewinnen das Spiel.', 'Mit eigenem Wirtshaus, Story und Trainer.'],
+    bild: szene(
+      `${SCHIMMER}<g transform="translate(66 34)"><rect x="-13" y="-17" width="24" height="36" rx="3" fill="#f0b637" stroke="#7a4a10" stroke-width="1.5"/><path d="M-8-12v26M-1-12v26M6-12v26" stroke="#fff6" stroke-width="2"/><path d="M11-10c10 0 10 20 0 20" fill="none" stroke="#e9e2d0" stroke-width="3.500"/><path d="M-15-17c0-7 7-8 9-5 2-5 10-5 11 0 5-3 9 1 8 6-3 4-26 4-28-1z" fill="#fffdf4"/></g><g transform="translate(33 32) rotate(-11)"><rect x="-13" y="-19" width="26" height="38" rx="3" fill="#fbf4e2" stroke="#8a5d1c"/><path d="M0 12C-13 2-10-9-4-9c3 0 4 2.500 4 4 0-1.500 1-4 4-4 6 0 9 11-4 21z" fill="#c8202f"/></g>`
+    )
+  },
+  {
+    id: 'omaha',
+    name: 'Omaha',
+    kurz: 'Vier Handkarten, genau zwei davon zählen.',
+    farbe: ['#123a6b', '#4a9be0'],
+    regeln: [
+      'Du bekommst <b>vier</b> Karten statt zwei.',
+      'Es zählen <b>genau zwei</b> von deiner Hand und genau drei aus der Mitte.',
+      'Ein Paar reicht hier selten: Straßen und Flushes sind normal.'
+    ],
+    bild: szene(
+      SCHIMMER + kbild(23, 34, 23, -20, 'K', 0) + kbild(41, 30, 23, -7, 'Q', 1) + kbild(59, 30, 23, 7, 'J', 3) + kbild(77, 34, 23, 20, '10', 2)
+    )
+  },
+  {
+    id: 'kreuz',
+    name: 'Kreuzpoker',
+    kurz: 'Neun Karten im Kreuz, aber nur eine Reihe zählt.',
+    farbe: ['#4a1f6b', '#a86be0'],
+    regeln: [
+      'In der Mitte liegen <b>neun Karten</b> als Kreuz.',
+      'Mit deinen zwei Karten darfst du nur <b>eine Reihe</b> nehmen: waagerecht oder senkrecht.',
+      'Die Karte in der Mitte kommt zuletzt und zählt für <b>beide</b> Reihen.'
+    ],
+    bild: szene(
+      `<rect x="13" y="21" width="74" height="21" rx="4" fill="#ffe28a40" stroke="#ffe28a" stroke-width="1"/>${kbild(50, 9, 12, 0, '7', 3)}${kbild(50, 20, 12, 0, '4', 0)}${kbild(22, 31.5, 12, 0, '9', 1)}${kbild(36, 31.5, 12, 0, '10', 1)}${kbild(64, 31.5, 12, 0, 'Q', 1)}${kbild(78, 31.5, 12, 0, 'K', 1)}${kbild(50, 31.5, 13, 0, 'J', 1)}${kbild(50, 43, 12, 0, '2', 2)}${kbild(50, 54, 12, 0, '5', 3)}`
+    )
+  },
+  {
+    id: 'bombe',
+    name: 'Bombenpot',
+    kurz: 'Alle zahlen ein, zwei Bretter, sofort der Flop.',
+    farbe: ['#5c1a12', '#e8683a'],
+    regeln: [
+      'Vor den Karten legt <b>jeder fünf Big Blinds</b> in den Pot.',
+      'Es geht ohne Setzen direkt zum Flop, und zwar auf <b>zwei Brettern</b>.',
+      'Jedes Brett gewinnt die Hälfte. Wer beide holt, bekommt alles.'
+    ],
+    bild: szene(
+      `${SCHIMMER}${[0, 1, 2, 3, 4].map(i => kbild(17 + i * 11, 15, 10, 0, '9J36A'[i], [0, 1, 3, 2, 0][i], 'opacity=".9"') + kbild(17 + i * 11, 33, 10, 0, '4KQ82'[i], [2, 0, 1, 3, 1][i], 'opacity=".9"')).join('')}<g transform="translate(72 36)"><circle r="18" fill="#1a1d24"/><circle r="18" fill="none" stroke="#000" stroke-width="1"/><ellipse cx="-6" cy="-7" rx="5" ry="3.500" fill="#fff5" transform="rotate(-35 -6 -7)"/><rect x="4" y="-23" width="9" height="7" rx="1.500" fill="#3a3f4b" transform="rotate(28 8 -19)"/><path d="M11-21c3-7 9-6 11-2" fill="none" stroke="#c9a46a" stroke-width="2"/><path d="M22-31l2 6 6-2-4 5 5 4-6 0-1 6-3-5-6 2 4-5-4-4 6 0z" fill="#ffd24d"/><circle cx="22" cy="-22" r="2.500" fill="#fff"/></g>`
+    )
+  },
+  {
+    id: 'wild',
+    name: 'Wilde Zweien',
+    kurz: 'Jede Zwei ist ein Joker.',
+    farbe: ['#0e4a52', '#35c4c4'],
+    regeln: [
+      'Jede <b>Zwei</b> wird zu der Karte, die dir gerade am meisten hilft.',
+      'Die Hände werden dadurch viel stärker als sonst.',
+      'Ganz oben steht der <b>Fünfling</b>: fünf gleiche Karten.'
+    ],
+    bild: szene(
+      `${SCHIMMER}<defs><linearGradient id="wildg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5d7a"/><stop offset=".35" stop-color="#ffd24d"/><stop offset=".65" stop-color="#5fe0a8"/><stop offset="1" stop-color="#6aa8ff"/></linearGradient></defs>${kbild(30, 34, 22, -16, 'A', 3)}${kbild(72, 34, 22, 16, 'A', 2)}<g transform="translate(51 30)"><rect x="-16" y="-22" width="32" height="45" rx="4" fill="url(#wildg)"/><rect x="-13" y="-19" width="26" height="39" rx="2.500" fill="#fdfbf5"/><text x="0" y="10" font-size="32" font-weight="700" text-anchor="middle" fill="url(#wildg)">2</text></g><path d="M80 8l1.800 4.500 4.700 1.500-4.700 1.500L80 20l-1.800-4.500-4.700-1.500 4.700-1.500zM19 9l1.300 3.200 3.300 1.100-3.300 1.100L19 17.500l-1.300-3.100-3.300-1.100 3.300-1.100z" fill="#fff6d0"/>`
+    )
+  },
+  {
+    id: 'stirn',
+    name: 'Stirnpoker',
+    kurz: 'Du siehst alle Karten, nur deine nicht.',
+    farbe: ['#5a3a12', '#e0a83a'],
+    regeln: [
+      'Alle halten ihre Karten an die Stirn: Du siehst die der <b>anderen</b>, aber nicht deine.',
+      'Achte darauf, was die anderen tun. Sie sehen, was du hast.',
+      'Zum Schluss werden alle Karten umgedreht.'
+    ],
+    bild: szene(
+      `${SCHIMMER}<path d="M28 62c0-11 9-14 22-14s22 3 22 14z" fill="#3f6fae"/><path d="M44 41h12v9c-3 4-9 4-12 0z" fill="#d99b72"/><ellipse cx="50" cy="31" rx="15" ry="17" fill="#eebc95"/><path d="M35 27c-1-14 6-19 15-19s16 5 15 19c-3-7-6-9-15-9s-12 2-15 9z" fill="#5a3a22"/><circle cx="44" cy="35" r="1.800" fill="#2a1a10"/><circle cx="56" cy="35" r="1.800" fill="#2a1a10"/><path d="M41 31c2-1.500 4-1.500 6 0M53 31c2-1.500 4-1.500 6 0" stroke="#5a3a22" stroke-width="1.300" fill="none" stroke-linecap="round"/><path d="M45 42c3 2.500 7 2.500 10 0" stroke="#8a4a32" stroke-width="1.500" fill="none" stroke-linecap="round"/>${kbild(43, 16, 16, -7, 'K', 1)}${kbild(58, 16, 16, 7, 'K', 0)}<text x="17" y="26" font-size="17" font-weight="700" fill="#ffe28a" transform="rotate(-14 17 22)">?</text><text x="80" y="24" font-size="21" font-weight="700" fill="#ffe28a" transform="rotate(12 80 20)">?</text>`
+    )
+  },
+  {
+    id: 'kurz',
+    name: 'Kurzes Deck',
+    kurz: 'Zwei bis Fünf fliegen raus, es kracht öfter.',
+    farbe: ['#5a1238', '#e0508a'],
+    regeln: [
+      'Gespielt wird ohne Zwei, Drei, Vier und Fünf, nur mit <b>36 Karten</b>.',
+      'Ein <b>Flush schlägt ein Full House</b>, weil er hier seltener ist.',
+      'Ass, Sechs, Sieben, Acht, Neun ist auch eine Straße.'
+    ],
+    bild: szene(
+      `${SCHIMMER}${kbild(36, 33, 22, -9, 'A', 1)}${kbild(53, 33, 22, 6, '6', 0)}<g opacity=".55">${kbild(76, 15, 11, 28, '2', 3)}${kbild(88, 29, 11, 52, '3', 2)}${kbild(75, 36, 11, 14, '4', 0)}${kbild(87, 48, 11, 66, '5', 1)}</g><path d="M68 8l26 46" stroke="#ff5d7a" stroke-width="3" stroke-linecap="round"/><path d="M94 10L68 52" stroke="#ff5d7a" stroke-width="3" stroke-linecap="round"/>`
+    )
+  },
+  {
+    id: 'sieben',
+    name: 'Sieben-Zwei',
+    kurz: 'Die schlechteste Hand bringt am meisten.',
+    farbe: ['#23461a', '#8fc63f'],
+    regeln: [
+      'Gespielt wird normal, aber <b>Sieben und Zwei</b> ist eine Prämie wert.',
+      'Wer damit gewinnt, bekommt von <b>jedem drei Big Blinds</b> extra. Bluffen lohnt sich!',
+      'Etwa jede dritte Hand hat sie jemand am Tisch. Aber wer?'
+    ],
+    bild: szene(
+      `${SCHIMMER}${kbild(39, 30, 25, -10, '7', 3)}${kbild(60, 30, 25, 9, '2', 1)}<g fill="#f0b637" stroke="#8a560e" stroke-width="1"><circle cx="17" cy="47" r="6.500"/><circle cx="26" cy="52" r="6.500"/><circle cx="83" cy="46" r="6.500"/><circle cx="75" cy="52" r="6.500"/><circle cx="88" cy="53" r="6.500"/></g><path d="M50 2l2 5 5 .5-4 3.500 1.300 5L50 13l-4.300 3 1.300-5-4-3.500 5-.5z" fill="#ffe28a"/>`
+    )
+  },
+  {
+    id: 'mix',
+    name: 'Wundertüte',
+    kurz: 'Jede Hand ein anderes Spiel.',
+    farbe: ['#2c2a6b', '#7a7af0'],
+    regeln: [
+      'Vor jeder Hand wird gezogen, was gespielt wird.',
+      'Alle Spiele von dieser Seite können kommen, auch normales Hold’em.',
+      'Was gerade gilt, steht am Anfang groß da und danach unten links.'
+    ],
+    bild: szene(
+      `${SCHIMMER}${kbild(35, 20, 16, -24, 'A', 0)}${kbild(50, 14, 16, 0, '2', 1)}${kbild(66, 20, 16, 24, '7', 3)}<path d="M28 24h44l-20 34q-2 3-4 0z" fill="#e0508a"/><path d="M28 24h44l-4 7H32z" fill="#ff8ab8"/><path d="M38 24l12 34M62 24L50 58" stroke="#fff5" stroke-width="2.500"/><text x="50" y="45" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">?</text>`
+    )
+  }
+];
+const spielVon = id => SPIELE.find(x => x.id === (id || 'holdem')) || SPIELE[0],
+  istPoker = id => id !== 'watten';
+// Spielesaal-Knopf im Clubraum
+const SAALBILD =
+  '<svg viewBox="0 0 40 40"><g transform="rotate(-12 14 23)"><rect x="4" y="10" width="17" height="25" rx="2.500" fill="#fbf4e2" stroke="#8a5d1c"/><path d="M12.500 28c-7-5-6-11-2.500-11 1.500 0 2.500 1.300 2.500 2.200 0-.900 1-2.200 2.500-2.200 3.500 0 4.500 6-2.500 11z" fill="#c8202f"/></g><g transform="rotate(10 27 20)"><rect x="19" y="8" width="17" height="17" rx="3.500" fill="#c8202f" stroke="#7d1420"/><g fill="#fff"><circle cx="23.500" cy="12.500" r="1.700"/><circle cx="31.500" cy="12.500" r="1.700"/><circle cx="27.500" cy="16.500" r="1.700"/><circle cx="23.500" cy="20.500" r="1.700"/><circle cx="31.500" cy="20.500" r="1.700"/></g></g></svg>';
+
+const PFEIL =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.500L7.500 12l7.500 7.500"/></svg>';
+let saalWahl = 'omaha',
+  saalZiel = null; // Auswahl für den Online-Tisch: Funktion, die das gewählte Spiel bekommt
+function spielesaal(ziel) {
+  saalZiel = typeof ziel === 'function' ? ziel : null;
+  const g = games.play && !games.play.paid ? games.play : null;
+  if (saalZiel) saalWahl = form.art || 'omaha';
+  else if (g && spielart(g)) saalWahl = g.mix ? 'mix' : g.art;
+  else if (opts.saal && SPIELE.some(x => x.id === opts.saal)) saalWahl = opts.saal;
+  saalZeigen(true);
+  sfx('rise', { k: 2, v: 0.5 });
+  if (!saalZiel) tips('saal', HELP.saal ? HELP.saal() : []);
+}
+const saalZu = () => {
+  const e = $('saal');
+  if (e) e.remove();
+};
+function saalZeigen(neu) {
+  let e = $('saal');
+  if (!e) {
+    e = document.createElement('div');
+    e.id = 'saal';
+    stage.append(e);
+  }
+  const L = SPIELE.filter(x => !saalZiel || istPoker(x.id)),
+    x = spielVon(saalWahl),
+    g = games.play && !games.play.paid ? games.play : null,
+    laeuft = !saalZiel && x.id !== 'watten' && g && (g.mix ? 'mix' : g.art || 'holdem') === x.id,
+    st = STAKES[opts.stake],
+    n = Math.min(opts.picks.length, istPoker(x.id) && x.id !== 'holdem' ? P.MAXLEUTE - 1 : 9);
+  const kacheln = L.map(
+    y =>
+      `<button class="spk" data-id="${y.id}" aria-pressed="${y.id === x.id}" style="--f1:${y.farbe[0]};--f2:${y.farbe[1]}">${y.bild}<b>${y.name}</b>${!saalZiel && y.id !== 'watten' && g && (g.mix ? 'mix' : g.art || 'holdem') === y.id && g.handNo ? '<i>läuft</i>' : ''}</button>`
+  ).join('');
+  const rechts = `<div class="spb" style="--f1:${x.farbe[0]};--f2:${x.farbe[1]}">${x.bild}</div><h2>${x.name}</h2><ul>${x.regeln.map(r => `<li>${r}</li>`).join('')}</ul><div class="spl">${
+    saalZiel
+      ? '<button class="act go" id="spgo">Dieses Spiel nehmen</button>'
+      : `<button class="act go" id="spgo">${x.id === 'watten' ? 'Ins Wirtshaus' : laeuft ? 'Weiterspielen' : 'Spielen'}<small>${x.id === 'watten' ? 'Partie, Story, Üben' : laeuft ? `Hand ${g.handNo}, ${fmt(g.players[0].stack)} Chips` : `${n} Gegner, ${st.name}`}</small></button>${window.Net ? '<button class="act call" id="spnetz">Mit Freunden<small>Online-Tisch</small></button>' : ''}`
+  }</div>`;
+  if (neu || !e.firstChild) {
+    e.innerHTML = `<header><button class="set" id="spzu" aria-label="Zurück">${PFEIL}</button><h1>${saalZiel ? 'Was wollt ihr spielen?' : 'Spielesaal'}</h1><span class="geld">${tower('#d9a02b', 2)}${purse.chips >= 1e9 ? fmt(purse.chips) : full(purse.chips)}</span></header><div class="spregal">${kacheln}${saalZiel ? '' : `<button class="spinfo" id="splauf" aria-pressed="${opts.laufen !== false}"><span><b>Mehrmals laufen lassen</b>Beim All-in darfst du wählen: Der Rest der Karten kommt einmal, zweimal oder viermal.</span><i></i></button>`}</div><div class="sprechts">${rechts}</div>`;
+    $('spzu').onclick = () => {
+      sfx('tap');
+      saalZu();
+    };
+    if ($('splauf'))
+      $('splauf').onclick = () => {
+        opts.laufen = opts.laufen === false;
+        save();
+        $('splauf').setAttribute('aria-pressed', opts.laufen);
+      };
+  } else {
+    e.querySelector('.spregal')
+      .querySelectorAll('.spk')
+      .forEach(b => b.setAttribute('aria-pressed', b.dataset.id === x.id));
+    e.querySelector('.sprechts').innerHTML = rechts;
+    if (!calm)
+      e.querySelector('.spb').animate(
+        [
+          { transform: 'scale(.92)', opacity: 0.4 },
+          { transform: 'none', opacity: 1 }
+        ],
+        { duration: 200, easing: 'ease-out' }
+      );
+  }
+  e.querySelectorAll('.spk').forEach(
+    b =>
+      (b.onclick = () => {
+        saalWahl = b.dataset.id;
+        saalZeigen();
+      })
+  );
+  $('spgo').onclick = () => {
+    if (saalZiel) {
+      const f = saalZiel;
+      saalZu();
+      return f(x.id === 'holdem' ? '' : x.id);
+    }
+    opts.saal = x.id;
+    save();
+    spielLos(x.id, laeuft);
+  };
+  if ($('spnetz'))
+    $('spnetz').onclick = () => {
+      opts.saal = x.id;
+      spielNetz(x.id);
+    };
+}
+function spielLos(id, weiter) {
+  if (id === 'watten') {
+    saalZu();
+    if (!isWatt()) wTausch('watten');
+    return;
+  }
+  if (isWatt()) {
+    opts.game = 'poker';
+    stage.classList.remove('wirt');
+  }
+  opts.mode = 'play';
+  save();
+  if (weiter) {
+    saalZu();
+    return $('resume').onclick();
+  }
+  if (id === 'holdem' && !(games.play && games.play.phase !== 'done')) {
+    // zurück zum normalen Tisch: im Club sieht man Gegner und Einsatz
+    saalZu();
+  }
+  tischStart(id === 'holdem' ? '' : id);
+  if ($('sheet').hidden) saalZu();
+}
+function spielNetz(id) {
+  if (cur) {
+    saalZu();
+    opts.mode = 'online';
+    setup(true);
+    return toast('Du sitzt noch an einem Online-Tisch');
+  }
+  opts.game = id === 'watten' ? 'watten' : 'poker';
+  stage.classList.toggle('wirt', isWatt());
+  form.team = 0;
+  form.art = id === 'watten' || id === 'holdem' ? '' : id;
+  opts.mode = 'online';
+  save();
+  saalZu();
+  setup(true);
+}
+// Zeile im Formular „Tisch aufmachen“
+const spielZeile = () => {
+  const x = spielVon(form.art);
+  return `<button class="spz" id="spzeile" style="--f1:${x.farbe[0]};--f2:${x.farbe[1]}">${x.bild}<span><b>${x.name}</b><small>${x.kurz}</small></span><u>ändern</u></button>`;
+};
+// Regeln des laufenden Spiels, Fragezeichen am Tisch
+function spielRegeln() {
+  const x = spielVon(S.art),
+    m = S.mix ? '<p class="hint">Wundertüte: Bei der nächsten Hand kommt ein anderes Spiel.</p>' : '';
+  sheet(
+    `<div class="spreg"><span>${x.bild}</span><div><h3>${x.name}</h3><ul>${x.regeln.map(r => `<li>${r}</li>`).join('')}</ul></div></div>${m}<button class="act call" id="sphaende">Welche Hand gewinnt?</button>`
+  );
+  $('sphaende').onclick = spick;
 }
 /* ---------- Tisch verlassen: Chips zurück aufs Konto ----------
    Ausgezahlt wird immer der Stand im Moment des Antippens, nie der angezeigte alte Wert.
@@ -19765,13 +21127,13 @@ function wWerte() {
   if (typeof wRang === 'function') wRang();
 }
 /* Clubraum: Schalter zwischen Poker und Watten, dazu der große Knopf */
-/* Startseite: Knopf an der Seite, der zwischen Poker und Watten wechselt. Wo er sitzt, steht nur in 9_watten.css bei #wechsel */
+/* Startseite: Knopf an der Seite, der den Spielesaal öffnet (20_spiele2_auswahl.js). Wo er sitzt, steht nur in 9_watten.css bei #wechsel */
 const WBLATT =
   '<svg viewBox="0 0 40 40"><g transform="rotate(-9 14 22)"><rect x="4" y="7" width="19" height="28" rx="3" fill="#fbf4e2" stroke="#8a5d1c"/><path d="M13.500 29C5 23 7 16 11 16c1.800 0 2.500 1.500 2.500 2.500 0-1 .700-2.500 2.500-2.500 4 0 6 7-2.500 13z" fill="#d8303f"/></g><g transform="rotate(10 26 22)"><rect x="17" y="6" width="19" height="28" rx="3" fill="#fffaf0" stroke="#8a5d1c"/><circle cx="26.500" cy="20" r="6.500" fill="#f2b92e" stroke="#8a560a"/><path d="M20 19.500h13M26.500 20v5" stroke="#8a560a" stroke-width="1.600"/></g></svg>';
 const PCHIP =
   '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16.500" fill="#1d7a55" stroke="#0b3a28"/><circle cx="20" cy="20" r="14" fill="none" stroke="#fff" stroke-width="4.500" stroke-dasharray="7.300 7.360"/><circle cx="20" cy="20" r="10" fill="#fbf4e2"/><path d="M20 12.500c3 3.300 6.500 5.500 6.500 9a3 3 0 0 1-5.300 2c.2 1.600.7 2.600 1.900 3.300h-6.200c1.200-.7 1.700-1.700 1.900-3.300a3 3 0 0 1-5.300-2c0-3.500 3.500-5.700 6.500-9z" fill="#15181d"/></svg>';
 const wKnopf = () =>
-  `<button id="wechsel" aria-label="${isWatt() ? 'Zum Poker' : 'Zum Watten'} wechseln">${isWatt() ? PCHIP : WBLATT}<b>${isWatt() ? 'Poker' : 'Watten'}</b>${(isWatt() ? games.play && !games.play.paid : wOffen()) ? '<small>läuft noch</small>' : ''}</button>`;
+  `<button id="wechsel" aria-label="Spielesaal: alle Spiele">${SAALBILD}<b>Spiele</b>${(isWatt() ? games.play && !games.play.paid : wOffen()) ? '<small>läuft noch</small>' : ''}</button>`;
 /* Wer im Raum sitzt: immer die Leute vom Pokertisch, dazu Mitspieler, die du dir fürs Watten extra geholt hast */
 const clubLeute = () => {
   if (!isWatt()) return opts.picks;
@@ -21745,7 +23107,8 @@ addEventListener('click', e => {
   wide();
 });
 addEventListener('fullscreenchange', refit);
-function newTable() {
+// art: anderes Pokerspiel aus modi.js, '' = Texas Hold'em
+function newTable(art = '') {
   wide();
   wake();
   const room = nextRoom();
@@ -21770,10 +23133,12 @@ function newTable() {
       return setup(true);
     }
     S = games.play = P.createGame(
-      [ME, ...opts.picks.map(who)].map(b => ({ id: b.id, name: b.name, stack: n })),
+      [ME, ...opts.picks.slice(0, art ? P.MAXLEUTE - 1 : 9).map(who)].map(b => ({ id: b.id, name: b.name, stack: n })),
       { sb: st.sb, bb: st.bb }
     );
     S.buy = S.put = n;
+    if (art === 'mix') S.mix = 1;
+    else if (art) S.art = art;
     S.stake = st.id;
     bank();
   }
@@ -21786,18 +23151,20 @@ function newTable() {
   setup(false);
   play();
 }
-$('start').onclick = () => {
+function tischStart(art) {
   const g = games.play,
     pot = g && !train() && g.phase !== 'done' ? g.players[0].total : 0;
-  if (!pot && !(g && g.duel && !g.paid && !train())) return newTable();
+  if (!pot && !(g && g.duel && !g.paid && !train())) return newTable(art);
   sheet(
     `<b>${g.duel ? 'Das Duell läuft noch.' : 'Du bist noch in einer Hand.'}</b><p>${g.duel ? 'Wenn du abbrichst, gibt es keine Belohnung.' : `Dein Einsatz von ${full(pot)} bleibt im Pot, der Rest geht zurück auf dein Konto.`}</p><button class="act raise" id="quit">Trotzdem neuer Tisch</button>`
   );
   $('quit').onclick = () => {
     $('sheet').hidden = true;
-    newTable();
+    saalZu();
+    newTable(art);
   };
-};
+}
+$('start').onclick = () => tischStart('');
 $('resume').onclick = () => {
   wide();
   wake();
@@ -21912,7 +23279,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798594347"></script>
+<script src="install.js?v=1798732490"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

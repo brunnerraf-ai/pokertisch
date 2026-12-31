@@ -1198,11 +1198,17 @@
       read = Math.max(read0, paid);
     bluff *= 1 - 0.8 * read0;
     const noise = (r() + r() - 1) * NOISE[b.level];
+    /* Andere Spiele (modi.js): gleiche Entscheidungen, aber die Stärke der Hand kommt von dort. Beim Stirnpoker kennt der Bot seine eigenen Karten nicht, hand ist dann irgendetwas Unauffälliges */
+    const art = P.art && P.art(s),
+      blick = art ? P.blick(s, s.toAct, ITER[b.level]) : null,
+      hand = art && art.dunkel ? [17, 30] : v.hole;
 
     if (v.street === 'preflop') {
-      let p = percentile(v.hole) + noise;
+      let p = (art ? blick.p : percentile(v.hole)) + noise;
+      if (art && art.praemie && Math.max(hand[0] >> 2, hand[1] >> 2) === 5 && Math.min(hand[0] >> 2, hand[1] >> 2) === 0)
+        p = Math.min(p, r() < 0.3 + bluff ? 0.06 : 0.3); // Sieben-Zwei lohnt den Bluff
       const plain = p;
-      const [x, y] = v.hole,
+      const [x, y] = hand,
         hi = Math.max(x, y) >> 2,
         same = (x & 3) === (y & 3);
       if (q('suited') && same) p -= 0.35;
@@ -1238,9 +1244,8 @@
     }
 
     /* Nach dem Flop: Gewinnchance gegen zufällige Hände, gute Bots trauen großen Einsätzen mehr zu */
-    const cards = v.hole.concat(v.board),
-      cat = P.category(P.evaluate(cards));
-    let eq = P.equity(v.hole, v.board, n, ITER[b.level]) + noise * 0.9;
+    const cat = art ? (art.dunkel ? 0 : P.category(P.roh(s, P.wert(s, v.hole, v.board)))) : P.category(P.evaluate(v.hole.concat(v.board)));
+    let eq = (art ? blick.eq : P.equity(v.hole, v.board, n, ITER[b.level])) + noise * 0.9;
     if (q('pair') && cat >= 1) eq += 0.1;
     const fair = 1 / (n + 1),
       value = fair + (1 - fair) * (0.3 - 0.07 * read),
@@ -1248,7 +1253,7 @@
       river = v.street === 'river',
       size = v.toCall / Math.max(1, v.pot - v.toCall);
     if (v.toCall > 0) eq -= RESPECT[b.level] * Math.min(1.6, size + 0.4) * (v.oppAggression > 0.4 ? 0.5 : v.oppAggression < 0.16 ? 1.5 : 1);
-    if (b.nacht || (b.gefolge && r() < b.oft)) {
+    if (!art && (b.nacht || (b.gefolge && r() < b.oft))) {
       const zug = ZUG[b.gefolge || b.id]({
         v,
         s,
