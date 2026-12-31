@@ -112,6 +112,7 @@
     const F = {
       join: r => {
         if (r.watt && r.rules.wechsel && !(b.av >= 2)) no('Lad das Spiel bitte einmal neu, an diesem Tisch gelten neue Regeln');
+        if (r.art && !(b.av >= 3)) no('Lad das Spiel bitte einmal neu, an diesem Tisch wird ein neues Spiel gespielt');
         return T(r).join(r, u);
       },
       leave: r => T(r).leave(r, me.id, now),
@@ -122,6 +123,7 @@
       rebuy: r => T(r).rebuy(r, me.id, now, b.buy),
       mood: r => (EMO.has(b.e) ? T(r).mood(r, me.id, b.e) : false),
       dress: r => T(r).dress(r, u),
+      lauf: r => (r.watt ? false : O.lauf(r, me.id, b.k, now)),
       help: r => T(r).help(r, me.id),
       sign: r => (r.watt ? WO.sign(r, me.id) : false),
       tell: r => (r.watt ? WO.tell(r, me.id, b) : false),

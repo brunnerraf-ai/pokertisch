@@ -3,15 +3,18 @@
    Platz: {uid, name, look, wear, lvl, key, buy, stack, away, miss, gone, ready, again} oder {bot: id}
    Team gegen die Bosse (r.team = {st: Stufe, foes: [Bosse], n: Hände, over: '' | 'win' | 'lose', help: schon geteilt}): zwei Menschen gegen Bosse, gleiche Turnierchips für alle (TCHIPS), Blinds steigen.
    Beide sehen die Karten des anderen. Sind alle Bosse pleite, bekommt jeder seinen Einkauf mal Faktor, sonst ist er weg. x.stack ist dabei nur bis zum Start echtes Guthaben.
+   r.art = anderes Pokerspiel aus modi.js ('' = Hold'em, 'mix' = jede Hand ein anderes), dann höchstens MAXLEUTE am Tisch.
+   r.frage = {v: {uid: Anzahl}, max, zu}: Alle Einsätze stehen, die Beteiligten sagen, wie oft gelaufen wird. Es gilt die kleinste Zahl, Bots sind mit allem einverstanden, wer nicht antwortet, will einmal.
    frames der laufenden Hand: {n, k: 'deal' | 'next', s: voller Stand} oder {n, k: 'act', i, a}. Jeder sieht nur view(r, uid). */
 (function (root) {
   'use strict';
   const node = typeof module !== 'undefined' && module.exports;
-  const P = node ? require('./engine.js') : root.Poker,
+  const P = node ? require('./modi.js') : root.Poker, // Regeln samt der anderen Spiele
     B = node ? require('./bots.js') : root.Bots,
     M = node ? require('./money.js') : root.Money;
   const TURN = 30000,
     SLACK = 6000,
+    LAUFZEIT = 10000,
     MAX = 10,
     PLACES = [
       ['kitchen', 'garden'],
@@ -87,6 +90,8 @@
       out: [],
       moods: {}
     };
+    r.art = !num(o.team, 1, TEAM.length - 1, 0) && Object.prototype.hasOwnProperty.call(P.modi, o.art) ? o.art : '';
+    if (r.art) r.size = Math.min(r.size, P.MAXLEUTE);
     r.lot = M.lot(r.stake, o.buy);
     r.strength = Math.max(r.strength, M.STAKES[r.stake].min);
     r.place = pick(PLACES[r.strength - 1]);
@@ -121,7 +126,7 @@
       return;
     }
     if (r.team && (r.S || humans(r).length >= 2)) fail(r.S ? 'Dieses Spiel läuft schon' : 'Dieses Team ist schon voll');
-    if (humans(r).length + r.queue.length >= MAX) fail('Der Tisch ist voll');
+    if (humans(r).length + r.queue.length >= (r.art ? P.MAXLEUTE : MAX)) fail('Der Tisch ist voll');
     const p = person(u, r, r.team ? buyin(r) : lotOf(r, u.buy));
     if (r.S) r.queue.push(p);
     else r.seats.push(p);
@@ -286,6 +291,8 @@
     }
     if (!r.S) {
       r.S = P.createGame([], { sb: M.STAKES[r.stake].sb, bb: M.STAKES[r.stake].bb });
+      if (r.art === 'mix') r.S.mix = 1;
+      else if (r.art) r.S.art = r.art;
     }
     r.seats = list.map(e => e.x);
     r.S.players = list.map(e => e.p);
@@ -308,6 +315,7 @@
     } else arrange(r);
     r.nextAt = 0;
     r.frames = [];
+    r.frage = null;
     r.moods = {};
     const ok = r.S.players.filter(p => p.stack > 0).length >= 2 && r.seats.some((x, i) => x.uid && r.S.players[i].stack > 0);
     if (!ok) {
@@ -330,6 +338,32 @@
     run(r, now);
   }
 
+  /* ---------- Mehrmals laufen lassen ---------- */
+  // true = geklärt, es geht weiter
+  function lauffrage(r, max, t) {
+    const S = r.S,
+      wer = r.seats.filter((x, i) => x.uid && !x.gone && !x.away && !S.players[i].folded).map(x => x.uid);
+    if (wer.length && !r.frage) {
+      r.frage = { v: {}, max };
+      r.deadline = t + LAUFZEIT;
+      r.nextAt = 0;
+    }
+    if (wer.some(u => !r.frage.v[u]) && !r.frage.zu) return false;
+    S.lauf = wer.length ? Math.min(...wer.map(u => r.frage.v[u] || 1)) : 1;
+    S.gefragt = 1;
+    r.frage = null;
+    r.deadline = 0;
+    return true;
+  }
+  function lauf(r, uid, k, now) {
+    if (!r.frage || !running(r) || seatOf(r, uid) < 0) return false;
+    r.frage.v[uid] = [1, 2, 4].includes(k) && k <= r.frage.max ? k : 1;
+    const x = r.seats[seatOf(r, uid)];
+    x.away = false;
+    x.miss = 0;
+    trim(r);
+    run(r, now);
+  }
   /* ---------- Weiterspielen, bis ein Mensch dran ist oder die Hand endet ---------- */
   function run(r, now) {
     const S = r.S;
@@ -337,6 +371,8 @@
       g = 0;
     while (S.phase !== 'done' && g++ < 600) {
       if (S.phase === 'advance') {
+        const oft = r.team ? 0 : P.laufGeht(S);
+        if (oft && !lauffrage(r, oft, now + lead)) return;
         P.advance(S);
         frame(r, { k: 'next', s: copy(S) });
         lead += 1500;
@@ -405,6 +441,12 @@
   function tick(r, now) {
     const S = r.S;
     if (!S || (r.team && r.team.over)) return false;
+    if (r.frage && r.deadline && now >= r.deadline + SLACK) {
+      r.frage.zu = 1;
+      trim(r);
+      run(r, now);
+      return true;
+    }
     if (S.phase === 'bet' && r.deadline && now >= r.deadline + SLACK) {
       const i = S.toAct,
         x = r.seats[i],
@@ -498,6 +540,8 @@
       });
       q.scores = keys(q.scores);
       q.hands = keys(q.hands);
+      if (q.praemie) q.praemie = Object.assign(q.praemie, { seat: m(q.praemie.seat), von: keys(q.praemie.von) });
+      for (const b of q.bretter || []) for (const f of ['scores', 'hands', 'won', 'five']) b[f] = keys(b[f]);
     }
     return c;
   }
@@ -518,6 +562,8 @@
       size: r.size,
       fill: r.fill,
       strength: r.strength,
+      art: r.art || undefined,
+      frage: r.frage && k >= 0 ? { max: r.frage.max, mein: r.frage.v[uid] || 0, dabei: !!r.S && !r.S.players[k].folded } : undefined,
       place: r.place,
       n: r.n,
       now,
@@ -556,6 +602,7 @@
     team: r.team ? { st: r.team.st, pays: TEAM[r.team.st].pays, foes: r.team.foes } : undefined,
     code: r.code,
     stake: r.stake,
+    art: r.art || undefined,
     lot: buyin(r),
     mine: seatOf(r, uid) >= 0 || r.queue.some(x => x.uid === uid),
     hostName: (r.seats.concat(r.queue).find(x => x.uid === r.host) || {}).name || ''
@@ -591,6 +638,7 @@
     tick,
     ready,
     rebuy,
+    lauf,
     mood,
     view,
     peek,
@@ -601,6 +649,7 @@
     running,
     buyin,
     TURN,
+    LAUFZEIT,
     SLACK,
     MAX
   };

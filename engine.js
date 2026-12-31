@@ -1,8 +1,10 @@
-/* Spiellogik Texas Hold'em. Kennt keine Anzeige: Zustand ist reines JSON, geändert wird er nur über
-   startHand / act / advance. Läuft im Browser (window.Poker), in Node und später auf einem Server.
+/* Spiellogik Texas Hold'em. Andere Spiele (Omaha, Kreuz, zwei Bretter ...) beschreibt modi.js, hier stehen nur die Stellen, an denen sie abweichen (art(s)).
+   Kennt keine Anzeige: Zustand ist reines JSON, geändert wird er nur über startHand / act / advance.
+   s.art Spiel, s.mix Wundertüte, s.mehr weitere Bretter neben s.board, s.lauf wie oft bei All-in gelaufen wird. Läuft im Browser (window.Poker), in Node und später auf einem Server.
    Karte = Zahl 0..51: Rang = (c >> 2) + 2 (11 = J ... 14 = A), Farbe = c & 3 (0 Pik, 1 Herz, 2 Karo, 3 Kreuz). */
 (function (root) {
   'use strict';
+  let api;
   const rank = c => (c >> 2) + 2,
     suit = c => c & 3;
   const RANK_TEXT = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
@@ -135,6 +137,8 @@
     const a = (s >> 16) & 15,
       b = (s >> 12) & 15;
     switch (s >> 20) {
+      case 9:
+        return 'Fünfling ' + PLURAL[a];
       case 8:
         return a === 14 ? 'Royal Flush' : 'Straight Flush bis ' + rankText(a);
       case 7:
@@ -277,6 +281,18 @@
     if (p.stack === 0) p.allIn = true;
     return amount;
   }
+  // Sieben-Zwei käme sonst nur jede 80. Hand: in etwa jeder dritten Hand bekommt sie ein zufälliger Spieler
+  function siebenZwei(s) {
+    const l = live(s),
+      p = l[Math.floor(random() * l.length)];
+    [7, 2].forEach((r, k) => {
+      if (p.hole.some((c, i) => i < k && rank(c) === r)) return;
+      const i = s.deck.findIndex(c => rank(c) === r);
+      if (i >= 0) [p.hole[k], s.deck[i]] = [s.deck[i], p.hole[k]];
+    });
+  }
+  // Das Spiel dieser Hand aus modi.js, null = Hold'em
+  const art = s => (s.art && api.modi && api.modi[s.art]) || null;
   function startHand(s) {
     if (s.phase !== 'done') throw new Error('Hand läuft noch');
     if (s.players.filter(p => p.stack > 0).length < 2) throw new Error('Zu wenige Spieler');
@@ -286,7 +302,17 @@
     s.reveal = false;
     s.result = null;
     s.street = 'preflop';
-    s.deck = shuffle(Array.from({ length: 52 }, (_, i) => i));
+    delete s.mehr;
+    delete s.lauf;
+    delete s.gefragt;
+    if (s.mix) {
+      // Wundertüte: jede Hand etwas anderes
+      const l = api.TUETE.filter(x => x !== (s.art || ''));
+      s.art = l[Math.floor(random() * l.length)];
+    }
+    const A = art(s);
+    s.deck = shuffle(A && A.ab ? api.deckVon(s) : Array.from({ length: 52 }, (_, i) => i));
+    if (A && A.bretter) s.mehr = Array.from({ length: A.bretter - 1 }, () => []);
     for (const p of s.players)
       Object.assign(p, {
         hole: [],
@@ -309,11 +335,25 @@
       bb = nextSeat(s, sb, inHand);
     s.sbSeat = sb;
     s.bbSeat = bb;
-    for (let round = 0; round < 2; round++)
+    for (let round = 0; round < ((A && A.hand) || 2); round++)
       for (let k = 0, i = s.button; k < s.players.length; k++) {
         i = (i + 1) % s.players.length;
         if (!s.players[i].folded) s.players[i].hole.push(s.deck.pop());
       }
+    if (A && A.praemie && random() < 0.3) siebenZwei(s);
+    if (A && A.ante) {
+      // alle zahlen gleich viel, dann geht es ohne Setzen zum Flop
+      for (const p of s.players)
+        if (!p.folded) {
+          put(s, p, s.bb * A.ante);
+          p.last = p.allIn ? 'All-in' : 'Ante';
+        }
+      s.currentBet = s.bb * A.ante;
+      s.lastRaise = s.bb;
+      s.toAct = -1;
+      s.phase = 'advance';
+      return s;
+    }
     put(s, s.players[sb], s.sb);
     s.players[sb].last = 'Small Blind';
     put(s, s.players[bb], s.bb);
@@ -434,10 +474,18 @@
     s.lastRaise = s.bb;
     const alive = live(s);
     if (alive.length === 1 || s.street === 'river') return showdown(s, alive);
-    if (alive.filter(canAct).length <= 1) s.reveal = true;
+    if (alive.filter(canAct).length <= 1) {
+      s.reveal = true;
+      if (s.lauf > 1 && !s.mehr) {
+        // mehrmals laufen lassen: gleiche Karten bis hier, ab jetzt eigene
+        s.ab = s.board.length;
+        s.mehr = Array.from({ length: s.lauf - 1 }, () => s.board.slice());
+      }
+    }
     s.deck.pop(); // Burn-Karte
-    const n = s.street === 'preflop' ? 3 : 1;
-    for (let i = 0; i < n; i++) s.board.push(s.deck.pop());
+    const A = art(s),
+      n = ((A && A.brett) || [3, 1, 1])[{ preflop: 0, flop: 1, turn: 2 }[s.street]];
+    for (const b of [s.board].concat(s.mehr || [])) for (let i = 0; i < n; i++) b.push(s.deck.pop());
     s.street = { preflop: 'flop', flop: 'turn', turn: 'river' }[s.street];
     s.phase = 'bet';
     if (s.reveal) {
@@ -465,14 +513,101 @@
     return pots;
   }
   function showdown(s, alive) {
+    const shown = alive.length > 1;
+    if (s.mehr && shown) teilen(s);
+    else abrechnen(s, shown);
+    praemie(s);
+    s.pot = 0;
+    s.phase = 'done';
+    s.toAct = -1;
+    return s;
+  }
+  // Mehrere Bretter: Jeder Pot wird gleich auf die Bretter verteilt, ein Rest geht an die vorderen. result.bretter = [{scores, hands, won: {Platz: Chips}, five: {Platz: Karten}}]
+  function teilen(s) {
+    const W = api.wert,
+      n = s.players.length,
+      bretter = [s.board].concat(s.mehr),
+      B = bretter.map(b => ({ scores: {}, hands: {}, won: {}, five: {} })),
+      won = {};
+    s.reveal = true;
+    s.players.forEach((p, i) => {
+      if (p.folded) return;
+      bretter.forEach((b, k) => {
+        B[k].scores[i] = W(s, p.hole, b);
+        B[k].hands[i] = handName(api.roh(s, B[k].scores[i]));
+      });
+    });
+    const pots = sidePots(s.players).map(pot => {
+      const alle = new Set();
+      bretter.forEach((b, k) => {
+        const teil = Math.floor(pot.amount / bretter.length) + (k < pot.amount % bretter.length ? 1 : 0),
+          best = Math.max(...pot.seats.map(i => B[k].scores[i])),
+          l = pot.seats.filter(i => B[k].scores[i] === best).sort((a, c) => ((a - s.button - 1 + n) % n) - ((c - s.button - 1 + n) % n));
+        l.forEach((i, j) => {
+          const a = Math.floor(teil / l.length) + (j < teil % l.length ? 1 : 0);
+          B[k].won[i] = (B[k].won[i] || 0) + a;
+          B[k].five[i] = api.fuenf(s, s.players[i].hole, b);
+          won[i] = (won[i] || 0) + a;
+          s.players[i].stack += a;
+          alle.add(i);
+        });
+      });
+      return { amount: pot.amount, seats: pot.seats, winners: [...alle] };
+    });
+    gereizt(s, won);
+    s.result = {
+      shown: true,
+      pots,
+      total: s.pot,
+      bretter: B,
+      winners: Object.keys(won).map(i => {
+        const l = B.filter(b => b.won[i]),
+          best = l.reduce((a, b) => (b.scores[i] > a.scores[i] ? b : a)),
+          c = category(api.roh(s, best.scores[i]));
+        return { seat: +i, amount: won[i], name: best.hands[i], category: c, five: [...new Set([best, ...l].flatMap(b => b.five[i]))] };
+      }),
+      scores: B[0].scores,
+      why: '',
+      hands: B[0].hands
+    };
+  }
+  // Wer viel verliert, ist ein paar Hände lang gereizt (nur manche Bots lassen sich davon beeinflussen)
+  const gereizt = (s, won) =>
+    s.players.forEach((p, i) => {
+      if (p.total - (won[i] || 0) > s.bb * 25) p.tilt = 7;
+    });
+  // Sieben-Zwei: Wer mit der schlechtesten Hand gewinnt, zeigt sie und bekommt von jedem etwas extra
+  function praemie(s) {
+    const A = art(s);
+    if (!A || !A.praemie || s.result.winners.length !== 1) return;
+    const i = s.result.winners[0].seat,
+      r = s.players[i].hole.map(rank);
+    if (Math.max(...r) !== 7 || Math.min(...r) !== 2) return;
+    const von = {};
+    let summe = 0;
+    s.players.forEach((p, k) => {
+      if (k === i || !p.hole.length) return;
+      const a = Math.min(p.stack, s.bb * A.praemie);
+      if (!a) return;
+      p.stack -= a;
+      von[k] = a;
+      summe += a;
+    });
+    if (!summe) return;
+    s.players[i].stack += summe;
+    s.result.praemie = { seat: i, summe, von };
+  }
+  function abrechnen(s, shown) {
     const n = s.players.length,
       scores = {},
-      won = {};
-    const shown = alive.length > 1;
+      won = {},
+      A = art(s),
+      W = A && A.wert ? A.wert : (h, b) => evaluate(h.concat(b)),
+      roh = A && A.roh ? A.roh : x => x;
     if (shown) {
       s.reveal = true;
       s.players.forEach((p, i) => {
-        if (!p.folded) scores[i] = evaluate(p.hole.concat(s.board));
+        if (!p.folded) scores[i] = W(p.hole, s.board);
       });
     }
     const pots = sidePots(s.players).map(pot => {
@@ -489,10 +624,7 @@
       }
       return { amount: pot.amount, seats: pot.seats, winners };
     });
-    // Wer viel verliert, ist ein paar Hände lang gereizt (nur manche Bots lassen sich davon beeinflussen)
-    s.players.forEach((p, i) => {
-      if (p.total - (won[i] || 0) > s.bb * 25) p.tilt = 7;
-    });
+    gereizt(s, won);
     s.result = {
       shown,
       pots,
@@ -500,38 +632,36 @@
       winners: Object.keys(won).map(i => ({
         seat: +i,
         amount: won[i],
-        name: shown ? handName(scores[i]) : '',
-        category: shown ? category(scores[i]) : -1,
-        five: shown ? bestFive(s.players[i].hole.concat(s.board)) : []
+        name: shown ? handName(roh(scores[i])) : '',
+        category: shown ? category(roh(scores[i])) : -1,
+        five: shown ? (A && A.fuenf ? A.fuenf(s.players[i].hole, s.board) : bestFive(s.players[i].hole.concat(s.board))) : []
       })),
       scores,
-      why: shown ? reason(scores, won) : '',
-      hands: Object.fromEntries(Object.entries(scores).map(([i, v]) => [i, handName(v)]))
+      why: shown ? reason(scores, won, roh) : '',
+      hands: Object.fromEntries(Object.entries(scores).map(([i, v]) => [i, handName(roh(v))]))
     };
-    s.pot = 0;
-    s.phase = 'done';
-    s.toAct = -1;
-    return s;
   }
   // Warum hat die beste Hand gewonnen? Vergleich mit der stärksten Hand, die leer ausging
-  const KIND = ['Höchste Karte', 'Paar', 'Zwei Paare', 'Drilling', 'Straße', 'Flush', 'Full House', 'Vierling', 'Straight Flush'];
-  function reason(scores, won) {
+  const KIND = ['Höchste Karte', 'Paar', 'Zwei Paare', 'Drilling', 'Straße', 'Flush', 'Full House', 'Vierling', 'Straight Flush', 'Fünfling'];
+  function reason(scores, won, roh = x => x) {
     const all = Object.keys(scores),
       a = Math.max(...all.filter(i => won[i]).map(i => scores[i])),
       rest = all.filter(i => !won[i]).map(i => scores[i]);
     const tie = all.filter(i => scores[i] === a).length;
     if (!rest.length) return tie > 1 ? 'Gleich starke Hände, der Pot wird geteilt' : '';
-    const b = Math.max(...rest),
-      ca = a >> 20,
+    if (Math.max(...rest) > a) return '';
+    return grund(roh(a), roh(Math.max(...rest)));
+  }
+  function grund(a, b) {
+    const ca = a >> 20,
       cb = b >> 20;
-    if (b > a) return '';
     if (ca !== cb) return (a >> 16 === ((8 << 4) | 14) ? 'Royal Flush' : KIND[ca]) + ' schlägt ' + KIND[cb];
     for (let k = 0; k < 5; k++) {
       const x = (a >> (16 - 4 * k)) & 15,
         y = (b >> (16 - 4 * k)) & 15;
       if (x === y) continue;
       const d = rankText(x) + ' schlägt ' + rankText(y),
-        main = { 0: 0, 1: 1, 2: 2, 3: 1, 4: 1, 5: 0, 6: 2, 7: 1, 8: 1 }[ca];
+        main = { 0: 0, 1: 1, 2: 2, 3: 1, 4: 1, 5: 0, 6: 2, 7: 1, 8: 1, 9: 1 }[ca];
       if (ca === 0 || ca === 5) return (k ? 'Die nächste Karte entscheidet: ' : 'Die höchste Karte entscheidet: ') + d;
       if (k >= main)
         return (
@@ -540,17 +670,19 @@
           + d
         );
       return (
-        (ca === 4 || ca === 8
-          ? 'Die höhere Straße gewinnt: '
-          : ca === 1
-            ? 'Das höhere Paar gewinnt: '
-            : ca === 2
-              ? k
-                ? 'Das zweite Paar entscheidet: '
-                : 'Das höhere Paar entscheidet: '
-              : ca === 6 && k
-                ? 'Gleicher Drilling, das Paar entscheidet: '
-                : 'Der höhere Wert gewinnt: ') + d
+        (ca === 9
+          ? 'Der höhere Fünfling gewinnt: '
+          : ca === 4 || ca === 8
+            ? 'Die höhere Straße gewinnt: '
+            : ca === 1
+              ? 'Das höhere Paar gewinnt: '
+              : ca === 2
+                ? k
+                  ? 'Das zweite Paar entscheidet: '
+                  : 'Das höhere Paar entscheidet: '
+                : ca === 6 && k
+                  ? 'Gleicher Drilling, das Paar entscheidet: '
+                  : 'Der höhere Wert gewinnt: ') + d
       );
     }
     return '';
@@ -559,8 +691,12 @@
   function viewFor(s, seat) {
     const c = JSON.parse(JSON.stringify(s));
     delete c.deck;
+    const A = art(s),
+      zeigt = c.result && c.result.praemie ? c.result.praemie.seat : -1;
     c.players.forEach((p, i) => {
-      if (i !== seat && !(c.reveal && !p.folded)) p.hole = p.hole.map(() => -1);
+      // Stirnpoker: umgekehrt, jeder sieht nur die Karten der anderen
+      const zu = A && A.dunkel ? i === seat && c.phase !== 'done' : i !== seat;
+      if (zu && !(c.reveal && !p.folded) && i !== zeigt) p.hole = p.hole.map(() => -1);
     });
     return c;
   }
@@ -597,7 +733,7 @@
       oppAggression: m[1] > 12 ? m[0] / m[1] : 0.25
     };
   }
-  const api = {
+  api = {
     rank,
     suit,
     rankText,
