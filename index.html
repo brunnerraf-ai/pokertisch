@@ -783,7 +783,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #stage{background:#08090a}
 #roomc,#tablec{inset:0;width:100%;height:100%;display:block}
 /* Menüs und Gespräche liegen direkt im Raum, der Tisch ist dann verdeckt */
-#stage#stage.ist-setup:not(.ist-voll)>:not(#film,#gfilm,#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#saal,#plausch,#toast,#guide,#gloss,#auftritt,#demo,#vorschau,.fx),#stage#stage.ist-voll>:not(#film,#gfilm,#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#saal,#plausch,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
+#stage#stage.ist-setup:not(.ist-voll)>:not(#film,#gfilm,#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#saal,#slot,#risiko,#plausch,#toast,#guide,#gloss,#auftritt,#demo,#vorschau,.fx),#stage#stage.ist-voll>:not(#film,#gfilm,#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#saal,#slot,#risiko,#plausch,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
 #stage#stage.ist-gate>#club{visibility:visible}
 #stage#stage.ist-gate>#club :is(.oben,.los,.schild,.tafel,.ich,.namen,.kegel){visibility:hidden}
 /* Poker-Menüs: ruhiger Filz statt Raum. So bleibt alles lesbar, und das Handy malt den Raum dahinter nicht mit */
@@ -2693,6 +2693,183 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .spreg>span{flex:none;width:calc(var(--u)*15)}
 .spreg h3{margin:0 0 calc(var(--u)*.5);font-size:calc(var(--u)*2.8)}
 
+/* ---------- Automat „Blattgold“ ---------- Art déco: grüner Lack, schwarzes Email, Blattgold */
+.spk.breit{grid-column:span 2;box-shadow:inset 0 0 0 calc(var(--u)*.25) #f0b637}
+.spk .neu{background:#c8202f}
+.spinfo.kurz{grid-column:auto;flex:none;min-height:44px;padding:calc(var(--u)*.3) calc(var(--u)*1.2)}
+.spinfo.kurz b{font-size:calc(var(--u)*1.7);white-space:nowrap}
+#slot{--gold:linear-gradient(#fff6cf,#f3cd62 28%,#c98d1e 50%,#8d5a0c 56%,#e2b244 72%,#fff0b4);position:absolute;inset:0;z-index:24;display:grid;grid-template-columns:calc(var(--u)*16.500) minmax(0,1fr) calc(var(--u)*17.500);gap:calc(var(--u)*1.200);padding:calc(var(--u)*.900) max(calc(var(--u)*1.200),env(safe-area-inset-right)) calc(var(--u)*1) max(calc(var(--u)*1.200),env(safe-area-inset-left));overflow:hidden;color:#fff;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='%23f0b637' stroke-opacity='.13'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0M6 20a14 14 0 0 1 28 0M12 20a8 8 0 0 1 16 0M-20 10a20 20 0 0 1 40 0M-14 10a14 14 0 0 1 28 0M-8 10a8 8 0 0 1 16 0M20 10a20 20 0 0 1 40 0M26 10a14 14 0 0 1 28 0M32 10a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E") 0 0/calc(var(--u)*9) auto,radial-gradient(ellipse at 50% 25%,#1f7a55 0,#0d4230 45%,#04160f 100%);animation:saalda .22s ease-out}
+#stage.mit-slot>:not(#slot,#risiko,#toast,#sheet,#party,#gate,#plausch,#plbar,#gloss,#guide,.fx){display:none!important}
+/* Nacht in den Freispielen: liegt als eigene Schicht darüber, damit nur die Deckkraft wechselt */
+#slot::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .6s;background:radial-gradient(circle at 20% 15%,#fff 0 1px,#0000 2px),radial-gradient(circle at 76% 22%,#fff 0 1px,#0000 2px),radial-gradient(circle at 62% 8%,#fff 0 1px,#0000 2px),radial-gradient(circle at 8% 60%,#fff 0 1px,#0000 2px),radial-gradient(circle at 93% 55%,#fff 0 1px,#0000 2px),radial-gradient(ellipse at 50% 30%,#4a3fc0 0,#1c1a66 45%,#070720 100%)}
+#slot.nacht::before{opacity:1}
+#slot>*{position:relative}
+#slot aside{display:flex;flex-direction:column;gap:calc(var(--u)*1);min-height:0}
+#slot .set{flex:none;width:calc(var(--u)*5);height:calc(var(--u)*4.600);min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;font-size:calc(var(--u)*2.200);background:#0007;box-shadow:inset 0 0 0 1.500px #f0b63788;border-radius:calc(var(--u)*1)}
+#slot .set svg{width:calc(var(--u)*2.600);height:calc(var(--u)*2.600)}
+.slfach{border-radius:calc(var(--u)*1.200);padding:calc(var(--u)*.700) calc(var(--u)*.800);background:#04120cb8;box-shadow:inset 0 0 0 1.500px #f0b63799,inset 0 0 0 calc(var(--u)*.400) #0006;text-align:center}
+.slfach h3{margin:0 0 calc(var(--u)*.300);font-size:calc(var(--u)*1.700);line-height:1;color:#f6cf62}
+#slblatt{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+/* wie die Fünf auf dem Würfel */
+.slkarten{display:grid;grid-template-columns:repeat(4,calc(var(--u)*2.950));justify-content:center;gap:calc(var(--u)*.500) 0}
+.slkarten span{width:calc(var(--u)*5.400);height:calc(var(--u)*7.452);border-radius:calc(var(--u)*.540);border:1.500px dashed #f0b63770}
+.slkarten span:nth-child(1),.slkarten span:nth-child(4){grid-column:1/span 2}
+.slkarten span:nth-child(2),.slkarten span:nth-child(5){grid-column:3/span 2;justify-self:end}
+.slkarten span:nth-child(3){grid-column:2/span 2;justify-self:center}
+.slkarten span.da{border-color:#0000}
+.slkarten canvas,.slhand canvas{display:block;width:100%;height:auto}
+.slkarten span.da canvas{margin:-1.500px;width:calc(100% + 3px)}
+#slblattp{margin:calc(var(--u)*.600) 0 0;font-size:max(calc(var(--u)*1.500),11px);line-height:1.150;color:#d9e6dc}
+.slknopf{flex:none;min-height:max(calc(var(--u)*4.600),44px);padding:0 calc(var(--u)*1.400);border-radius:calc(var(--u)*1.100);font-weight:700;font-size:calc(var(--u)*1.900);color:#fff;background:#04120cb8;box-shadow:inset 0 0 0 1.500px #f0b637}
+.slknopf.gold{color:#2c1703;background:linear-gradient(#ffe9a0,#e0a22a);box-shadow:0 calc(var(--u)*.300) 0 #7a4c08}
+.slknopf:active{translate:0 1px}
+#slot main{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0}
+.slschild{flex:none;height:calc(var(--u)*5.200);width:auto;margin-bottom:calc(var(--u)*-.100);overflow:visible;z-index:1}
+.slrahmen{position:relative;flex:none;padding:calc(var(--u)*.950);border-radius:calc(var(--u)*1.500);background:var(--gold);box-shadow:0 0 0 calc(var(--u)*.250) #1a0c02,0 calc(var(--u)*.900) calc(var(--u)*2.500) #000a}
+.slrahmen canvas{display:block;border-radius:calc(var(--u)*.600);box-shadow:0 0 0 calc(var(--u)*.300) #1a0c02}
+/* Lämpchen links und rechts, zwei Gruppen blinken abwechselnd */
+.slrahmen i{position:absolute;inset:calc(var(--u)*1.200) calc(var(--u)*.060);background:radial-gradient(circle at 50% 50%,#fffbe0 0 22%,#ffce50 45%,#0000 70%) 0 0/calc(var(--u)*.900) calc(var(--u)*3.600) repeat-y,radial-gradient(circle at 50% 50%,#fffbe0 0 22%,#ffce50 45%,#0000 70%) 100% 0/calc(var(--u)*.900) calc(var(--u)*3.600) repeat-y}
+.slrahmen i+i{background-position:0 calc(var(--u)*1.800),100% calc(var(--u)*1.800);opacity:.25}
+.dreht .slrahmen i,.nacht .slrahmen i{animation:sllicht .5s steps(2,jump-none) infinite alternate}
+.dreht .slrahmen i+i,.nacht .slrahmen i+i{animation-direction:alternate-reverse}
+@keyframes sllicht{from{opacity:1}to{opacity:.200}}
+.calm .slrahmen i{animation:none!important}
+.slzeile{flex:none;width:100%;height:calc(var(--u)*6.400);display:grid;grid-template-columns:calc(var(--u)*13.500) minmax(0,1fr) calc(var(--u)*13.500);align-items:center;gap:calc(var(--u)*.600)}
+#slbil{margin:0;font-size:max(calc(var(--u)*1.450),11px);line-height:1.150;color:#c9d8ce}
+#slbil b{display:block;font-size:calc(var(--u)*2);color:#fff}
+#slbil .minus{color:#ffb3a8}
+#slbil .plus{color:#9ff08f}
+#slgew{display:grid;justify-items:center;line-height:1;grid-template-columns:auto auto;justify-content:center;align-items:baseline;column-gap:calc(var(--u)*.800)}
+#slgew small{grid-column:1/-1;font-size:calc(var(--u)*1.600);min-height:1em;color:#f6dfa0}
+#slgew b{font-size:calc(var(--u)*3.600);color:#ffe28a;text-shadow:0 2px 6px #000a;font-variant-numeric:tabular-nums}
+#slgew span{font-size:calc(var(--u)*1.800)}
+#slgew.st0 b{font-size:calc(var(--u)*2.600);color:#d5ddd8}
+#slgew.st0 :is(small,span){color:#b5c3ba}
+#slgew:is(.st3,.st4) b{font-size:calc(var(--u)*4.200);color:#fff3b0}
+#slrisk{justify-self:end}
+#slrisk[hidden]{display:none}
+#slgeld{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.600);height:calc(var(--u)*4.600);border-radius:99px;background:#0008;color:#ffe28a;font-weight:700;font-size:calc(var(--u)*2.200);font-variant-numeric:tabular-nums}
+#slgeld svg{height:calc(var(--u)*2.600);width:auto}
+.sleinsatz>div{display:flex;gap:calc(var(--u)*.800)}
+.sleinsatz button{flex:1;height:max(calc(var(--u)*4.400),44px);border-radius:calc(var(--u)*.900);background:linear-gradient(#ffe9a0,#d99a26);color:#2c1703;font-weight:700;font-size:calc(var(--u)*3.200);line-height:1}
+.sleinsatz button:active{filter:none;translate:0 1px}
+.sleinsatz b{display:block;margin-bottom:calc(var(--u)*.500);font-size:calc(var(--u)*2.700);line-height:1;white-space:nowrap}
+.nacht .sleinsatz{opacity:.450}
+/* Hebel: roter Knauf auf einer Schiene. Der Knauf ist der Knopf */
+.slhebel{position:relative;flex:1;min-height:0;background:none}
+.slhebel .schiene{position:absolute;left:50%;top:calc(var(--u)*5);bottom:calc(var(--u)*.300);width:calc(var(--u)*3.400);translate:-50% 0;border-radius:99px;background:linear-gradient(90deg,#0a0603,#3b2408 50%,#0a0603);box-shadow:0 0 0 calc(var(--u)*.350) #c98d1e,0 0 0 calc(var(--u)*.550) #1a0c02}
+.slhebel .arm{position:absolute;left:50%;top:calc(var(--u)*6);bottom:calc(var(--u)*2);width:calc(var(--u)*1.300);translate:-50% 0;border-radius:99px;background:linear-gradient(90deg,#7c868c,#f4f7f9 45%,#6a747a);transform-origin:50% 100%}
+.slhebel .kugel{position:absolute;left:50%;top:0;width:calc(var(--u)*12.800);height:calc(var(--u)*12.800);translate:-50% 0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 26%,#ffb3ac 0,#f0434e 22%,#c01226 55%,#6a0513 100%);box-shadow:0 calc(var(--u)*.700) calc(var(--u)*1.600) #000a,inset 0 0 0 calc(var(--u)*.250) #ffffff2a}
+.slhebel b{font-size:calc(var(--u)*3);line-height:.900;color:#fff;text-shadow:0 1px 3px #0009;text-align:center}
+.slhebel small{display:block;font-size:calc(var(--u)*1.700);font-weight:600;line-height:1}
+.nacht .slhebel b{font-size:calc(var(--u)*4.600)}
+.slhebel:active .kugel{transform:translateY(calc(var(--u)*.600))}
+.slhebel.zieh .kugel{animation:slkugel .5s cubic-bezier(.3,0,.3,1)}
+.slhebel.zieh .arm{animation:slarm .5s cubic-bezier(.3,0,.3,1)}
+@keyframes slkugel{35%{transform:translateY(var(--weg,calc(var(--u)*9)))}60%{transform:none}75%{transform:translateY(calc(var(--u)*.900))}}
+@keyframes slarm{35%{transform:scaleY(.300)}60%{transform:none}}
+.dreht .kugel{background:radial-gradient(circle at 34% 26%,#ffd0cb 0,#d94a53 22%,#94101f 55%,#4f0410 100%)}
+#slot>#slfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+#slot>.slflug{position:absolute;z-index:5;height:auto}
+.slgross{position:absolute!important;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse,#000c 0,#0000 70%);animation:slgross .5s cubic-bezier(.2,1.500,.4,1)}
+.slgross b{font-size:calc(var(--u)*11);line-height:1.150;padding:0 .1em .08em;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:#0000}
+.slgross span{font-size:calc(var(--u)*3);font-weight:700}
+@keyframes slgross{from{opacity:0;transform:scale(.500)}}
+/* Tafeln: Freispiele, Blatt, Auszahlungen */
+.sltafel{position:absolute!important;inset:0;z-index:4;display:grid;place-items:center;background:#020a07cc;animation:saalda .2s ease-out}
+.sltafel[hidden]{display:none}
+.sltafel>div{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1);max-width:94%;max-height:94%;padding:calc(var(--u)*1.800) calc(var(--u)*3);border-radius:calc(var(--u)*2);text-align:center;background:#07241a;box-shadow:0 0 0 calc(var(--u)*.300) #1a0c02,0 0 0 calc(var(--u)*.700) #e2b244,0 calc(var(--u)*1) calc(var(--u)*4) #000c}
+.sltafel.nacht>div{background:#17155a}
+.sltafel h2{margin:0;font-size:calc(var(--u)*4.600);line-height:1;color:#ffe28a}
+.sltafel p{margin:0;max-width:calc(var(--u)*56);font-size:calc(var(--u)*2);line-height:1.250}
+.sltafel .klein{font-size:max(calc(var(--u)*1.600),12px)!important;color:#b9c7be}
+.slsumme{font-size:calc(var(--u)*7);line-height:1;color:#fff3b0}
+.slbtn{display:flex;justify-content:center;gap:calc(var(--u)*1.200)}
+.slbtn .act{min-width:calc(var(--u)*18)}
+.sljoker{display:flex;gap:calc(var(--u)*.800)}
+.sljoker canvas{width:calc(var(--u)*9.500);height:auto}
+.sltafel.blatt>div{flex-direction:row;align-items:stretch;gap:calc(var(--u)*2.400);padding:calc(var(--u)*1.600) calc(var(--u)*2)}
+.slblattl{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:calc(var(--u)*.900)}
+.slblattl h2{font-size:calc(var(--u)*3.800)}
+.slblattl p b{color:#ffe28a}
+.slblattl p b.r{color:#ff9d9d}
+.slhand{display:flex;gap:calc(var(--u)*1.400);padding-top:calc(var(--u)*1)}
+.slhand button{position:relative;width:calc(var(--u)*10.200);padding:0;background:none;transition:translate .15s}
+.slhand button::after{content:"tauschen";position:absolute;left:0;right:0;bottom:calc(var(--u)*-2.600);font-size:max(calc(var(--u)*1.600),12px);color:#b9c7be}
+.slhand button[aria-pressed=true]{translate:0 calc(var(--u)*-1)}
+.slhand button[aria-pressed=true] canvas{border-radius:calc(var(--u)*1);box-shadow:0 0 0 calc(var(--u)*.450) #fff,0 0 calc(var(--u)*2) #ffe28a}
+.slhand button[aria-pressed=true]::after{content:"bleibt";color:#9ff08f;font-weight:700}
+.slhand button:disabled::after{content:""}
+.slblattl .slbtn{margin-top:calc(var(--u)*2.400)}
+.slplan{margin:0;padding:calc(var(--u)*.400) 0;list-style:none;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.300);min-width:calc(var(--u)*21)}
+.slplan li{display:flex;justify-content:space-between;gap:calc(var(--u)*1.500);padding:calc(var(--u)*.550) calc(var(--u)*1);border-radius:calc(var(--u)*.800);font-size:calc(var(--u)*1.900);line-height:1.100}
+.slplan li.an{background:linear-gradient(#ffe9a0,#e0a22a);color:#2c1703;font-weight:700}
+.sltafel.info>div{width:94%;height:92%;padding:calc(var(--u)*1.200) calc(var(--u)*1.600);text-align:left;align-items:stretch}
+.sltafel header{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1)}
+.slreiter{display:flex;gap:calc(var(--u)*.600)}
+.slreiter button{min-height:44px;padding:0 calc(var(--u)*1.800);border-radius:calc(var(--u)*1);font-weight:700;font-size:calc(var(--u)*2);color:#dfe9e2;background:#ffffff14}
+.slreiter button[aria-pressed=true]{background:linear-gradient(#ffe9a0,#e0a22a);color:#2c1703}
+.slseite{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:calc(var(--u)*.800);touch-action:pan-y;scrollbar-width:none}
+.slseite p{max-width:none}
+.slzgitter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--u)*.800)}
+.slz{display:flex;align-items:center;gap:calc(var(--u)*.600);padding:calc(var(--u)*.500);border-radius:calc(var(--u)*1);background:#fbf3df;color:#2c1703}
+.slz i{flex:none;width:calc(var(--u)*7.200)}
+.slz canvas,.slregeln canvas{display:block;width:100%;height:auto}
+.slz b{display:block;font-size:calc(var(--u)*1.700);line-height:1.100}
+.slz u{display:block;text-decoration:none;font-size:max(calc(var(--u)*1.600),11.500px);line-height:1.250;white-space:nowrap}
+.slz em{font-style:normal;font-weight:700}
+.slregeln{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.600) calc(var(--u)*2.400)}
+.slregeln li{display:flex;align-items:center;gap:calc(var(--u)*1.400)}
+.slregeln i{flex:none;width:calc(var(--u)*9)}
+.slregeln i[data-k]{width:calc(var(--u)*6);margin:0 calc(var(--u)*1.500)}
+.slregeln .ri{display:grid;place-items:center;height:calc(var(--u)*7.700);border-radius:calc(var(--u)*1);font-style:normal;font-weight:700;font-size:calc(var(--u)*3.600);background:linear-gradient(90deg,#c8202f 50%,#17191d 50%);box-shadow:inset 0 0 0 calc(var(--u)*.300) #e2b244}
+.slregeln p{font-size:calc(var(--u)*1.850)}
+.slregeln b{display:block;font-size:calc(var(--u)*2.300);color:#ffe28a}
+.slzahlen{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1)}
+.slzahlen div{padding:calc(var(--u)*1);border-radius:calc(var(--u)*1.200);background:#ffffff12}
+.slzahlen b{display:block;font-size:calc(var(--u)*3.600);line-height:1.050;color:#ffe28a}
+.slzahlen span{font-size:calc(var(--u)*1.750);line-height:1.200}
+.slecht{display:grid;gap:calc(var(--u)*.300)}
+.slecht p{display:flex;justify-content:space-between;max-width:calc(var(--u)*56)!important;font-size:calc(var(--u)*1.900)}
+/* ---------- Doppelt oder nichts ---------- */
+#risiko{position:absolute;inset:0;z-index:42;display:grid;place-items:center;background:#06040cd9;animation:saalda .2s ease-out;color:#fff}
+.rikasten{display:grid;grid-template:auto 1fr auto/calc(var(--u)*15) minmax(0,1fr);gap:calc(var(--u)*1) calc(var(--u)*2);width:min(94%,calc(var(--u)*80));height:min(94%,calc(var(--u)*44));padding:calc(var(--u)*1.400) calc(var(--u)*2);border-radius:calc(var(--u)*2);background:radial-gradient(ellipse at 60% 40%,#3a1f5e,#180c2c 75%);box-shadow:0 0 0 calc(var(--u)*.300) #0d0616,0 0 0 calc(var(--u)*.650) #e2b244}
+.rikasten h2{grid-column:2;margin:0;font-size:calc(var(--u)*3.400);line-height:1;color:#ffe28a;text-align:center}
+#rileiter{grid-area:1/1/3;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.400)}
+#rileiter li{padding:calc(var(--u)*.500) calc(var(--u)*1);border-radius:calc(var(--u)*.700);text-align:center;font-weight:700;font-size:calc(var(--u)*1.900);line-height:1.150;color:#a79bbd;background:#ffffff0d}
+#rileiter .war{opacity:.450}
+#rileiter .jetzt{background:linear-gradient(#ffe9a0,#e0a22a);color:#2c1703}
+#rileiter .ziel{color:#ffe28a;box-shadow:inset 0 0 0 1.500px #ffe28a99}
+.ritisch{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:0;gap:calc(var(--u)*.600)}
+#ritext{margin:0;min-height:1.250em;font-size:calc(var(--u)*2.100);line-height:1.250;text-align:center}
+#ritext b{color:#ffe28a}
+.rikarte{perspective:calc(var(--u)*80)}
+#rikarte{position:relative;width:calc(var(--u)*11.500);height:calc(var(--u)*16.100);transform-style:preserve-3d;transition:transform .32s ease-in}
+#rikarte.offen{transform:rotateY(180deg)}
+.calm #rikarte{transition:none}
+#rikarte>span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#rikarte .riauf{transform:rotateY(180deg)}
+#rikarte .card{--w:calc(var(--u)*11.500);position:relative}
+#rialt{display:flex;gap:calc(var(--u)*.500);min-height:calc(var(--u)*2.600)}
+#rialt i{display:grid;place-items:center;width:calc(var(--u)*2.200);height:calc(var(--u)*2.600);border-radius:calc(var(--u)*.350);background:#fdfbf5;color:#15181a;font-style:normal;font-size:calc(var(--u)*1.800);line-height:1}
+#rialt .r{color:#c8202f}
+.riwahl{grid-column:1/-1;display:grid;grid-template-columns:1.150fr 1.150fr 1fr 1fr;gap:calc(var(--u)*1.100)}
+.riwahl button{height:max(calc(var(--u)*6.200),48px);min-width:0}
+.ripf{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.800);border-radius:calc(var(--u)*1.400);color:#fff;font-weight:700;font-size:calc(var(--u)*2.700)}
+.ripf svg{height:calc(var(--u)*2.800)}
+.ripf.rot{background:linear-gradient(#f0434e,#a50f22);box-shadow:inset 0 0 0 2px #ffffff30,0 calc(var(--u)*.400) 0 #5c0712}
+.ripf.schwarz{background:linear-gradient(#4a4f58,#14161a);box-shadow:inset 0 0 0 2px #ffffff30,0 calc(var(--u)*.400) 0 #000}
+.ripf.an{outline:calc(var(--u)*.400) solid #ffe28a}
+.ripf:disabled:not(.an){opacity:.400}
+#risiko.gut .rikasten{background:radial-gradient(ellipse at 60% 40%,#2a7a45,#0c2a1a 75%)}
+#risiko.weg .rikasten{background:radial-gradient(ellipse at 60% 40%,#5a1520,#1c070c 75%)}
+.calm :is(#slot,#risiko,.sltafel,.slgross){animation:none}
+.slbtn .act:disabled{opacity:.450}
+.rizeile{display:inline-flex;align-items:center;gap:calc(var(--u)*.900);min-height:44px;margin-top:calc(var(--u)*1);padding:0 calc(var(--u)*1.800);border-radius:99px;background:#0009;box-shadow:inset 0 0 0 1.500px #e2b244;color:#ffe28a;font-weight:700;font-size:calc(var(--u)*1.900);pointer-events:auto}
+.rizeile small{font-size:.850em;font-weight:600;color:#fff}
+.rizeile i{width:calc(var(--u)*2.400);height:calc(var(--u)*2.400);border-radius:calc(var(--u)*.400);background:linear-gradient(90deg,#d8283c 50%,#17191d 50%);box-shadow:0 0 0 1.500px #fff}
+
 /* ---------- Nachrichten unter Freunden ---------- */
 #plausch{position:absolute;inset:0;z-index:29;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);background:#10161f;animation:saalda .22s ease-out;text-align:left}
 #plausch aside{display:flex;flex-direction:column;min-height:0;background:linear-gradient(#1b2635,#141c28);padding:calc(var(--u)*1) calc(var(--u)*.9) calc(var(--u)*.9) max(calc(var(--u)*1.2),env(safe-area-inset-left));box-shadow:1px 0 0 #ffffff1c}
@@ -3599,75 +3776,77 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798732490"></script>
-<script src="modi.js?v=1798732490"></script>
-<script src="rooms.js?v=1798732490"></script>
-<script src="sound.js?v=1798732490"></script>
-<script src="music.js?v=1798732490"></script>
-<script src="bots.js?v=1798732490"></script>
-<script src="doppel.js?v=1798732490"></script>
-<script src="figuren.js?v=1798732490"></script>
-<script src="figuren_nacht.js?v=1798732490"></script>
-<script src="figuren_gefolge.js?v=1798732490"></script>
-<script src="ganz.js?v=1798732490"></script>
-<script src="faces.js?v=1798732490"></script>
-<script src="mimik.js?v=1798732490"></script>
-<script src="leben.js?v=1798732490"></script>
-<script src="foyer.js?v=1798732490"></script>
-<script src="backs.js?v=1798732490"></script>
-<script src="effekte.js?v=1798732490"></script>
-<script src="effekte_watt.js?v=1798732490"></script>
-<script src="effekte_klein.js?v=1798732490"></script>
-<script src="effekte_gross.js?v=1798732490"></script>
-<script src="effekte_feste.js?v=1798732490"></script>
-<script src="auftritt.js?v=1798732490"></script>
-<script src="nachtraeume.js?v=1798732490"></script>
-<script src="auftritt_nacht.js?v=1798732490"></script>
-<script src="festraeume.js?v=1798732490"></script>
-<script src="feste.js?v=1798732490"></script>
-<script src="kurier.js?v=1798732490"></script>
-<script src="spuren.js?v=1798732490"></script>
-<script src="fall.js?v=1798732490"></script>
-<script src="frackszene.js?v=1798732490"></script>
-<script src="coach.js?v=1798732490"></script>
-<script src="lessons.js?v=1798732490"></script>
-<script src="glossar.js?v=1798732490"></script>
-<script src="sprueche.js?v=1798732490"></script>
-<script src="sprueche2.js?v=1798732490"></script>
-<script src="sprueche3.js?v=1798732490"></script>
-<script src="sprueche4.js?v=1798732490"></script>
-<script src="persona.js?v=1798732490"></script>
-<script src="talk.js?v=1798732490"></script>
-<script src="memory.js?v=1798732490"></script>
-<script src="stats.js?v=1798732490"></script>
-<script src="urteil.js?v=1798732490"></script>
-<script src="check.js?v=1798732490"></script>
-<script src="money.js?v=1798732490"></script>
-<script src="career.js?v=1798732490"></script>
-<script src="diamant.js?v=1798732490"></script>
-<script src="diamantshow.js?v=1798732490"></script>
-<script src="presse.js?v=1798732490"></script>
-<script src="spielzeit.js?v=1798732490"></script>
-<script src="daily.js?v=1798732490"></script>
-<script src="watten.js?v=1798732490"></script>
-<script src="wattbots.js?v=1798732490"></script>
-<script src="wattblatt.js?v=1798732490"></script>
-<script src="wattraum.js?v=1798732490"></script>
-<script src="wattmenu.js?v=1798732490"></script>
-<script src="wattwort.js?v=1798732490"></script>
-<script src="wattspiel.js?v=1798732490"></script>
-<script src="watttalk.js?v=1798732490"></script>
-<script src="schnell.js?v=1798732490"></script>
-<script src="plausch.js?v=1798732490"></script>
-<script src="wasser.js?v=1798732490"></script>
-<script src="nachtregeln.js?v=1798732490"></script>
-<script src="nacht.js?v=1798732490"></script>
-<script src="nachtlevel.js?v=1798732490"></script>
-<script src="geheimfilm.js?v=1798732490"></script>
-<script src="story.js?v=1798732490"></script>
-<script src="supabase.js?v=1798732490"></script>
-<script src="net.js?v=1798732490"></script>
-<script src="storyfilm.js?v=1798732490"></script>
+<script src="engine.js?v=1798827839"></script>
+<script src="modi.js?v=1798827839"></script>
+<script src="slot.js?v=1798827839"></script>
+<script src="rooms.js?v=1798827839"></script>
+<script src="sound.js?v=1798827839"></script>
+<script src="music.js?v=1798827839"></script>
+<script src="bots.js?v=1798827839"></script>
+<script src="doppel.js?v=1798827839"></script>
+<script src="figuren.js?v=1798827839"></script>
+<script src="figuren_nacht.js?v=1798827839"></script>
+<script src="figuren_gefolge.js?v=1798827839"></script>
+<script src="ganz.js?v=1798827839"></script>
+<script src="faces.js?v=1798827839"></script>
+<script src="mimik.js?v=1798827839"></script>
+<script src="leben.js?v=1798827839"></script>
+<script src="foyer.js?v=1798827839"></script>
+<script src="backs.js?v=1798827839"></script>
+<script src="effekte.js?v=1798827839"></script>
+<script src="effekte_watt.js?v=1798827839"></script>
+<script src="effekte_klein.js?v=1798827839"></script>
+<script src="effekte_gross.js?v=1798827839"></script>
+<script src="effekte_feste.js?v=1798827839"></script>
+<script src="auftritt.js?v=1798827839"></script>
+<script src="nachtraeume.js?v=1798827839"></script>
+<script src="auftritt_nacht.js?v=1798827839"></script>
+<script src="festraeume.js?v=1798827839"></script>
+<script src="feste.js?v=1798827839"></script>
+<script src="kurier.js?v=1798827839"></script>
+<script src="spuren.js?v=1798827839"></script>
+<script src="fall.js?v=1798827839"></script>
+<script src="frackszene.js?v=1798827839"></script>
+<script src="coach.js?v=1798827839"></script>
+<script src="lessons.js?v=1798827839"></script>
+<script src="glossar.js?v=1798827839"></script>
+<script src="sprueche.js?v=1798827839"></script>
+<script src="sprueche2.js?v=1798827839"></script>
+<script src="sprueche3.js?v=1798827839"></script>
+<script src="sprueche4.js?v=1798827839"></script>
+<script src="persona.js?v=1798827839"></script>
+<script src="talk.js?v=1798827839"></script>
+<script src="memory.js?v=1798827839"></script>
+<script src="stats.js?v=1798827839"></script>
+<script src="urteil.js?v=1798827839"></script>
+<script src="check.js?v=1798827839"></script>
+<script src="money.js?v=1798827839"></script>
+<script src="career.js?v=1798827839"></script>
+<script src="diamant.js?v=1798827839"></script>
+<script src="diamantshow.js?v=1798827839"></script>
+<script src="slotbild.js?v=1798827839"></script>
+<script src="presse.js?v=1798827839"></script>
+<script src="spielzeit.js?v=1798827839"></script>
+<script src="daily.js?v=1798827839"></script>
+<script src="watten.js?v=1798827839"></script>
+<script src="wattbots.js?v=1798827839"></script>
+<script src="wattblatt.js?v=1798827839"></script>
+<script src="wattraum.js?v=1798827839"></script>
+<script src="wattmenu.js?v=1798827839"></script>
+<script src="wattwort.js?v=1798827839"></script>
+<script src="wattspiel.js?v=1798827839"></script>
+<script src="watttalk.js?v=1798827839"></script>
+<script src="schnell.js?v=1798827839"></script>
+<script src="plausch.js?v=1798827839"></script>
+<script src="wasser.js?v=1798827839"></script>
+<script src="nachtregeln.js?v=1798827839"></script>
+<script src="nacht.js?v=1798827839"></script>
+<script src="nachtlevel.js?v=1798827839"></script>
+<script src="geheimfilm.js?v=1798827839"></script>
+<script src="story.js?v=1798827839"></script>
+<script src="supabase.js?v=1798827839"></script>
+<script src="net.js?v=1798827839"></script>
+<script src="storyfilm.js?v=1798827839"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -10982,6 +11161,8 @@ function invite(i) {
   $('invok').onclick = async () => {
     close();
     if (cur) return toast('Verlass erst deinen jetzigen Tisch');
+    slotZu(); // sonst liegt der Automat oder der Spielesaal über dem Tisch
+    saalZu();
     if (opts.mode !== 'online') {
       opts.mode = 'online';
       save();
@@ -11531,11 +11712,12 @@ function alleAuf(kind, erste) {
               ''
             )}</div>${funde.length > 6 ? `<p class="q">und ${funde.length - 6} weitere Teile</p>` : ''}<p class="q">${funde.length === 1 ? 'Das Teil liegt' : 'Die Teile liegen'} im Shop.</p>`
         : '<p class="q">Diesmal war kein Kleidungsstück dabei.</p>'
-    }</div>`;
+    }${riZeile(summe)}</div>`;
     el.querySelector('.sfuss').innerHTML =
       `<button class="act ${n ? 'fold' : 'go'}" id="sok">Fertig</button>${n ? `<button class="act go" id="snoch">Noch ${n} ${BOXART[rest][n === 1 ? 0 : 1]}</button>` : ''}`;
     sfx(stark ? 'big' : 'win3');
     confetti(el.querySelector('canvas'), stark ? 'fireworks' : 'confetti', 2600);
+    riBinden(el, summe, '.sende .loot');
     $('sok').onclick = zu;
     if ($('snoch')) $('snoch').onclick = () => alleAuf(rest);
   };
@@ -11735,11 +11917,12 @@ function unbox(kind) {
     if (big >= 2) confetti(el.querySelector('canvas'), big >= 3 ? 'fireworks' : 'confetti', big >= 3 ? 7000 : 3500);
     const plus = i && g.chips ? ` Dazu +${full(g.chips)} Chips.` : '';
     el.querySelector('.in').innerHTML =
-      `${i ? bigArt(i, 21) + `<div class="loot" style="font-size:calc(var(--u)*4.4)">${i.name}</div>` : `<div class="crate open" style="width:calc(var(--u)*17);height:calc(var(--u)*15)">${chest(kind)}</div><div class="loot" id="sum">0</div>`}<p style="color:${col};font-size:calc(var(--u)*2.4);margin:calc(var(--u)*.6) 0 calc(var(--u)*1.2)">${text}${plus && '.' + plus}</p><div style="display:flex;gap:calc(var(--u)*1);justify-content:center"><button class="act fold">Fertig</button>${n ? `<button class="act go">Nächste Box<small>noch ${n}</small></button>` : ''}${n > 1 ? `<button class="act call">Alle ${n}<small>aufmachen</small></button>` : ''}</div>`;
+      `${i ? bigArt(i, 21) + `<div class="loot" style="font-size:calc(var(--u)*4.4)">${i.name}</div>` : `<div class="crate open" style="width:calc(var(--u)*17);height:calc(var(--u)*15)">${chest(kind)}</div><div class="loot" id="sum">0</div>`}<p style="color:${col};font-size:calc(var(--u)*2.4);margin:calc(var(--u)*.6) 0 calc(var(--u)*1.2)">${text}${plus && '.' + plus}</p><div style="display:flex;gap:calc(var(--u)*1);justify-content:center"><button class="act fold">Fertig</button>${n ? `<button class="act go">Nächste Box<small>noch ${n}</small></button>` : ''}${n > 1 ? `<button class="act call">Alle ${n}<small>aufmachen</small></button>` : ''}</div>${!i ? riZeile(g.chips) : ''}`;
     if (i && i.slot === 'win')
       setTimeout(() => {
         if (!el.hidden) playFx(i.id, [50, 48], [50, 24], 1);
       }, 500); // gleich zeigen, was der Effekt kann
+    if (!i) riBinden(el, g.chips, '#sum');
     const b = el.querySelectorAll('.act'),
       shut = () => {
         endFx();
@@ -13482,7 +13665,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798732490';
+const BUILD = '1798827839';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -16800,6 +16983,7 @@ const plZahl = () => Object.values(plNeu).reduce((a, x) => a + x.n, 0),
 function plTut() {
   if (opts.unsicht) return '-';
   if (cur) return cur.watt ? 'watten' : cur.art || 'poker';
+  if ($('slot')) return 'slot';
   if (!$('setup').hidden || !S) return 'club';
   if (S.watt) return 'watten';
   if (train()) return opts.sub === 'story' ? 'story' : 'lernen';
@@ -17699,6 +17883,116 @@ async function schauWatt(id) {
   await wait(fxLeft() + 700);
   weg();
 }
+/* ---------- Doppelt oder nichts ----------
+   Rot oder Schwarz, wie das Kartenrisiko an echten Automaten, nur ohne Vorteil für das Haus. Für Gewinne am Automaten und für Chips aus Truhen.
+   Der Betrag n liegt schon auf dem Konto, jede Entscheidung wird sofort gebucht: Wer mittendrin die App schließt, behält den letzten Stand.
+   fertig(n): was am Ende übrig ist */
+let riAlt = []; // die letzten Karten
+function risiko(n, fertig) {
+  if (!(n > 0) || $('risiko')) return;
+  const start = n,
+    e = document.createElement('div');
+  let runde = 0,
+    sicher = 0,
+    warte = false;
+  e.id = 'risiko';
+  e.setAttribute('role', 'dialog');
+  e.setAttribute('aria-label', 'Doppelt oder nichts');
+  e.innerHTML = `<div class="rikasten"><h2>Doppelt oder nichts</h2><ol id="rileiter">${Array.from({ length: Slot.STUFEN + 1 }, (_, i) => `<li>${fmt(start * 2 ** (Slot.STUFEN - i))}</li>`).join('')}</ol><div class="ritisch"><p id="ritext"></p><div class="rikarte"><div id="rikarte"><span class="rizu">${card(-1)}</span><span class="riauf"></span></div></div><div id="rialt"></div></div><div class="riwahl"><button class="ripf rot" data-rot="1"><svg viewBox="-1.2 -1.1 2.4 2.2"><path d="M0 .95C-1.5-.1-.95-1.05-.45-.95-.15-.9 0-.65 0-.45 0-.65.15-.9.45-.95.95-1.05 1.5-.1 0 .95z" fill="#fff"/></svg>Rot</button><button class="ripf schwarz" data-rot=""><svg viewBox="-1.2 -1.1 2.4 2.2"><path d="M0-1C1.500.05.95.85.45.7.25.65.1.5.08.4.1.8.32 1 .32 1h-.64S-.1.8-.08.4C-.1.500-.25.65-.45.7-.95.85-1.500.05 0-1z" fill="#fff"/></svg>Schwarz</button><button class="act go" id="rinimm"></button><button class="act call" id="rihalb"></button></div></div>`;
+  stage.append(e);
+  const karte = $('rikarte'),
+    text = $('ritext'),
+    zeigen = () => {
+      const hin = runde < Slot.STUFEN && n > 0;
+      text.innerHTML = n ? `Du riskierst <b>${full(n)}</b> und bekommst <b>${full(n * 2)}</b> oder nichts.` : '';
+      $('rinimm').innerHTML = n ? `Nehmen<small>${full(n + sicher)} Chips</small>` : 'Weiter';
+      $('rihalb').innerHTML = `Hälfte sichern<small>${full(Math.floor(n / 2))} bleiben</small>`;
+      $('rihalb').style.visibility = hin && n > 1 ? '' : 'hidden';
+      e.querySelectorAll('.ripf').forEach(b => (b.disabled = !hin));
+      [...$('rileiter').children].forEach((l, i) => {
+        const k = Slot.STUFEN - i;
+        l.className = n && k === runde ? 'jetzt' : n && k === runde + 1 ? 'ziel' : k < runde ? 'war' : '';
+      });
+      $('rialt').innerHTML = riAlt.map(k => `<i class="${(k & 3) % 3 ? 'r' : ''}">${'♠♥♦♣'[k & 3]}</i>`).join('');
+    },
+    zu = () => {
+      e.remove();
+      fertig(n + sicher);
+    };
+  zeigen();
+  sfx('s_herz');
+  e.querySelectorAll('.ripf').forEach(
+    b =>
+      (b.onclick = async () => {
+        if (warte || !n) return;
+        const z = Slot.risiko(purse, n, !!b.dataset.rot);
+        if (!z) return;
+        bank();
+        warte = true;
+        b.classList.add('an');
+        $('rinimm').disabled = $('rihalb').disabled = true;
+        karte.querySelector('.riauf').innerHTML = card(z.karte);
+        if (!calm) {
+          sfx('s_herz');
+          await wait(420);
+        }
+        karte.classList.add('offen');
+        sfx('card');
+        await wait(calm ? 60 : 330);
+        n = z.n;
+        runde++;
+        riAlt = riAlt.concat(z.karte).slice(-9);
+        b.classList.remove('an');
+        if (!e.isConnected) return;
+        e.classList.add(z.gut ? 'gut' : 'weg');
+        sfx(z.gut ? 's_gewinn' : 'lose', z.gut ? Math.min(3, runde) : undefined);
+        vibr(z.gut ? [20, 40, 40] : 60);
+        zeigen();
+        if (!z.gut) text.innerHTML = sicher ? `Weg. Gesichert sind noch <b>${full(sicher)}</b>.` : 'Weg. Diesmal war es die andere Farbe.';
+        else if (runde >= Slot.STUFEN) text.innerHTML = `<b>${full(n)}</b> Chips! Höher geht es nicht.`;
+        $('rinimm').disabled = $('rihalb').disabled = false;
+        if (z.gut && runde < Slot.STUFEN) {
+          e.querySelectorAll('.ripf').forEach(x => (x.disabled = true));
+          await wait(calm ? 200 : 900);
+          if (!e.isConnected) return;
+          karte.classList.remove('offen');
+          e.classList.remove('gut');
+          zeigen();
+        }
+        warte = false;
+      })
+  );
+  $('rihalb').onclick = () => {
+    if (warte || n < 2) return;
+    sfx('chip');
+    const h = Math.floor(n / 2);
+    sicher += h;
+    n -= h;
+    zeigen();
+  };
+  $('rinimm').onclick = () => {
+    if (warte && n) return;
+    sfx('tap');
+    zu();
+  };
+}
+/* ---------- Truhen ----------
+   Nur Chips lassen sich verdoppeln, Kleidung nie: Ein zweites gleiches Teil bringt nichts, und ein verlorenes ärgert lange. Die Diamanttruhe bleibt ganz außen vor */
+const riZeile = n => (n > 1 ? `<button class="rizeile"><i></i>Doppelt oder nichts<small>${full(n)} riskieren</small></button>` : '');
+function riBinden(el, n, summe) {
+  const b = el.querySelector('.rizeile');
+  if (!b) return;
+  b.onclick = e => {
+    e.stopPropagation();
+    b.remove(); // einmal je Truhe, danach zählt das Ergebnis
+    risiko(n, rest => {
+      const s = el.querySelector(summe);
+      if (s) s.textContent = rest ? '+' + full(rest) : 'Alles weg';
+      el.querySelectorAll('.inkl').forEach(x => x.remove());
+      if (rest > n && !el.hidden) confetti(el.querySelector('canvas'), 'confetti', 2600);
+    });
+  };
+}
 /* ---------- Schnellsprüche am Online-Tisch (Poker und Watten, auch schon in der Lobby) ----------
    Sprechblase antippen, Spruch antippen, fertig. Freien Text gibt es am Tisch nicht (nur unter Freunden, 20_plausch.js). Die Sätze stehen in schnell.js, der Server prüft die Kennung (server.js, say).
    Das Fenster öffnet sich gleich bei der Lage, die gerade passt. Solange es offen ist, wechselt nichts von selbst: Sonst tippt man daneben */
@@ -17901,6 +18195,669 @@ function sitzZurueck(z) {
   play();
   return true;
 }
+/* ---------- Der Automat „Blattgold“ (#slot) ----------
+   Regeln und Chancen: slot.js. Gemalt werden die Walzen in slotbild.js. Hier ist der Ablauf: Jede Drehung ist sofort abgerechnet und gespeichert, danach wird sie nur noch gezeigt.
+   Darum darf man jederzeit tippen: Laufende Walzen halten an, und wer schon weiterdreht, überspringt die Anzeige. slO = alles, was zur offenen Seite gehört */
+let slO = null;
+const SLPAUSE = 150; // nach so vielen Drehungen am Stück kommt einmal ein Hinweis
+const SLSCHILD = (() => {
+  // Schriftzug aus eigenen Linien: außen Gold, innen eine feine dunkle Linie
+  const B = {
+      B: [26, 'M4 3v34h11a9 9 0 0 0 0-18H4M4 3h9a8 8 0 0 1 0 16'],
+      L: [22, 'M4 3v34h15'],
+      A: [28, 'M3 38L14 3l11 35M8 26h12'],
+      T: [25, 'M2 4h21M12.500 4v34'],
+      G: [29, 'M25 10a11 11 0 0 0-21 5v10a11 11 0 0 0 21 3v-7h-9'],
+      O: [29, 'M4 15a10.500 10.500 0 0 1 21 0v10a10.500 10.500 0 0 1-21 0z'],
+      D: [28, 'M4 3v34h7a13 13 0 0 0 13-13v-8A13 13 0 0 0 11 3z']
+    },
+    teile = f => {
+      let x = 4;
+      return [...'BLATTGOLD']
+        .map(b => {
+          const t = `<path transform="translate(${x} 4)" d="${B[b][1]}"/>`;
+          x += B[b][0] + 5;
+          return t;
+        })
+        .join('');
+    };
+  return `<svg class="slschild" viewBox="0 0 288 50" role="img" aria-label="Blattgold"><defs><linearGradient id="slgold" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="44"><stop offset="0" stop-color="#fffbe0"/><stop offset=".4" stop-color="#f6cf62"/><stop offset=".55" stop-color="#b97b16"/><stop offset="1" stop-color="#ffe9a4"/></linearGradient></defs><g fill="none" stroke-linecap="square" stroke-linejoin="miter"><g stroke="#1a0c02" stroke-width="10.500">${teile()}</g><g stroke="url(#slgold)" stroke-width="7">${teile()}</g><g stroke="#5a3406" stroke-width="1.300">${teile()}</g></g></svg>`;
+})();
+const SLBILD =
+  '<svg class="szene" viewBox="0 0 100 62" aria-hidden="true"><ellipse cx="50" cy="57" rx="40" ry="4" fill="#0006"/><path d="M16 56V17Q16 5 46 5t30 12v39z" fill="#0d3a2a" stroke="#f0b637" stroke-width="2"/><path d="M22 15q24-10 48 0" fill="none" stroke="#f0b637" stroke-width="2.500"/><rect x="21" y="20" width="50" height="23" rx="3" fill="#f0b637"/><rect x="23" y="22" width="14.500" height="19" fill="#fffaf0"/><rect x="38.800" y="22" width="14.500" height="19" fill="#fffaf0"/><rect x="54.500" y="22" width="14.500" height="19" fill="#fffaf0"/><g font-family="Barlow Condensed" font-weight="700" font-size="18" text-anchor="middle" fill="#d8283c" stroke="#5a3406" stroke-width=".5"><text x="30.300" y="38">A</text><text x="46" y="38">A</text><text x="61.700" y="38">A</text></g><path d="M24 48h44" stroke="#f0b637" stroke-width="3" stroke-linecap="round"/><path d="M76 40h7V20" fill="none" stroke="#c9d1d6" stroke-width="3.500"/><circle cx="83" cy="16" r="6.500" fill="#e2323f"/><circle cx="81" cy="14" r="2" fill="#fff9"/></svg>';
+// Regeln für die Mimik aus dem Stylesheet holen, damit die Figuren auch als Bild lachen
+const slMimikCss = () => {
+  let t = '';
+  for (const s of document.styleSheets)
+    try {
+      for (const r of s.cssRules) if (r.selectorText && /^\.(lv-|ev|lx|m-|e-|b-|x-)/.test(r.selectorText)) t += r.cssText;
+    } catch (e) {}
+  return t + '*{animation:none!important;transition:none!important}';
+};
+const slTruhe = () =>
+  chest('gold')
+    .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="264" ')
+    .replace(/<use [^>]*>/, '<path d="M16 2c7 8 13 11 13 18 0 5-6 8-10 4 0 3 1 5 3 7H10c2-2 3-4 3-7-4 4-10 1-10-4C3 13 9 10 16 2z"/>')
+    .replace(/<path class="beamy"[^>]*>/g, '');
+const slName = s => (s < 5 ? ['Zehn', 'Bube', 'Dame', 'König', 'Ass'][s] : s === 9 ? 'Du' : byId[Slotbild.FIG[s - 5]].name);
+/* ---------- Aufmachen ---------- */
+function slotAuf() {
+  if ($('slot')) return;
+  const s = Slot.stand(life),
+    e = document.createElement('div');
+  e.id = 'slot';
+  e.innerHTML = `<aside class="sllinks"><button class="set" id="slzu" aria-label="Zurück">${PFEIL}</button><div class="slfach" id="slblatt"><h3>Goldkarten</h3><div class="slkarten">${'<span></span>'.repeat(5)}</div><p id="slblattp"></p></div><button class="slknopf" id="slinfo">So zahlt er</button></aside>
+    <main>${SLSCHILD}<div class="slrahmen"><i></i><i></i><canvas id="slcv" aria-label="Walzen"></canvas></div><div class="slzeile"><p id="slbil"></p><div id="slgew" aria-live="polite"></div><button class="slknopf gold" id="slrisk" hidden>Riskieren</button></div></main>
+    <aside class="slrechts"><span class="geld" id="slgeld"></span><div class="slfach sleinsatz"><h3>Einsatz</h3><b id="sleins"></b><div><button id="slminus" aria-label="Weniger">−</button><button id="slplus" aria-label="Mehr">+</button></div></div><button class="slhebel" id="slhebel"><i class="schiene"></i><i class="arm"></i><span class="kugel"><b id="sldreh">Drehen</b></span></button></aside><canvas id="slfx"></canvas>`;
+  stage.append(e);
+  stage.classList.add('mit-slot'); // der Club dahinter ruht, sonst kostet er die Hälfte der Bilder
+  slO = { e, ab: s.n, start: purse.chips, zeig: purse.chips, lauf: 0, offen: false, walzen: null, warn: false };
+  // Platz für die Walzen ausmessen: Breite zu Höhe wie fünf mal drei Symbole
+  const m = e.querySelector('main'),
+    r = e.querySelector('.slrahmen'),
+    rand = r.offsetWidth - r.clientWidth + parseFloat(getComputedStyle(r).paddingLeft) * 2,
+    platzH = m.clientHeight - e.querySelector('.slschild').clientHeight - e.querySelector('.slzeile').offsetHeight - rand - (W / 100) * 1.4,
+    w = Math.floor(Math.min(m.clientWidth - rand, platzH * ((5 * Slotbild.EW) / (3 * Slotbild.EH)))),
+    h = Math.floor((w * 3 * Slotbild.EH) / (5 * Slotbild.EW)),
+    cv = $('slcv');
+  cv.style.width = w + 'px';
+  cv.style.height = h + 'px';
+  slO.walzen = Slotbild.neu({
+    cv,
+    W: w,
+    H: h,
+    dpr: devicePixelRatio,
+    walzen: Slot.WALZEN,
+    freiwalzen: Slot.FREIWALZEN,
+    ton: (k, ms) => sfx('s_' + k, ms / 1000),
+    ruhig: calm,
+    spar: sparsam()
+  });
+  const my = slO;
+  Slotbild.laden({ ich: { wear: purse.wear, look: purse.look }, truhe: slTruhe(), css: slMimikCss(), w: my.walzen.px[0], h: my.walzen.px[1] }).then(
+    b => {
+      if (slO !== my) return;
+      my.walzen.bereit(b);
+      my.da = true;
+      e.classList.add('da');
+      slKarten();
+      if (!s.n && !s.frei) slInfo(1);
+      if (s.frei) slFreispiele(true);
+      else if (s.blatt.length === 5) slBlatt();
+    }
+  );
+  $('slzu').onclick = () => {
+    sfx('tap');
+    slotZu();
+  };
+  $('slinfo').onclick = () => slInfo();
+  $('slminus').onclick = () => slEinsatz(-1);
+  $('slplus').onclick = () => slEinsatz(1);
+  $('slhebel').onclick = () => slDrehen();
+  cv.onclick = () => slO && slO.walzen.dreht && slO.walzen.stopp();
+  slEinsatz(0);
+  slGeld();
+  slBilanz();
+  slKarten();
+  sfx('rise', { k: 1, v: 0.5 });
+}
+function slotZu() {
+  if (!slO) return;
+  slO.e.remove();
+  stage.classList.remove('mit-slot');
+  slO = null;
+  if ($('risiko')) $('risiko').remove();
+  bank();
+  save();
+  if ($('saal')) saalZeigen(true);
+  if (!$('setup').hidden) setup(true);
+}
+/* ---------- Kleine Anzeigen ---------- */
+const slGeld = n => {
+  if (!slO) return;
+  if (n !== undefined) slO.zeig = n;
+  $('slgeld').innerHTML = tower('#d9a02b', 2) + (slO.zeig >= 1e9 ? fmt(slO.zeig) : full(slO.zeig));
+};
+// Ehrlich bleiben: Was hat dieser Besuch bisher gekostet oder gebracht?
+const slBilanz = () => {
+  const d = slO.zeig - slO.start;
+  $('slbil').innerHTML = `Seit du da bist<b class="${d < 0 ? 'minus' : d ? 'plus' : ''}">${d > 0 ? '+' : d < 0 ? '−' : ''}${fmt(Math.abs(d))}</b>`;
+};
+function slEinsatz(d) {
+  if (!slO || (d && life.slot.frei)) return;
+  const g = Slot.grenze(purse.chips),
+    L = Slot.EINSATZ.filter(x => x <= g);
+  let x = opts.slot;
+  if (!L.length) {
+    $('sleins').textContent = '–';
+    return;
+  }
+  if (!Slot.EINSATZ.includes(x)) x = Math.min(g, Slot.vorschlag(purse.chips));
+  if (x > g) {
+    x = g;
+    if (!d && slO.da) toast('Einsatz gesenkt: höchstens ein Fünfundzwanzigstel deiner Chips');
+  }
+  const i = L.indexOf(x) + d;
+  if (d && (i < 0 || i >= L.length))
+    return toast(i < 0 ? 'Weniger geht nicht' : 'Mehr geht gerade nicht: höchstens ein Fünfundzwanzigstel deiner Chips');
+  opts.slot = L[Math.max(0, Math.min(L.length - 1, i))];
+  if (d) {
+    sfx('chip', { k: 2 });
+    save();
+  }
+  $('sleins').textContent = fmt(opts.slot);
+}
+function slKarten() {
+  const l = life.slot.blatt,
+    f = [...$('slblatt').querySelectorAll('.slkarten span')];
+  f.forEach((e, i) => {
+    const k = l[i] && !(slO.fliegt === i) ? l[i][0] : null;
+    if (e.dataset.k === String(k)) return;
+    e.dataset.k = k;
+    e.innerHTML = '';
+    e.classList.toggle('da', k !== null);
+    if (k !== null) e.append(slKarte(k, 96));
+  });
+  const fehlt = 5 - l.length;
+  $('slblattp').textContent = fehlt === 5 ? 'Fünf ergeben ein Pokerblatt' : fehlt ? `Noch ${fehlt} bis zum Pokerblatt` : 'Dein Blatt ist voll!';
+}
+const slKarte = (k, b) => {
+  const c = Slotbild.blatt(b, b * 1.38);
+  Slotbild.goldkarte(c.getContext('2d'), k, b, b * 1.38);
+  return c;
+};
+const slText = (t, k = '') => {
+  const g = $('slgew');
+  g.className = k;
+  g.innerHTML = t;
+};
+/* ---------- Drehen ---------- */
+async function slDrehen() {
+  const o = slO;
+  if (!o || !o.da) return;
+  if (o.walzen.dreht) return o.walzen.stopp();
+  if (o.offen) return;
+  const s = Slot.stand(life);
+  if (s.frei) return;
+  if (s.blatt.length === 5) return slBlatt();
+  slEinsatz(0);
+  const z = Slot.dreh(s, purse, opts.slot);
+  if (!z) return toast('Dafür reichen deine Chips nicht. Am Pokertisch holst du dir welche.');
+  keepLife();
+  bank();
+  const my = ++o.lauf,
+    nun = () => slO === o && o.lauf === my;
+  $('slrisk').hidden = true;
+  slText('');
+  slGeld(purse.chips - z.chips - 0);
+  slBilanz();
+  o.e.classList.add('dreht');
+  slHebel();
+  // Zwei Truhen liegen schon: Die nächste Walze läuft länger. Das ist echte Spannung, denn wo sie stehen bleibt, sagt allein der Zufall
+  const da = z.feld.map(f => (f.includes(Slot.TRUHE) ? 1 : 0)),
+    lang = da.map((_, r) => {
+      const n = da.slice(0, r).reduce((a, b) => a + b, 0);
+      return n === 2 ? 950 : n > 2 ? 450 : 0;
+    });
+  let truhen = 0;
+  sfx('s_lauf', calm ? 0.2 : 1.95);
+  await o.walzen.dreh(z, {
+    lang,
+    halten: r => {
+      sfx('s_stopp', r);
+      if (da[r]) sfx('s_truhe', ++truhen);
+    }
+  });
+  if (slO !== o) return;
+  o.e.classList.remove('dreht');
+  if (s.n - o.ab === SLPAUSE && !o.warn) {
+    o.warn = true;
+    toast(`${SLPAUSE} Drehungen am Stück. Gerda hält dir am Pokertisch einen Platz frei.`);
+  }
+  if (z.gold) await slGold(z.gold, nun);
+  if (!nun()) return;
+  if (z.chips) await slGewinn(z, nun);
+  else slGeld(purse.chips);
+  if (!nun()) return;
+  slBilanz();
+  if (z.los) {
+    o.offen = true;
+    await wait(calm ? 100 : z.chips ? 700 : 350);
+    if (slO !== o) return;
+    return slFreispiele();
+  }
+  if (s.blatt.length === 5) {
+    o.offen = true;
+    await wait(calm ? 100 : 500);
+    if (slO === o) slBlatt();
+  }
+}
+function slHebel() {
+  const h = $('slhebel');
+  sfx('s_hebel');
+  vibr(25);
+  if (calm) return;
+  h.classList.remove('zieh');
+  void h.offsetWidth;
+  h.classList.add('zieh');
+}
+/* Goldkarte: Feld dreht sich um, die Karte fliegt nach links ins Blatt */
+async function slGold(g, nun) {
+  const o = slO;
+  o.fliegt = g.platz;
+  o.walzen.karte(g.r, g.q, g.karte);
+  sfx('s_gold');
+  vibr(30);
+  await wait(calm ? 500 : 950);
+  if (!slO) return;
+  o.fliegt = null;
+  if (slO !== o) return;
+  if (!nun() || calm) {
+    o.walzen.karteWeg();
+    return slKarten();
+  }
+  const cv = $('slcv'),
+    ziel = $('slblatt').querySelectorAll('.slkarten span')[g.platz],
+    ort = el => {
+      let x = 0,
+        y = 0;
+      for (let k = el; k && k !== o.e; k = k.offsetParent) {
+        x += k.offsetLeft;
+        y += k.offsetTop;
+      }
+      return [x, y];
+    },
+    [cx, cy] = ort(cv),
+    [mx, my] = o.walzen.ort(g.r, g.q),
+    [zx, zy] = ort(ziel),
+    b = ziel.offsetWidth,
+    f = slKarte(g.karte, 120);
+  f.className = 'slflug';
+  f.style.width = b + 'px';
+  f.style.left = zx + 'px';
+  f.style.top = zy + 'px';
+  o.e.append(f);
+  o.walzen.karteWeg();
+  const dx = cx + mx - zx - b / 2,
+    dy = cy + my - zy - (b * 1.38) / 2;
+  await f
+    .animate(
+      [
+        { transform: `translate(${dx}px,${dy}px) scale(1.5)` },
+        { transform: `translate(${dx * 0.45}px,${dy * 0.45 - 30}px) scale(1.7) rotate(-14deg)`, offset: 0.5 },
+        { transform: 'none' }
+      ],
+      { duration: 420, easing: 'cubic-bezier(.4,0,.3,1)' }
+    )
+    .finished.catch(() => 0);
+  f.remove();
+  if (slO !== o) return;
+  sfx('s_leg');
+  slKarten();
+}
+/* Gewinn zeigen. Stufen nach Vielfachem vom Einsatz. Kommt weniger zurück als der Einsatz, gibt es keinen Jubel: Echte Automaten feiern auch das */
+const slStufe = m => (m < 1 ? 0 : m < 5 ? 1 : m < 15 ? 2 : m < 40 ? 3 : 4);
+async function slGewinn(z, nun) {
+  const o = slO,
+    st = slStufe(z.mal),
+    ab = purse.chips - z.chips,
+    ms = calm ? 1 : [250, 550, 1000, 1700, 3200][st];
+  o.walzen.gewinne(z.gewinne, g => {
+    if (!nun()) return;
+    const p = $('slwas');
+    if (p) p.textContent = `${g.n} × ${slName(g.s)}${g.wege > 1 ? `, ${g.wege} Wege` : ''}`;
+  });
+  slText(`<small id="slwas"></small><b id="slsum">0</b><span>${st ? 'Gewinn' : 'zurück'}</span>`, 'st' + st);
+  sfx(['s_zurueck', 's_gewinn', 's_gewinn', 's_gewinn', 's_riesig'][st], st);
+  if (st >= 2) vibr(st === 4 ? [40, 60, 40, 60, 160] : [30, 40, 50]);
+  if (st >= 3) slFlocken(st === 4 ? 5200 : 2200, st === 4 ? 90 : 45);
+  if (!z.war) slMelden(z.mal);
+  if (st === 4) slGross('Blattgold!', `${z.mal.toLocaleString('de-DE')}-facher Einsatz`, nun);
+  const t0 = performance.now();
+  await new Promise(ok => {
+    (function f(t) {
+      const sum = $('slsum');
+      if (!nun() || !sum) return ok();
+      const q = Math.min(1, Math.max(0, (t - t0) / ms)),
+        n = Math.round(z.chips * (q < 1 ? 1 - (1 - q) ** 2 : 1));
+      sum.textContent = (st ? '+' : '') + full(n);
+      slGeld(ab + n);
+      if (q < 1) requestAnimationFrame(f);
+      else ok();
+    })(t0);
+  });
+  if (!nun()) return slO === o && slGeld(purse.chips);
+  if (!z.war && !z.los && life.slot.blatt.length < 5) slRiskBieten(z.chips);
+}
+// Große Treffer stehen am nächsten Tag in der Clubzeitung
+const slMelden = mal => mal >= 50 && melden('slot', Math.min(9999, Math.round(mal)));
+function slRiskBieten(n) {
+  const b = $('slrisk');
+  b.hidden = false;
+  b.onclick = () => {
+    const o = slO,
+      vor = purse.chips;
+    if (!o || o.offen || o.walzen.dreht) return;
+    o.offen = true;
+    o.lauf++;
+    b.hidden = true;
+    sfx('tap');
+    risiko(n, rest => {
+      if (slO !== o) return;
+      o.offen = false;
+      o.walzen.aus();
+      slGeld(purse.chips);
+      slBilanz();
+      slEinsatz(0);
+      slText(
+        rest
+          ? `<small>${rest > n ? 'Gut gepokert' : 'Genommen'}</small><b>+${full(rest)}</b><span>Gewinn</span>`
+          : '<small>Doppelt oder nichts</small><b>0</b><span>diesmal nichts</span>',
+        rest ? 'st1' : 'st0'
+      );
+    });
+  };
+}
+function slGross(t, u, nun) {
+  const d = document.createElement('div');
+  d.className = 'slgross';
+  d.innerHTML = `<b>${t}</b><span>${u}</span>`;
+  slO.e.append(d);
+  const weg = () => d.remove();
+  d.onclick = weg;
+  setTimeout(weg, calm ? 1500 : 3400);
+}
+/* Blattgold-Flocken rieseln, sie drehen sich und blitzen dabei */
+function slFlocken(ms, n) {
+  if (calm || !slO) return;
+  const cv = $('slfx'),
+    c = cv.getContext('2d'),
+    t0 = performance.now(),
+    nr = (slO.fx = (slO.fx || 0) + 1),
+    o = slO;
+  cv.width = W;
+  cv.height = H;
+  if (sparsam()) n = Math.round(n / 2);
+  const L = Array.from({ length: n }, () => ({
+    x: Math.random() * W,
+    y: -Math.random() * H * 0.9 - 10,
+    v: 60 + Math.random() * 90,
+    s: 4 + Math.random() * 8,
+    w: Math.random() * 6,
+    d: 2 + Math.random() * 4,
+    p: Math.random() * 6
+  }));
+  let vor = t0;
+  (function f(t) {
+    if (slO !== o || o.fx !== nr) return;
+    const dt = Math.min(0.05, Math.max(0, (t - vor) / 1000)),
+      alt = t - t0;
+    vor = t;
+    c.clearRect(0, 0, W, H);
+    if (alt > ms) return;
+    c.globalAlpha = Math.min(1, (ms - alt) / 600);
+    for (const b of L) {
+      b.y += b.v * dt;
+      b.w += b.d * dt;
+      b.x += Math.sin(t / 500 + b.p) * 22 * dt;
+      if (b.y > H + 12) b.y = -12;
+      const k = Math.cos(b.w);
+      c.save();
+      c.translate(b.x, b.y);
+      c.rotate(b.p + b.w * 0.3);
+      c.scale(1, 0.25 + 0.75 * Math.abs(k));
+      c.fillStyle = k > 0.75 ? '#fffbe2' : k > 0 ? '#f6cf62' : '#b97b16';
+      c.beginPath();
+      c.moveTo(-b.s, -b.s * 0.5);
+      c.lineTo(b.s * 0.3, -b.s);
+      c.lineTo(b.s, b.s * 0.2);
+      c.lineTo(-b.s * 0.1, b.s * 0.9);
+      c.fill();
+      c.restore();
+    }
+    c.globalAlpha = 1;
+    requestAnimationFrame(f);
+  })(t0);
+}
+/* ---------- Freispiele ---------- */
+const slTafel = (html, k = '') => {
+  const d = document.createElement('div');
+  d.className = 'sltafel ' + k;
+  d.innerHTML = `<div>${html}</div>`;
+  slO.e.append(d);
+  return d;
+};
+async function slFreispiele(wieder) {
+  const o = slO,
+    s = life.slot;
+  o.offen = true;
+  o.lauf++;
+  $('slrisk').hidden = true;
+  o.walzen.aus();
+  sfx('s_frei');
+  vibr([40, 50, 40, 50, 120]);
+  const d = slTafel(
+    `<h2>${wieder ? `Noch ${s.frei.rest}` : s.frei.von} Freispiele</h2><div class="sljoker"></div><p>Ab jetzt <b>bleiben alle Joker kleben</b>, bis die Freispiele vorbei sind. ${wieder ? '' : 'Einer klebt schon in der Mitte.'}</p><p class="klein">Einsatz ${full(s.frei.e)}${wieder && s.frei.summe ? `, bisher ${full(s.frei.summe)} gewonnen` : ''}</p><button class="act go">Los geht’s</button>`,
+    'nacht'
+  );
+  for (let i = 0; i < 3; i++) d.querySelector('.sljoker').append(slKopie(o.walzen.bilder.s[Slot.JOKER]));
+  await new Promise(ok => (d.querySelector('button').onclick = ok));
+  d.remove();
+  if (slO !== o) return;
+  wake();
+  sfx('tap');
+  o.e.classList.add('nacht');
+  o.walzen.stimmung(true);
+  slGeld(purse.chips);
+  let ende = null,
+    feld = null;
+  const my = ++o.lauf,
+    nun = () => slO === o && o.lauf === my;
+  while (s.frei) {
+    const rest = s.frei.rest;
+    $('sldreh').innerHTML = `<small>noch</small>${rest}`;
+    const vorher = s.frei.maske.slice(),
+      z = Slot.dreh(s, purse);
+    keepLife();
+    bank();
+    sfx('s_lauf', calm ? 0.2 : 1.9);
+    await o.walzen.dreh(z, {
+      halten: r => {
+        sfx('s_stopp', r);
+        if (z.maske[r] !== vorher[r]) {
+          sfx('s_kleben');
+          vibr(20);
+        }
+      }
+    });
+    if (!nun()) return;
+    feld = z;
+    if (z.chips) await slGewinn(z, nun);
+    if (!nun()) return;
+    await wait(calm ? 300 : z.chips ? (slStufe(z.mal) > 1 ? 900 : 550) : 160);
+    if (!nun()) return;
+    ende = z.ende;
+  }
+  slBilanz();
+  $('sldreh').textContent = 'Drehen';
+  await wait(calm ? 200 : 500);
+  if (!nun()) return;
+  slMelden(ende.mal);
+  const gut = ende.mal >= 20;
+  sfx(gut ? 's_riesig' : 's_gewinn', 3);
+  if (gut) slFlocken(4200, 70);
+  const t = slTafel(
+    `<h2>${ende.chips ? 'Zusammen gewonnen' : 'Diesmal nichts'}</h2><b class="slsumme">+${full(ende.chips)}</b><p>${ende.mal.toLocaleString('de-DE')}-facher Einsatz</p><div class="slbtn">${ende.chips ? '<button class="act call">Riskieren<small>Doppelt oder nichts</small></button>' : ''}<button class="act go">Weiter</button></div>`,
+    'nacht'
+  );
+  const raus = () => {
+    t.remove();
+    o.e.classList.remove('nacht');
+    o.walzen.stimmung(false);
+    o.walzen.zeig(feld.feld.map(f => f.map(x => (x === Slot.JOKER ? 0 : x))));
+    o.offen = false;
+    slText('');
+    slGeld(purse.chips);
+    slBilanz();
+    slEinsatz(0);
+    if (s.blatt.length === 5) slBlatt();
+  };
+  t.querySelector('.go').onclick = () => {
+    sfx('tap');
+    raus();
+  };
+  if (ende.chips)
+    t.querySelector('.call').onclick = () => {
+      t.hidden = true;
+      risiko(ende.chips, () => slO === o && raus());
+    };
+}
+/* ---------- Das Pokerblatt ---------- */
+function slBlatt() {
+  const o = slO,
+    s = life.slot,
+    vor = s.blatt.map(x => x[0]),
+    e = s.blatt.reduce((a, x) => a + x[1], 0) / 5;
+  o.offen = true;
+  o.lauf++;
+  $('slrisk').hidden = true;
+  o.walzen.aus();
+  let halten = 0;
+  const plan = a =>
+      Slot.BLATT.map((m, i) => `<li class="${i === a ? 'an' : ''}"><span>${Slot.BLATTNAME[i]}</span><b>${fmt(m * e)}</b></li>`)
+        .reverse()
+        .join(''),
+    d = slTafel(
+      `<div class="slblattl"><h2>Dein Pokerblatt</h2><p id="sltipp">Tippe an, was du behalten willst. Den Rest tauschst du einmal.</p><div class="slhand">${vor.map((_, i) => `<button data-i="${i}" aria-pressed="false"></button>`).join('')}</div><div class="slbtn"><button class="act go" id="sllass">So lassen<small>${Slot.BLATTNAME[Slot.art(vor)]}</small></button><button class="act call" id="sltausch" disabled>Rest tauschen</button></div></div><ul class="slplan" id="slplan">${plan(Slot.art(vor))}</ul>`,
+      'blatt'
+    ),
+    K = [...d.querySelectorAll('.slhand button')];
+  K.forEach((b, i) => {
+    b.append(slKarte(vor[i], 190));
+    b.onclick = () => {
+      halten ^= 1 << i;
+      sfx('card');
+      b.setAttribute('aria-pressed', !!(halten & (1 << i)));
+      // Ein Paar ist immer dabei, alles wegzuwerfen wäre nie richtig. So wirft auch niemand aus Versehen seinen Drilling weg
+      const n = K.filter((_, k) => !(halten & (1 << k))).length,
+        t = $('sltausch');
+      t.disabled = n === 5 || !n;
+      t.textContent = n === 5 || !n ? 'Rest tauschen' : `${n} ${n === 1 ? 'Karte' : 'Karten'} tauschen`;
+      t.className = 'act ' + (t.disabled ? 'call' : 'go');
+      $('sllass').className = 'act ' + (t.disabled ? 'go' : 'call');
+    };
+  });
+  sfx('s_frei');
+  const los = async maske => {
+    const z = Slot.tausch(s, purse, maske);
+    if (!z) return;
+    keepLife();
+    bank();
+    K.forEach(b => (b.disabled = true));
+    d.querySelector('.slbtn').style.visibility = 'hidden';
+    for (let i = 0; i < 5; i++) {
+      if (maske & (1 << i)) continue;
+      const b = K[i];
+      if (!calm) await b.animate([{ transform: 'none' }, { transform: 'scaleX(0)' }], { duration: 130, easing: 'ease-in' }).finished.catch(() => 0);
+      b.replaceChildren(slKarte(z.nach[i], 190));
+      b.classList.add('neu');
+      sfx('card');
+      if (!calm)
+        await b.animate([{ transform: 'scaleX(0)' }, { transform: 'scale(1.06)' }, { transform: 'none' }], { duration: 200 }).finished.catch(() => 0);
+    }
+    if (slO !== o) return;
+    await wait(calm ? 60 : 250);
+    if (slO !== o) return;
+    slMelden(z.mal);
+    const st = z.art === 6 ? 4 : z.art >= 4 ? 3 : z.art >= 2 ? 2 : 1;
+    $('slplan').innerHTML = plan(z.art);
+    sfx(st === 4 ? 's_riesig' : 's_gewinn', st);
+    if (st > 2) slFlocken(st === 4 ? 6000 : 2400, st === 4 ? 110 : 50);
+    vibr(st > 2 ? [40, 50, 120] : 30);
+    // Lernen wie am Tisch: Was wäre die beste Wahl gewesen?
+    const besser = z.gutWert - z.seinWert > 0.12,
+      namen = vor.filter((_, i) => z.gut & (1 << i)).map(c => `<b class="${(c & 3) % 3 ? 'r' : ''}">${P.rankText(P.rank(c))}${'♠♥♦♣'[c & 3]}</b>`);
+    $('sltipp').innerHTML = besser
+      ? `Im Schnitt besser: ${namen.length ? (namen.length === 5 ? 'alles behalten' : namen.join(' ') + ' behalten') : 'alles tauschen'}`
+      : 'Das war die beste Wahl.';
+    d.querySelector('h2').textContent = `${Slot.BLATTNAME[z.art]}: +${full(z.chips)}`;
+    const B = d.querySelector('.slbtn');
+    B.innerHTML = '<button class="act call">Riskieren<small>Doppelt oder nichts</small></button><button class="act go">Nehmen</button>';
+    B.style.visibility = '';
+    const raus = () => {
+      d.remove();
+      o.offen = false;
+      slKarten();
+      slText('');
+      slGeld(purse.chips);
+      slBilanz();
+      slEinsatz(0);
+    };
+    B.children[1].onclick = () => {
+      sfx('chip');
+      raus();
+    };
+    B.children[0].onclick = () => {
+      d.hidden = true;
+      risiko(z.chips, () => slO === o && raus());
+    };
+  };
+  $('sllass').onclick = () => los(31);
+  $('sltausch').onclick = () => los(halten);
+}
+/* ---------- So zahlt er ---------- */
+function slInfo(seite = 0) {
+  const o = slO;
+  if (!o || o.walzen.dreht || (o.offen && !o.info)) return;
+  sfx('tap');
+  if (o.info) o.info.remove();
+  o.offen = true;
+  const e = opts.slot || 100,
+    Q = Slot.QUOTE,
+    s = life.slot,
+    pz = x => (100 * x).toLocaleString('de-DE', { maximumFractionDigits: 1 }),
+    b = o.walzen.bilder,
+    zeilen = [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+      .map(
+        i =>
+          `<div class="slz"><i data-s="${i}"></i><span><b>${slName(i)}</b>${Slot.PLAN[i].map((m, k) => `<u>${k + 3}× <em>${fmt(m * e)}</em></u>`).join('')}</span></div>`
+      )
+      .join('');
+  const SEITEN = [
+    `<div class="slzgitter">${zeilen}</div><p class="klein">Beträge je Weg bei Einsatz ${full(e)}. Gleiche Symbole müssen auf Walzen nebeneinander liegen, von links, egal in welcher Reihe. Liegt eins doppelt, sind es zwei Wege und es gibt doppelt so viel.</p>`,
+    `<ul class="slregeln"><li><i data-s="10"></i><p><b>Joker</b>Ersetzt jedes Symbol außer der Truhe. Er kommt auf den mittleren drei Walzen.</p></li><li><i data-s="11"></i><p><b>Freispiele</b>Drei Truhen bringen ${Slot.RUNDEN[3]}, vier ${Slot.RUNDEN[4]}, fünf ${Slot.RUNDEN[5]}. Dabei bleiben alle Joker kleben.</p></li><li><i data-k="49"></i><p><b>Goldkarten</b>Ab und zu dreht sich ein Feld um. Fünf Goldkarten sind ein Pokerblatt, einmal darfst du tauschen. Royal Flush: ${Slot.BLATT[6]}-facher Einsatz. Es zählt der mittlere Einsatz der fünf Karten.</p></li><li><i class="ri">×2</i><p><b>Riskieren</b>Nach jedem Gewinn: Rot oder Schwarz, doppelt oder nichts, bis zu ${Slot.STUFEN}-mal. Genau 50 zu 50.</p></li></ul>`,
+    `<div class="slzahlen"><div><b>${pz(Q.summe)} %</b><span>kommen auf Dauer zurück. Der Rest bleibt im Automaten.</span></div><div><b>1 von ${(1 / Q.treffer).toLocaleString('de-DE', { maximumFractionDigits: 1 })}</b><span>Drehungen trifft. Gut die Hälfte davon bringt weniger als den Einsatz.</span></div><div><b>1 von ${Q.seriealle}</b><span>Drehungen bringt Freispiele, im Schnitt das ${Math.round(Q.seriewert)}-Fache.</span></div><div><b>1 von ${Q.blattalle}</b><span>Drehungen macht ein Pokerblatt voll. Royal Flush: etwa jedes 256. Blatt.</span></div></div><div class="slecht"><p><b>Zum Vergleich in echt</b></p>${[
+      ['Las Vegas und ganz Nevada, 2025', 92.9],
+      ['Online in Deutschland', '87 bis 92'],
+      ['Spielhallen in Deutschland', '80 bis 90']
+    ]
+      .map(([t, w]) => `<p><span>${t}</span><b>${w.toLocaleString('de-DE')} %</b></p>`)
+      .join(
+        ''
+      )}</div><p class="klein">Jede Drehung wird neu gewürfelt. Kein Automat ist „dran“, auch nicht nach langem Pech. ${s.n ? `Du bisher: ${full(s.n)} Drehungen, ${fmt(s.ein)} eingesetzt, ${fmt(s.aus)} zurück${s.best ? `, bester Treffer ${s.best.mal.toLocaleString('de-DE')}-fach` : ''}.` : ''}</p>`
+  ];
+  const d = slTafel(
+    `<header><div class="slreiter">${['Symbole', 'Extras', 'Ehrliche Zahlen'].map((t, i) => `<button aria-pressed="${i === seite}">${t}</button>`).join('')}</div><button class="set" aria-label="Schließen">✕</button></header><div class="slseite">${SEITEN[seite]}</div>`,
+    'info'
+  );
+  o.info = d;
+  d.querySelectorAll('[data-s]').forEach(x => b && x.append(slKopie(b.s[+x.dataset.s])));
+  d.querySelectorAll('[data-k]').forEach(x => x.append(slKarte(+x.dataset.k, 90)));
+  const zu = () => {
+    sfx('tap');
+    d.remove();
+    o.info = null;
+    o.offen = false;
+  };
+  d.querySelector('.set').onclick = zu;
+  d.onclick = v => v.target === d && zu();
+  d.querySelectorAll('.slreiter button').forEach((x, i) => (x.onclick = () => slInfo(i)));
+}
+const slKopie = q => {
+  const c = Slotbild.blatt(q.width, q.height);
+  c.getContext('2d').drawImage(q, 0, 0);
+  return c;
+};
 /* ---------- Andere Pokerspiele am Tisch ----------
    Regeln in modi.js. Hier: das Brett in seinen Formen (eine Reihe, Kreuz, zwei oder vier Bretter), die Frage beim All-in und was am Ende auf dem Schild steht.
    In #board liegen die Plätze flach nebeneinander, brettOrt sagt zu jedem, welches Brett und welche Karte er zeigt */
@@ -18088,6 +19045,20 @@ const kbild = (x, y, w, dreh, t, s, o = '') => {
   SCHIMMER = '<ellipse cx="50" cy="56" rx="38" ry="4" fill="#0006"/>';
 const SPIELE = [
   {
+    id: 'slot',
+    name: 'Blattgold',
+    kurz: 'Der Automat im Club.',
+    farbe: ['#0b2f22', '#c98d1e'],
+    regeln: [
+      'Das wertvollste Symbol ist <b>dein eigenes Gesicht</b>.',
+      'Drei Truhen bringen <b>Freispiele</b> mit klebenden Jokern.',
+      'Fünf <b>Goldkarten</b> ergeben ein Pokerblatt.'
+    ],
+    get bild() {
+      return SLBILD;
+    }
+  },
+  {
     id: 'holdem',
     name: 'Texas Hold’em',
     kurz: 'Das Original: zwei Karten auf der Hand, fünf in der Mitte.',
@@ -18223,7 +19194,7 @@ const SPIELE = [
   }
 ];
 const spielVon = id => SPIELE.find(x => x.id === (id || 'holdem')) || SPIELE[0],
-  istPoker = id => id !== 'watten';
+  istPoker = id => id !== 'watten' && id !== 'slot';
 // Spielesaal-Knopf im Clubraum
 const SAALBILD =
   '<svg viewBox="0 0 40 40"><g transform="rotate(-12 14 23)"><rect x="4" y="10" width="17" height="25" rx="2.500" fill="#fbf4e2" stroke="#8a5d1c"/><path d="M12.500 28c-7-5-6-11-2.500-11 1.500 0 2.500 1.300 2.500 2.200 0-.900 1-2.200 2.500-2.200 3.500 0 4.500 6-2.500 11z" fill="#c8202f"/></g><g transform="rotate(10 27 20)"><rect x="19" y="8" width="17" height="17" rx="3.500" fill="#c8202f" stroke="#7d1420"/><g fill="#fff"><circle cx="23.500" cy="12.500" r="1.700"/><circle cx="31.500" cy="12.500" r="1.700"/><circle cx="27.500" cy="16.500" r="1.700"/><circle cx="23.500" cy="20.500" r="1.700"/><circle cx="31.500" cy="20.500" r="1.700"/></g></g></svg>';
@@ -18256,20 +19227,20 @@ function saalZeigen(neu) {
   const L = SPIELE.filter(x => !saalZiel || istPoker(x.id)),
     x = spielVon(saalWahl),
     g = games.play && !games.play.paid ? games.play : null,
-    laeuft = !saalZiel && x.id !== 'watten' && g && (g.mix ? 'mix' : g.art || 'holdem') === x.id,
+    laeuft = !saalZiel && x.id !== 'watten' && x.id !== 'slot' && g && (g.mix ? 'mix' : g.art || 'holdem') === x.id,
     st = STAKES[opts.stake],
     n = Math.min(opts.picks.length, istPoker(x.id) && x.id !== 'holdem' ? P.MAXLEUTE - 1 : 9);
   const kacheln = L.map(
     y =>
-      `<button class="spk" data-id="${y.id}" aria-pressed="${y.id === x.id}" style="--f1:${y.farbe[0]};--f2:${y.farbe[1]}">${y.bild}<b>${y.name}</b>${!saalZiel && y.id !== 'watten' && g && (g.mix ? 'mix' : g.art || 'holdem') === y.id && g.handNo ? '<i>läuft</i>' : ''}</button>`
+      `<button class="spk ${y.id === 'slot' ? 'breit' : ''}" data-id="${y.id}" aria-pressed="${y.id === x.id}" style="--f1:${y.farbe[0]};--f2:${y.farbe[1]}">${y.bild}<b>${y.name}</b>${y.id === 'slot' ? `<i class="neu">${life.slot && life.slot.frei ? 'Freispiele warten' : 'neu'}</i>` : !saalZiel && y.id !== 'watten' && g && (g.mix ? 'mix' : g.art || 'holdem') === y.id && g.handNo ? '<i>läuft</i>' : ''}</button>`
   ).join('');
   const rechts = `<div class="spb" style="--f1:${x.farbe[0]};--f2:${x.farbe[1]}">${x.bild}</div><h2>${x.name}</h2><ul>${x.regeln.map(r => `<li>${r}</li>`).join('')}</ul><div class="spl">${
     saalZiel
       ? '<button class="act go" id="spgo">Dieses Spiel nehmen</button>'
-      : `<button class="act go" id="spgo">${x.id === 'watten' ? 'Ins Wirtshaus' : laeuft ? 'Weiterspielen' : 'Spielen'}<small>${x.id === 'watten' ? 'Partie, Story, Üben' : laeuft ? `Hand ${g.handNo}, ${fmt(g.players[0].stack)} Chips` : `${n} Gegner, ${st.name}`}</small></button>${window.Net ? '<button class="act call" id="spnetz">Mit Freunden<small>Online-Tisch</small></button>' : ''}`
+      : `<button class="act go" id="spgo">${x.id === 'slot' ? 'An den Automaten' : x.id === 'watten' ? 'Ins Wirtshaus' : laeuft ? 'Weiterspielen' : 'Spielen'}<small>${x.id === 'slot' ? 'ab 100 Chips je Drehung' : x.id === 'watten' ? 'Partie, Story, Üben' : laeuft ? `Hand ${g.handNo}, ${fmt(g.players[0].stack)} Chips` : `${n} Gegner, ${st.name}`}</small></button>${window.Net && x.id !== 'slot' ? '<button class="act call" id="spnetz">Mit Freunden<small>Online-Tisch</small></button>' : ''}`
   }</div>`;
   if (neu || !e.firstChild) {
-    e.innerHTML = `<header><button class="set" id="spzu" aria-label="Zurück">${PFEIL}</button><h1>${saalZiel ? 'Was wollt ihr spielen?' : 'Spielesaal'}</h1><span class="geld">${tower('#d9a02b', 2)}${purse.chips >= 1e9 ? fmt(purse.chips) : full(purse.chips)}</span></header><div class="spregal">${kacheln}${saalZiel ? '' : `<button class="spinfo" id="splauf" aria-pressed="${opts.laufen !== false}"><span><b>Mehrmals laufen lassen</b>Beim All-in darfst du wählen: Der Rest der Karten kommt einmal, zweimal oder viermal.</span><i></i></button>`}</div><div class="sprechts">${rechts}</div>`;
+    e.innerHTML = `<header><button class="set" id="spzu" aria-label="Zurück">${PFEIL}</button><h1>${saalZiel ? 'Was wollt ihr spielen?' : 'Spielesaal'}</h1>${saalZiel ? '' : `<button class="spinfo kurz" id="splauf" aria-pressed="${opts.laufen !== false}"><span><b>All-in mehrmals laufen lassen</b></span><i></i></button>`}<span class="geld">${tower('#d9a02b', 2)}${purse.chips >= 1e9 ? fmt(purse.chips) : full(purse.chips)}</span></header><div class="spregal">${kacheln}</div><div class="sprechts">${rechts}</div>`;
     $('spzu').onclick = () => {
       sfx('tap');
       saalZu();
@@ -18318,6 +19289,10 @@ function saalZeigen(neu) {
     };
 }
 function spielLos(id, weiter) {
+  if (id === 'slot') {
+    if (cur) return toast('Du sitzt noch an einem Online-Tisch');
+    return slotAuf();
+  }
   if (id === 'watten') {
     saalZu();
     if (!isWatt()) wTausch('watten');
@@ -23279,7 +24254,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798732490"></script>
+<script src="install.js?v=1798827839"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

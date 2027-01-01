@@ -4,6 +4,16 @@
   'use strict';
   const NEUES = [
     [
+      '2027-01-01',
+      'Blattgold steht im Spielesaal',
+      'Unser erster Automat. Das wertvollste Symbol ist dein eigenes Gesicht, fünf Goldkarten ergeben ein Pokerblatt.'
+    ],
+    [
+      '2027-01-01',
+      'Doppelt oder nichts',
+      'Chips aus Boxen und vom Automaten kannst du jetzt verdoppeln. Oder verlieren. Rot oder Schwarz, Chance genau 50 zu 50.'
+    ],
+    [
       '2026-12-31',
       'Der Spielesaal ist offen',
       'Rechts im Club auf „Spiele“ tippen: Omaha, Kreuzpoker, Stirnpoker und fünf weitere. Allein oder online mit Freunden.'

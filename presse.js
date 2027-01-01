@@ -20,6 +20,7 @@
     duell: { gut: a => [5, 10, 15, 20, 25].includes(a), p: a => 40 + a },
     watt: { gut: a => ganz(a, 200), p: a => Math.min(54, 14 + a * 6), plus: 1 },
     mach: { gut: a => ganz(a, 200), p: a => Math.min(80, 48 + a * 4), plus: 1 },
+    slot: { gut: a => ganz(a, 9999) && a >= 50, p: a => 30 + Math.min(50, a / 10) },
     serie: { gut: a => ganz(a, 5000) && a >= 7, p: a => Math.min(75, 36 + a) },
     kauf: { gut: a => typeof a === 'string' && !!M.byId[a] && M.byId[a].tier > 1, p: a => (M.byId[a].tier === 3 ? 52 : 34) }
   };
@@ -106,6 +107,16 @@
         'Alle drei Kritischen auf einmal, {w} im Wirtshaus. Es wurde geklatscht, geflucht und eine Runde Wasser bestellt.'
       ],
       ['{n} legt eine Maschine hin', 'Der Wirt hat {w} die Uhr angehalten. Wer es nicht glaubt, darf den Krug befragen, der stand daneben.']
+    ],
+    slot: [
+      [
+        'Blattgold! {n} räumt den Automaten ab',
+        'Das {x}-Fache vom Einsatz, {w} im Club. Der Hausmeister fegt noch immer Goldflocken aus dem Teppich.'
+      ],
+      [
+        '{n} zieht am Hebel, der Automat zahlt',
+        'Ein Treffer mit dem {x}-Fachen vom Einsatz. Der Kasten wurde {w} danach erst einmal abgestaubt und getröstet.'
+      ]
     ],
     serie: [
       ['{n} kommt seit {x} Tagen jeden Tag', 'Kein Tag ohne Karten. Der Stuhl hat inzwischen eine eigene Form und wird von niemandem sonst benutzt.'],

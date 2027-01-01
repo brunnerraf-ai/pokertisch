@@ -289,6 +289,7 @@
         star = (x, y) =>
           `<path d="M${x} ${y - 4}l1.200 2.700 2.900.3-2.200 2 .7 2.900-2.600-1.500-2.600 1.500.7-2.900-2.200-2 2.900-.3z" fill="#ffd23d" stroke="#b9770a" stroke-width=".5"/>`;
       const still = o.still,
+        starr = still && !o.lacht, // lacht: ein Bild wie still, aber mit allen Mienen (Auswahl per CSS)
         eye = (x, k) => {
           const W = (k > 0 && E.white2) || E.white || '#fffdf8',
             I = (k > 0 && E.r) || E.l || iris,
@@ -296,7 +297,7 @@
             pup = E.slit
               ? `<ellipse cx="${x}" cy="32.300" rx=".65" ry="1.900" fill="#130c08"/>`
               : `<circle cx="${x}" cy="32.300" r="1.100" fill="${E.pupil || '#130c08'}"/>`,
-            one = still
+            one = starr
               ? `<ellipse cx="${x}" cy="32.200" rx="3.300" ry="2.700" fill="${W}"/><circle cx="${x}" cy="32.300" r="2" fill="${I}"/>${pup}<circle cx="${x - 0.8}" cy="31.500" r=".65" fill="#fff"/><path d="M${x - 3.5} 31.700q3.500-3.900 7 0" stroke="${line}" stroke-width="${has('fem') ? 1.2 : 0.9}" fill="none" stroke-linecap="round"/>${lashes(x, k)}`
               : `<g class="lv-eye ${k < 0 ? 'le' : 're'}"><g class="ev open"><ellipse cx="${x}" cy="32.200" rx="3.300" ry="2.700" fill="${W}"/><g class="lv-iris"><circle cx="${x}" cy="32.300" r="2" fill="${I}"/>${pup}<circle cx="${x - 0.8}" cy="31.500" r=".65" fill="#fff"/></g><path class="lv-half" d="M${x - 3.6} 32.200a3.600 3.200 0 0 1 7.200 0z" fill="${LID}"/><path class="lv-half" d="M${x - 3.5} 32.200h7" stroke="${line}" stroke-width="1" stroke-linecap="round"/><path class="lv-top" d="M${x - 3.5} 31.700q3.500-3.900 7 0" stroke="${line}" stroke-width="${has('fem') ? 1.2 : 0.9}" fill="none" stroke-linecap="round"/>${lashes(x, k)}<ellipse class="lv-lid" cx="${x}" cy="32.200" rx="3.500" ry="2.900" fill="${LID}"/><path class="lv-lid" d="M${x - 3.2} 33q3.200 1.600 6.400 0" stroke="${line}" stroke-width="1" fill="none" stroke-linecap="round"/></g>`
                 + `<g class="ev arc">${L(`M${x - 3.2} 33.300q3.200-4.300 6.400 0`, line, 1.4)}${lashes(x, k)}</g><g class="ev line">${L(`M${x - 3.2} 31.800q3.200 2.300 6.400 0`, line, 1.3)}</g><g class="ev cross">${L(k < 0 ? `M${x - 2.6} 29.800l5 2.500-5 2.500` : `M${x + 2.6} 29.800l-5 2.500 5 2.500`, line, 1.5)}</g><g class="ev heart">${heart(x, 32)}</g><g class="ev star">${star(x, 32.3)}</g></g>`;
@@ -312,7 +313,7 @@
           ? `<g class="lv-sh">${P('M18.500 28.500h27v3.500c0 5.500-10 6.500-12 0h-3c-2 6.500-12 5.500-12 0z', '#0c0d0f')}${L('M21.500 31l4-1.200M36.500 31l4-1.200', '#fff9', 1.3)}</g>`
           : '');
       const lip = sp.lip || (has('lips') ? '#c21b34' : '#7b2f2a'),
-        M = (n, inner) => (!still ? `<g class="lv-m ${n}">${inner}</g>` : n === 'rest' ? inner : '');
+        M = (n, inner) => (!starr ? `<g class="lv-m ${n}">${inner}</g>` : n === 'rest' ? inner : '');
       const teeth = d => `<path d="${d}" fill="#fff" stroke="${lip}" stroke-width="1.100" stroke-linejoin="round"/>`;
       const mouths =
         M('rest', sp.lip ? mouth.replace(/#(7b2f2a|5a2018|7b3a2e|c21b34)/g, lip) : mouth)
@@ -338,7 +339,7 @@
           'kiss',
           `<path d="M31 40.400q3 .6 1 2.100 2.500 1.300-.8 2.500" stroke="${has('lips') ? '#c21b34' : lip}" stroke-width="1.700" fill="none" stroke-linecap="round"/>`
         );
-      const extras = still
+      const extras = starr
         ? ''
         : `<g class="lx blush"><ellipse cx="21.800" cy="38" rx="3.300" ry="2" fill="#ff4f6d80"/><ellipse cx="42.200" cy="38" rx="3.300" ry="2" fill="#ff4f6d80"/></g><g class="lx tears"><path class="lt" d="M23.500 35.500q-2 3.200 0 4.300 2-1.100 0-4.300z" fill="#6fd0ff" stroke="#2f8fc9" stroke-width=".4"/><path class="lt b" d="M40.500 35.500q-2 3.200 0 4.300 2-1.100 0-4.300z" fill="#6fd0ff" stroke="#2f8fc9" stroke-width=".4"/></g><g class="lx sweat"><path class="ls" d="M46.500 21q-3 4.500 0 6 3-1.500 0-6z" fill="#8fdcff" stroke="#2f8fc9" stroke-width=".5"/></g><g class="lx vein"><path d="M42 18q2 2 0 4M46.500 17q-1.500 2.500 1 4M41.500 23.500q2.500-1.500 4 .5M47.500 22.500q-1 1 0 2.500" stroke="#d3202f" stroke-width="1.300" fill="none" stroke-linecap="round"/></g><g class="lx steam"><circle class="lp" cx="24" cy="40" r="2.300" fill="#fffc"/><circle class="lp b" cx="40" cy="40" r="2.300" fill="#fffc"/></g><path class="lx red" d="${head}" fill="#e0202a40"/>`;
       const dim = (h, m) =>
@@ -1602,8 +1603,25 @@
   // nur Kopf und Schultern ohne Hintergrund, für Schattenrisse
   const umriss = id =>
     `<svg viewBox="4 -4 56 70" aria-hidden="true">${id === 'schatten' ? dunkel(schattenbild(0, 1)).replace(/^<svg[^>]*><rect[^>]*><rect[^>]*>|<\/svg>$/g, '') : draw(FACES[id] || FACES.du, id, { live: 1, still: 1, full: 1, sp: SP[id] })}</svg>`;
+  /* Kopf und Schultern als eigenes Bild ohne Hintergrund, zum Malen auf ein Canvas (slotbild.js): Kennung oder { wear, look }. Ausschnitt 64 x 76 Einheiten.
+     Mit mimik (Klassen aus mimik.js) und css (die Regeln dazu) lacht die Figur auch im Bild */
+  function kopf(wer, mimik, css) {
+    const o = mimik ? { live: 1, still: 1, lacht: 1, full: 1 } : { live: 1, still: 1, full: 1 },
+      defs = LIGHT.replace(/^<svg[^>]*>|<\/svg>$/g, '');
+    let innen;
+    if (typeof wer === 'object') {
+      const { f, w, u, l } = parts(wer.wear || {}, wer.look || {});
+      innen = draw(f, 'me', {
+        ...o,
+        cloth: (u ? LAPEL(u, l.k) : DETAIL[l.top](l.k)) + (CHAIN[w.chain] || CHAIN2[w.chain] || (u && u.kette) || ''),
+        over: (GLASS[w.glasses] || '') + (HAT[w.hat] || '')
+      });
+    } else innen = draw(FACES[wer], wer, { ...o, sp: SP[wer] });
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="304" viewBox="0 -10 64 76">${defs}${mimik ? `<style><![CDATA[${css}]]></style><g class="${mimik}">${innen}</g>` : innen}</svg>`;
+  }
   root.Faces = {
     hut: id => HAT[id] || '',
+    kopf,
     umriss,
     bild,
     spiegel: f => (selbst = f),
