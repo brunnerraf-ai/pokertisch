@@ -4,6 +4,11 @@
   'use strict';
   const NEUES = [
     [
+      '2027-01-02',
+      'Blackjack ist eröffnet',
+      'Näher an 21 als die Bank. Verdoppelte Karten deckst du selbst auf, und jede Bank geht auf ihre eigene Art unter.'
+    ],
+    [
       '2027-01-01',
       'Blattgold steht im Spielesaal',
       'Unser erster Automat. Das wertvollste Symbol ist dein eigenes Gesicht, fünf Goldkarten ergeben ein Pokerblatt.'

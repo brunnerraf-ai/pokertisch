@@ -21,6 +21,8 @@
     watt: { gut: a => ganz(a, 200), p: a => Math.min(54, 14 + a * 6), plus: 1 },
     mach: { gut: a => ganz(a, 200), p: a => Math.min(80, 48 + a * 4), plus: 1 },
     slot: { gut: a => ganz(a, 9999) && a >= 50, p: a => 30 + Math.min(50, a / 10) },
+    jack: { gut: a => ganz(a, 200) && a >= 6, p: a => Math.min(72, 24 + a * 3) }, // Runden in Folge gewonnen
+    wette: { gut: a => [30, 40, 100].includes(a), p: a => ({ 30: 36, 40: 52, 100: 80 })[a] }, // Pokerwette
     serie: { gut: a => ganz(a, 5000) && a >= 7, p: a => Math.min(75, 36 + a) },
     kauf: { gut: a => typeof a === 'string' && !!M.byId[a] && M.byId[a].tier > 1, p: a => (M.byId[a].tier === 3 ? 52 : 34) }
   };
@@ -117,6 +119,20 @@
         '{n} zieht am Hebel, der Automat zahlt',
         'Ein Treffer mit dem {x}-Fachen vom Einsatz. Der Kasten wurde {w} danach erst einmal abgestaubt und getröstet.'
       ]
+    ],
+    jack: [
+      [
+        '{x} Siege in Folge: {n} leert die Bank',
+        'Blackjack-Tisch, {w}: {x} Runden gespielt, {x} gewonnen. Die Bank hat um eine kurze Pause und ein Glas Wasser gebeten.'
+      ],
+      [
+        '{n} zählt doch nicht etwa mit?',
+        '{x} gewonnene Runden hintereinander am Blackjack-Tisch. Die Karten wurden {w} gleich zweimal nachgezählt. Alle da.'
+      ]
+    ],
+    wette: [
+      ['Pokerwette geht auf: {n} kassiert {x} zu 1', 'Drei Karten, ein Treffer. Wer {w} am Blackjack-Tisch saß, hat seitdem Ohrensausen vom Jubel.'],
+      ['{x} zu 1 für {n}', 'Am Blackjack-Tisch kam {w} genau die richtige dritte Karte. Die Bank hat beim Auszahlen hörbar geseufzt.']
     ],
     serie: [
       ['{n} kommt seit {x} Tagen jeden Tag', 'Kein Tag ohne Karten. Der Stuhl hat inzwischen eine eigene Form und wird von niemandem sonst benutzt.'],

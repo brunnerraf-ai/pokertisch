@@ -783,7 +783,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #stage{background:#08090a}
 #roomc,#tablec{inset:0;width:100%;height:100%;display:block}
 /* Menüs und Gespräche liegen direkt im Raum, der Tisch ist dann verdeckt */
-#stage#stage.ist-setup:not(.ist-voll)>:not(#film,#gfilm,#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#saal,#slot,#risiko,#plausch,#toast,#guide,#gloss,#auftritt,#demo,#vorschau,.fx),#stage#stage.ist-voll>:not(#film,#gfilm,#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#saal,#slot,#risiko,#plausch,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
+#stage#stage.ist-setup:not(.ist-voll)>:not(#film,#gfilm,#setup,#wbrett,.tor,#club,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#saal,#slot,#jack,#risiko,#plausch,#toast,#guide,#gloss,#auftritt,#demo,#vorschau,.fx),#stage#stage.ist-voll>:not(#film,#gfilm,#roomc,#air,#talk,#lesson,#maker,#gate,#sheet,#party,#bon,#kurier,#saal,#slot,#jack,#risiko,#plausch,#toast,#guide,#gloss,#demo,.fx){visibility:hidden}
 #stage#stage.ist-gate>#club{visibility:visible}
 #stage#stage.ist-gate>#club :is(.oben,.los,.schild,.tafel,.ich,.namen,.kegel){visibility:hidden}
 /* Poker-Menüs: ruhiger Filz statt Raum. So bleibt alles lesbar, und das Handy malt den Raum dahinter nicht mit */
@@ -2694,13 +2694,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .spreg h3{margin:0 0 calc(var(--u)*.5);font-size:calc(var(--u)*2.8)}
 
 /* ---------- Automat „Blattgold“ ---------- Art déco: grüner Lack, schwarzes Email, Blattgold */
-.spk.breit{grid-column:span 2;box-shadow:inset 0 0 0 calc(var(--u)*.25) #f0b637}
+.spk.haus{box-shadow:inset 0 0 0 calc(var(--u)*.25) #f0b637}
 .spk .neu{background:#c8202f}
 .spinfo.kurz{grid-column:auto;flex:none;min-height:44px;padding:calc(var(--u)*.3) calc(var(--u)*1.2)}
 .spinfo.kurz b{font-size:calc(var(--u)*1.7);white-space:nowrap}
 #slot{--gold:linear-gradient(#fff6cf,#f3cd62 28%,#c98d1e 50%,#8d5a0c 56%,#e2b244 72%,#fff0b4);position:absolute;inset:0;z-index:24;display:grid;grid-template-columns:calc(var(--u)*16.500) minmax(0,1fr) calc(var(--u)*17.500);gap:calc(var(--u)*1.200);padding:calc(var(--u)*.900) max(calc(var(--u)*1.200),env(safe-area-inset-right)) calc(var(--u)*1) max(calc(var(--u)*1.200),env(safe-area-inset-left));overflow:hidden;color:#fff;
 background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='%23f0b637' stroke-opacity='.13'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0M6 20a14 14 0 0 1 28 0M12 20a8 8 0 0 1 16 0M-20 10a20 20 0 0 1 40 0M-14 10a14 14 0 0 1 28 0M-8 10a8 8 0 0 1 16 0M20 10a20 20 0 0 1 40 0M26 10a14 14 0 0 1 28 0M32 10a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E") 0 0/calc(var(--u)*9) auto,radial-gradient(ellipse at 50% 25%,#1f7a55 0,#0d4230 45%,#04160f 100%);animation:saalda .22s ease-out}
-#stage.mit-slot>:not(#slot,#risiko,#toast,#sheet,#party,#gate,#plausch,#plbar,#gloss,#guide,.fx){display:none!important}
+#stage.mit-slot>:not(#slot,#jack,#risiko,#toast,#sheet,#party,#gate,#plausch,#plbar,#gloss,#guide,.fx){display:none!important}
 /* Nacht in den Freispielen: liegt als eigene Schicht darüber, damit nur die Deckkraft wechselt */
 #slot::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .6s;background:radial-gradient(circle at 20% 15%,#fff 0 1px,#0000 2px),radial-gradient(circle at 76% 22%,#fff 0 1px,#0000 2px),radial-gradient(circle at 62% 8%,#fff 0 1px,#0000 2px),radial-gradient(circle at 8% 60%,#fff 0 1px,#0000 2px),radial-gradient(circle at 93% 55%,#fff 0 1px,#0000 2px),radial-gradient(ellipse at 50% 30%,#4a3fc0 0,#1c1a66 45%,#070720 100%)}
 #slot.nacht::before{opacity:1}
@@ -2869,6 +2869,199 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vie
 .rizeile{display:inline-flex;align-items:center;gap:calc(var(--u)*.900);min-height:44px;margin-top:calc(var(--u)*1);padding:0 calc(var(--u)*1.800);border-radius:99px;background:#0009;box-shadow:inset 0 0 0 1.500px #e2b244;color:#ffe28a;font-weight:700;font-size:calc(var(--u)*1.900);pointer-events:auto}
 .rizeile small{font-size:.850em;font-weight:600;color:#fff}
 .rizeile i{width:calc(var(--u)*2.400);height:calc(var(--u)*2.400);border-radius:calc(var(--u)*.400);background:linear-gradient(90deg,#d8283c 50%,#17191d 50%);box-shadow:0 0 0 1.500px #fff}
+
+/* ---------- Blackjack ---------- Bordeauxroter Filz, Leder, Messing. --k streckt Karten auf hohen Bildschirmen, --kante = Tischkante oben, --meld = Höhe der Meldung */
+#jack{position:absolute;inset:0;z-index:24;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 50% 0,#8a5a2a66 0,#0000 46%),repeating-linear-gradient(90deg,#3a0c14 0 calc(var(--u)*1.100),#4d1019 calc(var(--u)*1.900),#2a070d calc(var(--u)*3.100) calc(var(--u)*3.600),#3a0c14 calc(var(--u)*4.200));user-select:none;-webkit-user-select:none}
+#jack>*{position:absolute}
+.jkfilz{inset:0;pointer-events:none}
+.jkfilz svg{display:block}
+.jkfilz .druck{opacity:.62;transition:opacity .2s}
+.meldet .jkfilz .druck{opacity:.12}
+#jack header{left:max(calc(var(--u)*1.200),env(safe-area-inset-left));right:max(calc(var(--u)*1.200),env(safe-area-inset-right));top:calc(var(--u)*.900);display:flex;align-items:flex-start;gap:calc(var(--u)*1.200);pointer-events:none}
+#jack header>*{pointer-events:auto}
+#jack header i{flex:1;pointer-events:none}
+#jack .set{flex:none;min-width:44px;min-height:44px;height:calc(var(--u)*4.600);width:calc(var(--u)*5);padding:0;display:grid;place-items:center;border-radius:calc(var(--u)*1);background:#0009;box-shadow:inset 0 0 0 1.500px #f0b63788;font-size:calc(var(--u)*2.200)}
+#jack .set svg{width:calc(var(--u)*2.600);height:calc(var(--u)*2.600)}
+#jack .jkreg{width:auto;padding:0 calc(var(--u)*1.500);font-weight:700;font-size:calc(var(--u)*1.900)}
+#jkgeld{display:flex;align-items:center;gap:calc(var(--u)*.600);min-height:44px;height:calc(var(--u)*4.600);padding:0 calc(var(--u)*1.500);border-radius:99px;background:#0009;color:#ffe28a;font-weight:700;font-size:calc(var(--u)*2.200);font-variant-numeric:tabular-nums}
+#jkgeld svg{height:calc(var(--u)*2.600);width:auto}
+#jkbil{margin:0;padding:calc(var(--u)*.500) 0 0;font-size:max(calc(var(--u)*1.500),11px);line-height:1.200;color:#f0d9c8;text-shadow:0 1px 3px #000}
+#jkbil b{display:block;font-size:calc(var(--u)*2);color:#fff}
+#jkbil .minus{color:#ffb3a8}
+#jkbil .plus{color:#9ff08f}
+#jkbil em{font-style:normal;font-weight:700;color:#ffd24d}
+/* Wer austeilt */
+.jkbank{left:50%;top:calc(var(--u)*-1);width:calc(var(--u)*13.500*var(--k));height:calc(var(--u)*13.500*var(--k));margin-left:calc(var(--u)*-6.750*var(--k));padding:0;background:none}
+.jkfig{display:block;position:relative;width:100%;height:100%}
+.jkfig .fg>svg:first-child{display:none}
+.jkfig .lv-cl{clip-path:none}
+.jkspr{z-index:5;width:max-content;max-width:calc(var(--u)*25);padding:.35em .7em;border-radius:12px;background:#fffdf5;color:#1d1b16;font-size:max(calc(var(--u)*1.750),12px);font-weight:600;line-height:1.200;box-shadow:0 4px 12px #0009;animation:quip .18s ease-out;pointer-events:none}
+.jkspr::after{content:"";position:absolute;border:6px solid #0000}
+.jkspr.b{max-width:calc(var(--u)*22);right:calc(50% + var(--u)*7.200*var(--k));top:calc(var(--u)*2.200)}
+.jkspr.b::after{left:100%;top:40%;border-left-color:#fffdf5}
+.jkspr.r{right:calc(var(--u)*1.500);bottom:calc(100% - var(--nb) + var(--u)*.800)}
+.jkspr.l{left:calc(var(--u)*1.500);bottom:calc(100% - var(--nb) + var(--u)*.800)}
+.jkspr.r::after{right:calc(var(--u)*3.500);top:100%;border-top-color:#fffdf5}
+.jkspr.l::after{left:calc(var(--u)*3.500);top:100%;border-top-color:#fffdf5}
+/* Schuh und Ablage */
+.jkschuh{right:calc(var(--u)*15);top:calc(var(--kante) + var(--u)*.400);width:calc(var(--u)*10.500)}
+.jkab{left:calc(var(--u)*16);top:calc(var(--kante) + var(--u)*.700);width:calc(var(--u)*7)}
+.jkschuh svg,.jkab svg{display:block;width:100%}
+.jkschuh small{position:absolute;right:0;top:100%;white-space:nowrap;font-size:max(calc(var(--u)*1.450),11px);line-height:1.200;color:#f3dccb;text-shadow:0 1px 2px #000}
+.jkschuh small b{display:block;color:#ffe28a;text-align:right}
+/* Karten: Vorder- und Rückseite, der Stapel überlappt um --st */
+.jkk{display:flex;height:calc(var(--cw)*1.400);perspective:calc(var(--u)*90)}
+.jkc{position:relative;flex:none;width:var(--cw);height:calc(var(--cw)*1.400);transform-style:preserve-3d}
+.jkc+.jkc{margin-left:calc(var(--st) - var(--cw))}
+.jkc.zu{transform:rotateY(180deg)}
+.jkc.quer{transform:rotate(90deg)}
+.jkc.quer.zu{transform:rotate(90deg) rotateY(180deg)}
+.jkc>span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.jkc>.h{transform:rotateY(180deg)}
+.jkc .card{--w:var(--cw);position:relative;box-shadow:0 1px 4px #000a}
+.jksum{position:absolute;z-index:2;min-width:calc(var(--u)*3.400);padding:calc(var(--u)*.300) calc(var(--u)*.800);border-radius:99px;background:#14060aee;box-shadow:0 0 0 1.500px #f0b637cc;font-size:calc(var(--u)*2.100);line-height:1.100;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jksum[hidden],.jkerg[hidden]{display:none}
+.jksum.zuviel{background:#b3152a;box-shadow:0 0 0 1.500px #ffb3a8}
+.jksum.voll{background:linear-gradient(#ffe9a0,#e0a22a);color:#2c1703;box-shadow:none}
+.jkd{left:0;right:0;width:max-content;margin:auto;top:calc(var(--kante) + var(--u)*.900)} /* ohne transform, sonst stimmen die Flugbahnen nicht */
+.jkd .jksum{left:calc(100% + var(--u)*.800);top:50%;translate:0 -50%;font-size:calc(var(--u)*2.700*var(--k));min-width:calc(var(--u)*4.600)}
+/* Nachbarn */
+.jknb{--nbk:calc(var(--u)*4.500);top:var(--nb);display:flex;align-items:flex-start;gap:calc(var(--u)*1)}
+.jknb.l{left:calc(var(--u)*1.500)}
+.jknb.r{right:calc(var(--u)*1.500);flex-direction:row-reverse}
+.jknb .wer{width:calc(var(--u)*8.500);display:grid;justify-items:center;line-height:1.100;text-shadow:0 1px 3px #000}
+.jknb .ava{display:block;width:calc(var(--u)*6.800);height:calc(var(--u)*6.800);overflow:visible;background:none}
+.jknb .wer b{margin-top:calc(var(--u)*.700);max-width:100%;font-size:max(calc(var(--u)*1.600),11px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jknb .wer b.lang{font-size:max(calc(var(--u)*1.300),9.500px)}
+.jknb .wer small{font-size:max(calc(var(--u)*1.500),11px);font-weight:600;color:#ffe28a}
+.jknb .blatt{position:relative;margin-top:calc(var(--u)*1.400)}
+.jknb .blatt .jksum{left:50%;translate:-50% 0;bottom:calc(var(--u)*-1.500);font-size:calc(var(--u)*1.700);min-width:calc(var(--u)*2.800)}
+.jknb.raus .blatt{opacity:.5}
+.jknb.gut .ava{box-shadow:0 0 0 2px #14171a,0 0 0 calc(var(--u)*.450) #ffd24d,0 0 calc(var(--u)*2.500) #ffcf4a}
+/* Meldung in der Mitte */
+.jkmeld{left:50%;top:var(--meld);transform:translate(-50%,-50%);z-index:4;display:grid;justify-items:center;width:max-content;max-width:min(calc(var(--mitte) + var(--u)*8),96%);pointer-events:none;text-align:center;line-height:1.150}
+.jkmeld b{padding:0 calc(var(--u)*1.600);font-size:calc(var(--u)*3.100);font-variant-numeric:tabular-nums;border-radius:99px;background:#14060ad9;text-shadow:0 2px 4px #000}
+.jkmeld.gut b{color:#ffe28a}
+.jkmeld.weg b{color:#f2c9c2}
+.jkmeld b{animation:jkplopp .32s cubic-bezier(.2,1.700,.4,1)}
+@keyframes jkplopp{from{opacity:0;transform:scale(.5)}}
+.jkmeld span{margin-top:calc(var(--u)*.200);padding:calc(var(--u)*.150) calc(var(--u)*1.200);border-radius:99px;background:#14060ad9;font-size:max(calc(var(--u)*1.750),12px);font-weight:600}
+/* Deine Hände */
+.jkh{left:0;right:0;width:max-content;margin:auto;bottom:calc(var(--u)*9);display:flex;flex-direction:row-reverse;justify-content:center;align-items:flex-end;gap:calc(var(--u)*1.600);z-index:3}
+.jkhand{position:relative;display:grid;justify-items:center;padding-bottom:calc(var(--u)*3.400);transition:opacity .2s}
+.jkhand .jksum{left:50%;translate:-50% 0;bottom:calc(var(--u)*2.300);font-size:calc(var(--u)*2.300*min(var(--k),1.200))}
+.jkbet{position:absolute;bottom:calc(var(--u)*-.100);display:flex;align-items:center;gap:calc(var(--u)*.400);white-space:nowrap}
+.jkbet svg{height:calc(var(--u)*2.500);width:auto}
+.jkbet b{font-size:max(calc(var(--u)*1.750),12px);color:#ffe28a;text-shadow:0 1px 3px #000}
+.jkerg{position:absolute;z-index:3;left:50%;bottom:calc(var(--u)*6.400);translate:-50% 0;padding:calc(var(--u)*.350) calc(var(--u)*1.100);border-radius:calc(var(--u)*.800);font-style:normal;font-weight:700;font-size:max(calc(var(--u)*1.900),12px);line-height:1.100;white-space:nowrap;background:#2b2f36;box-shadow:0 2px 8px #000a;animation:jkrein .22s cubic-bezier(.2,1.500,.4,1)}
+.jkerg.gut{background:linear-gradient(#57c26e,#1f7a3a)}
+.jkerg.bj{background:linear-gradient(#fff0b4,#e0a22a);color:#2c1703}
+.jkerg.weg{background:linear-gradient(#b3283a,#6f0d1b)}
+@keyframes jkrein{from{opacity:0;transform:scale(.4)}}
+.jkh.viele .jkhand:not(.dran):not(.aus){opacity:.62}
+.jkhand.dran .jkk{filter:none}
+.jkh.viele .jkhand.dran::before{content:"";position:absolute;left:50%;top:calc(var(--u)*-2);margin-left:calc(var(--u)*-1);border:calc(var(--u)*1) solid #0000;border-bottom:0;border-top-color:#ffe28a}
+.jkhand.raus .jkk{opacity:.5}
+.jkhand.verl .jkbet{opacity:.4}
+.jkhand.sieg .card,.jkhand.pw .card{box-shadow:0 0 0 2px #ffe28a,0 0 calc(var(--u)*1.600) #ffcf4a}
+/* Deine Box beim Setzen */
+.jkbox{display:grid;justify-items:center;align-content:center;width:calc(var(--u)*13);height:calc(var(--u)*13);border-radius:50%;box-shadow:inset 0 0 0 calc(var(--u)*.250) #f6cf62aa,inset 0 0 0 calc(var(--u)*.600) #0002;background:#0002;line-height:1.100}
+.jkbox svg{display:block;height:calc(var(--u)*4.400);width:auto}
+.jkbox span{display:block;min-height:calc(var(--u)*3)}
+.jkbox b{font-size:calc(var(--u)*2.400);color:#ffe28a;text-shadow:0 1px 3px #000}
+.jkbox small{max-width:calc(var(--u)*12);text-align:center;font-size:max(calc(var(--u)*1.300),10.500px);color:#fbe6d6}
+/* Leiste unten */
+.jkleiste{z-index:4;left:max(calc(var(--u)*1.200),env(safe-area-inset-left));right:max(calc(var(--u)*1.200),env(safe-area-inset-right));bottom:calc(var(--u)*.900);height:max(calc(var(--u)*6.600),46px);display:grid;grid-template-columns:calc(var(--u)*27.500) minmax(0,1fr) calc(var(--u)*27.500);gap:calc(var(--u)*.800);align-items:end}
+.jkleiste:empty{display:none}
+.jkl,.jkm,.jkr{display:flex;gap:calc(var(--u)*1);height:100%;min-width:0}
+.jkm{align-items:center;justify-content:center;gap:calc(var(--u)*.500)}
+.jkr{justify-content:flex-end;grid-column:3}
+.jkleiste .act{flex:1 1 0;min-width:0;max-width:calc(var(--u)*18);height:100%;padding:0 calc(var(--u)*.400);font-size:calc(var(--u)*2.300);white-space:nowrap}
+.jkleiste .act small{font-size:max(calc(var(--u)*1.550),11px);margin-top:.100em}
+.jkl .act{max-width:calc(var(--u)*14)}
+.jkli{background:linear-gradient(#a97be8,#5a2f9a);--e:#341765}
+.jkgr{background:linear-gradient(#5fd07a,#1b7a38);--e:#0c4a1f}
+.act.jkbest{outline:calc(var(--u)*.400) solid #ffe28a;outline-offset:calc(var(--u)*.250)}
+.jkw{flex:1 1 0;min-width:0;height:100%;display:grid;align-content:center;justify-items:center;border-radius:calc(var(--u)*1.300);background:#14060ad9;box-shadow:inset 0 0 0 1.500px #f0b63788;color:#fff;line-height:1.150}
+.jkw b{font-size:calc(var(--u)*2)}
+.jkw small{font-size:max(calc(var(--u)*1.500),11px);font-weight:600;color:#ecd3c4}
+.jkw[aria-pressed=true]{background:linear-gradient(#8a6a1e,#4f3a08);box-shadow:inset 0 0 0 2px #ffe28a}
+.jkw[aria-pressed=true] small{color:#ffe28a}
+#jkrat{flex:none;width:max(calc(var(--u)*7),52px)}
+.jkchip,.jkz{flex:none;width:max(calc(var(--u)*6.600),44px);height:max(calc(var(--u)*6.600),44px);padding:0;border-radius:50%;background:none}
+.jkchip svg{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 calc(var(--u)*.400) 0 #0007,0 calc(var(--u)*.700) calc(var(--u)*1) #0009}
+.jkchip:active{translate:0 calc(var(--u)*-.800)}
+.jkz{display:grid;place-items:center;width:max(calc(var(--u)*5),40px);height:max(calc(var(--u)*5),44px);background:#14060ad9;box-shadow:inset 0 0 0 1.500px #f0b63788;color:#fff}
+.jkz svg{width:55%}
+.jktipp{margin:0;min-width:0;font-size:max(calc(var(--u)*1.850),12.500px);line-height:1.200;text-align:center;text-shadow:0 1px 3px #000}
+.jkm .jktipp{padding:calc(var(--u)*.400) calc(var(--u)*1.200);border-radius:calc(var(--u)*1.100);background:#14060ad9}
+.jktipp b{color:#ffe28a}
+.jktipp small{display:block;font-size:max(calc(var(--u)*1.500),11px);color:#f3dccb}
+.jkleiste>.jktipp{grid-column:1/3;align-self:center;padding:calc(var(--u)*.800) calc(var(--u)*1.400);border-radius:calc(var(--u)*1.200);background:#14060ad9}
+.jkleiste>.jktipp:only-child{grid-column:1/-1}
+#jack>:is(#jkfx,#jkgold,#jkhin){inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#jack>:is(#jkgold,#jkhin){z-index:2}
+/* Selbst aufdecken */
+.jkzieh{inset:0;z-index:7;display:grid;place-content:center;justify-items:center;gap:calc(var(--u)*1.200);background:#0b0204d9;animation:saalda .2s ease-out;touch-action:none}
+.jkzieh p{margin:0;min-height:calc(var(--u)*5.600);text-align:center;line-height:1.200}
+.jkzieh p b{display:block;font-size:calc(var(--u)*3)}
+.jkzieh p b.gut{color:#ffe28a}
+.jkzieh p b.weg{color:#ffb3a8}
+.jkzieh p span{font-size:calc(var(--u)*2);color:#ffe28a;font-weight:600}
+.jkzieh>small{min-height:1.200em;font-size:max(calc(var(--u)*1.700),12px);color:#d9c3b8}
+.jkz1{position:relative;height:var(--h);width:calc(var(--h)/1.400);cursor:grab;touch-action:none;--cw:calc(var(--h)/1.400)}
+.jkzh{position:absolute;inset:0}
+.jkzh .card{--w:var(--cw);box-shadow:none}
+.jkzf{position:absolute;left:0;right:0;overflow:hidden;border-radius:calc(var(--h)*.057) calc(var(--h)*.057) 0 0;box-shadow:0 calc(var(--u)*-.500) calc(var(--u)*1.500) #0009}
+.jkzf::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 55%,#0004)}
+.jkzf>div{height:var(--h)}
+.jkgross{display:block;width:100%;height:100%}
+.jkzv{position:absolute;inset:0;opacity:0}
+.jkzv.an{opacity:1;animation:jkauf .24s ease-out}
+@keyframes jkauf{from{transform:translateY(-20%) scaleY(.300)}60%{transform:translateY(-4%) scaleY(1.050)}}
+.jkzf[hidden],.jkzh[hidden]{display:none}
+/* Regeln, Spickzettel, Zählen */
+.jkt>div{background:#330913!important}
+.jkt p{color:#f8e8de}
+.jkregel{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.200) calc(var(--u)*2.200)}
+.jkregel li{display:grid;grid-template-columns:calc(var(--u)*12.500) 1fr;align-items:center;gap:calc(var(--u)*1)}
+.jkregel p{font-size:max(calc(var(--u)*1.700),12px)!important;line-height:1.220!important}
+.jkregel p b{display:block;font-size:calc(var(--u)*2.200);color:#ffe28a}
+.jkbsp{display:flex;justify-content:center}
+.jkbsp .card{--w:calc(var(--u)*4.700)}
+.jkbsp span+span{margin-left:calc(var(--u)*-2)}
+.jkbsp .quer{rotate:90deg;margin-left:calc(var(--u)*-1.500)!important}
+.jkspick{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.600);align-items:start}
+.jkspick table{width:100%;border-collapse:separate;border-spacing:1px;table-layout:fixed;font-size:max(calc(var(--u)*1.450),10.500px);line-height:1}
+.jkspick caption{padding-bottom:calc(var(--u)*.400);font-weight:700;font-size:calc(var(--u)*1.800);color:#ffe28a;text-align:left}
+.jkspick th{font-weight:700;color:#f8e8de;padding:0;height:calc(var(--u)*2.100)}
+.jkspick tr th:first-child{width:calc(var(--u)*5.600);text-align:left;white-space:nowrap}
+.jkspick td{height:calc(var(--u)*2.400);text-align:center;font-weight:700;border-radius:3px}
+.jkt :is(.karte,.jkleg .karte){background:#2c8a47;color:#fff}
+.jkt .halten{background:#c22a3c;color:#fff}
+.jkt{z-index:8!important}
+.jkt .doppelt{background:#3a9dcb;color:#fff}
+.jkt .teilen{background:#8a5ad2;color:#fff}
+.jkleg{display:flex;justify-content:center;align-items:center;gap:calc(var(--u)*.700);font-size:max(calc(var(--u)*1.600),12px)!important}
+.jkleg span{display:grid;place-items:center;width:calc(var(--u)*2.400);height:calc(var(--u)*2.200);border-radius:3px;font-weight:700}
+.jkleg span:not(:first-child){margin-left:calc(var(--u)*1.200)}
+.jksw{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1.500);width:100%;min-height:44px;padding:calc(var(--u)*.500) calc(var(--u)*1.400);border-radius:calc(var(--u)*1.200);background:#ffffff14;color:#fff;text-align:left;line-height:1.150}
+.jksw b{display:block;font-size:calc(var(--u)*1.900)}
+.jksw small{font-size:max(calc(var(--u)*1.500),11px);color:#ecd3c4}
+.jksw i{flex:none;position:relative;width:calc(var(--u)*5.400);height:calc(var(--u)*3);border-radius:99px;background:#0008;box-shadow:inset 0 0 0 1.500px #fff5}
+.jksw i::after{content:"";position:absolute;left:calc(var(--u)*.350);top:calc(var(--u)*.350);width:calc(var(--u)*2.300);height:calc(var(--u)*2.300);border-radius:50%;background:#cfc2bb}
+.jksw[aria-pressed=true] i{background:#2c8a47}
+.jksw[aria-pressed=true] i::after{left:auto;right:calc(var(--u)*.350);background:#fff}
+.jkzaehl{display:flex;justify-content:center;gap:calc(var(--u)*3)}
+.jkzaehl>div{display:flex;align-items:center;gap:calc(var(--u)*.800)}
+.jkzaehl>div>b{font-size:calc(var(--u)*3.200);color:#fff}
+.jkzaehl .p{color:#9ff08f}
+.jkzaehl .m{color:#ffb3a8}
+.jkzaehl>div>div{display:flex}
+.jkzaehl .card{--w:calc(var(--u)*4.600)}
+.jkzaehl span+span{margin-left:calc(var(--u)*-1.700)}
+.jkt .slseite>p{text-align:left;font-size:max(calc(var(--u)*1.850),12px)}
+.calm :is(.jkmeld b,.jkspr,.jkerg,.jkzieh,.jkzv.an){animation:none}
 
 /* ---------- Nachrichten unter Freunden ---------- */
 #plausch{position:absolute;inset:0;z-index:29;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);background:#10161f;animation:saalda .22s ease-out;text-align:left}
@@ -3776,77 +3969,80 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798828304"></script>
-<script src="modi.js?v=1798828304"></script>
-<script src="slot.js?v=1798828304"></script>
-<script src="rooms.js?v=1798828304"></script>
-<script src="sound.js?v=1798828304"></script>
-<script src="music.js?v=1798828304"></script>
-<script src="bots.js?v=1798828304"></script>
-<script src="doppel.js?v=1798828304"></script>
-<script src="figuren.js?v=1798828304"></script>
-<script src="figuren_nacht.js?v=1798828304"></script>
-<script src="figuren_gefolge.js?v=1798828304"></script>
-<script src="ganz.js?v=1798828304"></script>
-<script src="faces.js?v=1798828304"></script>
-<script src="mimik.js?v=1798828304"></script>
-<script src="leben.js?v=1798828304"></script>
-<script src="foyer.js?v=1798828304"></script>
-<script src="backs.js?v=1798828304"></script>
-<script src="effekte.js?v=1798828304"></script>
-<script src="effekte_watt.js?v=1798828304"></script>
-<script src="effekte_klein.js?v=1798828304"></script>
-<script src="effekte_gross.js?v=1798828304"></script>
-<script src="effekte_feste.js?v=1798828304"></script>
-<script src="auftritt.js?v=1798828304"></script>
-<script src="nachtraeume.js?v=1798828304"></script>
-<script src="auftritt_nacht.js?v=1798828304"></script>
-<script src="festraeume.js?v=1798828304"></script>
-<script src="feste.js?v=1798828304"></script>
-<script src="kurier.js?v=1798828304"></script>
-<script src="spuren.js?v=1798828304"></script>
-<script src="fall.js?v=1798828304"></script>
-<script src="frackszene.js?v=1798828304"></script>
-<script src="coach.js?v=1798828304"></script>
-<script src="lessons.js?v=1798828304"></script>
-<script src="glossar.js?v=1798828304"></script>
-<script src="sprueche.js?v=1798828304"></script>
-<script src="sprueche2.js?v=1798828304"></script>
-<script src="sprueche3.js?v=1798828304"></script>
-<script src="sprueche4.js?v=1798828304"></script>
-<script src="persona.js?v=1798828304"></script>
-<script src="talk.js?v=1798828304"></script>
-<script src="memory.js?v=1798828304"></script>
-<script src="stats.js?v=1798828304"></script>
-<script src="urteil.js?v=1798828304"></script>
-<script src="check.js?v=1798828304"></script>
-<script src="money.js?v=1798828304"></script>
-<script src="career.js?v=1798828304"></script>
-<script src="diamant.js?v=1798828304"></script>
-<script src="diamantshow.js?v=1798828304"></script>
-<script src="slotbild.js?v=1798828304"></script>
-<script src="presse.js?v=1798828304"></script>
-<script src="spielzeit.js?v=1798828304"></script>
-<script src="daily.js?v=1798828304"></script>
-<script src="watten.js?v=1798828304"></script>
-<script src="wattbots.js?v=1798828304"></script>
-<script src="wattblatt.js?v=1798828304"></script>
-<script src="wattraum.js?v=1798828304"></script>
-<script src="wattmenu.js?v=1798828304"></script>
-<script src="wattwort.js?v=1798828304"></script>
-<script src="wattspiel.js?v=1798828304"></script>
-<script src="watttalk.js?v=1798828304"></script>
-<script src="schnell.js?v=1798828304"></script>
-<script src="plausch.js?v=1798828304"></script>
-<script src="wasser.js?v=1798828304"></script>
-<script src="nachtregeln.js?v=1798828304"></script>
-<script src="nacht.js?v=1798828304"></script>
-<script src="nachtlevel.js?v=1798828304"></script>
-<script src="geheimfilm.js?v=1798828304"></script>
-<script src="story.js?v=1798828304"></script>
-<script src="supabase.js?v=1798828304"></script>
-<script src="net.js?v=1798828304"></script>
-<script src="storyfilm.js?v=1798828304"></script>
+<script src="engine.js?v=1798845962"></script>
+<script src="modi.js?v=1798845962"></script>
+<script src="slot.js?v=1798845962"></script>
+<script src="jack.js?v=1798845962"></script>
+<script src="jackwort.js?v=1798845962"></script>
+<script src="rooms.js?v=1798845962"></script>
+<script src="sound.js?v=1798845962"></script>
+<script src="music.js?v=1798845962"></script>
+<script src="bots.js?v=1798845962"></script>
+<script src="doppel.js?v=1798845962"></script>
+<script src="figuren.js?v=1798845962"></script>
+<script src="figuren_nacht.js?v=1798845962"></script>
+<script src="figuren_gefolge.js?v=1798845962"></script>
+<script src="ganz.js?v=1798845962"></script>
+<script src="faces.js?v=1798845962"></script>
+<script src="mimik.js?v=1798845962"></script>
+<script src="leben.js?v=1798845962"></script>
+<script src="foyer.js?v=1798845962"></script>
+<script src="backs.js?v=1798845962"></script>
+<script src="effekte.js?v=1798845962"></script>
+<script src="effekte_watt.js?v=1798845962"></script>
+<script src="effekte_klein.js?v=1798845962"></script>
+<script src="effekte_gross.js?v=1798845962"></script>
+<script src="effekte_feste.js?v=1798845962"></script>
+<script src="auftritt.js?v=1798845962"></script>
+<script src="nachtraeume.js?v=1798845962"></script>
+<script src="auftritt_nacht.js?v=1798845962"></script>
+<script src="festraeume.js?v=1798845962"></script>
+<script src="feste.js?v=1798845962"></script>
+<script src="kurier.js?v=1798845962"></script>
+<script src="spuren.js?v=1798845962"></script>
+<script src="fall.js?v=1798845962"></script>
+<script src="frackszene.js?v=1798845962"></script>
+<script src="coach.js?v=1798845962"></script>
+<script src="lessons.js?v=1798845962"></script>
+<script src="glossar.js?v=1798845962"></script>
+<script src="sprueche.js?v=1798845962"></script>
+<script src="sprueche2.js?v=1798845962"></script>
+<script src="sprueche3.js?v=1798845962"></script>
+<script src="sprueche4.js?v=1798845962"></script>
+<script src="persona.js?v=1798845962"></script>
+<script src="talk.js?v=1798845962"></script>
+<script src="memory.js?v=1798845962"></script>
+<script src="stats.js?v=1798845962"></script>
+<script src="urteil.js?v=1798845962"></script>
+<script src="check.js?v=1798845962"></script>
+<script src="money.js?v=1798845962"></script>
+<script src="career.js?v=1798845962"></script>
+<script src="diamant.js?v=1798845962"></script>
+<script src="diamantshow.js?v=1798845962"></script>
+<script src="slotbild.js?v=1798845962"></script>
+<script src="jackfx.js?v=1798845962"></script>
+<script src="presse.js?v=1798845962"></script>
+<script src="spielzeit.js?v=1798845962"></script>
+<script src="daily.js?v=1798845962"></script>
+<script src="watten.js?v=1798845962"></script>
+<script src="wattbots.js?v=1798845962"></script>
+<script src="wattblatt.js?v=1798845962"></script>
+<script src="wattraum.js?v=1798845962"></script>
+<script src="wattmenu.js?v=1798845962"></script>
+<script src="wattwort.js?v=1798845962"></script>
+<script src="wattspiel.js?v=1798845962"></script>
+<script src="watttalk.js?v=1798845962"></script>
+<script src="schnell.js?v=1798845962"></script>
+<script src="plausch.js?v=1798845962"></script>
+<script src="wasser.js?v=1798845962"></script>
+<script src="nachtregeln.js?v=1798845962"></script>
+<script src="nacht.js?v=1798845962"></script>
+<script src="nachtlevel.js?v=1798845962"></script>
+<script src="geheimfilm.js?v=1798845962"></script>
+<script src="story.js?v=1798845962"></script>
+<script src="supabase.js?v=1798845962"></script>
+<script src="net.js?v=1798845962"></script>
+<script src="storyfilm.js?v=1798845962"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -11161,7 +11357,8 @@ function invite(i) {
   $('invok').onclick = async () => {
     close();
     if (cur) return toast('Verlass erst deinen jetzigen Tisch');
-    slotZu(); // sonst liegt der Automat oder der Spielesaal über dem Tisch
+    slotZu(); // sonst liegt Automat, Blackjack oder Spielesaal über dem Tisch
+    jackZu();
     saalZu();
     if (opts.mode !== 'online') {
       opts.mode = 'online';
@@ -13665,7 +13862,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798828304';
+const BUILD = '1798845962';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -16569,6 +16766,1367 @@ function lesson(l, quiz) {
   };
   show();
 }
+/* ---------- Blackjack (#jack) ----------
+   Regeln, Schuh und Chancen: jack.js. Sprüche: jackwort.js. Hier ist der Ablauf: Jeder Zug ist sofort gebucht und gespeichert, danach wird er gezeigt.
+   Wer mittendrin schließt, spielt beim nächsten Öffnen dieselbe Runde weiter. jkO = alles, was zur offenen Seite gehört */
+let jkO = null;
+const JKMUENZ = [100, 500, 1e3, 5e3, 1e4, 5e4, 1e5, 5e5, 1e6, 5e6, 1e7],
+  JKFARBE = ['#3c434b', '#c8202f', '#1f6fb5', '#1d8a4a', '#17191d', '#7a2fa0', '#c9781a', '#c2387e', '#0e8b8b', '#8a6a1e', '#5a1420'];
+const jkBild = () =>
+  szene(
+    `<path d="M6 12h88c0 34-20 46-44 46S6 46 6 12z" fill="#7d1428" stroke="#f0b637" stroke-width="1.500"/><path id="jkbogen" d="M17 22Q50 46 83 22" fill="none"/><text font-size="6.400" font-weight="700" letter-spacing=".8" fill="#f6cf62" text-anchor="middle"><textPath href="#jkbogen" startOffset="50%">BLACKJACK</textPath></text>${kbild(41, 31, 22, -9, 'A', 0)}${kbild(60, 31, 22, 8, 'K', 1)}`
+  );
+const jkMuenzen = () => JKMUENZ.filter(m => m <= Math.max(100, Jack.hoechst(purse.chips))).slice(-4),
+  jkFarbe = m =>
+    JKFARBE[
+      Math.max(
+        0,
+        JKMUENZ.findLastIndex(x => x <= m)
+      )
+    ],
+  // Chip von oben, zum Antippen
+  jkChip = m =>
+    `<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="${jkFarbe(m)}"/><circle cx="30" cy="30" r="25.500" fill="none" stroke="#fffdf4" stroke-width="7" stroke-dasharray="11 15.700" stroke-dashoffset="5"/><circle cx="30" cy="30" r="28.400" fill="none" stroke="#0006" stroke-width="1.200"/><circle cx="30" cy="30" r="20" fill="${jkFarbe(m)}" stroke="#fffdf4" stroke-width="1.500"/><circle cx="30" cy="30" r="20" fill="url(#jkglanz)"/><text x="30" y="36.500" text-anchor="middle" font-size="${fmt(m).length > 4 ? 15 : 18}" font-weight="700" fill="#fff">${fmt(m).replace(' Mio', 'M').replace('.000', 'K')}</text></svg>`,
+  jkTurm = n => tower(jkFarbe(n), Math.max(1, Math.min(5, Math.round(Math.log2(n / Math.max(100, jkMuenzen()[0]) + 1))))),
+  jkSumme = k => {
+    const z = Jack.zahl(k);
+    return z.w && z.t < 21 ? `${z.t - 10}/${z.t}` : String(z.t);
+  },
+  jkT = ms => (calm ? Math.min(ms, 40) : ms * Math.max(0.55, opts.pace || 1) * (jkO && jkO.eil ? 0.25 : 1)),
+  jkName = id => byId[id].name,
+  jkZahlwort = v => (v === 11 ? 'ein Ass' : v === 10 ? 'eine Zehn' : v === 8 ? 'eine 8' : 'eine ' + v),
+  JKZUG = { karte: 'Karte', halten: 'Halten', doppelt: 'Verdoppeln', teilen: 'Teilen' };
+/* ---------- Aufmachen ---------- */
+function jackAuf() {
+  if ($('jack')) return;
+  const s = Jack.stand(life),
+    e = document.createElement('div');
+  opts.jack = Object.assign({ e: 0, n: 1, poker: false, zaehl: false, rat: false }, opts.jack);
+  if (!s.tisch || !Jackwort.BANKEN.includes(s.tisch.bank) || !s.tisch.nb.every(id => byId[id])) jkLeute();
+  e.id = 'jack';
+  e.innerHTML = `<button class="jkbank" id="jkbank" aria-label="Trinkgeld geben"></button><div class="jkfilz"></div>
+    <header><button class="set" id="jkzu" aria-label="Zurück">${PFEIL}</button><p id="jkbil"></p><i></i><button class="set jkreg" id="jkinfo">Regeln</button><span class="geld" id="jkgeld"></span></header>
+    <div class="jkschuh" id="jkschuh"></div><div class="jkab" id="jkab"></div>
+    <div class="jkd" id="jkd"><div class="jkk"></div><b class="jksum" hidden></b></div>
+    <div class="jknb r"></div><div class="jknb l"></div>
+    <div class="jkmeld" id="jkmeld" aria-live="polite"></div><div class="jkh" id="jkh"></div>
+    <div class="jkleiste" id="jkleiste"></div><canvas id="jkgold"></canvas><canvas id="jkhin"></canvas><canvas id="jkfx"></canvas>`;
+  stage.append(e);
+  stage.classList.add('mit-slot'); // der Club dahinter ruht
+  jkO = { e, start: purse.chips, zeig: purse.chips, lauf: 0, eil: false, H: [], rat: false, ph: '', ab: s.n, sperr: false, zurueck: [] };
+  jkMass();
+  // Handy gedreht oder Fenster geändert: Tisch neu aufbauen, sobald nichts mehr fliegt. Die Runde läuft weiter
+  const groesse = [W, H],
+    anders = () => jkO && jkO.e === e && (Math.abs(W - groesse[0]) > 10 || Math.abs(H - groesse[1]) > 10);
+  let warte = 0;
+  const neuBauen = () => {
+    if (!anders()) return;
+    if (jkO.sperr || jkO.info || $('risiko')) return void (warte = setTimeout(neuBauen, 400));
+    const ab = jkO.start;
+    jackZu();
+    jackAuf();
+    jkO.start = ab;
+    jkBilanz();
+  };
+  new ResizeObserver(() => {
+    clearTimeout(warte);
+    if (anders()) warte = setTimeout(neuBauen, 200);
+  }).observe(e);
+  jkLeuteMalen();
+  $('jkzu').onclick = () => {
+    sfx('tap');
+    jackZu();
+  };
+  $('jkinfo').onclick = () => jkInfo(0);
+  $('jkbank').onclick = jkTrinkgeld;
+  // Wer auf den Tisch tippt, während ausgeteilt wird, dem geht es zu langsam
+  e.addEventListener('pointerdown', v => {
+    if (jkO && jkO.sperr && !v.target.closest('button,.sltafel,.jkzieh')) jkO.eil = true;
+  });
+  jkEinsatzPruefen();
+  jkGeld();
+  jkBilanz();
+  jkSchuh();
+  if (s.r && s.r.ph !== 'fertig') jkWeiter();
+  else {
+    const r = s.r;
+    jkSetzen();
+    if (r && !r.sah) {
+      r.sah = 1;
+      jkMeld(r.netto > 0 ? `+${full(r.netto)}` : r.netto < 0 ? `−${full(-r.netto)}` : 'Unentschieden', 'So ging deine letzte Runde aus');
+    } else jkSag('bank', 'hallo');
+  }
+  sfx('rise', { k: 1, v: 0.5 });
+  if (!s.n) jkInfo(0);
+}
+function jackZu() {
+  if (!jkO) return;
+  endFx();
+  jkO.e.remove();
+  stage.classList.remove('mit-slot');
+  jkO = null;
+  if ($('risiko')) $('risiko').remove();
+  bank();
+  save();
+  if ($('saal')) saalZeigen(true);
+  if (!$('setup').hidden) setup(true);
+}
+const jkSichern = () => {
+  keepLife();
+  bank();
+};
+// Mit jedem neuen Schuh wechselt die Bank, und die Nachbarn rücken durch
+function jkLeute() {
+  const s = life.jack,
+    alt = s.tisch || { bank: '', nb: [] },
+    wahl = l => l[Math.floor(Math.random() * l.length)],
+    b = wahl(Jackwort.BANKEN.filter(x => x !== alt.bank)),
+    frei = Object.keys(Jackwort.NACHBARN).filter(x => byId[x] && x !== b && x !== alt.bank && !alt.nb.includes(x)),
+    n1 = wahl(frei);
+  s.tisch = { bank: b, nb: [n1, wahl(frei.filter(x => x !== n1))] };
+}
+const JKART = { otto: ['angst'], rolf: ['angst'], toni: ['wild', 1], bruno: ['wild', 0], lisa: ['wild', 0] };
+/* ---------- Der Tisch ---------- */
+// Maße in Bildpunkten. Alles hängt an --u, k streckt die Karten auf höheren Bildschirmen
+function jkMass() {
+  const u = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')),
+    k = Math.max(1, Math.min(1.5, H / u / 46)),
+    o = jkO,
+    kante = 9.6 * u * k,
+    karteB = 5.5 * u * k,
+    dUnten = kante + 0.9 * u + karteB * 1.4,
+    hOben = H - u * 12.4 - 7 * u * k * 1.4,
+    mitte = W - 2 * Math.max(26 * u, (W - 62 * u) / 2);
+  Object.assign(o, { u, k, kante, mitte });
+  // fx liegt über allem, fxh hinter deinen Karten
+  [o.fx, o.fxh] = ['jkfx', 'jkhin'].map(id => Jackfx.neu({ cv: $(id), W, H, u, dpr: window.devicePixelRatio, spar: sparsam() }));
+  o.e.style.setProperty('--k', k);
+  o.e.style.setProperty('--kante', kante + 'px');
+  o.e.style.setProperty('--mitte', mitte + 'px');
+  o.e.style.setProperty('--nb', kante + 9.6 * u * k + 'px');
+  o.e.style.setProperty('--meld', (dUnten + hOben) / 2 + 'px');
+  const cx = W / 2,
+    bogen = (rx, ry) =>
+      `M${cx - rx} ${kante}H${cx + rx}C${cx + rx} ${kante + ry * 0.62} ${cx + rx * 0.6} ${kante + ry} ${cx} ${kante + ry}S${cx - rx} ${kante + ry * 0.62} ${cx - rx} ${kante}z`,
+    rx = W * 0.545,
+    ry = H - kante - 3 * u,
+    y = (dUnten + hOben) / 2 + 0.3 * u,
+    b = Math.min(W * 0.27, 27 * u),
+    text = (id, t, dy, g, sperr) =>
+      `<path id="${id}" d="M${cx - b * 1.5} ${y + dy - b * 0.24}Q${cx} ${y + dy + b * 0.3} ${cx + b * 1.5} ${y + dy - b * 0.24}" fill="none"/><text font-size="${g * u}" font-weight="700" letter-spacing="${sperr * u}" text-anchor="middle"><textPath href="#${id}" startOffset="50%">${t}</textPath></text>`;
+  o.e.querySelector('.jkfilz').innerHTML =
+    `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><radialGradient id="jkstoff" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${kante + ry * 0.3}" r="${W * 0.56}"><stop offset="0" stop-color="#b3213d"/><stop offset=".45" stop-color="#7d1428"/><stop offset="1" stop-color="#3a0711"/></radialGradient><linearGradient id="jkleder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2c1a"/><stop offset=".5" stop-color="#2a170c"/><stop offset="1" stop-color="#6b4022"/></linearGradient><radialGradient id="jkglanz" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient></defs>
+    <path d="${bogen(rx + 2.6 * u, ry + 2.6 * u)}" transform="translate(0 ${0.5 * u})" fill="#0009"/><path d="${bogen(rx + 2.4 * u, ry + 2.4 * u)}" fill="url(#jkleder)"/><path d="${bogen(rx + 0.5 * u, ry + 0.5 * u)}" fill="none" stroke="#e2b244" stroke-width="${0.35 * u}"/><path d="${bogen(rx, ry)}" fill="url(#jkstoff)"/><path d="${bogen(rx - 1.6 * u, ry - 1.6 * u)}" fill="none" stroke="#f6cf6233" stroke-width="${0.16 * u}"/><rect x="0" y="${kante - 1.1 * u}" width="${W}" height="${1.3 * u}" fill="url(#jkleder)"/><path d="M0 ${kante + 0.3 * u}H${W}" stroke="#e2b244" stroke-width="${0.25 * u}"/>
+    ${jkKasse(cx, kante - 0.2 * u, u)}<g class="druck" fill="#f6cf62">${text('jkb1', 'BLACKJACK ZAHLT 3 ZU 2', 0, 2.5, 0.2)}</g></svg>`;
+}
+// Chipkasse der Bank, liegt auf der Kante
+const jkKasse = (cx, y, u) =>
+  `<g transform="translate(${cx - 11 * u} ${y})"><rect width="${22 * u}" height="${1.5 * u}" rx="${0.5 * u}" fill="#120a06" stroke="#e2b244" stroke-width="${0.15 * u}"/>${[1, 3, 5, 6, 2, 4, 1, 3, 5, 2].map((f, i) => `<rect x="${(0.7 + i * 2.1) * u}" y="${0.25 * u}" width="${1.7 * u}" height="${u}" rx="${0.3 * u}" fill="${JKFARBE[f]}"/>${[0.35, 0.8, 1.25].map(q => `<rect x="${(0.7 + i * 2.1 + q - 0.08) * u}" y="${0.25 * u}" width="${0.14 * u}" height="${u}" fill="#fff8"/>`).join('')}`).join('')}</g>`;
+function jkLeuteMalen() {
+  const s = life.jack,
+    b = s.tisch.bank;
+  $('jkbank').innerHTML = `<span class="jkfig ${Mimik.state(b, 'wait')}" style="${Mimik.temper(b)}">${Faces.lively(b)}</span>`;
+  ['r', 'l'].forEach((q, i) => {
+    const id = s.tisch.nb[i];
+    jkO.e.querySelector('.jknb.' + q).innerHTML =
+      `<div class="wer"><span class="ava ${Mimik.state(id, 'wait')}" style="${Mimik.temper(id)}">${Faces.lively(id)}</span><b ${jkName(id).length > 10 ? 'class="lang"' : ''}>${jkName(id)}</b><small></small></div><div class="blatt"><div class="jkk"></div><b class="jksum" hidden></b></div>`;
+  });
+}
+const jkNbEl = i => jkO.e.querySelector('.jknb.' + 'rl'[i]);
+// Miene von Bank oder Nachbar, nach einer Weile wieder ruhig
+function jkMiene(wer, art, ms = 2200) {
+  const o = jkO,
+    id = wer === 'bank' ? life.jack.tisch.bank : life.jack.tisch.nb[wer],
+    e = wer === 'bank' ? o.e.querySelector('.jkfig') : jkNbEl(wer).querySelector('.ava'),
+    basis = wer === 'bank' ? 'jkfig ' : 'ava ';
+  if (!e) return;
+  e.className = basis + Mimik.state(id, art);
+  clearTimeout(e.t);
+  e.t = setTimeout(() => e.isConnected && (e.className = basis + Mimik.state(id, 'wait')), ms);
+}
+function jkSag(wer, k, sicher, id) {
+  if (opts.chat === false && !sicher) return;
+  const o = jkO,
+    bankt = wer === 'bank',
+    t = bankt ? Jackwort.bank(id || life.jack.tisch.bank, k) : Jackwort.nachbar(life.jack.tisch.nb[wer], k);
+  if (!t) return;
+  const kl = 'jkspr ' + (bankt ? 'b' : 'rl'[wer]),
+    alt = o.e.querySelector('.' + kl.replace(' ', '.'));
+  if (alt) alt.remove();
+  const e = document.createElement('div');
+  e.className = kl;
+  e.textContent = t;
+  o.e.append(e);
+  setTimeout(() => e.remove(), 1500 + t.length * 45);
+}
+const jkMeld = (t, u = '', kl = '') => {
+  const m = $('jkmeld');
+  m.className = 'jkmeld ' + kl;
+  jkO.e.classList.toggle('meldet', !!(t || u)); // der Aufdruck auf dem Filz macht Platz
+  m.innerHTML = t ? `<b>${t}</b>${u ? `<span>${u}</span>` : ''}` : u ? `<span>${u}</span>` : '';
+};
+const jkGeld = n => {
+  if (!jkO) return;
+  if (n !== undefined) jkO.zeig = n;
+  $('jkgeld').innerHTML = tower('#d9a02b', 2) + (jkO.zeig >= 1e9 ? fmt(jkO.zeig) : full(jkO.zeig));
+};
+const jkBilanz = () => {
+  const d = jkO.zeig - jkO.start,
+    f = life.jack.folge;
+  $('jkbil').innerHTML =
+    `Seit du da bist <b class="${d < 0 ? 'minus' : d ? 'plus' : ''}">${d > 0 ? '+' : d < 0 ? '−' : ''}${fmt(Math.abs(d))}</b>${f > 1 ? `<em>${f} Siege in Folge</em>` : ''}`;
+};
+function jkSchuh() {
+  const s = life.jack,
+    z = Jack.zaehler(s),
+    q = s.schuh ? z.rest / Jack.KARTEN : 1,
+    vz = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toLocaleString('de-DE', { maximumFractionDigits: 1 });
+  $('jkschuh').innerHTML =
+    `<svg viewBox="0 0 90 52" aria-hidden="true"><path d="M8 12l58-8 18 10v28l-20 8L8 42z" fill="#15161b" stroke="#000"/><path d="M8 12l58-8 18 10-20 8z" fill="#2c2f38"/><path d="M${64 - 50 * q} ${17 + 3 * (1 - q)}L64 24v22L${64 - 50 * q} ${40 - 2 * (1 - q)}z" fill="#f4f1ea"/>${Array.from({ length: Math.round(12 * q) }, (_, i) => `<path d="M${62 - i * 4.1} ${24 - i * 0.55}v${21 - i * 0.1}" stroke="#0003" stroke-width="1"/>`).join('')}<path d="M64 22l20-8v28l-20 8z" fill="#23252d"/><path d="M67 27l13-5v14l-13 5z" fill="#8f1d2b" stroke="#f4f1ea" stroke-width="1.500"/></svg><small>${opts.jack.zaehl && s.schuh ? `<b>Zähler ${vz(z.lauf)}</b> je Deck ${vz(Math.round(z.je * 2) / 2)}` : `noch ${s.schuh ? z.rest : Jack.KARTEN} Karten`}</small>`;
+  const a = s.schuh && s.schuh.pos ? Math.min(9, 1 + Math.floor((s.schuh.pos / Jack.KARTEN) * 11)) : 0;
+  $('jkab').innerHTML =
+    `<svg viewBox="0 0 60 52" aria-hidden="true"><path d="M6 40l8-22h38l4 22-4 6H10z" fill="#15161b" stroke="#000"/>${Array.from({ length: a }, (_, i) => `<path d="M13 ${37 - i * 2.4}l5-15h27l3 15z" fill="${i % 2 ? '#8f1d2b' : '#7a1725'}" stroke="#f4f1ea" stroke-width=".800"/>`).join('')}<path d="M6 40h50l-4 6H10z" fill="#2c2f38"/></svg>`;
+}
+/* ---------- Effekte ---------- Bild aus jackfx.js, Ton j_<name> aus sound.js */
+const jkMitte = el => {
+    const [x, y] = jkOrt(el);
+    return [x + el.offsetWidth / 2, y + el.offsetHeight / 2];
+  },
+  jkFx = (art, o = {}, ton) => {
+    sfx('j_' + art, ton);
+    return calm || !jkO ? 0 : jkO.fx.los(art, o);
+  },
+  // Mitte und Größe der Karten einer Hand
+  jkWo = e => {
+    const k = e.querySelector('.jkk'),
+      [x, y] = jkMitte(k);
+    return { x, y, b: k.offsetWidth, h: k.offsetHeight };
+  },
+  jkKasseXY = () => [W / 2, jkO.kante],
+  jkBunt = n => {
+    const M = JKMUENZ.filter(m => m <= n).slice(-3);
+    return (M.length ? M : [100]).map(jkFarbe).reverse();
+  },
+  jkWackel = (el, stark) => {
+    if (!calm && el)
+      el.animate(
+        [0, -1, 1, -0.7, 0.6, -0.3, 0].map(q => ({
+          transform: `translate(${q * stark}px,${Math.abs(q) * stark * -0.35}px) rotate(${q * stark * 0.25}deg)`
+        })),
+        { duration: 420, easing: 'ease-out', composite: 'add' }
+      );
+  },
+  // Dein ausgerüsteter Siegeffekt, wie am Pokertisch. false: Du hast keinen
+  jkSieg = e => {
+    const id = ownDeco(0, 'win');
+    if (!id || calm) return false;
+    const w = jkWo(e);
+    playFx(id, [(w.x / W) * 100, (w.y / H) * 100], [50, (jkO.kante / H) * 100 + 12], true);
+    return true;
+  };
+/* ---------- Karten legen ---------- */
+const jkOrt = el => {
+  let x = 0,
+    y = 0;
+  for (let k = el; k && k !== jkO.e; k = k.offsetParent) {
+    x += k.offsetLeft;
+    y += k.offsetTop;
+  }
+  return [x, y];
+};
+const jkKarteEl = (c, zu) => {
+  const e = document.createElement('div');
+  e.className = 'jkc' + (zu ? ' zu' : '');
+  e.innerHTML = `<span class="v">${zu ? '' : card(c)}</span><span class="h">${card(-1)}</span>`;
+  return e;
+};
+// Karte aus dem Schuh auf einen Stapel. Sie dreht sich im Flug um
+function jkLege(ziel, c, { zu = false, quer = false } = {}) {
+  const e = jkKarteEl(c, zu);
+  if (quer) e.classList.add('quer');
+  ziel.append(e);
+  jkPasst();
+  sfx('card');
+  if (calm) return Promise.resolve(e);
+  const [sx, sy] = jkOrt($('jkschuh')),
+    [x, y] = jkOrt(e),
+    dx = sx + $('jkschuh').offsetWidth * 0.55 - x - e.offsetWidth / 2,
+    dy = sy + $('jkschuh').offsetHeight * 0.3 - y - e.offsetHeight / 2,
+    z = quer ? ' rotate(90deg)' : '',
+    ry = zu ? ' rotateY(180deg)' : '';
+  return e
+    .animate(
+      [
+        { transform: `translate(${dx}px,${dy}px) rotate(24deg) scale(.6) rotateY(180deg)` },
+        { transform: `translate(${dx * 0.22}px,${dy * 0.22}px) rotate(6deg) scale(1.08) rotateY(${zu ? 180 : 150}deg)`, offset: 0.62 },
+        { transform: 'none' + '' }
+      ].map((f, i) => (i === 2 ? { transform: `translate(0,0)${z} scale(1)${ry || ' rotateY(0deg)'}` } : f)),
+      { duration: jkT(330), easing: 'cubic-bezier(.2,.7,.3,1)' }
+    )
+    .finished.then(
+      () => e,
+      () => e
+    );
+}
+// Verdeckte Karte umdrehen
+async function jkDreh(e, c) {
+  e.querySelector('.v').innerHTML = card(c);
+  e.classList.remove('zu');
+  sfx('j_um');
+  if (calm) return;
+  const z = e.classList.contains('quer') ? 'rotate(90deg) ' : '';
+  await e
+    .animate(
+      [
+        { transform: `${z}rotateY(180deg)` },
+        { transform: `translateY(-14%) ${z}scale(1.12) rotateY(90deg)`, offset: 0.45 },
+        { transform: `${z}rotateY(0deg)` }
+      ],
+      { duration: jkT(380), easing: 'ease-in-out' }
+    )
+    .finished.catch(() => 0);
+}
+// Kartenbreite und Überlappung so wählen, dass alle Hände nebeneinander passen
+function jkPasst() {
+  const o = jkO,
+    L = [...$('jkh').querySelectorAll('.jkhand')];
+  if (L.length) {
+    const lueck = 1.6 * o.u,
+      platz = (o.mitte - lueck * (L.length - 1)) / L.length,
+      cw = Math.min(7 * o.u * o.k, platz / 1.58);
+    L.forEach(h => {
+      const n = h.querySelectorAll('.jkc').length;
+      h.style.setProperty('--cw', cw + 'px');
+      h.style.setProperty('--st', Math.min(cw * 0.56, n > 1 ? (platz - cw) / (n - 1) : cw) + 'px');
+    });
+  }
+  for (const h of o.e.querySelectorAll('.jknb .blatt')) {
+    const n = h.querySelectorAll('.jkc').length,
+      cw = 4.5 * o.u * Math.min(1.25, o.k),
+      platz = (W - o.mitte) / 2 - 11.5 * o.u;
+    h.style.setProperty('--cw', cw + 'px');
+    h.style.setProperty('--st', Math.min(cw * 0.6, n > 1 ? (platz - cw) / (n - 1) : cw) + 'px');
+  }
+  const d = $('jkd'),
+    n = d.querySelectorAll('.jkc').length,
+    cw = 5.5 * o.u * o.k;
+  d.style.setProperty('--cw', cw + 'px');
+  d.style.setProperty('--st', (n > 2 ? Math.min(cw * 0.75, (34 * o.u - cw) / (n - 1)) : cw * 1.08) + 'px');
+}
+const jkSum = (el, k, kl = '') => {
+  const b = el.querySelector('.jksum');
+  b.hidden = !k;
+  if (k) b.textContent = typeof k === 'string' ? k : jkSumme(k);
+  b.className = 'jksum ' + kl;
+};
+function jkHandEl(h) {
+  const e = document.createElement('div');
+  e.className = 'jkhand';
+  e.innerHTML = `<div class="jkk"></div><b class="jksum" hidden></b><span class="jkbet"></span><i class="jkerg" hidden></i>`;
+  jkBet(e, h.e);
+  return e;
+}
+const jkBet = (e, n) => (e.querySelector('.jkbet').innerHTML = jkTurm(n) + `<b>${fmt(n)}</b>`),
+  jkMarke = (e, t, kl) => {
+    const m = e.querySelector('.jkerg');
+    m.hidden = false;
+    m.textContent = t;
+    m.className = 'jkerg ' + kl;
+  };
+/* ---------- Einsatz ---------- */
+function jkEinsatzPruefen() {
+  const g = Jack.hoechst(purse.chips),
+    j = opts.jack;
+  if (!(j.e >= 100) || j.e % 100) j.e = Math.min(g, Slot.vorschlag(purse.chips));
+  if (j.e > g) j.e = g;
+  if (!(j.n >= 1 && j.n <= Jack.HAENDE)) j.n = 1;
+}
+const jkWetteN = () => Math.round(opts.jack.e / 5 / 10) * 10;
+function jkPlus(m) {
+  const g = Jack.hoechst(purse.chips),
+    j = opts.jack;
+  if (jkO.ph === 'fertig') jkAbraeumen();
+  if (j.e + m > g) {
+    if (j.e === g) return toast(`Höchstens ${full(g)} je Hand: ein Fünfundzwanzigstel deiner Chips`);
+    jkO.zurueck.push(j.e);
+    j.e = g;
+  } else {
+    jkO.zurueck.push(j.e);
+    j.e += m;
+  }
+  sfx('chip', 1);
+  save();
+  jkSetzen(true);
+}
+function jkMinus() {
+  const j = opts.jack,
+    M = jkMuenzen();
+  if (jkO.ph === 'fertig') jkAbraeumen();
+  if (jkO.zurueck.length) j.e = jkO.zurueck.pop();
+  else {
+    const m = M.filter(x => x < j.e).pop() || 0;
+    if (!m) return toast('Weniger geht nicht');
+    j.e -= m;
+  }
+  sfx('chip', 1);
+  save();
+  jkSetzen(true);
+}
+// Leiste unten beim Setzen. Nach einer Runde bleibt alles liegen, bis man weitermacht
+function jkSetzen(neu) {
+  const o = jkO,
+    j = opts.jack,
+    r = life.jack.r,
+    fertig = !neu && o.ph === 'fertig';
+  if (!fertig) o.ph = 'setzen';
+  else o.frei = performance.now() + 380; // „Nochmal“ erscheint dort, wo eben noch „Karte“ war: schnelles Doppeltippen zählt nicht
+  const reicht = Jack.hoechst(purse.chips) >= 100,
+    risk = fertig && r && r.netto > 0 && !r.risk;
+  if (!reicht) {
+    $('jkleiste').innerHTML = `<p class="jktipp">Für eine Hand brauchst du mindestens 100 Chips. Am Pokertisch holst du dir welche.</p>`;
+    $('jkh').innerHTML = '';
+    return;
+  }
+  $('jkleiste').innerHTML =
+    `<div class="jkl"><button class="jkw" id="jkpoker" aria-pressed="${j.poker}"><b>Pokerwette</b><small>${j.poker ? full(jkWetteN()) + (j.n > 1 ? ' je Hand' : '') : 'aus'}</small></button><button class="jkw" id="jkn"><b>${j.n} ${j.n === 1 ? 'Hand' : 'Hände'}</b><small>ändern</small></button></div><div class="jkm"><button class="jkz" id="jkminus" aria-label="Chips zurücknehmen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L3.500 9.500 8 14M4 9.500h10a6 6 0 0 1 0 12h-3"/></svg></button>${jkMuenzen()
+      .map(m => `<button class="jkchip" data-m="${m}" aria-label="${full(m)} dazulegen">${jkChip(m)}</button>`)
+      .join(
+        ''
+      )}</div><div class="jkr">${risk ? '<button class="act call" id="jkrisk">Riskieren<small>Doppelt oder nichts</small></button>' : ''}<button class="act go" id="jkgeben">${fertig ? 'Nochmal' : 'Geben'}<small>${fmt(j.e * j.n + (j.poker ? jkWetteN() * j.n : 0))} Einsatz</small></button></div>`;
+  if (!fertig)
+    $('jkh').innerHTML = Array.from(
+      { length: j.n },
+      () =>
+        `<div class="jkbox"><span>${jkTurm(j.e)}</span><b>${full(j.e)}</b>${j.poker ? `<small>+ ${fmt(jkWetteN())} Pokerwette</small>` : ''}</div>`
+    ).join('');
+  $('jkleiste')
+    .querySelectorAll('.jkchip')
+    .forEach(b => (b.onclick = () => jkPlus(+b.dataset.m)));
+  $('jkminus').onclick = jkMinus;
+  $('jkgeben').onclick = () => (fertig && performance.now() < o.frei ? 0 : jkGeben());
+  $('jkpoker').onclick = () => {
+    j.poker = !j.poker;
+    sfx('chip', 1);
+    save();
+    if (j.poker && !opts.jack.wgesehen) {
+      opts.jack.wgesehen = 1;
+      toast('Deine zwei Karten und die offene der Bank: Flush 5 zu 1, Straße 10 zu 1, Drilling 30 zu 1');
+    }
+    jkSetzen(!fertig);
+  };
+  $('jkn').onclick = () => {
+    j.n = (j.n % Jack.HAENDE) + 1;
+    sfx('chip', 1);
+    save();
+    jkSetzen(!fertig);
+  };
+  if (risk)
+    $('jkrisk').onclick = () => {
+      const o = jkO,
+        n = r.netto;
+      r.risk = 1;
+      keepLife();
+      sfx('tap');
+      risiko(n, rest => {
+        if (jkO !== o) return;
+        jkGeld(purse.chips);
+        jkBilanz();
+        jkEinsatzPruefen();
+        jkMeld(
+          rest ? `+${full(rest)}` : 'Alles weg',
+          rest > n ? 'Gut gepokert' : rest ? '' : 'Doppelt oder nichts: diesmal nichts',
+          rest ? 'gut' : 'weg'
+        );
+        jkSetzen();
+      });
+    };
+}
+// Alte Karten zur Ablage schieben
+function jkAbraeumen() {
+  const o = jkO,
+    [ax, ay] = jkOrt($('jkab'));
+  jkMeld('');
+  const alle = [...o.e.querySelectorAll('.jkc')];
+  if (!calm && alle.length) {
+    sfx('j_weg');
+    for (const e of alle) {
+      const [x, y] = jkOrt(e),
+        g = e.cloneNode(true);
+      g.style.cssText = `position:absolute;margin:0;left:${x}px;top:${y}px;--cw:${e.offsetWidth}px;width:${e.offsetWidth}px;height:${e.offsetHeight}px;z-index:3`;
+      o.e.append(g);
+      g.animate([{ transform: 'none' }, { transform: `translate(${ax - x}px,${ay - y}px) rotate(-30deg) scale(.5)`, opacity: 0.2 }], {
+        duration: jkT(260),
+        easing: 'ease-in',
+        fill: 'forwards'
+      }).finished.then(
+        () => g.remove(),
+        () => g.remove()
+      );
+    }
+  }
+  $('jkh').innerHTML = '';
+  $('jkh').classList.remove('viele');
+  o.H = [];
+  o.e.querySelectorAll('.jkd .jkk,.jknb .jkk').forEach(x => (x.innerHTML = ''));
+  o.e.querySelectorAll('.jkd .jksum,.jknb .jksum').forEach(x => (x.hidden = true));
+  o.e.querySelectorAll('.jknb').forEach(x => {
+    x.classList.remove('raus', 'gut');
+    x.querySelector('small').textContent = '';
+  });
+}
+/* ---------- Eine Runde ---------- */
+async function jkGeben() {
+  const o = jkO,
+    s = life.jack,
+    j = opts.jack;
+  if (!o || o.sperr) return;
+  jkEinsatzPruefen();
+  const n = Math.min(j.n, Math.floor(purse.chips / (j.e + (j.poker ? jkWetteN() : 0)))),
+    vorTisch = s.tisch;
+  if (n < 1) return toast('Dafür reichen deine Chips nicht');
+  // Kommt ein neuer Schuh, wechseln auch die Leute
+  const frisch = !s.schuh || s.schuh.pos >= s.schuh.schnitt;
+  const zVor = Jack.zaehler(s).je;
+  if (frisch && s.schuh) jkLeute();
+  const nb = s.tisch.nb.map(id => {
+      const [art, wild] = JKART[id] || [];
+      return { id, lv: byId[id].level, art, wild, e: Math.max(100, Math.round((j.e * [0.5, 1, 1, 2][Math.floor(Math.random() * 4)]) / 100) * 100) };
+    }),
+    z = Jack.geben(s, purse, { e: j.e, n, poker: j.poker ? jkWetteN() : 0, nb });
+  if (!z) {
+    s.tisch = vorTisch;
+    return toast('Dafür reichen deine Chips nicht');
+  }
+  jkSichern();
+  o.zurueck = [];
+  o.sperr = true;
+  o.eil = false;
+  o.rat = false;
+  const my = ++o.lauf,
+    nun = () => jkO === o && o.lauf === my,
+    r = s.r;
+  sfx('tap');
+  endFx();
+  $('jkleiste').innerHTML = '';
+  jkAbraeumen();
+  jkGeld(o.zeig - n * (j.e + r.poker));
+  jkBilanz();
+  if (z.neu) {
+    await jkMischen(z.alt, vorTisch);
+    if (!nun()) return;
+  } else if (!calm) await wait(jkT(160));
+  if (!nun()) return;
+  // Wer bei hohem Zähler plötzlich viel setzt, fällt auf. Mehr passiert nicht
+  o.klein = z.neu ? j.e : Math.min(o.klein || j.e, j.e);
+  if (!z.neu && zVor >= 2 && j.e >= o.klein * 3) jkSag('bank', 'zaehl');
+  ['r', 'l'].forEach((_, i) => (jkNbEl(i).querySelector('small').textContent = fmt(r.nb[i].e)));
+  r.h.forEach(h => {
+    const e = jkHandEl(h);
+    o.H.push(e);
+    $('jkh').append(e);
+  });
+  let fl = [];
+  for (let i = 0; i < 2; i++) {
+    const reihe = [
+      [jkNbEl(0).querySelector('.jkk'), r.nb[0].k[i]],
+      ...r.h.map((h, q) => [o.H[q].querySelector('.jkk'), h.k[i]]),
+      [jkNbEl(1).querySelector('.jkk'), r.nb[1].k[i]],
+      [$('jkd').querySelector('.jkk'), i ? null : r.d[0]]
+    ];
+    for (const [ziel, c] of reihe) {
+      fl.push(jkLege(ziel, c, { zu: c === null }));
+      await wait(jkT(115));
+      if (!nun()) return;
+    }
+  }
+  await Promise.all(fl);
+  if (!nun()) return;
+  r.h.forEach((h, q) => jkSum(o.H[q], h.k.slice(0, 2)));
+  r.nb.forEach((b, q) => jkSum(jkNbEl(q), b.k.slice(0, 2)));
+  jkSum($('jkd'), [r.d[0]]);
+  jkSchuh();
+  if (r.poker) await jkWette(nun);
+  if (!nun()) return;
+  for (let q = 0; q < r.h.length; q++)
+    if (Jack.istBj(r.h[q].k.slice(0, 2))) {
+      jkMarke(o.H[q], 'Blackjack!', 'bj');
+      sfx('j_bj');
+      if (!calm) o.fxh.los('strahlen', jkWo(o.H[q]));
+      vibr([30, 40, 80]);
+    }
+  if (Jack.wert(r.d[0]) === 11) return jkVers(nun);
+  if (Jack.wert(r.d[0]) === 10) await jkBlick(nun);
+  if (nun()) jkNachGeben(nun);
+}
+// Pokerwette gleich nach dem Austeilen
+async function jkWette(nun) {
+  const o = jkO,
+    r = life.jack.r;
+  let treffer = 0;
+  r.wette.forEach((a, q) => {
+    if (!a) return;
+    treffer = Math.max(treffer, a);
+    jkMeld(`${Jack.WETTNAME[a]}!`, `Pokerwette zahlt ${Jack.WETTE[a]} zu 1: +${full(r.poker * Jack.WETTE[a])}`, 'gut');
+    o.H[q].classList.add('pw');
+    jkGeld(o.zeig + r.poker * (Jack.WETTE[a] + 1));
+  });
+  if (!treffer) return;
+  jkBilanz();
+  const e = o.H[r.wette.indexOf(treffer)],
+    eigen = treffer > 2 && jkSieg(e);
+  if (!calm) treffer > 2 ? o.fxh.los('strahlen', jkWo(e)) : o.fx.los('glanz', jkWo(e));
+  if (!calm) o.fx.los('chips', { von: jkKasseXY(), zu: jkMitte(e), n: 5 + treffer * 2, farben: jkBunt(r.poker * Jack.WETTE[treffer]) });
+  sfx('j_chips', 5 + treffer * 2);
+  if (!eigen) sfx(treffer > 3 ? 's_riesig' : 's_gewinn', treffer > 2 ? 3 : 2);
+  if (Jack.WETTE[treffer] >= 30) melden('wette', Jack.WETTE[treffer]);
+  await wait(jkT(treffer > 2 ? 2400 : 1500));
+  if (!nun()) return;
+  jkMeld('');
+  o.H.forEach(h => h.classList.remove('pw'));
+}
+// Die Bank hebt die verdeckte Karte an einer Ecke an
+async function jkBlick(nun) {
+  const e = $('jkd').querySelectorAll('.jkc')[1];
+  jkMiene('bank', 'think', 1400);
+  sfx('j_blick');
+  if (!calm && e)
+    await e
+      .animate(
+        [
+          { transform: 'rotateY(180deg)' },
+          { transform: 'translateY(-10%) rotateX(38deg) rotateY(180deg)', offset: 0.35 },
+          { transform: 'translateY(-10%) rotateX(38deg) rotateY(180deg)', offset: 0.75 },
+          { transform: 'rotateY(180deg)' }
+        ],
+        { duration: jkT(900), easing: 'ease-in-out' }
+      )
+      .finished.catch(() => 0);
+  if (nun() && !Jack.istBj(life.jack.r.d) && Math.random() < 0.3) jkSag('bank', 'nichts');
+}
+/* Versicherung, wenn die Bank ein Ass zeigt */
+function jkVers(nun) {
+  const o = jkO,
+    s = life.jack,
+    r = s.r,
+    n = Jack.versPreis(r),
+    lohnt = opts.jack.zaehl && Jack.zaehler(s).je >= 3;
+  o.sperr = false;
+  o.ph = 'vers';
+  $('jkleiste').innerHTML =
+    `<p class="jktipp"><b>Versicherung?</b> Du bekommst 2 zu 1, wenn die Bank Blackjack hat. ${lohnt ? 'Bei diesem Zähler lohnt sie sich sogar.' : 'Das passiert seltener als jedes dritte Mal, auf Dauer verlierst du damit.'}</p><div class="jkr"><button class="act call" id="jkja" ${n > purse.chips ? 'disabled' : ''}>Versichern<small>${fmt(n)}</small></button><button class="act go" id="jknein">Nein, weiter</button></div>`;
+  const los = async ja => {
+    if (o.sperr || !nun()) return;
+    o.sperr = true;
+    const z = Jack.versichern(s, purse, ja);
+    if (!z) return void (o.sperr = false);
+    jkSichern();
+    $('jkleiste').innerHTML = '';
+    sfx(ja ? 'chip' : 'tap', 3);
+    if (ja) jkGeld(o.zeig - n);
+    await jkBlick(nun);
+    if (!nun()) return;
+    if (ja && !z.bj) {
+      jkMeld('', 'Kein Blackjack, die Versicherung ist weg');
+      await wait(jkT(900));
+      if (!nun()) return;
+      jkMeld('');
+    }
+    jkNachGeben(nun);
+  };
+  $('jkja').onclick = () => los(true);
+  $('jknein').onclick = () => los(false);
+}
+async function jkNachGeben(nun) {
+  const r = life.jack.r;
+  if (!Jack.istBj(r.d)) await jkNachbar(0, nun);
+  if (!nun()) return;
+  if (r.ph === 'zug') jkDran();
+  else jkEnde(nun);
+}
+// Die weiteren Karten eines Nachbarn
+async function jkNachbar(i, nun) {
+  const b = life.jack.r.nb[i],
+    e = b && jkNbEl(i);
+  if (!b) return;
+  const k = e.querySelector('.jkk');
+  for (let n = k.children.length; n < b.k.length; n++) {
+    await jkLege(k, b.k[n]);
+    if (!nun()) return;
+    jkSum(e, b.k.slice(0, n + 1), Jack.zahl(b.k.slice(0, n + 1)).t > 21 ? 'zuviel' : '');
+    await wait(jkT(140));
+    if (!nun()) return;
+  }
+  if (Jack.zahl(b.k).t > 21) {
+    e.classList.add('raus');
+    jkMiene(i, 'down', 3000);
+    if (Math.random() < 0.4) jkSag(i, 'z');
+  }
+}
+// Du bist dran
+function jkDran() {
+  const o = jkO,
+    s = life.jack,
+    r = s.r,
+    d = Jack.darf(s, purse),
+    h = r.h[r.an];
+  o.sperr = false;
+  o.eil = false;
+  o.ph = 'zug';
+  o.H.forEach((e, i) => e.classList.toggle('dran', i === r.an));
+  $('jkh').classList.toggle('viele', r.h.length > 1);
+  const up = Jack.wert(r.d[0]),
+    knopf = (was, kl, t, klein = '') => `<button class="act ${kl}" data-z="${was}">${t}${klein ? `<small>${klein}</small>` : ''}</button>`;
+  $('jkleiste').innerHTML =
+    `<div class="jkl">${d.doppelt ? knopf('doppelt', 'call', 'Verdoppeln', '+' + fmt(h.e)) : ''}${d.teilen ? knopf('teilen', 'jkli', 'Teilen', '+' + fmt(h.e)) : ''}</div><div class="jkm"><p class="jktipp">Du hast <b>${jkSumme(h.k).replace('/', ' oder ')}</b>, die Bank zeigt <b>${up === 11 ? 'ein Ass' : up}</b>${d.arm ? '<small>Zum Verdoppeln fehlen dir Chips</small>' : ''}</p><button class="jkw" id="jkrat"><b>Tipp</b></button></div><div class="jkr">${knopf('halten', 'raise', 'Halten')}${knopf('karte', 'jkgr', 'Karte')}</div>`;
+  $('jkleiste')
+    .querySelectorAll('[data-z]')
+    .forEach(b => (b.onclick = () => jkZug(b.dataset.z)));
+  $('jkrat').onclick = () => {
+    sfx('tap');
+    o.rat = true;
+    jkRat();
+  };
+  o.rat = false;
+  if (opts.jack.rat) {
+    o.rat = true;
+    jkRat();
+  }
+}
+// Tipp: an jedem Knopf steht, was er im Schnitt bringt
+function jkRat() {
+  const s = life.jack,
+    r = s.r,
+    x = Jack.rat(r.h[r.an].k, r.d[0], Jack.darf(s, purse));
+  $('jkleiste')
+    .querySelectorAll('[data-z]')
+    .forEach(b => {
+      const v = Math.round(x.w[b.dataset.z] * 100);
+      let m = b.querySelector('small');
+      if (!m) b.append((m = document.createElement('small')));
+      m.textContent = (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v);
+      b.classList.toggle('jkbest', b.dataset.z === x.zug);
+    });
+  const p = Math.round(x.zuviel * 100);
+  $('jkleiste').querySelector('.jkm').innerHTML =
+    `<p class="jktipp"><b>Am besten: ${JKZUG[x.zug]}</b><small>Im Schnitt je 100 Chips Einsatz.${p ? ` Mit einer Karte überkaufst du dich in ${p} von 100 Fällen.` : ''}</small></p>`;
+}
+async function jkZug(was) {
+  const o = jkO,
+    s = life.jack,
+    r = s.r;
+  if (!o || o.sperr || r.ph !== 'zug') return;
+  const i = r.an,
+    h = r.h[i],
+    e = o.H[i],
+    vorE = h.e;
+  if (!Jack.zug(s, purse, was, o.rat)) return;
+  jkSichern();
+  o.sperr = true;
+  const my = ++o.lauf,
+    nun = () => jkO === o && o.lauf === my;
+  $('jkleiste').innerHTML = '';
+  const kk = e.querySelector('.jkk');
+  if (was === 'halten') {
+    sfx('j_klopf');
+    vibr(15);
+  } else if (was === 'karte') {
+    await jkLege(kk, h.k[h.k.length - 1]);
+    if (!nun()) return;
+    jkPruefeHand(e, h);
+  } else if (was === 'doppelt') {
+    jkFx('ring', jkWo(e));
+    vibr([20, 20, 50]);
+    jkGeld(o.zeig - vorE);
+    jkBet(e, h.e);
+    if (Math.random() < 0.3) jkSag('bank', 'doppel');
+    await jkLege(kk, null, { zu: true, quer: true });
+    if (!nun()) return;
+    jkSum(e, `${Jack.zahl(h.k.slice(0, 2)).t} + ?`);
+  } else {
+    jkFx('schnitt', jkWo(e));
+    vibr(35);
+    jkGeld(o.zeig - vorE);
+    if (Math.random() < 0.3) jkSag('bank', 'teil');
+    const neu = r.h[i + 1],
+      f = jkHandEl(neu),
+      c = kk.children[1],
+      [ax, ay] = jkOrt(c);
+    e.after(f);
+    o.H.splice(i + 1, 0, f);
+    f.querySelector('.jkk').append(c);
+    jkPasst();
+    const [bx, by] = jkOrt(c);
+    if (!calm)
+      await c
+        .animate([{ transform: `translate(${ax - bx}px,${ay - by}px)` }, { transform: 'none' }], {
+          duration: jkT(300),
+          easing: 'cubic-bezier(.3,.8,.3,1)'
+        })
+        .finished.catch(() => 0);
+    if (!nun()) return;
+    for (const [q, x] of [
+      [e, h],
+      [f, neu]
+    ]) {
+      await jkLege(q.querySelector('.jkk'), x.k[1]);
+      if (!nun()) return;
+      jkSum(q, x.k.slice(0, 2));
+    }
+  }
+  jkSchuh();
+  jkBilanz();
+  if (r.ph === 'zug') {
+    if (r.an !== i) await wait(jkT(220));
+    return nun() && jkDran();
+  }
+  await wait(jkT(was === 'halten' ? 120 : 260));
+  if (nun()) jkEnde(nun);
+}
+function jkPruefeHand(e, h) {
+  const t = Jack.zahl(h.k).t;
+  jkSum(e, h.k, t > 21 ? 'zuviel' : t === 21 ? 'voll' : '');
+  if (t > 21) {
+    jkMarke(e, 'Überkauft', 'weg');
+    e.classList.add('raus');
+    sfx('j_zuviel');
+    vibr(60);
+    if (Math.random() < 0.3) jkSag('bank', 'weg');
+  } else if (t === 21 && h.k.length > 2) jkFx('glanz', jkWo(e));
+}
+/* ---------- Die Bank deckt auf ---------- */
+async function jkEnde(nun) {
+  const o = jkO,
+    s = life.jack,
+    r = s.r,
+    D = $('jkd'),
+    dk = D.querySelector('.jkk'),
+    bj = Jack.istBj(r.d),
+    warten = async ms => {
+      await wait(jkT(ms));
+      return nun();
+    };
+  o.ph = 'bank';
+  o.sperr = true;
+  $('jkleiste').innerHTML = '';
+  o.H.forEach(e => e.classList.remove('dran'));
+  if (!bj) await jkNachbar(1, nun);
+  if (!nun()) return;
+  const lebt = r.h.some(h => h.z || (Jack.zahl(h.k).t <= 21 && !(Jack.istBj(h.k) && !h.t)));
+  if (!lebt && !bj) o.eil = true; // für dich ist es schon entschieden, der Rest geht schnell
+  if (!(await warten(180))) return;
+  await jkDreh(dk.children[1], r.d[1]);
+  if (!nun()) return;
+  jkSum(D, r.d.slice(0, 2), bj ? 'voll' : '');
+  for (let n = 2; n < r.d.length; n++) {
+    const t = Jack.zahl(r.d.slice(0, n)).t;
+    if (!(await warten(t >= 12 && lebt ? 520 : 300))) return;
+    await jkLege(dk, r.d[n]);
+    if (!nun()) return;
+    const q = Jack.zahl(r.d.slice(0, n + 1)).t;
+    jkSum(D, r.d.slice(0, n + 1), q > 21 ? 'zuviel' : q >= 17 ? 'steht' : '');
+  }
+  const t = Jack.zahl(r.d).t;
+  jkSchuh();
+  if (t > 21) {
+    const d = jkWo(D),
+      art = Jackfx.BANK[s.tisch.bank];
+    jkFx('platzt', d);
+    jkWackel(D, o.u * 1.1);
+    vibr([20, 30, 60]);
+    jkMiene('bank', 'down', 2600);
+    // Jede Bank geht auf ihre Art unter
+    setTimeout(() => {
+      if (!nun()) return;
+      jkFx(art, { x: W / 2, y: o.kante - 3.5 * o.u * o.k });
+      jkWackel($('jkbank'), o.u * 1.4);
+    }, jkT(150));
+    jkSag('bank', 'zu');
+    jkMeld('Bank überkauft!', `${t} sind zu viel`, 'gut');
+    if (!(await warten(r.h.some(h => h.z) ? 700 : 350))) return;
+  } else if (bj) {
+    jkMeld('Blackjack für die Bank', '', 'weg');
+    jkFx('dunkel', jkWo(D));
+    jkSag('bank', 'bj');
+    if (!(await warten(700))) return;
+  } else if (t === 21 && lebt) {
+    jkMiene('bank', 'glad', 2400);
+    if (Math.random() < 0.5) jkSag('bank', 'ein21');
+  }
+  // Verdoppelte Karten liegen noch verdeckt: Jetzt deckst du sie selbst auf
+  for (let i = 0; i < r.h.length; i++) {
+    const h = r.h[i];
+    if (!h.z) continue;
+    o.eil = false;
+    await jkAufdecken(i, nun);
+    if (!nun()) return;
+  }
+  jkAbrechnen(nun);
+}
+// Was muss kommen? Werte 2 bis 11 in Gewinn, Gleichstand, Niederlage teilen
+function jkBraucht(k, bankT) {
+  const gut = [],
+    gleich = [];
+  for (let v = 2; v <= 11; v++) {
+    const t = Jack.zahl(k.concat(v === 11 ? 48 : (v - 2) * 4)).t;
+    if (t > 21) continue;
+    if (bankT > 21 || t > bankT) gut.push(v);
+    else if (t === bankT) gleich.push(v);
+  }
+  return { gut, gleich };
+}
+const jkWerte = l => {
+  // 8, 9, 10, 11 → „8 bis Ass“
+  const n = v => (v === 11 ? 'Ass' : v === 10 ? 'Zehn' : String(v)),
+    teile = [];
+  for (let i = 0; i < l.length; i++) {
+    let j = i;
+    while (j + 1 < l.length && l[j + 1] === l[j] + 1) j++;
+    teile.push(
+      j - i > 1
+        ? `${n(l[i])} bis ${n(l[j])}`
+        : l
+            .slice(i, j + 1)
+            .map(n)
+            .join(', ')
+    );
+    i = j;
+  }
+  return teile.join(', ');
+};
+/* Karte selbst aufdecken: von unten hochziehen wie am echten Tisch. Zuerst sieht man nur den Rand, also ob Bild, viele oder wenige Zeichen. Tippen deckt sofort auf */
+function jkAufdecken(i, nun) {
+  const o = jkO,
+    r = life.jack.r,
+    h = r.h[i],
+    c = h.k[2],
+    bankT = Jack.zahl(r.d).t,
+    b = jkBraucht(h.k.slice(0, 2), bankT),
+    el = o.H[i],
+    fertig = async () => {
+      await jkDreh(el.querySelectorAll('.jkc')[2], c);
+      if (nun()) jkPruefeHand(el, h);
+    };
+  // Steht das Ergebnis schon fest, gibt es nichts zu zittern
+  if (calm || b.gut.length === 10 || !(b.gut.length + b.gleich.length)) return fertig();
+  return new Promise(ok => {
+    const e = document.createElement('div'),
+      hoch = Math.min(26 * o.u * Math.min(1.25, o.k), H * 0.6);
+    e.className = 'jkzieh';
+    e.style.setProperty('--h', hoch + 'px');
+    e.innerHTML = `<p><b>${bankT > 21 ? 'Die Bank ist raus. Jetzt nur nicht überkaufen!' : `Die Bank hat ${bankT}. Du hast ${Jack.zahl(h.k.slice(0, 2)).t}.`}</b><span>${b.gut.length ? `Gewonnen mit: ${jkWerte(b.gut)}` : ''}${b.gut.length && b.gleich.length ? ' · ' : ''}${b.gleich.length ? `Gleichstand mit: ${jkWerte(b.gleich)}` : ''}</span></p><div class="jkz1"><div class="jkzh">${card(-1)}</div><div class="jkzf"><div>${jkGross(c)}</div></div><div class="jkzv">${jkGross(c)}</div></div><small>Karte nach oben ziehen oder antippen</small>`;
+    o.e.append(e);
+    sfx('s_herz');
+    const z1 = e.querySelector('.jkz1'),
+      hin = e.querySelector('.jkzh'),
+      fl = e.querySelector('.jkzf'),
+      vorn = e.querySelector('.jkzv');
+    let auf = 0,
+      p = null,
+      zu = false,
+      puls = setInterval(() => !zu && sfx('s_herz'), 1500);
+    const mal = x => {
+        auf = Math.max(0, Math.min(hoch * 0.62, x));
+        hin.style.clipPath = `inset(0 0 ${auf}px 0)`;
+        fl.style.top = hoch - 2 * auf + 'px';
+        fl.style.height = auf + 'px';
+      },
+      dreh = getComputedStyle(document.documentElement).getPropertyValue('--rot').trim() === '90deg',
+      hoehe = v => (dreh ? v.clientX : -v.clientY),
+      ende = async () => {
+        if (zu) return;
+        zu = true;
+        clearInterval(puls);
+        const ab = auf;
+        // Rest in einem Zug
+        if (ab < hoch * 0.3) {
+          const t0 = performance.now();
+          await new Promise(f =>
+            (function lauf(t) {
+              const q = Math.min(1, Math.max(0, (t - t0) / 520));
+              mal(ab + (hoch * 0.44 - ab) * q * q * (3 - 2 * q));
+              if (q < 1 && e.isConnected) requestAnimationFrame(lauf);
+              else f();
+            })(t0)
+          );
+        }
+        if (!e.isConnected) return ok();
+        sfx('j_um');
+        hin.hidden = fl.hidden = true;
+        vorn.classList.add('an');
+        const t = Jack.zahl(h.k).t,
+          gew = h.erg === 'gut';
+        e.querySelector('p').innerHTML =
+          `<b class="${gew ? 'gut' : h.erg === 'gleich' ? '' : 'weg'}">${t > 21 ? `${t}, überkauft!` : gew ? `${t}! Gewonnen` : h.erg === 'gleich' ? `${t}, Gleichstand` : `${t}, zu wenig`}</b><span></span>`;
+        e.querySelector('small').textContent = '';
+        sfx(gew ? 's_gewinn' : 'j_zuviel', 2);
+        if (gew) o.fx.los('strahlen', { x: W / 2, y: H / 2, ms: 1500, ohne: true });
+        vibr(gew ? [30, 40, 90] : 50);
+        await wait(jkT(1150));
+        e.remove();
+        if (!nun()) return ok();
+        const k = el.querySelectorAll('.jkc')[2];
+        k.querySelector('.v').innerHTML = card(c);
+        k.classList.remove('zu');
+        jkSum(el, h.k, t > 21 ? 'zuviel' : t === 21 ? 'voll' : '');
+        if (t > 21) {
+          jkMarke(el, 'Überkauft', 'weg');
+          el.classList.add('raus');
+        }
+        ok();
+      };
+    z1.onpointerdown = v => {
+      if (zu) return;
+      p = { y: hoehe(v), a: auf, weit: 0 };
+      try {
+        z1.setPointerCapture(v.pointerId);
+      } catch (x) {}
+    };
+    z1.onpointermove = v => {
+      if (!p || zu) return;
+      const d = hoehe(v) - p.y;
+      p.weit = Math.max(p.weit, Math.abs(d));
+      const vor = auf;
+      mal(p.a + d * 0.5);
+      if (Math.floor(vor / 14) !== Math.floor(auf / 14)) sfx('j_zieh');
+      if (auf >= hoch * 0.5) ende();
+    };
+    z1.onpointerup = z1.onpointercancel = () => {
+      if (!p || zu) return;
+      const q = p;
+      p = null;
+      if (q.weit < 7) ende();
+      else if (auf > hoch * 0.34) ende();
+    };
+    mal(hoch * 0.045);
+  });
+}
+// Große Karte ohne Zahl in der Ecke: Beim Hochziehen muss man die Zeichen zählen
+function jkGross(c) {
+  const r = P.rank(c),
+    s = P.suit(c),
+    f = s === 1 || s === 2 ? '#c8202f' : '#15181a',
+    z = (x, y, g = 21) =>
+      `<svg x="${x - g / 2}" y="${y - g / 2}" width="${g}" height="${g}" viewBox="0 0 32 32" fill="${f}" ${y > 70 ? 'class="kopf"' : ''}><g ${y > 70 ? 'transform="rotate(180 16 16)"' : ''}><use href="#s${s}"/></g></svg>`,
+    LR = ys => ys.flatMap(y => [z(30, y), z(70, y)]).join(''),
+    bild =
+      r === 14
+        ? z(50, 70, 46)
+        : r > 10
+          ? `<rect x="15" y="12" width="70" height="116" rx="3" fill="#fbf0d2" stroke="${f}" stroke-width="1.500"/><path d="M15 70h70" stroke="${f}" stroke-width=".8"/>${z(27, 25, 15)}${z(73, 115, 15)}<text x="50" y="89" text-anchor="middle" font-size="54" font-weight="700" fill="${f}">${P.rankText(r)}</text><path d="M32 40l6 9 12-13 12 13 6-9v18H32z" fill="#e2b244" stroke="#8a5d1c" opacity="${r === 11 ? 0 : 0.9}" transform="translate(0 -14)"/>`
+          : {
+              2: () => z(50, 24) + z(50, 116),
+              3: () => z(50, 24) + z(50, 70) + z(50, 116),
+              4: () => LR([24, 116]),
+              5: () => LR([24, 116]) + z(50, 70),
+              6: () => LR([24, 70, 116]),
+              7: () => LR([24, 70, 116]) + z(50, 47),
+              8: () => LR([24, 70, 116]) + z(50, 47) + z(50, 93),
+              9: () => LR([24, 54.7, 85.3, 116]) + z(50, 70),
+              10: () => LR([24, 54.7, 85.3, 116]) + z(50, 39.5) + z(50, 100.5)
+            }[r]();
+  return `<svg class="jkgross" viewBox="0 0 100 140"><rect width="100" height="140" rx="8" fill="#fdfbf5"/>${bild}</svg>`;
+}
+/* ---------- Abrechnen ---------- */
+async function jkAbrechnen(nun) {
+  const o = jkO,
+    s = life.jack,
+    r = s.r,
+    WORT = { bj: 'Blackjack!', gut: 'Gewonnen', gleich: 'Unentschieden', weg: 'Verloren', zuviel: 'Überkauft' };
+  r.sah = 1;
+  r.h.forEach((h, i) => {
+    const e = o.H[i];
+    jkMarke(
+      e,
+      h.erg === 'bj' ? `Blackjack +${fmt(h.aus - h.e)}` : h.erg === 'gut' ? '+' + fmt(h.aus - h.e) : WORT[h.erg],
+      h.erg === 'bj' ? 'bj' : h.erg === 'gut' ? 'gut' : h.erg === 'gleich' ? 'gleich' : 'weg'
+    );
+    e.classList.add('aus');
+    if (h.aus > h.e) e.classList.add('sieg');
+    else if (!h.aus) e.classList.add('raus');
+    if (!h.aus && h.erg !== 'zuviel') e.classList.add('verl');
+  });
+  r.nb.forEach((b, i) => {
+    const e = jkNbEl(i),
+      gut = b.erg === 'gut' || b.erg === 'bj';
+    e.classList.toggle('gut', gut);
+    if (b.erg === 'weg' || b.erg === 'zuviel') e.classList.add('raus');
+    jkMiene(i, gut ? 'cheer' : b.erg === 'gleich' ? 'check' : 'down', 2600);
+  });
+  const n = r.netto,
+    bj = r.h.some(h => h.erg === 'bj'),
+    bankWeg = Jack.zahl(r.d).t > 21;
+  // Ein Satz dazu: erst was der Tisch wissen will, dann was man lernen kann
+  let u = '';
+  if (r.held && r.held.dir) {
+    const wer = r.held.wer === 'ich' ? 'Deine letzte Karte' : `Die letzte Karte von ${jkName(r.held.wer)}`;
+    u = r.held.gut ? `${wer} hat die Bank zu Fall gebracht` : `${wer} hat die Bank gerettet`;
+  }
+  if (r.pat && (!u || r.pat.fehl > 0.12)) {
+    const t = r.pat.paar ? 'deinem Paar' : `${r.pat.w ? 'weicher ' : ''}${r.pat.t}`;
+    u = `Mit ${t} gegen ${jkZahlwort(Jack.wert(r.d[0]))} besser: ${JKZUG[r.pat.zug]}`;
+  }
+  if (!u && r.poker && !r.wette.some(a => a)) u = `Pokerwette: −${full(r.poker * r.wette.length)}`;
+  const mehr = Math.abs(n) >= r.e * 3;
+  jkMeld(n > 0 ? `+${full(n)}` : n < 0 ? `−${full(-n)}` : 'Einsatz zurück', u, n > 0 ? 'gut' : n < 0 ? 'weg' : '');
+  // Chips wandern: erst von der Kasse zu deiner Hand, dann zu dir. Verlorenes holt die Bank
+  const geldXY = jkMitte($('jkgeld'));
+  let hat = 0;
+  r.h.forEach((h, i) => {
+    const e = o.H[i],
+      da = jkMitte(e.querySelector('.jkbet')),
+      wert = Math.abs(h.aus - h.e),
+      zahl = Math.max(3, Math.min(12, Math.round(2 + Math.log2(1 + wert / r.e) * 4)));
+    if (!wert || calm) return;
+    if (h.aus > h.e) {
+      hat = Math.max(hat, zahl);
+      o.fx.los('chips', { von: jkKasseXY(), zu: da, n: zahl, farben: jkBunt(wert) });
+      setTimeout(() => jkO === o && o.fx.los('chips', { von: da, zu: geldXY, n: zahl, farben: jkBunt(wert), flug: 0.55 }), 620);
+    } else o.fx.los('chips', { von: da, zu: jkKasseXY(), n: Math.min(5, zahl), farben: jkBunt(wert), flug: 0.42 });
+  });
+  if (hat) {
+    sfx('j_chips', hat);
+    setTimeout(() => jkO === o && sfx('j_chips', hat), 660);
+  }
+  sfx(n > 0 ? 's_gewinn' : n < 0 ? 'j_weg' : 's_zurueck', bj || mehr ? 2 : 1);
+  if (n > 0) {
+    const sieger = o.H[r.h.findIndex(h => h.aus > h.e)] || o.H[0];
+    vibr(bj ? [30, 40, 90] : 25);
+    // Blackjack und große Gewinne: dein eigener Siegeffekt, sonst regnet es Gold
+    if ((bj || mehr) && !jkSieg(sieger) && !calm) goldregen($('jkgold'), mehr ? 3000 : 1900, mehr ? 60 : 34, () => jkO === o);
+    if (s.folge >= 3) {
+      const w = jkWo(sieger),
+        stufe = s.folge >= 8 ? 3 : s.folge >= 5 ? 2 : 1;
+      setTimeout(() => {
+        if (!nun()) return;
+        sfx('j_feuer', stufe);
+        if (!calm) o.fxh.los('feuer', { x: w.x, y: w.y + w.h * 0.5, b: w.b * 1.5, stufe });
+      }, 260);
+    }
+    if (s.folge >= 6) melden('jack', s.folge);
+  } else if (n < 0) jkWackel($('jkh'), o.u * 0.35);
+  // Wer redet? Höchstens einer von der Bank und einer vom Tisch
+  if (r.held && r.held.dir && r.nb.some((_, i) => s.tisch.nb[i] !== r.held.wer)) {
+    const i = s.tisch.nb[0] === r.held.wer ? 1 : 0;
+    jkSag(i, r.held.gut ? 'd' : 's');
+  } else if (Math.random() < 0.35) {
+    const i = Math.random() < 0.5 ? 0 : 1,
+      b = r.nb[i];
+    jkSag(i, bankWeg ? 'd' : b.erg === 'gut' || b.erg === 'bj' ? 'g' : b.erg === 'zuviel' ? 'z' : '');
+  }
+  if (!bankWeg && !Jack.istBj(r.d)) {
+    const k = bj ? 'dubj' : n > 0 ? (s.folge >= 3 ? 'folge' : 'gut') : n < 0 ? 'bank' : 'gleich';
+    if (bj || Math.random() < 0.4) jkSag('bank', k);
+    jkMiene('bank', n > 0 ? 'check' : n < 0 ? 'glad' : 'wait', 2200);
+  }
+  const ab = o.zeig,
+    ziel = purse.chips;
+  o.ph = 'fertig';
+  o.sperr = false;
+  o.eil = false;
+  jkEinsatzPruefen();
+  jkSichern();
+  jkSetzen();
+  if (ziel !== ab && !calm) {
+    const t0 = performance.now(),
+      ms = 450;
+    await new Promise(ok =>
+      (function f(t) {
+        if (!nun()) return ok();
+        const q = Math.min(1, Math.max(0, (t - t0) / ms));
+        jkGeld(Math.round(ab + (ziel - ab) * (1 - (1 - q) ** 2)));
+        if (q < 1) requestAnimationFrame(f);
+        else ok();
+      })(t0)
+    );
+  }
+  if (jkO !== o || !nun()) return;
+  jkGeld(purse.chips);
+  jkBilanz();
+}
+/* ---------- Mischen ---------- */
+async function jkMischen(alt, vorher) {
+  const o = jkO,
+    b = $('jkbank'),
+    nun = () => jkO === o,
+    still = () => o.e.querySelectorAll('.jkspr').forEach(x => x.remove()),
+    q = alt && alt.z ? `, ${Math.round((100 * alt.g) / alt.z)} % deiner Züge waren richtig` : '';
+  sfx('j_misch');
+  jkMeld(
+    'Neuer Schuh',
+    alt
+      ? `Der letzte: ${alt.n} ${alt.n === 1 ? 'Runde' : 'Runden'}, ${alt.gew} gewonnen, ${alt.netto < 0 ? '−' : '+'}${fmt(Math.abs(alt.netto))}${q}`
+      : '312 Karten, frisch gemischt'
+  );
+  if (alt) {
+    // Ablösung: Der Alte verabschiedet sich und taucht ab, die Neue taucht auf
+    still();
+    jkSag('bank', 'tschau', false, vorher.bank);
+    await wait(jkT(1500));
+    if (!nun()) return;
+    still();
+    if (!calm)
+      await b.animate([{ transform: 'none' }, { transform: 'translateY(105%)' }], { duration: 380, easing: 'ease-in' }).finished.catch(() => 0);
+    if (!nun()) return;
+  }
+  jkLeuteMalen();
+  if (alt && !calm) b.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,1.3,.4,1)' });
+  jkSchuh();
+  $('jkschuh').querySelector('small').textContent = `noch ${Jack.KARTEN} Karten`;
+  if (alt) jkSag('bank', 'hallo');
+  o.schuhe = (o.schuhe || 0) + 1;
+  if (o.schuhe === 3) toast('Zwei Schuhe am Stück. Kurze Pause? Deine Chips laufen nicht weg.');
+  await wait(jkT(alt ? 1900 : 900));
+  if (nun()) jkMeld('');
+}
+/* ---------- Nach dem Wiederkommen ---------- */
+function jkWeiter() {
+  const o = jkO,
+    r = life.jack.r,
+    my = ++o.lauf,
+    nun = () => jkO === o && o.lauf === my,
+    lege = (z, c, zu, quer) => {
+      const e = jkKarteEl(c, zu);
+      if (quer) e.classList.add('quer');
+      z.append(e);
+    };
+  r.nb.forEach((b, i) => {
+    const e = jkNbEl(i);
+    b.k.forEach(c => lege(e.querySelector('.jkk'), c));
+    jkSum(e, b.k, Jack.zahl(b.k).t > 21 ? 'zuviel' : '');
+    e.classList.toggle('raus', Jack.zahl(b.k).t > 21);
+    e.querySelector('small').textContent = fmt(b.e);
+  });
+  lege($('jkd').querySelector('.jkk'), r.d[0]);
+  lege($('jkd').querySelector('.jkk'), null, true);
+  jkSum($('jkd'), [r.d[0]]);
+  r.h.forEach(h => {
+    const e = jkHandEl(h);
+    o.H.push(e);
+    $('jkh').append(e);
+    h.k.forEach((c, i) => lege(e.querySelector('.jkk'), h.z && i === 2 ? null : c, h.z && i === 2, h.z && i === 2));
+    if (h.z) jkSum(e, `${Jack.zahl(h.k.slice(0, 2)).t} + ?`);
+    else jkPruefeHand(e, h);
+    if (!h.t && Jack.istBj(h.k)) jkMarke(e, 'Blackjack!', 'bj');
+  });
+  jkPasst();
+  jkMeld('', 'Hier warst du stehen geblieben');
+  setTimeout(() => nun() && jkMeld(''), 2500);
+  if (r.ph === 'vers') jkVers(nun);
+  else jkDran();
+}
+/* ---------- Trinkgeld ---------- */
+function jkTrinkgeld() {
+  const o = jkO,
+    n = jkMuenzen()[0];
+  if (!o || o.ph === 'vers' || o.sperr) return;
+  if (purse.chips < n * 2) return;
+  if (!(o.tip > Date.now())) {
+    o.tip = Date.now() + 4000;
+    jkMiene('bank', 'hope', 3500);
+    jkSag('bank', 'frag', true);
+    return jkMeld('', `Trinkgeld: ${full(n)} Chips`);
+  }
+  o.tip = 0;
+  purse.chips -= n;
+  jkSichern();
+  jkEinsatzPruefen();
+  jkGeld(o.zeig - n);
+  jkBilanz();
+  jkMeld('');
+  sfx('chip', 4);
+  jkMiene('bank', 'cheer', 3000);
+  jkSag('bank', 'tip', true);
+  if (o.ph === 'setzen' || o.ph === 'fertig') jkSetzen(o.ph === 'setzen');
+}
+/* ---------- Regeln, Spickzettel, Zählen, Zahlen ---------- */
+const jkTafel = (html, k = '') => {
+  const d = document.createElement('div');
+  d.className = 'sltafel jkt ' + k;
+  d.innerHTML = `<div>${html}</div>`;
+  jkO.e.append(d);
+  return d;
+};
+// Basisstrategie als drei Tafeln, aus Jack.rat gerechnet
+function jkSpick() {
+  const up = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    K = v => (v === 11 ? 48 : (v - 2) * 4),
+    B = { karte: 'K', halten: 'H', doppelt: 'V', teilen: 'T' },
+    zeile = (name, a, b, paar) =>
+      `<tr><th>${name}</th>${up
+        .map(u => {
+          const z = Jack.rat([K(a), K(b) + 1], K(u), { doppelt: true, teilen: paar }).zug;
+          return `<td class="${z}">${B[z]}</td>`;
+        })
+        .join('')}</tr>`,
+    tab = (t, l) =>
+      `<table><caption>${t}</caption><tr><th>Bank</th>${up.map(u => `<th>${u === 11 ? 'A' : u}</th>`).join('')}</tr>${l.join('')}</table>`;
+  return `<div class="jkspick">${tab('Deine Summe', [
+    zeile('bis 8', 3, 5),
+    zeile('9', 4, 5),
+    zeile('10', 4, 6),
+    zeile('11', 5, 6),
+    zeile('12', 10, 2),
+    zeile('13, 14', 10, 3),
+    zeile('15, 16', 10, 6),
+    zeile('ab 17', 10, 7)
+  ])}${tab('Mit Ass', [zeile('A 2', 11, 2), zeile('A 3', 11, 3), zeile('A 4, 5', 11, 4), zeile('A 6', 11, 6), zeile('A 7', 11, 7), zeile('A 8, 9', 11, 8)])}${tab(
+    'Paare',
+    [
+      zeile('2, 3, 7', 2, 2, true),
+      zeile('4', 4, 4, true),
+      zeile('5', 5, 5, true),
+      zeile('6', 6, 6, true),
+      zeile('8, A', 8, 8, true),
+      zeile('9', 9, 9, true),
+      zeile('10', 10, 10, true)
+    ]
+  )}</div><p class="jkleg"><span class="karte">K</span>Karte<span class="halten">H</span>Halten<span class="doppelt">V</span>Verdoppeln, sonst Karte<span class="teilen">T</span>Teilen</p>`;
+}
+function jkInfo(seite = 0) {
+  const o = jkO;
+  if (!o || (o.sperr && !o.info)) return;
+  sfx('tap');
+  if (o.info) o.info.remove();
+  const s = life.jack,
+    Q = Jack.QUOTE,
+    de = (x, n = 1) => x.toLocaleString('de-DE', { maximumFractionDigits: n }),
+    schalter = (id, an, t, u) => `<button class="jksw" id="${id}" aria-pressed="${an}"><span><b>${t}</b><small>${u}</small></span><i></i></button>`,
+    kk = (c, cl = '') => `<span class="${cl}">${card(c)}</span>`;
+  const SEITEN = [
+    () =>
+      `<ul class="jkregel"><li><div class="jkbsp">${kk(48)}${kk(45)}</div><p><b>Näher an 21 als die Bank</b>Aber nie darüber, sonst ist dein Einsatz sofort weg. Bilder zählen 10, ein Ass 1 oder 11. Ass und Zehn auf Anhieb sind ein Blackjack und zahlen 3 zu 2.</p></li><li><div class="jkbsp">${kk(32)}${kk(-1)}</div><p><b>Die Bank hat keine Wahl</b>Bis 16 muss sie ziehen, ab 17 bleibt sie stehen. Bei einer 4, 5 oder 6 überkauft sie sich am öftesten.</p></li><li><div class="jkbsp">${kk(12)}${kk(21)}${kk(-1, 'quer')}</div><p><b>Verdoppeln und Teilen</b>Verdoppeln: doppelter Einsatz, genau eine Karte. Sie bleibt verdeckt, bis die Bank fertig ist, dann deckst du sie selbst auf. Teilen: aus einem Paar werden zwei Hände.</p></li><li><div class="jkbsp">${kk(28)}${kk(32)}${kk(36)}</div><p><b>Pokerwette</b>Deine zwei Karten und die offene der Bank ergeben ein Blatt: Flush 5 zu 1, Straße 10, Drilling 30, Straight Flush 40, Drilling in einer Farbe 100 zu 1.</p></li></ul>`,
+    () => jkSpick() + schalter('jksrat', opts.jack.rat, 'Tipps immer zeigen', 'An jedem Knopf steht, was er im Schnitt bringt'),
+    () =>
+      `<div class="jkzaehl"><div><b class="p">+1</b><div>${[0, 5, 10, 15, 16].map(c => kk(c)).join('')}</div></div><div><b>0</b><div>${[20, 25, 30].map(c => kk(c)).join('')}</div></div><div><b class="m">−1</b><div>${[32, 37, 42, 47, 48].map(c => kk(c)).join('')}</div></div></div><p>Der Schuh ist echt: 312 Karten, erst nach etwa drei Vierteln wird gemischt. Sind viele kleine Karten weg, bleiben Zehner und Asse übrig, und das ist gut für dich. Zähle jede offene Karte mit und teile durch die Decks, die noch im Schuh sind. Ab etwa +2 je Deck bist du im Vorteil: Dann mehr setzen. Im echten Casino fliegst du dafür raus, hier nicht.</p>${schalter('jksz', opts.jack.zaehl, 'Zähler anzeigen', 'Steht dann am Schuh, zum Lernen und Kontrollieren')}`,
+    () =>
+      `<div class="slzahlen"><div><b>${de(100 - Q.haus)} %</b><span>kommen mit bestem Spiel auf Dauer zurück. So gut ist sonst kaum ein Spiel im Casino.</span></div><div><b>${Q.gew} : ${Q.verl}</b><span>So viele von 100 Händen gewinnst und verlierst du. ${Q.gleich} gehen unentschieden aus.</span></div><div><b>1 von ${Q.bj}</b><span>Händen ist ein Blackjack.</span></div><div><b>${Q.bank} %</b><span>So oft überkauft sich die Bank. Zeigt sie eine 6, sind es ${Math.round(100 * Jack.tafel(6).ende[22])} %.</span></div></div><div class="slecht"><p><span>Pokerwette: kommt auf Dauer zurück</span><b>${de(100 - Q.poker)} %</b></p><p><span>Automat Blattgold zum Vergleich</span><b>${de(100 * Slot.QUOTE.summe)} %</b></p></div><p class="klein">Regeln wie an guten Tischen in Las Vegas: sechs Decks, Bank steht bei jeder 17, Verdoppeln immer und auch nach dem Teilen, geteilte Asse bekommen eine Karte. ${s.zuege >= 10 ? `Du bisher: ${full(s.n)} Runden, ${Math.round((100 * s.gut) / s.zuege)} % deiner Züge waren richtig, beste Serie ${s.best}. ${s.fehl / s.zuege > 0.002 ? `Deine Fehler kosten im Schnitt ${de((100 * s.fehl) / s.zuege)} Chips je 100 Einsatz.` : 'Besser geht es kaum.'}` : ''}</p>`
+  ];
+  const d = jkTafel(
+    `<header><div class="slreiter">${['So geht’s', 'Spickzettel', 'Zählen', 'Ehrliche Zahlen'].map((t, i) => `<button aria-pressed="${i === seite}">${t}</button>`).join('')}</div><button class="set" aria-label="Schließen">✕</button></header><div class="slseite">${SEITEN[seite]()}</div>`,
+    'info'
+  );
+  o.info = d;
+  const zu = () => {
+    sfx('tap');
+    d.remove();
+    o.info = null;
+  };
+  d.querySelector('.set').onclick = zu;
+  d.onclick = v => v.target === d && zu();
+  d.querySelectorAll('.slreiter button').forEach((x, i) => (x.onclick = () => jkInfo(i)));
+  const um = (id, k, f) => {
+    if ($(id))
+      $(id).onclick = () => {
+        opts.jack[k] = !opts.jack[k];
+        $(id).setAttribute('aria-pressed', opts.jack[k]);
+        sfx('tap');
+        save();
+        f();
+      };
+  };
+  um('jksz', 'zaehl', jkSchuh);
+  um('jksrat', 'rat', () => o.ph === 'zug' && jkDran());
+}
 /* ---------- Kassenbon beim Verlassen des Tisches ----------
    Fasst den Besuch zusammen: Hände, Pots, beste Hand, Ergebnis. Mitgezählt wird in trophies() nach jeder echten Hand, der Stand liegt am Tisch selbst (S.bon) */
 const bonNeu = () => ({ t: Date.now(), h: 0, w: 0, pot: 0, s: 0, n: '' });
@@ -16984,6 +18542,7 @@ function plTut() {
   if (opts.unsicht) return '-';
   if (cur) return cur.watt ? 'watten' : cur.art || 'poker';
   if ($('slot')) return 'slot';
+  if ($('jack')) return 'jack';
   if (!$('setup').hidden || !S) return 'club';
   if (S.watt) return 'watten';
   if (train()) return opts.sub === 'story' ? 'story' : 'lernen';
@@ -18568,13 +20127,15 @@ function slGross(t, u, nun) {
   setTimeout(weg, calm ? 1500 : 3400);
 }
 /* Blattgold-Flocken rieseln, sie drehen sich und blitzen dabei */
-function slFlocken(ms, n) {
-  if (calm || !slO) return;
-  const cv = $('slfx'),
-    c = cv.getContext('2d'),
+const slFlocken = (ms, n) => {
+  const o = slO;
+  if (o) goldregen($('slfx'), ms, n, () => slO === o);
+};
+function goldregen(cv, ms, n, nun) {
+  if (calm) return;
+  const c = cv.getContext('2d'),
     t0 = performance.now(),
-    nr = (slO.fx = (slO.fx || 0) + 1),
-    o = slO;
+    nr = (cv.nr = (cv.nr || 0) + 1);
   cv.width = W;
   cv.height = H;
   if (sparsam()) n = Math.round(n / 2);
@@ -18589,7 +20150,8 @@ function slFlocken(ms, n) {
   }));
   let vor = t0;
   (function f(t) {
-    if (slO !== o || o.fx !== nr) return;
+    if (cv.nr !== nr) return;
+    if (!nun()) ms = Math.min(ms, t - t0);
     const dt = Math.min(0.05, Math.max(0, (t - vor) / 1000)),
       alt = t - t0;
     vor = t;
@@ -19032,7 +20594,8 @@ async function spielAnsage() {
   await wait(calm ? 300 : 1500);
 }
 /* ---------- Spielesaal: hier stehen alle Spiele ----------
-   Ein neues Spiel (zum Beispiel Blackjack) braucht nur einen Eintrag in SPIELE: id, name, kurz, regeln, bild, farbe [dunkel, hell], dazu los() und wenn es online geht netz(). Den Rest macht diese Seite */
+   Ein neues Spiel braucht nur einen Eintrag in SPIELE: id, name, kurz, regeln, bild, farbe [dunkel, hell].
+   Spiele gegen das Haus (Automat, Blackjack) haben dazu auf() zum Öffnen, start und klein für den Knopf und marke() für das Schildchen. Den Rest macht diese Seite */
 const kbild = (x, y, w, dreh, t, s, o = '') => {
     // kleine Karte für die Bilder, x/y Mitte
     const h = w * 1.4,
@@ -19054,8 +20617,30 @@ const SPIELE = [
       'Drei Truhen bringen <b>Freispiele</b> mit klebenden Jokern.',
       'Fünf <b>Goldkarten</b> ergeben ein Pokerblatt.'
     ],
+    start: 'An den Automaten',
+    klein: 'ab 100 Chips je Drehung',
+    marke: () => (life.slot && life.slot.frei ? 'Freispiele warten' : ''),
+    auf: () => slotAuf(),
     get bild() {
       return SLBILD;
+    }
+  },
+  {
+    id: 'jack',
+    name: 'Blackjack',
+    kurz: 'Näher an 21 als die Bank.',
+    farbe: ['#4a0916', '#d8445c'],
+    regeln: [
+      'Näher an <b>21</b> als die Bank, aber nie darüber.',
+      'Verdoppelte Karten deckst du am Ende <b>selbst auf</b>.',
+      'Mit <b>Pokerwette</b>, Tipps und einem echten Schuh zum Mitzählen.'
+    ],
+    start: 'An den Tisch',
+    klein: 'ab 100 Chips je Hand',
+    marke: () => (life.jack && life.jack.r && life.jack.r.ph !== 'fertig' ? 'läuft' : life.jack && life.jack.n ? '' : 'neu'),
+    auf: () => jackAuf(),
+    get bild() {
+      return jkBild();
     }
   },
   {
@@ -19193,8 +20778,9 @@ const SPIELE = [
     )
   }
 ];
-const spielVon = id => SPIELE.find(x => x.id === (id || 'holdem')) || SPIELE[0],
-  istPoker = id => id !== 'watten' && id !== 'slot';
+const spielVon = id => SPIELE.find(x => x.id === (id || 'holdem')) || SPIELE.find(x => x.id === 'holdem'),
+  istHaus = id => !!spielVon(id).auf, // gegen das Haus, ohne Online-Tisch
+  istPoker = id => id !== 'watten' && !istHaus(id);
 // Spielesaal-Knopf im Clubraum
 const SAALBILD =
   '<svg viewBox="0 0 40 40"><g transform="rotate(-12 14 23)"><rect x="4" y="10" width="17" height="25" rx="2.500" fill="#fbf4e2" stroke="#8a5d1c"/><path d="M12.500 28c-7-5-6-11-2.500-11 1.500 0 2.500 1.300 2.500 2.200 0-.900 1-2.200 2.500-2.200 3.500 0 4.500 6-2.500 11z" fill="#c8202f"/></g><g transform="rotate(10 27 20)"><rect x="19" y="8" width="17" height="17" rx="3.500" fill="#c8202f" stroke="#7d1420"/><g fill="#fff"><circle cx="23.500" cy="12.500" r="1.700"/><circle cx="31.500" cy="12.500" r="1.700"/><circle cx="27.500" cy="16.500" r="1.700"/><circle cx="23.500" cy="20.500" r="1.700"/><circle cx="31.500" cy="20.500" r="1.700"/></g></g></svg>';
@@ -19227,17 +20813,17 @@ function saalZeigen(neu) {
   const L = SPIELE.filter(x => !saalZiel || istPoker(x.id)),
     x = spielVon(saalWahl),
     g = games.play && !games.play.paid ? games.play : null,
-    laeuft = !saalZiel && x.id !== 'watten' && x.id !== 'slot' && g && (g.mix ? 'mix' : g.art || 'holdem') === x.id,
+    laeuft = !saalZiel && istPoker(x.id) && g && (g.mix ? 'mix' : g.art || 'holdem') === x.id,
     st = STAKES[opts.stake],
     n = Math.min(opts.picks.length, istPoker(x.id) && x.id !== 'holdem' ? P.MAXLEUTE - 1 : 9);
   const kacheln = L.map(
     y =>
-      `<button class="spk ${y.id === 'slot' ? 'breit' : ''}" data-id="${y.id}" aria-pressed="${y.id === x.id}" style="--f1:${y.farbe[0]};--f2:${y.farbe[1]}">${y.bild}<b>${y.name}</b>${y.id === 'slot' ? `<i class="neu">${life.slot && life.slot.frei ? 'Freispiele warten' : 'neu'}</i>` : !saalZiel && y.id !== 'watten' && g && (g.mix ? 'mix' : g.art || 'holdem') === y.id && g.handNo ? '<i>läuft</i>' : ''}</button>`
+      `<button class="spk ${y.auf ? 'haus' : ''}" data-id="${y.id}" aria-pressed="${y.id === x.id}" style="--f1:${y.farbe[0]};--f2:${y.farbe[1]}">${y.bild}<b>${y.name}</b>${y.auf ? (y.marke() ? `<i class="neu">${y.marke()}</i>` : '') : !saalZiel && y.id !== 'watten' && g && (g.mix ? 'mix' : g.art || 'holdem') === y.id && g.handNo ? '<i>läuft</i>' : ''}</button>`
   ).join('');
   const rechts = `<div class="spb" style="--f1:${x.farbe[0]};--f2:${x.farbe[1]}">${x.bild}</div><h2>${x.name}</h2><ul>${x.regeln.map(r => `<li>${r}</li>`).join('')}</ul><div class="spl">${
     saalZiel
       ? '<button class="act go" id="spgo">Dieses Spiel nehmen</button>'
-      : `<button class="act go" id="spgo">${x.id === 'slot' ? 'An den Automaten' : x.id === 'watten' ? 'Ins Wirtshaus' : laeuft ? 'Weiterspielen' : 'Spielen'}<small>${x.id === 'slot' ? 'ab 100 Chips je Drehung' : x.id === 'watten' ? 'Partie, Story, Üben' : laeuft ? `Hand ${g.handNo}, ${fmt(g.players[0].stack)} Chips` : `${n} Gegner, ${st.name}`}</small></button>${window.Net && x.id !== 'slot' ? '<button class="act call" id="spnetz">Mit Freunden<small>Online-Tisch</small></button>' : ''}`
+      : `<button class="act go" id="spgo">${x.auf ? x.start : x.id === 'watten' ? 'Ins Wirtshaus' : laeuft ? 'Weiterspielen' : 'Spielen'}<small>${x.auf ? x.klein : x.id === 'watten' ? 'Partie, Story, Üben' : laeuft ? `Hand ${g.handNo}, ${fmt(g.players[0].stack)} Chips` : `${n} Gegner, ${st.name}`}</small></button>${window.Net && !x.auf ? '<button class="act call" id="spnetz">Mit Freunden<small>Online-Tisch</small></button>' : ''}`
   }</div>`;
   if (neu || !e.firstChild) {
     e.innerHTML = `<header><button class="set" id="spzu" aria-label="Zurück">${PFEIL}</button><h1>${saalZiel ? 'Was wollt ihr spielen?' : 'Spielesaal'}</h1>${saalZiel ? '' : `<button class="spinfo kurz" id="splauf" aria-pressed="${opts.laufen !== false}"><span><b>All-in mehrmals laufen lassen</b></span><i></i></button>`}<span class="geld">${tower('#d9a02b', 2)}${purse.chips >= 1e9 ? fmt(purse.chips) : full(purse.chips)}</span></header><div class="spregal">${kacheln}</div><div class="sprechts">${rechts}</div>`;
@@ -19289,9 +20875,9 @@ function saalZeigen(neu) {
     };
 }
 function spielLos(id, weiter) {
-  if (id === 'slot') {
+  if (istHaus(id)) {
     if (cur) return toast('Du sitzt noch an einem Online-Tisch');
-    return slotAuf();
+    return spielVon(id).auf();
   }
   if (id === 'watten') {
     saalZu();
@@ -24255,7 +25841,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798828304"></script>
+<script src="install.js?v=1798845962"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
