@@ -58,7 +58,16 @@
   const wuerfel = n => Math.floor(P.rnd() * n),
     fenster = (w, s) => [w[s], w[(s + 1) % N], w[(s + 2) % N]];
   const grenze = chips => EINSATZ.reduce((a, e) => (e * TEIL <= chips ? e : a), chips >= EINSATZ[0] ? EINSATZ[0] : 0),
-    vorschlag = chips => EINSATZ.reduce((a, e) => (e * 200 <= chips ? e : a), EINSATZ[0]);
+    /* Einsatz passend zum Level, Maßstab ist der Preis der Wochen-Rangliste (Career.weekPay): ein Fünfundsiebzigstel davon.
+       Level 1: 500, Level 11: 10.000, Level 25: 50.000, Level 50: 200.000. Die Quote bleibt gleich, denn jeder Gewinn ist ein Vielfaches davon */
+    richt = lv => EINSATZ.reduce((a, e) => (e * 75 <= 54000 + 6000 * lv ** 2 ? e : a), EINSATZ[0]),
+    // Womit man anfängt: der Einsatz des Levels, aber nie mehr als ein Zweihundertstel der Chips (150 Drehungen kosten damit an 19 von 20 Abenden weniger als die Hälfte)
+    vorschlag = (chips, lv) => EINSATZ.reduce((a, e) => (e * 200 <= chips && e <= richt(lv) ? e : a), EINSATZ[0]),
+    // Das nächste Level, auf dem der passende Einsatz steigt, sonst 0
+    steigt = (lv, max = 50) => {
+      for (let l = lv + 1; l <= max; l++) if (richt(l) > richt(lv)) return l;
+      return 0;
+    };
   const neu = () => ({ n: 0, ein: 0, aus: 0, treffer: 0, serien: 0, blatt: [], frei: null, best: null, arten: [0, 0, 0, 0, 0, 0, 0] });
   // Gespeichertes prüfen: Ein kaputter Stand darf den Automaten nicht sperren
   function stand(life) {
@@ -397,6 +406,8 @@
     BLATTNAME,
     EINSATZ,
     TEIL,
+    richt,
+    steigt,
     ICH,
     JOKER,
     TRUHE,

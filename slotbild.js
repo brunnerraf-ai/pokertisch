@@ -718,7 +718,7 @@
       });
     }
     /* Eine Drehung zeigen. ziel: { halt, feld, klebt (vorher), maske (nachher) }, lang: je Walze zusätzliche Zeit in ms (Spannung), halten(r) beim Anhalten */
-    function dreh(ziel, { schnell = false, lang = [0, 0, 0, 0, 0], halten = () => {} } = {}) {
+    function dreh(ziel, { lang = [0, 0, 0, 0, 0], halten = () => {} } = {}) {
       hell = null;
       karte = null;
       huepf = [];
@@ -742,8 +742,8 @@
             pos: alt.pos === undefined ? ziel.halt[r] + 7 : alt.pos,
             v: 0,
             halt: ziel.halt[r],
-            ab: t + r * (schnell ? 0 : 35),
-            stopp: t + (schnell ? 420 + r * 60 : 900 + r * 260) + extra,
+            ab: t + r * 35,
+            stopp: t + 960 + r * 300 + extra, // die letzte Walze steht nach 2,5 Sekunden, so lange wie an echten Automaten mindestens
             lang: lang[r],
             aus: false,
             da: false,

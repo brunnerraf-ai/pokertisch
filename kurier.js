@@ -6,7 +6,7 @@
     [
       '2027-01-02',
       'Blattgold hat jetzt Zug',
-      'Den Hebel ziehst du jetzt von Hand. Neu sind Jokerregen, Goldmünzen und eine große Show ab dem zehnfachen Einsatz.'
+      'Den Hebel ziehst du jetzt von Hand. Neu sind Jokerregen, eine große Gewinnshow und Einsätze passend zum Level.'
     ],
     [
       '2027-01-02',
