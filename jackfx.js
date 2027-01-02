@@ -1,4 +1,5 @@
-/* Effekte am Blackjack-Tisch, alles auf einer Leinwand (#jkfx). Kennt keine Regeln: 20_jack.js sagt, was wo passiert, sound.js hat zu jedem Namen den Ton j_<name>.
+/* Effekte für die Spiele gegen das Haus: hier die vom Blackjack-Tisch, die vom Automaten stehen in slotfx.js und melden sich bei FX an. Alles auf einer Leinwand (#jkfx).
+   Kennt keine Regeln: 20_jack.js sagt, was wo passiert, sound.js hat zu jedem Namen den Ton j_<name>.
    chips fliegen, platzt (Karten der Bank zerspringen), strahlen (Blackjack), ring (Verdoppeln), schnitt (Teilen), feuer (Siegesserie), glanz (21), dunkel (Blackjack der Bank).
    Jede Bank geht auf ihre Art unter: fleder Dracula, sand Kleopatra, kurz BEN-7, kanone Rubina, mehl Gerda.
    Die Leinwand läuft nur, solange etwas zu sehen ist. Koordinaten in Bildpunkten des Tisches */
@@ -161,7 +162,7 @@
           dx: zw(-1.6, 1.6) * u,
           dy: zw(-0.8, 0.8) * u,
           w: zw(7, 13),
-          f: o.farben[i % o.farben.length],
+          f: o.gold ? '' : o.farben[i % o.farben.length],
           da: false
         }));
       return {
@@ -189,7 +190,7 @@
             c.beginPath();
             c.arc(0, r * 0.25, r, 0, TAU);
             c.fill();
-            c.drawImage(muenze(p.f), -r, -r, 2 * r, 2 * r);
+            c.drawImage(o.gold ? root.Jackfx.H.gold() : muenze(p.f), -r, -r, 2 * r, 2 * r);
             c.restore();
           });
         }
@@ -851,5 +852,5 @@
       }
     };
   }
-  root.Jackfx = { neu, FX, BANK };
+  root.Jackfx = { neu, FX, BANK, H: { zw, cl, glut, wolke, strahl, stern, teile, ringMal, bild, blatt } };
 })(globalThis);

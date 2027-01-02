@@ -26,7 +26,12 @@
     turn: 1.15,
     d_tick: 2.6,
     d_blitz: 1.5,
-    s_stopp: 1.5,
+    s_stopp: 1.8,
+    s_rast: 4.5,
+    s_griff: 7,
+    s_zaehl: 7,
+    s_zug: 1.6,
+    s_feder: 1.3,
     s_herz: 1.5,
     s_lauf: 1.5,
     s_leg: 1.7,
@@ -286,6 +291,8 @@
     [1790, 0.3, 5],
     [2300, 0.13, 4]
   ];
+  let motiv = 0,
+    akkord = -1;
   let KNOCKS = null;
   function knocks() {
     if (KNOCKS && KNOCKS.rate === AC.sampleRate) return KNOCKS;
@@ -665,16 +672,145 @@
       thud(0.2, 0.35, 120);
       wood(300, 0.34, 0.25);
     },
-    s_lauf: (d = 1.6) => {
-      noise(0.06, d, 0.085, 'bandpass', 620, { to: 760, a: 0.2, q: 0.9 });
-      for (let t = 0.12; t < d; t += 0.066) wood(520 + R() * 60, t, 0.055);
+    // Hebel von Hand: anfassen, einrasten (k = 1 bis 9), unten auslösen, zurückfedern
+    s_griff: () => {
+      wood(260, 0, 0.3);
+      noise(0, 0.03, 0.25, 'bandpass', 1900, { q: 1.2 });
     },
-    s_stopp: (r = 0) => {
-      thud(0, 0.42, 92 + r * 7);
-      wood(620 + r * 70, 0.004, 0.55); // hoch genug für kleine Lautsprecher
-      wood(1240 + r * 140, 0.02, 0.22);
-      osc('triangle', 760 + r * 85, 0, 0.16, 0.26, { to: 700 + r * 80, a: 0.002 });
+    s_rast: (k = 1) => {
+      wood(620 + k * 55, 0, 0.42);
+      noise(0, 0.018, 0.5, 'bandpass', 2400 + k * 130, { q: 1.6 });
+      osc('triangle', 300 + k * 28, 0, 0.07, 0.2, { a: 0.002 });
+    },
+    s_zug: () => {
+      thud(0, 0.95, 74);
+      clack(0, 0.9);
+      wood(210, 0.005, 0.6);
+      noise(0, 0.12, 0.8, 'bandpass', 1500, { to: 600, q: 0.8 });
+      osc('sine', 1245, 0.01, 0.5, 0.16, { a: 0.002, wet: 1 });
+      osc('sine', 1865, 0.012, 0.35, 0.05, { a: 0.002, wet: 1 });
+    },
+    s_feder: (x = 1) => {
+      for (let i = 0; i < 7; i++) osc('triangle', 300 - i * 16, 0.02 + i * 0.045, 0.06, 0.11 * x * (1 - i / 9), { to: 420 - i * 22, a: 0.004 });
+      wood(480, 0.3, 0.3 * x);
+    },
+    // Lauf der Walzen: Surren und dazu ein kleines Motiv in C-Dur, wie es echte Automaten spielen. Jedes Mal eine andere der vier Folgen
+    s_lauf: (d = 1.6) => {
+      noise(0.06, d, 0.07, 'bandpass', 620, { to: 760, a: 0.2, q: 0.9 });
+      const M = [
+          [523, 659, 784, 1047, 784, 659],
+          [392, 523, 659, 784, 659, 523],
+          [440, 523, 659, 880, 659, 523],
+          [349, 440, 523, 698, 523, 440]
+        ],
+        m = M[(motiv = (motiv + 1 + Math.floor(R() * 2)) % 4)];
+      for (let t = 0.12, i = 0; t < d; t += 0.105, i++) {
+        mallet(m[i % 6], t, 0.062, 0.2);
+        if (i % 2 === 0) wood(520 + R() * 60, t, 0.05);
+        if (i % 6 === 0) osc('triangle', m[0] / 4, t, 0.3, 0.1, { a: 0.006, cut: [500, 200] });
+      }
+    },
+    // In den Freispielen trägt eine Folge von vier Akkorden durch die ganze Serie
+    s_nacht: (d = 1.9) => {
+      const A = [
+          [220, 440, 523, 659, 880],
+          [175, 349, 440, 523, 698],
+          [131, 523, 659, 784, 1047],
+          [196, 392, 494, 587, 784]
+        ][(akkord = (akkord + 1) % 4)],
+        F = [1, 2, 3, 4, 3, 2, 4, 3];
+      noise(0.05, d, 0.06, 'bandpass', 700, { to: 900, a: 0.2, q: 0.9 });
+      for (let t = 0.04, i = 0; t < d; t += 0.118, i++) {
+        mallet(A[F[i % 8]], t, 0.075, 0.32);
+        if (i % 4 === 0) {
+          osc('triangle', A[0] / 2, t, 0.34, 0.2, { a: 0.006, cut: [700, 220] });
+          thud(t, 0.22, 84);
+        }
+        if (i % 4 === 2) noise(t, 0.05, 0.16, 'highpass', 5200);
+      }
+      pad(A.slice(1, 4), 0, d, 0.022);
+    },
+    // n > 0: auf allen Walzen bis hier liegt noch dasselbe Symbol, der Ton steigt
+    s_stopp: (n = 0) => {
+      thud(0, 0.42, 92 + n * 7);
+      wood(620 + n * 60, 0.004, 0.55); // hoch genug für kleine Lautsprecher
+      wood(1240 + n * 120, 0.02, 0.22);
       noise(0, 0.07, 0.34, 'bandpass', 2300, { q: 0.8 });
+      if (n) {
+        const f = [523, 659, 784, 1047, 1319][Math.min(5, n) - 1];
+        mallet(f, 0.01, 0.15 + n * 0.02, 0.5);
+        if (n > 2) mallet(f * 1.5, 0.05, 0.1, 0.5);
+      }
+    },
+    s_klimper: (n = 8) => {
+      for (let i = 0; i < n; i++) {
+        const t = 0.55 + i * 0.045;
+        osc('sine', 2093 * 2 ** ((i % 5) / 12), t, 0.16, 0.075, { a: 0.002 });
+        glint(t, 0.07);
+        clack(t + 0.004, 0.3);
+      }
+    },
+    s_regen: () => {
+      noise(0, 0.9, 0.5, 'lowpass', 420, { to: 130 });
+      thud(0, 0.9, 56);
+      run([523, 622, 740, 880, 1047, 1245, 1480, 1760], 0.12, 0.06, 0.15, 0.4);
+      for (let i = 0; i < 5; i++) mallet([1568, 1319][i % 2], 0.7 + i * 0.085, 0.13, 0.18); // er kichert
+      osc('sawtooth', 110, 0.1, 1.5, 0.05, { to: 330, a: 1.2, cut: [300, 1900] });
+      for (let i = 0; i < 14; i++) glint(0.3 + i * 0.08, 0.05);
+    },
+    s_plumps: (k = 1) => {
+      thud(0, 0.85, 96);
+      osc('triangle', 180, 0, 0.2, 0.3, { to: 420 + k * 60, a: 0.004 });
+      mallet([784, 988, 1175, 1568][Math.min(4, k) - 1], 0.03, 0.24, 0.8);
+      for (let i = 0; i < 4; i++) glint(0.05 + i * 0.05, 0.07);
+    },
+    s_truhauf: (k = 1) => {
+      wood(330, 0, 0.5);
+      noise(0, 0.16, 0.4, 'bandpass', 700, { to: 1700, a: 0.05, q: 1.2 });
+      thud(0.05, 0.7, 80);
+      [0, 4, 7, 12].forEach((h, i) => mallet(523 * 2 ** ((h + (k - 1) * 2) / 12), 0.06 + i * 0.045, 0.19, 0.8));
+      for (let i = 0; i < 8; i++) glint(0.1 + i * 0.04, 0.06);
+    },
+    s_stufe: (k = 1) => {
+      thud(0, 1.1, 50);
+      noise(0, 0.4, 0.55, 'highpass', 2000);
+      const g = 2 ** (((k - 1) * 2) / 12);
+      pad(
+        [262, 330, 392, 523].map(f => f * g),
+        0,
+        1.3,
+        0.07
+      );
+      run(
+        [784, 1047, 1319, 1568].map(f => f * g),
+        0,
+        0.045,
+        0.18,
+        0.7
+      );
+    },
+    // Musik zur großen Gewinnshow, d Sekunden lang, wird immer dichter
+    s_jubel: (d = 3) => {
+      const C = [
+        [131, 523, 659, 784],
+        [196, 494, 587, 784],
+        [220, 523, 659, 880],
+        [175, 523, 698, 880]
+      ];
+      for (let t = 0.1, i = 0; t < d; t += 0.125, i++) {
+        const c = C[Math.floor(i / 4) % 4],
+          q = t / d;
+        mallet(c[1 + (i % 3)] * (q > 0.6 ? 2 : 1), t, 0.07 + 0.05 * q, 0.3);
+        if (i % 2 === 0) osc('triangle', c[0], t, 0.22, 0.2, { a: 0.005, cut: [800, 240] });
+        if (i % 4 === 0) thud(t, 0.4, 78);
+        if (i % 4 === 2) noise(t, 0.07, 0.26, 'highpass', 3600);
+      }
+      spill(0.3, d, Math.round(d * 9), 0.17);
+      hands(0.5, d + 0.8, Math.round(d * 26), 0.12);
+    },
+    s_zaehl: (q = 0) => {
+      osc('sine', 660 * 2 ** (q * 1.5), 0, 0.09, 0.3, { a: 0.002 });
+      wood(1300 + q * 900, 0, 0.1);
     },
     s_truhe: (k = 1) => {
       [0, 4, 7].forEach((h, i) => osc('sine', 523 * 2 ** ((h + (k - 1) * 3) / 12), i * 0.045, 0.7, 0.15, { a: 0.004, wet: 1 }));

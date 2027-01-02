@@ -2772,10 +2772,69 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vie
 .dreht .kugel{background:radial-gradient(circle at 34% 26%,#ffd0cb 0,#d94a53 22%,#94101f 55%,#4f0410 100%)}
 #slot>#slfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 #slot>.slflug{position:absolute;z-index:5;height:auto}
-.slgross{position:absolute!important;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse,#000c 0,#0000 70%);animation:slgross .5s cubic-bezier(.2,1.500,.4,1)}
-.slgross b{font-size:calc(var(--u)*11);line-height:1.150;padding:0 .1em .08em;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:#0000}
-.slgross span{font-size:calc(var(--u)*3);font-weight:700}
-@keyframes slgross{from{opacity:0;transform:scale(.500)}}
+/* Hebel: zieht man wirklich. Drei Pfeile laufen nach unten, solange er oben steht */
+.slhebel{touch-action:none;cursor:grab}
+.slhebel.fest{cursor:grabbing}
+.slhebel .pfeile{position:absolute;left:50%;bottom:calc(var(--u)*1.600);width:calc(var(--u)*3);translate:-50% 0;display:grid;justify-items:center;gap:calc(var(--u)*.300);z-index:1;pointer-events:none}
+.slhebel .pfeile u{width:calc(var(--u)*1.700);height:calc(var(--u)*1.700);border:solid #ffe28a;border-width:0 calc(var(--u)*.420) calc(var(--u)*.420) 0;rotate:45deg;margin-top:calc(var(--u)*-.700);opacity:.15;animation:slpfeil 1.2s infinite}
+.slhebel .pfeile u:nth-child(2){animation-delay:.16s}
+.slhebel .pfeile u:nth-child(3){animation-delay:.32s}
+@keyframes slpfeil{30%{opacity:1}65%{opacity:.15}}
+.dreht .pfeile,.nacht .pfeile,.slhebel.fest .pfeile{display:none}
+.slhebel .arm{z-index:0}
+.slhebel .kugel{z-index:2;will-change:transform}
+.slhebel.lernt:not(.fest)::after{content:"";position:absolute;left:58%;top:calc(var(--u)*7);width:calc(var(--u)*5);height:calc(var(--u)*6);z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 60'%3E%3Cpath d='M18 4c4 0 6 3 6 6v18l3-1c3-1 5 1 6 3 3-1 5 0 6 3 3 0 5 2 5 5v9c0 8-5 12-12 12h-5c-5 0-8-2-11-7L6 35c-2-3 0-6 3-6 2 0 3 1 4 3V10c0-3 2-6 5-6z' fill='%23fffdf5' stroke='%231a0c02' stroke-width='2.500'/%3E%3C/svg%3E") 50%/contain no-repeat;animation:slhand 1.7s cubic-bezier(.5,0,.4,1) infinite}
+.dreht .slhebel::after,.nacht .slhebel::after{display:none}
+@keyframes slhand{0%{opacity:0;transform:none}18%{opacity:1;transform:none}70%{opacity:1;transform:translateY(calc(var(--u)*11))}90%,100%{opacity:0;transform:translateY(calc(var(--u)*11))}}
+#slot>:is(#slvorn,#slhin){position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#slot>#slvorn{z-index:8}
+/* Im Stand blinken die Lämpchen gemächlich */
+#slot:not(.dreht):not(.nacht) .slrahmen i{animation:sllicht 1.5s steps(2,jump-none) infinite alternate}
+#slot:not(.dreht):not(.nacht) .slrahmen i+i{animation-direction:alternate-reverse}
+/* Jokerregen: es wird dunkel */
+#slot.wetter::before{opacity:.85}
+.slbanner{position:absolute!important;left:0;right:0;top:34%;z-index:7;display:grid;justify-items:center;pointer-events:none;animation:slban 1.75s both}
+.slbanner b{padding:.06em .5em .1em;font-size:calc(var(--u)*9.500);line-height:1.050;letter-spacing:.02em;color:#fff;-webkit-text-stroke:calc(var(--u)*.300) #1a0c02;paint-order:stroke fill;text-shadow:0 calc(var(--u)*.500) 0 #1a0c02,0 calc(var(--u)*1) calc(var(--u)*2.500) #000c}
+.slbanner i{display:inline-block;font-style:normal;animation:slbuch .5s calc(var(--i)*35ms) cubic-bezier(.2,1.900,.4,1) both}
+.slbanner.joker i:nth-child(4n+1){color:#ff7a8a}
+.slbanner.joker i:nth-child(4n+2){color:#6ae0a0}
+.slbanner.joker i:nth-child(4n+3){color:#7ab8ff}
+.slbanner.joker i:nth-child(4n){color:#ffe28a}
+.slbanner.gold b{color:#ffe28a}
+@keyframes slbuch{from{opacity:0;transform:translateY(-120%) rotate(-18deg) scale(1.800)}}
+@keyframes slban{85%{opacity:1;transform:none}to{opacity:0;transform:scale(1.150)}}
+/* Die große Gewinnshow */
+.slshow{position:absolute!important;inset:0;z-index:7;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#1a0c02d9,#04120cf2 75%);animation:saalda .2s ease-out;transition:opacity .2s}
+.slshow.weg{opacity:0}
+#slot.zeigt>:is(main,aside){visibility:hidden}
+.slshow i{position:absolute;left:50%;top:50%;width:calc(var(--u)*124);height:calc(var(--u)*124);margin:calc(var(--u)*-62);border-radius:50%;background:repeating-conic-gradient(#ffb82a 0 5deg,#0000 9deg 18deg,#ffb82a 22.500deg);-webkit-mask:radial-gradient(closest-side,#000,#0006 45%,#0000);mask:radial-gradient(closest-side,#000,#0006 45%,#0000);opacity:.5;will-change:transform;animation:slstrahl 14s linear infinite}
+.slshow i+i{opacity:.34;animation-duration:22s;animation-direction:reverse}
+.slshow[data-s="1"] i{opacity:.68}
+.slshow[data-s="2"] i{opacity:.9}
+@keyframes slstrahl{to{transform:rotate(360deg)}}
+.slshow>div{position:relative;display:grid;justify-items:center;line-height:1;text-align:center}
+.slshow b{font-size:calc(var(--u)*8.500);line-height:1.150;padding:0 .2em .06em;color:#fff3c0;-webkit-text-stroke:calc(var(--u)*.350) #3a1604;paint-order:stroke fill;text-shadow:0 calc(var(--u)*.500) 0 #3a1604,0 0 calc(var(--u)*4) #ffb02a}
+.slshow b.ein{animation:slschlag .45s cubic-bezier(.2,1.600,.4,1)}
+@keyframes slschlag{from{opacity:0;transform:scale(2.600) rotate(-6deg)}}
+.slshow[data-s="1"] b{font-size:calc(var(--u)*10);color:#ffe28a}
+.slshow[data-s="2"] b{font-size:calc(var(--u)*13);color:#ffd24d}
+.slshow strong{font-size:calc(var(--u)*8);font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 calc(var(--u)*.400) calc(var(--u)*1.500) #000}
+.slshow strong.ende{animation:slende .5s ease-out}
+@keyframes slende{30%{transform:scale(1.280);color:#ffe28a}}
+.slshow span{margin-top:calc(var(--u)*.600);padding:calc(var(--u)*.150) calc(var(--u)*1.400) calc(var(--u)*.250);border-radius:99px;background:#1a0c02d9;font-size:calc(var(--u)*2.800);font-weight:700;color:#ffe9a0}
+/* Der Wunschtreffer steht immer da */
+.sltopf{margin:0 0 calc(var(--u)*.700);padding:calc(var(--u)*.400) 0 calc(var(--u)*.500);border-radius:calc(var(--u)*.800);font-size:max(calc(var(--u)*1.350),10.500px);line-height:1;color:#2c1703;font-weight:700;background:linear-gradient(100deg,#e0a22a 35%,#fffbe0 50%,#e0a22a 65%) 120% 0/250% 100%;animation:slglanz 4.5s linear infinite}
+.sltopf b{display:block;margin-top:.1em;font-size:calc(var(--u)*2.300);white-space:nowrap}
+@keyframes slglanz{45%,to{background-position:-60% 0}}
+#slblatt.fast .slkarten span:not(.da){border:0;box-shadow:0 0 0 2px #ffe28a,0 0 calc(var(--u)*1.500) #ffcf4a;animation:slfast .6s infinite alternate}
+#slblatt.fast #slblattp{color:#ffe28a;font-weight:700}
+@keyframes slfast{to{opacity:.35}}
+.sltafel h2.knall{animation:slschlag .5s cubic-bezier(.2,1.600,.4,1)}
+.sltafel .sljoker canvas{animation:sltanz .7s infinite alternate ease-in-out}
+.sltafel .sljoker canvas:nth-child(2){animation-delay:-.35s}
+@keyframes sltanz{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-8%)}}
+.slregeln b.im{display:inline;font-size:inherit}
+.calm :is(.pfeile u,.sltopf,.slbanner,.slbanner i,.sljoker canvas,#slblatt span,.slshow b){animation:none!important}
 /* Tafeln: Freispiele, Blatt, Auszahlungen */
 .sltafel{position:absolute!important;inset:0;z-index:4;display:grid;place-items:center;background:#020a07cc;animation:saalda .2s ease-out}
 .sltafel[hidden]{display:none}
@@ -2864,7 +2923,7 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vie
 .ripf:disabled:not(.an){opacity:.400}
 #risiko.gut .rikasten{background:radial-gradient(ellipse at 60% 40%,#2a7a45,#0c2a1a 75%)}
 #risiko.weg .rikasten{background:radial-gradient(ellipse at 60% 40%,#5a1520,#1c070c 75%)}
-.calm :is(#slot,#risiko,.sltafel,.slgross){animation:none}
+.calm :is(#slot,#risiko,.sltafel,.slshow){animation:none}
 .slbtn .act:disabled{opacity:.450}
 .rizeile{display:inline-flex;align-items:center;gap:calc(var(--u)*.900);min-height:44px;margin-top:calc(var(--u)*1);padding:0 calc(var(--u)*1.800);border-radius:99px;background:#0009;box-shadow:inset 0 0 0 1.500px #e2b244;color:#ffe28a;font-weight:700;font-size:calc(var(--u)*1.900);pointer-events:auto}
 .rizeile small{font-size:.850em;font-weight:600;color:#fff}
@@ -3969,80 +4028,81 @@ if (window.DEMO) {
   try { localStorage.setItem('pokertisch.test', '1'); localStorage.setItem('pokertisch.hinweis', '9999999999999'); } catch (e) {} // keine Tipps, kein Installieren-Hinweis
 }
 </script>
-<script src="engine.js?v=1798845962"></script>
-<script src="modi.js?v=1798845962"></script>
-<script src="slot.js?v=1798845962"></script>
-<script src="jack.js?v=1798845962"></script>
-<script src="jackwort.js?v=1798845962"></script>
-<script src="rooms.js?v=1798845962"></script>
-<script src="sound.js?v=1798845962"></script>
-<script src="music.js?v=1798845962"></script>
-<script src="bots.js?v=1798845962"></script>
-<script src="doppel.js?v=1798845962"></script>
-<script src="figuren.js?v=1798845962"></script>
-<script src="figuren_nacht.js?v=1798845962"></script>
-<script src="figuren_gefolge.js?v=1798845962"></script>
-<script src="ganz.js?v=1798845962"></script>
-<script src="faces.js?v=1798845962"></script>
-<script src="mimik.js?v=1798845962"></script>
-<script src="leben.js?v=1798845962"></script>
-<script src="foyer.js?v=1798845962"></script>
-<script src="backs.js?v=1798845962"></script>
-<script src="effekte.js?v=1798845962"></script>
-<script src="effekte_watt.js?v=1798845962"></script>
-<script src="effekte_klein.js?v=1798845962"></script>
-<script src="effekte_gross.js?v=1798845962"></script>
-<script src="effekte_feste.js?v=1798845962"></script>
-<script src="auftritt.js?v=1798845962"></script>
-<script src="nachtraeume.js?v=1798845962"></script>
-<script src="auftritt_nacht.js?v=1798845962"></script>
-<script src="festraeume.js?v=1798845962"></script>
-<script src="feste.js?v=1798845962"></script>
-<script src="kurier.js?v=1798845962"></script>
-<script src="spuren.js?v=1798845962"></script>
-<script src="fall.js?v=1798845962"></script>
-<script src="frackszene.js?v=1798845962"></script>
-<script src="coach.js?v=1798845962"></script>
-<script src="lessons.js?v=1798845962"></script>
-<script src="glossar.js?v=1798845962"></script>
-<script src="sprueche.js?v=1798845962"></script>
-<script src="sprueche2.js?v=1798845962"></script>
-<script src="sprueche3.js?v=1798845962"></script>
-<script src="sprueche4.js?v=1798845962"></script>
-<script src="persona.js?v=1798845962"></script>
-<script src="talk.js?v=1798845962"></script>
-<script src="memory.js?v=1798845962"></script>
-<script src="stats.js?v=1798845962"></script>
-<script src="urteil.js?v=1798845962"></script>
-<script src="check.js?v=1798845962"></script>
-<script src="money.js?v=1798845962"></script>
-<script src="career.js?v=1798845962"></script>
-<script src="diamant.js?v=1798845962"></script>
-<script src="diamantshow.js?v=1798845962"></script>
-<script src="slotbild.js?v=1798845962"></script>
-<script src="jackfx.js?v=1798845962"></script>
-<script src="presse.js?v=1798845962"></script>
-<script src="spielzeit.js?v=1798845962"></script>
-<script src="daily.js?v=1798845962"></script>
-<script src="watten.js?v=1798845962"></script>
-<script src="wattbots.js?v=1798845962"></script>
-<script src="wattblatt.js?v=1798845962"></script>
-<script src="wattraum.js?v=1798845962"></script>
-<script src="wattmenu.js?v=1798845962"></script>
-<script src="wattwort.js?v=1798845962"></script>
-<script src="wattspiel.js?v=1798845962"></script>
-<script src="watttalk.js?v=1798845962"></script>
-<script src="schnell.js?v=1798845962"></script>
-<script src="plausch.js?v=1798845962"></script>
-<script src="wasser.js?v=1798845962"></script>
-<script src="nachtregeln.js?v=1798845962"></script>
-<script src="nacht.js?v=1798845962"></script>
-<script src="nachtlevel.js?v=1798845962"></script>
-<script src="geheimfilm.js?v=1798845962"></script>
-<script src="story.js?v=1798845962"></script>
-<script src="supabase.js?v=1798845962"></script>
-<script src="net.js?v=1798845962"></script>
-<script src="storyfilm.js?v=1798845962"></script>
+<script src="engine.js?v=1798849578"></script>
+<script src="modi.js?v=1798849578"></script>
+<script src="slot.js?v=1798849578"></script>
+<script src="jack.js?v=1798849578"></script>
+<script src="jackwort.js?v=1798849578"></script>
+<script src="rooms.js?v=1798849578"></script>
+<script src="sound.js?v=1798849578"></script>
+<script src="music.js?v=1798849578"></script>
+<script src="bots.js?v=1798849578"></script>
+<script src="doppel.js?v=1798849578"></script>
+<script src="figuren.js?v=1798849578"></script>
+<script src="figuren_nacht.js?v=1798849578"></script>
+<script src="figuren_gefolge.js?v=1798849578"></script>
+<script src="ganz.js?v=1798849578"></script>
+<script src="faces.js?v=1798849578"></script>
+<script src="mimik.js?v=1798849578"></script>
+<script src="leben.js?v=1798849578"></script>
+<script src="foyer.js?v=1798849578"></script>
+<script src="backs.js?v=1798849578"></script>
+<script src="effekte.js?v=1798849578"></script>
+<script src="effekte_watt.js?v=1798849578"></script>
+<script src="effekte_klein.js?v=1798849578"></script>
+<script src="effekte_gross.js?v=1798849578"></script>
+<script src="effekte_feste.js?v=1798849578"></script>
+<script src="auftritt.js?v=1798849578"></script>
+<script src="nachtraeume.js?v=1798849578"></script>
+<script src="auftritt_nacht.js?v=1798849578"></script>
+<script src="festraeume.js?v=1798849578"></script>
+<script src="feste.js?v=1798849578"></script>
+<script src="kurier.js?v=1798849578"></script>
+<script src="spuren.js?v=1798849578"></script>
+<script src="fall.js?v=1798849578"></script>
+<script src="frackszene.js?v=1798849578"></script>
+<script src="coach.js?v=1798849578"></script>
+<script src="lessons.js?v=1798849578"></script>
+<script src="glossar.js?v=1798849578"></script>
+<script src="sprueche.js?v=1798849578"></script>
+<script src="sprueche2.js?v=1798849578"></script>
+<script src="sprueche3.js?v=1798849578"></script>
+<script src="sprueche4.js?v=1798849578"></script>
+<script src="persona.js?v=1798849578"></script>
+<script src="talk.js?v=1798849578"></script>
+<script src="memory.js?v=1798849578"></script>
+<script src="stats.js?v=1798849578"></script>
+<script src="urteil.js?v=1798849578"></script>
+<script src="check.js?v=1798849578"></script>
+<script src="money.js?v=1798849578"></script>
+<script src="career.js?v=1798849578"></script>
+<script src="diamant.js?v=1798849578"></script>
+<script src="diamantshow.js?v=1798849578"></script>
+<script src="slotbild.js?v=1798849578"></script>
+<script src="jackfx.js?v=1798849578"></script>
+<script src="slotfx.js?v=1798849578"></script>
+<script src="presse.js?v=1798849578"></script>
+<script src="spielzeit.js?v=1798849578"></script>
+<script src="daily.js?v=1798849578"></script>
+<script src="watten.js?v=1798849578"></script>
+<script src="wattbots.js?v=1798849578"></script>
+<script src="wattblatt.js?v=1798849578"></script>
+<script src="wattraum.js?v=1798849578"></script>
+<script src="wattmenu.js?v=1798849578"></script>
+<script src="wattwort.js?v=1798849578"></script>
+<script src="wattspiel.js?v=1798849578"></script>
+<script src="watttalk.js?v=1798849578"></script>
+<script src="schnell.js?v=1798849578"></script>
+<script src="plausch.js?v=1798849578"></script>
+<script src="wasser.js?v=1798849578"></script>
+<script src="nachtregeln.js?v=1798849578"></script>
+<script src="nacht.js?v=1798849578"></script>
+<script src="nachtlevel.js?v=1798849578"></script>
+<script src="geheimfilm.js?v=1798849578"></script>
+<script src="story.js?v=1798849578"></script>
+<script src="supabase.js?v=1798849578"></script>
+<script src="net.js?v=1798849578"></script>
+<script src="storyfilm.js?v=1798849578"></script>
 <script>
 {
 const $ = id => document.getElementById(id),
@@ -13862,7 +13922,7 @@ const MAKER = [
 ];
 let nameDraft = '';
 /* Neue Version: offene Apps merken das beim Zurückkehren und laden mit einem Tipp neu */
-const BUILD = '1798845962';
+const BUILD = '1798849578';
 async function fresh() {
   if (BUILD.startsWith('__')) return;
   try {
@@ -19805,9 +19865,9 @@ function slotAuf() {
   const s = Slot.stand(life),
     e = document.createElement('div');
   e.id = 'slot';
-  e.innerHTML = `<aside class="sllinks"><button class="set" id="slzu" aria-label="Zurück">${PFEIL}</button><div class="slfach" id="slblatt"><h3>Goldkarten</h3><div class="slkarten">${'<span></span>'.repeat(5)}</div><p id="slblattp"></p></div><button class="slknopf" id="slinfo">So zahlt er</button></aside>
+  e.innerHTML = `<canvas id="slhin"></canvas><aside class="sllinks"><button class="set" id="slzu" aria-label="Zurück">${PFEIL}</button><div class="slfach" id="slblatt"><p class="sltopf" id="sltopf"></p><div class="slkarten">${'<span></span>'.repeat(5)}</div><p id="slblattp"></p></div><button class="slknopf" id="slinfo">So zahlt er</button></aside>
     <main>${SLSCHILD}<div class="slrahmen"><i></i><i></i><canvas id="slcv" aria-label="Walzen"></canvas></div><div class="slzeile"><p id="slbil"></p><div id="slgew" aria-live="polite"></div><button class="slknopf gold" id="slrisk" hidden>Riskieren</button></div></main>
-    <aside class="slrechts"><span class="geld" id="slgeld"></span><div class="slfach sleinsatz"><h3>Einsatz</h3><b id="sleins"></b><div><button id="slminus" aria-label="Weniger">−</button><button id="slplus" aria-label="Mehr">+</button></div></div><button class="slhebel" id="slhebel"><i class="schiene"></i><i class="arm"></i><span class="kugel"><b id="sldreh">Drehen</b></span></button></aside><canvas id="slfx"></canvas>`;
+    <aside class="slrechts"><span class="geld" id="slgeld"></span><div class="slfach sleinsatz"><h3>Einsatz</h3><b id="sleins"></b><div><button id="slminus" aria-label="Weniger">−</button><button id="slplus" aria-label="Mehr">+</button></div></div><button class="slhebel" id="slhebel" aria-label="Hebel nach unten ziehen"><i class="schiene"></i><i class="pfeile"><u></u><u></u><u></u></i><i class="arm"></i><span class="kugel"><b id="sldreh">Ziehen</b></span></button></aside><canvas id="slfx"></canvas><canvas id="slvorn"></canvas>`;
   stage.append(e);
   stage.classList.add('mit-slot'); // der Club dahinter ruht, sonst kostet er die Hälfte der Bilder
   slO = { e, ab: s.n, start: purse.chips, zeig: purse.chips, lauf: 0, offen: false, walzen: null, warn: false };
@@ -19832,6 +19892,10 @@ function slotAuf() {
     ruhig: calm,
     spar: sparsam()
   });
+  const u = W / 100 < H / 46 ? W / 100 : H / 46;
+  // fx liegt über allem, fxh hinter dem Automaten
+  [slO.fx, slO.fxh] = ['slvorn', 'slhin'].map(id => Jackfx.neu({ cv: $(id), W, H, u, dpr: devicePixelRatio, spar: sparsam() }));
+  slO.u = u;
   const my = slO;
   Slotbild.laden({ ich: { wear: purse.wear, look: purse.look }, truhe: slTruhe(), css: slMimikCss(), w: my.walzen.px[0], h: my.walzen.px[1] }).then(
     b => {
@@ -19852,7 +19916,7 @@ function slotAuf() {
   $('slinfo').onclick = () => slInfo();
   $('slminus').onclick = () => slEinsatz(-1);
   $('slplus').onclick = () => slEinsatz(1);
-  $('slhebel').onclick = () => slDrehen();
+  slHebelBinden();
   cv.onclick = () => slO && slO.walzen.dreht && slO.walzen.stopp();
   slEinsatz(0);
   slGeld();
@@ -19862,6 +19926,7 @@ function slotAuf() {
 }
 function slotZu() {
   if (!slO) return;
+  endFx();
   slO.e.remove();
   stage.classList.remove('mit-slot');
   slO = null;
@@ -19905,6 +19970,146 @@ function slEinsatz(d) {
     save();
   }
   $('sleins').textContent = fmt(opts.slot);
+  slTopf();
+}
+// Was das Goldblatt im besten Fall bringt: Es zählt der mittlere Einsatz der fünf Karten
+function slTopf() {
+  const l = life.slot.blatt.map(x => x[1]),
+    e = (l.reduce((a, x) => a + x, 0) + (5 - l.length) * (opts.slot || 100)) / 5;
+  $('sltopf').innerHTML = `Royal Flush<b>${fmt(e * Slot.BLATT[6])}</b>`;
+}
+/* ---------- Effekte ---------- */
+const slXY = (r, q) => {
+    // Mitte eines Walzenfelds auf der Bühne
+    const [x, y] = slOrt($('slcv')),
+      [a, b] = slO.walzen.ort(r, q);
+    return { x: x + a, y: y + b };
+  },
+  slOrt = el => {
+    let x = 0,
+      y = 0;
+    for (let k = el; k && k !== slO.e; k = k.offsetParent) {
+      x += k.offsetLeft;
+      y += k.offsetTop;
+    }
+    return [x, y];
+  },
+  slMitte = el => {
+    const [x, y] = slOrt(el);
+    return [x + el.offsetWidth / 2, y + el.offsetHeight / 2];
+  },
+  slFx = (art, o = {}, hinten) => {
+    if (!calm && slO) slO[hinten ? 'fxh' : 'fx'].los(art, o);
+  },
+  // Münzen fliegen von den Walzen in deinen Geldbeutel, dort hüpft die Zahl
+  slZahlen = (n, von) => {
+    if (calm) return;
+    const o = slO;
+    o.fx.los('chips', { von, zu: slMitte($('slgeld')), n, gold: true, flug: 0.6 });
+    sfx('s_klimper', n);
+    setTimeout(() => slO === o && slPlopp($('slgeld')), 600);
+  },
+  slPlopp = el => {
+    if (!calm) el.animate([{ transform: 'none' }, { transform: 'scale(1.16)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  },
+  slBanner = (t, k) => {
+    const d = document.createElement('div');
+    d.className = 'slbanner ' + k;
+    d.innerHTML = `<b>${[...t].map((x, i) => `<i style="--i:${i}">${x === ' ' ? '&nbsp;' : x}</i>`).join('')}</b>`;
+    slO.e.append(d);
+    setTimeout(() => d.remove(), calm ? 900 : 1750);
+  };
+/* ---------- Der Hebel ----------
+   Man zieht ihn wirklich: Der Knauf folgt dem Finger, rastet hörbar und löst erst ganz unten aus. Lässt man vorher los, federt er zurück. Wie fest man zieht, ändert nichts am Ergebnis.
+   Mit der Tastatur, mit Vorlesehilfe und im ruhigen Modus genügt ein Druck */
+function slHebelBinden() {
+  const h = $('slhebel'),
+    k = h.querySelector('.kugel'),
+    arm = h.querySelector('.arm'),
+    RASTEN = 9,
+    dreh = () => getComputedStyle(document.documentElement).getPropertyValue('--rot').trim() === '90deg';
+  let p = null;
+  const weg = () => h.clientHeight - k.offsetHeight * 0.96,
+    lage = x => {
+      // x = 0 oben bis 1 unten. Unterwegs kommt der Knauf ein Stück auf einen zu
+      const d = weg() * x;
+      k.style.transform = `translateY(${d}px) scale(${1 + 0.1 * Math.sin(x * Math.PI)})`;
+      arm.style.transform = `scaleY(${Math.max(0.04, 1 - d / arm.offsetHeight)})`;
+    },
+    zurueck = (x, leise) => {
+      if (x <= 0.01) return lage(0);
+      if (!leise) sfx('s_feder', x);
+      const t0 = performance.now(),
+        ms = 220 + 380 * x;
+      (function f(t) {
+        if (p || !h.isConnected) return;
+        const q = Math.min(1, Math.max(0, (t - t0) / ms));
+        // federt über den Anschlag hinaus und pendelt aus
+        lage(Math.max(-0.05, x * Math.exp(-5.5 * q) * Math.cos(q * 9)) * (1 - q));
+        if (q < 1) requestAnimationFrame(f);
+        else lage(0);
+      })(t0);
+    };
+  h.onpointerdown = e => {
+    const o = slO;
+    if (!o || !o.da) return;
+    if (o.walzen.dreht) return o.walzen.stopp(); // Tippen während der Fahrt hält die Walzen an
+    if (o.offen || life.slot.frei) return;
+    wake();
+    const r = dreh();
+    p = { ab: r ? -e.clientX : e.clientY, r, x: 0, rast: 0, aus: false };
+    h.classList.add('fest');
+    sfx('s_griff');
+    try {
+      h.setPointerCapture(e.pointerId);
+    } catch (x) {}
+  };
+  h.onpointermove = e => {
+    if (!p) return;
+    const d = ((p.r ? -e.clientX : e.clientY) - p.ab) / weg();
+    p.x = Math.max(0, Math.min(1, d * 1.08));
+    lage(p.x);
+    const n = Math.floor(p.x * RASTEN);
+    if (n > p.rast && !p.aus) {
+      sfx('s_rast', n);
+      vibr(7);
+    }
+    p.rast = n;
+    if (p.x >= 0.92 && !p.aus) {
+      p.aus = true;
+      sfx('s_zug');
+      vibr(35);
+      opts.slhebel = (opts.slhebel || 0) + 1;
+      h.classList.remove('lernt');
+      slFx('ring', { x: slMitte(h)[0], y: slOrt(h)[1] + weg() + k.offsetHeight / 2 });
+      slDrehen(true);
+    }
+  };
+  h.onpointerup = h.onpointercancel = () => {
+    if (!p) return;
+    const q = p;
+    p = null;
+    h.classList.remove('fest');
+    if (!q.aus && q.x < 0.06) {
+      // Nur getippt: zeigen, wie es geht
+      sfx('s_rast', 1);
+      if (calm) return slDrehen();
+      h.classList.add('lernt');
+      const t0 = performance.now();
+      (function f(t) {
+        if (p || !h.isConnected) return;
+        const z = Math.min(1, Math.max(0, (t - t0) / 620));
+        lage(0.42 * Math.sin(z * Math.PI) ** 1.5);
+        if (z < 1) requestAnimationFrame(f);
+      })(t0);
+      slO.tippt = (slO.tippt || 0) + 1;
+      if (slO.tippt === 1) toast('Zieh den Hebel ganz nach unten');
+      return;
+    }
+    zurueck(q.x);
+  };
+  h.onclick = e => e.detail === 0 && slDrehen();
+  if (!(opts.slhebel > 2)) h.classList.add('lernt');
 }
 function slKarten() {
   const l = life.slot.blatt,
@@ -19918,7 +20123,16 @@ function slKarten() {
     if (k !== null) e.append(slKarte(k, 96));
   });
   const fehlt = 5 - l.length;
-  $('slblattp').textContent = fehlt === 5 ? 'Fünf ergeben ein Pokerblatt' : fehlt ? `Noch ${fehlt} bis zum Pokerblatt` : 'Dein Blatt ist voll!';
+  $('slblattp').textContent =
+    fehlt === 5
+      ? 'Fünf ergeben ein Pokerblatt'
+      : fehlt === 1
+        ? 'Nur noch eine!'
+        : fehlt
+          ? `Noch ${fehlt} bis zum Pokerblatt`
+          : 'Dein Blatt ist voll!';
+  $('slblatt').classList.toggle('fast', fehlt === 1);
+  slTopf();
 }
 const slKarte = (k, b) => {
   const c = Slotbild.blatt(b, b * 1.38);
@@ -19931,7 +20145,7 @@ const slText = (t, k = '') => {
   g.innerHTML = t;
 };
 /* ---------- Drehen ---------- */
-async function slDrehen() {
+async function slDrehen(gezogen) {
   const o = slO;
   if (!o || !o.da) return;
   if (o.walzen.dreht) return o.walzen.stopp();
@@ -19951,7 +20165,8 @@ async function slDrehen() {
   slGeld(purse.chips - z.chips - 0);
   slBilanz();
   o.e.classList.add('dreht');
-  slHebel();
+  $('sldreh').textContent = 'Stopp';
+  if (!gezogen) slHebel();
   // Zwei Truhen liegen schon: Die nächste Walze läuft länger. Das ist echte Spannung, denn wo sie stehen bleibt, sagt allein der Zufall
   const da = z.feld.map(f => (f.includes(Slot.TRUHE) ? 1 : 0)),
     lang = da.map((_, r) => {
@@ -19959,16 +20174,54 @@ async function slDrehen() {
       return n === 2 ? 950 : n > 2 ? 450 : 0;
     });
   let truhen = 0;
-  sfx('s_lauf', calm ? 0.2 : 1.95);
-  await o.walzen.dreh(z, {
+  const roh = z.roh || z.feld,
+    lebt = slLebt(roh);
+  sfx('s_lauf', calm ? 0.2 : z.regen ? 2.6 : 1.95);
+  if (z.regen) {
+    // Jokerregen kündigt sich an, während die Walzen laufen
+    lang[0] = 700;
+    setTimeout(() => {
+      if (!nun()) return;
+      o.e.classList.add('wetter');
+      slBanner('Jokerregen!', 'joker');
+      sfx('s_regen');
+      vibr([20, 40, 20, 40, 60]);
+      slFx('wirbel');
+    }, 420);
+  }
+  await o.walzen.dreh(z.regen ? { ...z, feld: roh } : z, {
     lang,
     halten: r => {
-      sfx('s_stopp', r);
-      if (da[r]) sfx('s_truhe', ++truhen);
+      sfx('s_stopp', lebt[r] ? r + 1 : 0);
+      if (da[r]) {
+        const q = roh[r].indexOf(Slot.TRUHE);
+        sfx('s_truhe', ++truhen);
+        o.walzen.huepfe([[r, q]], 620);
+        slFx('landung', slXY(r, q));
+      }
+      if (lang[r + 1] && r < 4 && !z.regen) {
+        // Die nächste Walze entscheidet über die Freispiele
+        const a = slXY(r + 1, 0),
+          b = o.walzen.cw,
+          h = o.walzen.ch;
+        slFx('glutsaeule', { x: a.x - b / 2, y: a.y - h / 2, b, h: h * 3, ms: lang[r + 1] + 250 });
+      }
     }
   });
   if (slO !== o) return;
   o.e.classList.remove('dreht');
+  $('sldreh').textContent = 'Ziehen';
+  if (z.regen) {
+    let k = 0;
+    await o.walzen.regen(z.regen, (r, q) => {
+      if (slO !== o) return;
+      sfx('s_plumps', ++k);
+      vibr(30);
+      slFx('landung', slXY(r, q));
+    });
+    if (slO !== o) return;
+    o.e.classList.remove('wetter');
+  }
   if (s.n - o.ab === SLPAUSE && !o.warn) {
     o.warn = true;
     toast(`${SLPAUSE} Drehungen am Stück. Gerda hält dir am Pokertisch einen Platz frei.`);
@@ -19981,7 +20234,22 @@ async function slDrehen() {
   slBilanz();
   if (z.los) {
     o.offen = true;
-    await wait(calm ? 100 : z.chips ? 700 : 350);
+    await wait(calm ? 100 : z.chips ? 600 : 250);
+    if (slO !== o) return;
+    o.walzen.aus();
+    // Eine Truhe nach der anderen platzt auf
+    let k = 0;
+    for (let r = 0; r < 5; r++) {
+      if (!da[r]) continue;
+      const q = z.feld[r].indexOf(Slot.TRUHE);
+      o.walzen.huepfe([[r, q]], 560);
+      slFx('truhe', slXY(r, q));
+      sfx('s_truhauf', ++k);
+      vibr(40);
+      await wait(calm ? 60 : 330);
+      if (slO !== o) return;
+    }
+    await wait(calm ? 60 : 420);
     if (slO !== o) return;
     return slFreispiele();
   }
@@ -19991,7 +20259,16 @@ async function slDrehen() {
     if (slO === o) slBlatt();
   }
 }
+/* Auf welchen Walzen lebt ein Gewinn noch? Liegt bis hierher auf jeder Walze dasselbe Symbol, klingt das Anhalten hell und steigt. Das ist ehrlich: Es sagt, was wirklich daliegt */
+function slLebt(feld) {
+  let l = [...Array(10).keys()];
+  return feld.map(f => {
+    l = l.filter(s => f.includes(s) || f.includes(Slot.JOKER));
+    return l.length > 0;
+  });
+}
 function slHebel() {
+  // Nur wenn nicht von Hand gezogen: Der Hebel geht von selbst
   const h = $('slhebel');
   sfx('s_hebel');
   vibr(25);
@@ -20053,25 +20330,45 @@ async function slGold(g, nun) {
   if (slO !== o) return;
   sfx('s_leg');
   slKarten();
+  const [x, y] = slMitte(ziel);
+  slFx('glanz', { x, y, b: ziel.offsetWidth * 2, h: ziel.offsetHeight * 1.6 });
+  if (life.slot.blatt.length === 5) {
+    slBanner('Pokerblatt!', 'gold');
+    sfx('s_stufe', 1);
+  }
 }
 /* Gewinn zeigen. Stufen nach Vielfachem vom Einsatz. Kommt weniger zurück als der Einsatz, gibt es keinen Jubel: Echte Automaten feiern auch das */
-const slStufe = m => (m < 1 ? 0 : m < 5 ? 1 : m < 15 ? 2 : m < 40 ? 3 : 4);
+const slStufe = m => (m < 1 ? 0 : m < 4 ? 1 : m < 10 ? 2 : m < 50 ? 3 : 4);
+const SLSTUFEN = [
+  [10, 'Großer Gewinn'],
+  [25, 'Mega-Gewinn'],
+  [50, 'Blattgold!']
+];
 async function slGewinn(z, nun) {
   const o = slO,
     st = slStufe(z.mal),
     ab = purse.chips - z.chips,
-    ms = calm ? 1 : [250, 550, 1000, 1700, 3200][st];
+    ms = calm ? 1 : [250, 600, 1100, 1, 1][st];
   o.walzen.gewinne(z.gewinne, g => {
     if (!nun()) return;
     const p = $('slwas');
-    if (p) p.textContent = `${g.n} × ${slName(g.s)}${g.wege > 1 ? `, ${g.wege} Wege` : ''}`;
+    if (p) p.textContent = g.alle ? `${g.alle} Gewinne` : `${g.n} × ${slName(g.s)}${g.wege > 1 ? `, ${g.wege} Wege` : ''}`;
   });
-  slText(`<small id="slwas"></small><b id="slsum">0</b><span>${st ? 'Gewinn' : 'zurück'}</span>`, 'st' + st);
-  sfx(['s_zurueck', 's_gewinn', 's_gewinn', 's_gewinn', 's_riesig'][st], st);
-  if (st >= 2) vibr(st === 4 ? [40, 60, 40, 60, 160] : [30, 40, 50]);
-  if (st >= 3) slFlocken(st === 4 ? 5200 : 2200, st === 4 ? 90 : 45);
   if (!z.war) slMelden(z.mal);
-  if (st === 4) slGross('Blattgold!', `${z.mal.toLocaleString('de-DE')}-facher Einsatz`, nun);
+  slText(`<small id="slwas"></small><b id="slsum">0</b><span>${st ? 'Gewinn' : 'zurück'}</span>`, 'st' + st);
+  if (st >= 3 && !calm) {
+    await slShow(z.chips, z.mal, o.e, z.war ? 600 : 1500);
+    if (slO !== o) return;
+  } else sfx(['s_zurueck', 's_gewinn', 's_gewinn', 's_gewinn', 's_riesig'][st], st);
+  // Münzen sprühen aus den Gewinnfeldern in den Geldbeutel
+  const orte = z.gewinne.length ? z.gewinne[0].orte : [[2, 1]],
+    [mr, mq] = orte[Math.floor(orte.length / 2)],
+    m = slXY(mr, mq);
+  if (st) slZahlen([0, 5, 9, 12, 16][st], [m.x, m.y]);
+  if (st === 2) {
+    vibr([30, 40, 50]);
+    slFx('strahlen', { x: m.x, y: m.y, r: 30, ms: 1500 }, true);
+  }
   const t0 = performance.now();
   await new Promise(ok => {
     (function f(t) {
@@ -20086,7 +20383,83 @@ async function slGewinn(z, nun) {
     })(t0);
   });
   if (!nun()) return slO === o && slGeld(purse.chips);
+  if (st) slPlopp($('slsum'));
   if (!z.war && !z.los && life.slot.blatt.length < 5) slRiskBieten(z.chips);
+}
+/* Die große Show ab dem Zehnfachen: Der Betrag zählt hoch, bei 10, 25 und 50 Mal kippt der Titel eine Stufe weiter. Tippen springt ans Ende, noch mal Tippen schließt */
+function slShow(chips, mal, wo, halt) {
+  const o = slO,
+    ziel = SLSTUFEN.filter(x => mal >= x[0]).length - 1,
+    d = document.createElement('div');
+  d.className = 'slshow';
+  d.innerHTML = '<i></i><i></i><div><b></b><strong>0</strong><span></span></div>'; // die Strahlen dreht der Grafikchip, das kostet auch alte Handys nichts
+  wo.append(d);
+  o.e.classList.add('zeigt'); // der Automat dahinter ruht so lange
+  o.walzen.pause(true);
+  const titel = d.querySelector('b'),
+    zahl = d.querySelector('strong'),
+    unten = d.querySelector('span'),
+    dauer = [2600, 4300, 6400][ziel],
+    t0 = performance.now();
+  let stufe = -1,
+    tick = 0,
+    sprung = false,
+    fertig = false;
+  const hoch = i => {
+    stufe = i;
+    d.dataset.s = i;
+    titel.textContent = SLSTUFEN[i][1];
+    titel.classList.remove('ein');
+    void titel.offsetWidth;
+    titel.classList.add('ein');
+    sfx('s_stufe', i + 1);
+    vibr([40, 40, 40 + 40 * i]);
+    slFx('sternenregen', { x: W / 2, y: H * 0.36, b: W * 0.6, h: H * 0.4 });
+    for (const q of [0, 1])
+      slFx('fontaene', {
+        x: q ? W * 0.97 : W * 0.03,
+        y: H * 0.96,
+        auf: -Math.PI / 2 + (q ? -0.34 : 0.34),
+        breit: 0.5,
+        v: [46, 84],
+        n: 13 + 5 * i,
+        ueber: 1 + 0.5 * i
+      });
+  };
+  hoch(0);
+  sfx('s_jubel', dauer / 1000);
+  return new Promise(ok => {
+    const zu = () => {
+      if (!d.isConnected) return ok();
+      o.e.classList.remove('zeigt');
+      o.walzen.pause(false);
+      d.classList.add('weg');
+      setTimeout(() => d.remove(), 220);
+      ok();
+    };
+    d.onclick = () => (fertig ? zu() : (sprung = true));
+    (function f(t) {
+      if (slO !== o || !d.isConnected) return ok();
+      const q = sprung ? 1 : Math.min(1, Math.max(0, (t - t0) / dauer)),
+        k = q < 1 ? q * q * (1.6 - 0.6 * q) : 1, // langsam los, dann immer schneller
+        m = mal * k;
+      zahl.textContent = '+' + full(Math.round(chips * k));
+      unten.textContent = `${(Math.round(m * 10) / 10).toLocaleString('de-DE')}-facher Einsatz`;
+      while (stufe < ziel && m >= SLSTUFEN[stufe + 1][0]) hoch(stufe + 1);
+      if (q < 1 && t - tick > 75) {
+        tick = t;
+        sfx('s_zaehl', k);
+      }
+      if (q < 1) return requestAnimationFrame(f);
+      fertig = true;
+      sfx('s_riesig');
+      vibr([60, 50, 160]);
+      zahl.classList.add('ende');
+      if (ziel === 2) goldregen($('slfx'), 3600, 44, () => slO === o);
+      if (ziel === 2 && ownDeco(0, 'win')) playFx(ownDeco(0, 'win'), [50, 50], [50, 50], true);
+      setTimeout(zu, halt + (ziel === 2 ? 1400 : 0));
+    })(t0);
+  });
 }
 // Große Treffer stehen am nächsten Tag in der Clubzeitung
 const slMelden = mal => mal >= 50 && melden('slot', Math.min(9999, Math.round(mal)));
@@ -20116,15 +20489,6 @@ function slRiskBieten(n) {
       );
     });
   };
-}
-function slGross(t, u, nun) {
-  const d = document.createElement('div');
-  d.className = 'slgross';
-  d.innerHTML = `<b>${t}</b><span>${u}</span>`;
-  slO.e.append(d);
-  const weg = () => d.remove();
-  d.onclick = weg;
-  setTimeout(weg, calm ? 1500 : 3400);
 }
 /* Blattgold-Flocken rieseln, sie drehen sich und blitzen dabei */
 const slFlocken = (ms, n) => {
@@ -20198,8 +20562,9 @@ async function slFreispiele(wieder) {
   o.walzen.aus();
   sfx('s_frei');
   vibr([40, 50, 40, 50, 120]);
+  if (!wieder) for (const q of [0.12, 0.88]) slFx('fontaene', { x: W * q, y: H * 0.98, auf: -Math.PI / 2, breit: 0.6, n: 20, ueber: 0.9 });
   const d = slTafel(
-    `<h2>${wieder ? `Noch ${s.frei.rest}` : s.frei.von} Freispiele</h2><div class="sljoker"></div><p>Ab jetzt <b>bleiben alle Joker kleben</b>, bis die Freispiele vorbei sind. ${wieder ? '' : 'Einer klebt schon in der Mitte.'}</p><p class="klein">Einsatz ${full(s.frei.e)}${wieder && s.frei.summe ? `, bisher ${full(s.frei.summe)} gewonnen` : ''}</p><button class="act go">Los geht’s</button>`,
+    `<h2 class="${wieder ? '' : 'knall'}">${wieder ? `Noch ${s.frei.rest}` : s.frei.von} Freispiele</h2><div class="sljoker"></div><p>Ab jetzt <b>bleiben alle Joker kleben</b>, bis die Freispiele vorbei sind. ${wieder ? '' : 'Einer klebt schon in der Mitte.'}</p><p class="klein">Einsatz ${full(s.frei.e)}${wieder && s.frei.summe ? `, bisher ${full(s.frei.summe)} gewonnen` : ''}</p><button class="act go">Los geht’s</button>`,
     'nacht'
   );
   for (let i = 0; i < 3; i++) d.querySelector('.sljoker').append(slKopie(o.walzen.bilder.s[Slot.JOKER]));
@@ -20219,16 +20584,18 @@ async function slFreispiele(wieder) {
     const rest = s.frei.rest;
     $('sldreh').innerHTML = `<small>noch</small>${rest}`;
     const vorher = s.frei.maske.slice(),
-      z = Slot.dreh(s, purse);
+      z = Slot.dreh(s, purse),
+      lebt = slLebt(z.feld);
     keepLife();
     bank();
-    sfx('s_lauf', calm ? 0.2 : 1.9);
+    sfx('s_nacht', calm ? 0.2 : 1.9);
     await o.walzen.dreh(z, {
       halten: r => {
-        sfx('s_stopp', r);
+        sfx('s_stopp', lebt[r] ? r + 1 : 0);
         if (z.maske[r] !== vorher[r]) {
           sfx('s_kleben');
-          vibr(20);
+          vibr(25);
+          for (let q = 0; q < 3; q++) if (((z.maske[r] & ~vorher[r]) >> q) & 1) slFx('landung', slXY(r, q));
         }
       }
     });
@@ -20241,12 +20608,15 @@ async function slFreispiele(wieder) {
     ende = z.ende;
   }
   slBilanz();
-  $('sldreh').textContent = 'Drehen';
+  $('sldreh').textContent = '';
   await wait(calm ? 200 : 500);
   if (!nun()) return;
   slMelden(ende.mal);
   const gut = ende.mal >= 20;
-  sfx(gut ? 's_riesig' : 's_gewinn', 3);
+  if (ende.mal >= 10 && !calm) {
+    await slShow(ende.chips, ende.mal, o.e, 900);
+    if (!nun()) return;
+  } else sfx('s_gewinn', 3);
   if (gut) slFlocken(4200, 70);
   const t = slTafel(
     `<h2>${ende.chips ? 'Zusammen gewonnen' : 'Diesmal nichts'}</h2><b class="slsumme">+${full(ende.chips)}</b><p>${ende.mal.toLocaleString('de-DE')}-facher Einsatz</p><div class="slbtn">${ende.chips ? '<button class="act call">Riskieren<small>Doppelt oder nichts</small></button>' : ''}<button class="act go">Weiter</button></div>`,
@@ -20254,6 +20624,7 @@ async function slFreispiele(wieder) {
   );
   const raus = () => {
     t.remove();
+    $('sldreh').textContent = 'Ziehen';
     o.e.classList.remove('nacht');
     o.walzen.stimmung(false);
     o.walzen.zeig(feld.feld.map(f => f.map(x => (x === Slot.JOKER ? 0 : x))));
@@ -20336,6 +20707,11 @@ function slBlatt() {
     sfx(st === 4 ? 's_riesig' : 's_gewinn', st);
     if (st > 2) slFlocken(st === 4 ? 6000 : 2400, st === 4 ? 110 : 50);
     vibr(st > 2 ? [40, 50, 120] : 30);
+    slFx('strahlen', { x: W * 0.4, y: H * 0.5, ohne: true });
+    if (z.mal >= 12 && !calm) {
+      await slShow(z.chips, z.mal, o.e, 900);
+      if (slO !== o) return;
+    }
     // Lernen wie am Tisch: Was wäre die beste Wahl gewesen?
     const besser = z.gutWert - z.seinWert > 0.12,
       namen = vor.filter((_, i) => z.gut & (1 << i)).map(c => `<b class="${(c & 3) % 3 ? 'r' : ''}">${P.rankText(P.rank(c))}${'♠♥♦♣'[c & 3]}</b>`);
@@ -20387,8 +20763,8 @@ function slInfo(seite = 0) {
       .join('');
   const SEITEN = [
     `<div class="slzgitter">${zeilen}</div><p class="klein">Beträge je Weg bei Einsatz ${full(e)}. Gleiche Symbole müssen auf Walzen nebeneinander liegen, von links, egal in welcher Reihe. Liegt eins doppelt, sind es zwei Wege und es gibt doppelt so viel.</p>`,
-    `<ul class="slregeln"><li><i data-s="10"></i><p><b>Joker</b>Ersetzt jedes Symbol außer der Truhe. Er kommt auf den mittleren drei Walzen.</p></li><li><i data-s="11"></i><p><b>Freispiele</b>Drei Truhen bringen ${Slot.RUNDEN[3]}, vier ${Slot.RUNDEN[4]}, fünf ${Slot.RUNDEN[5]}. Dabei bleiben alle Joker kleben.</p></li><li><i data-k="49"></i><p><b>Goldkarten</b>Ab und zu dreht sich ein Feld um. Fünf Goldkarten sind ein Pokerblatt, einmal darfst du tauschen. Royal Flush: ${Slot.BLATT[6]}-facher Einsatz. Es zählt der mittlere Einsatz der fünf Karten.</p></li><li><i class="ri">×2</i><p><b>Riskieren</b>Nach jedem Gewinn: Rot oder Schwarz, doppelt oder nichts, bis zu ${Slot.STUFEN}-mal. Genau 50 zu 50.</p></li></ul>`,
-    `<div class="slzahlen"><div><b>${pz(Q.summe)} %</b><span>kommen auf Dauer zurück. Der Rest bleibt im Automaten.</span></div><div><b>1 von ${(1 / Q.treffer).toLocaleString('de-DE', { maximumFractionDigits: 1 })}</b><span>Drehungen trifft. Gut die Hälfte davon bringt weniger als den Einsatz.</span></div><div><b>1 von ${Q.seriealle}</b><span>Drehungen bringt Freispiele, im Schnitt das ${Math.round(Q.seriewert)}-Fache.</span></div><div><b>1 von ${Q.blattalle}</b><span>Drehungen macht ein Pokerblatt voll. Royal Flush: etwa jedes 256. Blatt.</span></div></div><div class="slecht"><p><b>Zum Vergleich in echt</b></p>${[
+    `<ul class="slregeln"><li><i data-s="10"></i><p><b>Joker</b>Ersetzt jedes Symbol außer der Truhe, auf den mittleren drei Walzen. Beim <b class="im">Jokerregen</b> fallen zwei bis vier auf einmal herunter.</p></li><li><i data-s="11"></i><p><b>Freispiele</b>Drei Truhen bringen ${Slot.RUNDEN[3]}, vier ${Slot.RUNDEN[4]}, fünf ${Slot.RUNDEN[5]}. Dabei bleiben alle Joker kleben.</p></li><li><i data-k="49"></i><p><b>Goldkarten</b>Ab und zu dreht sich ein Feld um. Fünf Goldkarten sind ein Pokerblatt, einmal darfst du tauschen. Royal Flush: ${Slot.BLATT[6]}-facher Einsatz. Es zählt der mittlere Einsatz der fünf Karten.</p></li><li><i class="ri">×2</i><p><b>Riskieren</b>Nach jedem Gewinn: Rot oder Schwarz, doppelt oder nichts, bis zu ${Slot.STUFEN}-mal. Genau 50 zu 50.</p></li></ul>`,
+    `<div class="slzahlen"><div><b>${pz(Q.summe)} %</b><span>kommen auf Dauer zurück. Der Rest bleibt im Automaten.</span></div><div><b>1 von ${(1 / Q.treffer).toLocaleString('de-DE', { maximumFractionDigits: 1 })}</b><span>Drehungen trifft. Gut die Hälfte davon bringt weniger als den Einsatz.</span></div><div><b>1 von ${Q.regenalle}</b><span>Drehungen bringt Jokerregen, im Schnitt das ${Math.round(Q.regenwert)}-Fache.</span></div><div><b>1 von ${Q.seriealle}</b><span>Drehungen bringt Freispiele, im Schnitt das ${Math.round(Q.seriewert)}-Fache. Ein Pokerblatt: 1 von ${Q.blattalle}.</span></div></div><div class="slecht"><p><b>Zum Vergleich in echt</b></p>${[
       ['Las Vegas und ganz Nevada, 2025', 92.9],
       ['Online in Deutschland', '87 bis 92'],
       ['Spielhallen in Deutschland', '80 bis 90']
@@ -25841,7 +26217,7 @@ function afterGate() {
 
 }
 </script>
-<script src="install.js?v=1798845962"></script>
+<script src="install.js?v=1798849578"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

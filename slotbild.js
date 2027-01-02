@@ -397,7 +397,11 @@
       zeit = performance.now(),
       hand = null,
       spann = -1,
-      grund = [null, null];
+      grund = [null, null],
+      blink = [0, 0, 0, 0, 0], // wann die Walze zuletzt eingerastet ist
+      huepf = [], // Felder, die gerade springen: { r, q, ab, ms }
+      fall = null, // Jokerregen: { l: [{ r, q, ab }], ok, da }
+      pause = false; // verdeckt, solange die große Gewinnshow läuft
     /* Papier hinter den Symbolen und Schatten davor, für beide Stimmungen */
     function gruende() {
       grund = [0, 1].map(nacht => {
@@ -476,13 +480,42 @@
               c.drawImage(bilder.s[10], X(r), q * ch, cw, ch);
             }
       for (let r = 0; r < 5; r++) c.drawImage(schatten, X(r), 0);
-      // Spannung: zwei Truhen liegen schon, die nächste Walze läuft länger
+      // Einrasten: die Walze blitzt kurz auf
+      for (let r = 0; r < 5; r++) {
+        const q = 1 - (t - blink[r]) / 190;
+        if (q > 0 && q <= 1) {
+          c.fillStyle = `rgba(255,246,214,${0.42 * q})`;
+          c.fillRect(X(r), 0, cw, cv.height);
+        }
+      }
+      // Spannung: zwei Truhen liegen schon, die nächste Walze läuft länger. Der Rest wird dunkel, die Truhen pochen
       if (spann >= 0 && reels[spann].an) {
         const p = 0.5 + 0.5 * Math.sin(t / 70);
-        c.strokeStyle = `rgba(255,214,92,${0.55 + 0.45 * p})`;
+        for (let r = 0; r < 5; r++) {
+          if (r === spann) continue;
+          c.fillStyle = 'rgba(14,6,30,.62)';
+          c.fillRect(X(r), 0, cw, cv.height);
+          if (r < spann && feld) for (let q = 0; q < 3; q++) if (feld[r][q] === 11) gross(r, q, 1.02 + 0.07 * p, 0.6 + 0.4 * p);
+        }
+        const x = X(spann);
+        c.globalCompositeOperation = 'lighter';
+        for (const [x0, x1] of [
+          [x, x + cw * 0.34],
+          [x + cw, x + cw * 0.66]
+        ]) {
+          c.fillStyle = verlauf(c, x0, 0, x1, 0, `rgba(255,170,40,${0.5 + 0.35 * p})`, 'rgba(255,120,0,0)');
+          c.fillRect(x, 0, cw, cv.height);
+        }
+        c.globalCompositeOperation = 'source-over';
+        c.strokeStyle = `rgba(255,226,120,${0.6 + 0.4 * p})`;
         c.lineWidth = 5 * D;
-        c.strokeRect(X(spann) + 2.5 * D, 2.5 * D, cw - 5 * D, cv.height - 5 * D);
+        c.strokeRect(x + 2.5 * D, 2.5 * D, cw - 5 * D, cv.height - 5 * D);
       }
+      for (const h of huepf) {
+        const q = (t - h.ab) / h.ms;
+        if (q >= 0 && q < 1) gross(h.r, h.q, 1 + 0.34 * Math.sin(q * Math.PI) * (1 - q * 0.4), 1 - q);
+      }
+      if (fall) fallMalen(t);
       if (hell && hell.jetzt) {
         const q = clamp((t - hell.seit) / 160);
         c.fillStyle = `rgba(${frei ? '4,6,30' : '30,16,2'},${0.62 * q})`;
@@ -501,12 +534,21 @@
           c.scale(puls, puls);
           c.drawImage(bilder.f[s], -cw / 2, -ch / 2, cw, ch);
           c.restore();
-          const g = 3.2 * D;
+          const g = 3.6 * D;
           c.lineWidth = g;
           c.strokeStyle = verlauf(c, x, y, x + cw, y + ch, '#fff4c0', '#f0b637', '#fff4c0', '#c98d1e');
           c.beginPath();
           c.roundRect(x + g / 2, y + g / 2, cw - g, ch - g, 7 * D);
           c.stroke();
+          if (!ruhig) {
+            // Lauflicht um den Rahmen
+            c.setLineDash([9 * D, 13 * D]);
+            c.lineDashOffset = -t * 0.075 * D;
+            c.lineWidth = g * 0.8;
+            c.strokeStyle = '#fffdf0';
+            c.stroke();
+            c.setLineDash([]);
+          }
           // Glanz zieht einmal darüber
           const z = ((t - hell.seit) / 700 - r * 0.12) % 2.2;
           if (!ruhig && z > 0 && z < 1) {
@@ -522,6 +564,44 @@
         }
       }
       if (karte) karteMalen(t);
+    }
+    // Ein Symbol größer als sein Feld, mit Schein dahinter
+    function gross(r, q, k, schein) {
+      const x = X(r) + cw / 2,
+        y = (q + 0.5) * ch,
+        g = c.createRadialGradient(x, y, cw * 0.2, x, y, cw * 0.85);
+      g.addColorStop(0, `rgba(255,224,120,${0.75 * clamp(schein)})`);
+      g.addColorStop(1, 'rgba(255,200,60,0)');
+      c.fillStyle = g;
+      c.fillRect(x - cw, y - cw, cw * 2, cw * 2);
+      c.drawImage(bilder.s[feld[r][q]], x - (cw * k) / 2, y - (ch * k) / 2, cw * k, ch * k);
+    }
+    // Joker fallen von oben auf ihr Feld und federn nach
+    const FALL = 430,
+      FEDER = 260;
+    function fallMalen(t) {
+      for (const f of fall.l) {
+        const s = t - f.ab;
+        if (s < 0 || f.fertig) continue;
+        const q = clamp(s / FALL),
+          ziel = f.q * ch,
+          y = -ch * 1.3 + (ziel + ch * 1.3) * q * q,
+          k = clamp((s - FALL) / FEDER),
+          platt = s < FALL ? 0 : Math.sin(k * Math.PI) * 0.24 * (1 - k * 0.5);
+        c.save();
+        c.beginPath();
+        c.rect(X(f.r) - cw * 0.1, 0, cw * 1.2, cv.height);
+        c.clip();
+        if (q < 1) {
+          c.globalAlpha = 0.5;
+          c.drawImage(bilder.b[10], X(f.r), y - ch * 0.9, cw, ch * 1.6);
+          c.globalAlpha = 1;
+        }
+        c.translate(X(f.r) + cw / 2, y + ch);
+        c.scale(1 + platt, 1 - platt);
+        c.drawImage(bilder.s[10], -cw / 2, -ch, cw, ch);
+        c.restore();
+      }
     }
     /* Ein Feld dreht sich um: erst schmal, dann steht dort die Goldkarte */
     function karteMalen(t) {
@@ -556,6 +636,7 @@
     }
     /* ---------- Bildfolge ---------- */
     function schritt(t) {
+      if (pause) return true;
       const dt = Math.min(0.05, (t - zeit) / 1000);
       zeit = t;
       let an = false;
@@ -584,6 +665,7 @@
         w.pos = w.von - 2.6 * k;
         if (!w.da && q > 0.5) {
           w.da = true;
+          blink[r] = t;
           w.fertig(r);
         }
         if (q >= 1) w.an = false;
@@ -598,7 +680,30 @@
           if (hell.bei) hell.bei(hell.jetzt, i, Math.floor((t - hell.ab) / hell.je));
         }
       }
-      if (karte) an = true;
+      if (karte || blink.some(b => t - b < 200)) an = true;
+      if (huepf.length) {
+        huepf = huepf.filter(h => t - h.ab < h.ms);
+        an = true;
+      }
+      if (fall) {
+        an = true;
+        for (const f of fall.l) {
+          const s = t - f.ab;
+          if (!f.da && s >= FALL) {
+            f.da = true;
+            fall.da(f.r, f.q);
+          }
+          if (!f.fertig && s >= FALL + FEDER) {
+            f.fertig = true;
+            feld[f.r][f.q] = 10;
+          }
+        }
+        if (fall.l.every(f => f.fertig)) {
+          const ok = fall.ok;
+          fall = null;
+          ok();
+        }
+      }
       malen(t);
       return an;
     }
@@ -616,6 +721,8 @@
     function dreh(ziel, { schnell = false, lang = [0, 0, 0, 0, 0], halten = () => {} } = {}) {
       hell = null;
       karte = null;
+      huepf = [];
+      fall = null;
       klebt = ziel.klebt || null;
       if (ruhig) {
         feld = ziel.feld;
@@ -699,6 +806,11 @@
           hell = null;
           return malen(performance.now());
         }
+        // Erst alle zusammen, dann jeder Gewinn für sich
+        if (liste.length > 1) {
+          const da = new Set();
+          liste = [{ alle: liste.length, orte: liste.flatMap(g => g.orte).filter(o => !da.has(o + '') && da.add(o + '')) }, ...liste];
+        }
         hell = { liste, bei, je, ab: performance.now(), i: -1, jetzt: null, seit: 0 };
         lauf();
       },
@@ -710,6 +822,29 @@
       karte(r, q, k) {
         karte = { r, q, karte: k, ab: performance.now() - (ruhig ? 1000 : 0) };
         lauf();
+      },
+      // Felder springen lassen, zum Beispiel Truhen: [[Walze, Reihe], …]
+      huepfe(l, ms = 480) {
+        if (ruhig) return;
+        huepf = huepf.concat(l.map(([r, q]) => ({ r, q, ab: performance.now(), ms })));
+        lauf();
+      },
+      // Jokerregen auf diese Felder. da(r, q) beim Aufschlag
+      regen(l, da = () => {}) {
+        feld = feld.map(f => f.slice());
+        if (ruhig) {
+          l.forEach(([r, q]) => (feld[r][q] = 10));
+          malen(performance.now());
+          return Promise.resolve();
+        }
+        const t = performance.now();
+        return new Promise(ok => {
+          fall = { l: l.map(([r, q], i) => ({ r, q, ab: t + i * 230 })), ok, da };
+          lauf();
+        });
+      },
+      pause(an) {
+        pause = an;
       },
       karteWeg() {
         karte = null;

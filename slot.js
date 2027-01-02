@@ -1,6 +1,7 @@
 /* „Blattgold“, der Automat im Club. Reine Regeln, keine Anzeige (die ist in ui/20_slot.js und slotbild.js). Nur Spielchips.
    Fünf Walzen mit je 32 festen Plätzen, drei davon sichtbar. Es gibt keine Linien, sondern Wege: gleiche Symbole auf Walzen nebeneinander, von links, egal in welcher Reihe.
    Joker (Walze 2 bis 4) ersetzt alles außer der Truhe. Drei Truhen: Freispiele, dabei bleiben Joker kleben, einer klebt von Anfang an in der Mitte.
+   Manchmal regnet es Joker auf die mittleren Walzen.
    Bei jeder zehnten bezahlten Drehung dreht sich ein Feld um: eine Goldkarte (Zehn bis Ass). Fünf Goldkarten ergeben ein Pokerblatt, einmal darf man tauschen.
    Jede Drehung wird neu gewürfelt, nichts wird nachgeholt oder gebremst. Die Quote (QUOTE) ist exakt ausgerechnet, quote() rechnet sie nach, tests/test_slot.js prüft beides.
    Stand in life.slot: { n Drehungen, ein, aus, treffer, serien, blatt: [[Karte, Einsatz]], frei, best, arten } */
@@ -32,20 +33,23 @@
     ].map(lies); /*ENDE*/
   // Gewinn je Weg für drei, vier, fünf gleiche, als Vielfaches vom Einsatz
   const PLAN = [
-    [0.2, 0.6, 1.5],
-    [0.2, 0.6, 1.5],
-    [0.3, 0.6, 1.8],
-    [0.3, 0.6, 2],
-    [0.3, 0.8, 2.5],
-    [0.4, 1, 2.5],
-    [0.4, 1, 3],
-    [0.5, 1.5, 4],
-    [0.5, 1.8, 5],
-    [0.6, 2.5, 11]
+    [0.2, 0.5, 1.2],
+    [0.2, 0.5, 1.2],
+    [0.2, 0.5, 1.5],
+    [0.2, 0.5, 1.8],
+    [0.3, 0.7, 2.2],
+    [0.3, 0.8, 2.3],
+    [0.4, 0.9, 2.8],
+    [0.4, 1.3, 3.5],
+    [0.5, 1.6, 4.5],
+    [0.6, 2.3, 10]
   ];
   const RUNDEN = { 3: 8, 4: 10, 5: 15 }, // Freispiele je Zahl der Truhen
     START = [0, 0, 2, 0, 0], // klebende Joker am Anfang, Bit je Reihe
     GOLD = 0.1, // Chance auf eine Goldkarte je bezahlter Drehung
+    REGEN = 0.025, // Jokerregen: zwei bis vier Joker fallen auf die mittleren Walzen, nur wenn dort keine Truhe liegt
+    TROPFEN = { 2: 0.6, 3: 0.3, 4: 0.1 },
+    MITTE = [1, 2, 3].flatMap(r => [0, 1, 2].map(q => [r, q])),
     DECKEL = 5000, // mehr als das Fünftausendfache zahlt keine Freispielserie
     BLATT = [1, 2, 3, 6, 12, 40, 500], // Vielfaches vom mittleren Einsatz
     BLATTNAME = ['Ein Paar', 'Zwei Paare', 'Drilling', 'Straße', 'Full House', 'Vierling', 'Royal Flush'];
@@ -86,7 +90,7 @@
   }
   const runde = x => Math.round(x * 10) / 10;
   /* Eine Drehung. Alles ist sofort abgerechnet, die Anzeige spielt es nur nach.
-     { e, war (Freispiel?), halt, feld, gewinne, mal, chips, truhen, los (neue Freispiele), gold, maske, klebt, ende (Summe der Serie) } */
+     { e, war (Freispiel?), halt, feld, regen (Felder der gefallenen Joker, roh = Bild davor), gewinne, mal, chips, truhen, los (neue Freispiele), gold, maske, klebt, ende (Summe der Serie) } */
   function dreh(s, w, wunsch) {
     const war = !!s.frei; // kommt die fünfte Goldkarte zusammen mit drei Truhen, laufen erst die Freispiele
     if (!war && s.blatt.length >= 5) return null; // erst das Blatt spielen
@@ -102,6 +106,14 @@
       feld = satz.map((x, r) => fenster(x, halt[r])),
       truhen = feld.reduce((a, f) => a + f.filter(x => x === TRUHE).length, 0),
       z = { e, war, halt, truhen: war ? 0 : truhen, los: 0, gold: null, ende: null };
+    if (!war && P.rnd() < REGEN && !feld.slice(1, 4).some(f => f.includes(TRUHE))) {
+      // Jokerregen: roh ist das Bild davor, die Anzeige lässt die Joker danach fallen
+      const u = P.rnd(),
+        k = u < TROPFEN[2] ? 2 : u < TROPFEN[2] + TROPFEN[3] ? 3 : 4;
+      z.roh = feld.map(f => f.slice());
+      z.regen = P.shuffle(MITTE.slice()).slice(0, k);
+      z.regen.forEach(([r, q]) => (feld[r][q] = JOKER));
+    }
     if (war) {
       z.klebt = s.frei.maske.slice();
       s.frei.maske = s.frei.maske.map((m, r) => feld[r].reduce((a, x, q) => (x === JOKER ? a | (1 << q) : a), m));
@@ -240,26 +252,51 @@
     return { karte, gut, n: gut ? 2 * n : 0 };
   }
   /* ---------- Exakte Quote ---------- */
-  function grundspiel(satz = WALZEN) {
+  // maske: zusätzliche Joker je Walze, trocken: nur Bilder ohne Truhe auf den mittleren Walzen (dann darf es regnen)
+  function grundspiel(satz = WALZEN, maske = [0, 0, 0, 0, 0], trocken = false) {
     let sum = 0;
+    const F = satz.map((w, r) => w.map((_, i) => fenster(w, i)).filter(f => !(trocken && r > 0 && r < 4 && f.includes(TRUHE))));
     for (let s = 0; s < 10; s++) {
       const E = [],
         Z = [];
-      for (const w of satz) {
+      F.forEach((l, r) => {
         let e = 0,
           z = 0;
-        for (let i = 0; i < N; i++) {
-          const c = fenster(w, i).filter(x => x === s || x === JOKER).length;
+        for (const f of l) {
+          const c = f.filter((x, q) => maske[r] & (1 << q) || x === s || x === JOKER).length;
           e += c;
           if (!c) z++;
         }
-        E.push(e / N);
-        Z.push(z / N);
-      }
+        E.push(e / l.length);
+        Z.push(z / l.length);
+      });
       const a = E[0] * E[1] * E[2];
       sum += a * (Z[3] * PLAN[s][0] + E[3] * (Z[4] * PLAN[s][1] + E[4] * PLAN[s][2]));
     }
     return sum;
+  }
+  // Jokerregen: Chance je Drehung, mittlerer Gewinn und was er zur Quote dazugibt. Über alle Stellen gerechnet, an denen Joker landen können
+  function regen() {
+    const je = REGEN * WALZEN.slice(1, 4).reduce((a, w) => a * (w.filter((_, i) => !fenster(w, i).includes(TRUHE)).length / N), 1);
+    let w = 0;
+    for (const k in TROPFEN) {
+      let sum = 0,
+        n = 0;
+      (function leg(ab, m, rest) {
+        if (!rest) {
+          sum += grundspiel(WALZEN, m, true);
+          n++;
+          return;
+        }
+        for (let i = ab; i <= 9 - rest; i++) {
+          const x = m.slice();
+          x[MITTE[i][0]] |= 1 << MITTE[i][1];
+          leg(i + 1, x, rest - 1);
+        }
+      })(0, [0, 0, 0, 0, 0], +k);
+      w += (TROPFEN[k] * sum) / n;
+    }
+    return { je, wert: w, dazu: je * (w - grundspiel(WALZEN, undefined, true)) };
   }
   // Mittlerer Gewinn einer Serie: Die klebenden Joker sind je Walze unabhängig, darum reicht die Verteilung je Walze (ohne DECKEL, der fast nie greift)
   function serie(runden) {
@@ -333,15 +370,18 @@
     return { gut: gut / n, ohne: ohne / n, haende: n, arten: ende };
   }
   const QUOTE = /*QUOTE*/ {
-    summe: 0.9299,
-    grund: 0.5744,
-    serie: 0.2221,
+    summe: 0.9302,
+    grund: 0.5039,
+    regen: 0.0987,
+    serie: 0.1942,
     blatt: 0.1334,
-    ohne: 0.847,
-    treffer: 0.279,
+    ohne: 0.8473,
+    treffer: 0.288,
+    regenalle: 54,
+    regenwert: 5.9029,
     seriealle: 140,
     blattalle: 50,
-    seriewert: 30.2156,
+    seriewert: 26.4118,
     blattwert: 6.6717
   }; /*ENDE*/
   const api = {
@@ -377,6 +417,10 @@
     STUFEN,
     risiko,
     grundspiel,
+    regen,
+    REGEN,
+    TROPFEN,
+    MITTE,
     serie,
     truhenChance,
     blattWert

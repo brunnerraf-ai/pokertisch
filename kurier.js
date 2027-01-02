@@ -5,6 +5,11 @@
   const NEUES = [
     [
       '2027-01-02',
+      'Blattgold hat jetzt Zug',
+      'Den Hebel ziehst du jetzt von Hand. Neu sind Jokerregen, Goldmünzen und eine große Show ab dem zehnfachen Einsatz.'
+    ],
+    [
+      '2027-01-02',
       'Blackjack ist eröffnet',
       'Näher an 21 als die Bank. Verdoppelte Karten deckst du selbst auf, und jede Bank geht auf ihre eigene Art unter.'
     ],
